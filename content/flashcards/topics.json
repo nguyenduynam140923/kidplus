@@ -1,0 +1,2396 @@
+[
+  {
+    "folder": "Alphabet",
+    "title": {
+      "vi": "Bảng chữ cái thường",
+      "en": "Alphabet"
+    },
+    "free": false,
+    "items": [
+      {
+        "vi": "chữ a",
+        "en": "a"
+      },
+      {
+        "vi": "chữ b",
+        "en": "b"
+      },
+      {
+        "vi": "chữ c",
+        "en": "c"
+      },
+      {
+        "vi": "chữ d",
+        "en": "d"
+      },
+      {
+        "vi": "chữ e",
+        "en": "e"
+      },
+      {
+        "vi": "chữ f",
+        "en": "f"
+      },
+      {
+        "vi": "chữ g",
+        "en": "g"
+      },
+      {
+        "vi": "chữ h",
+        "en": "h"
+      }
+    ]
+  },
+  {
+    "folder": "Capital Alphabet",
+    "title": {
+      "vi": "Bảng chữ cái hoa",
+      "en": "Capital Alphabet"
+    },
+    "free": false,
+    "items": [
+      {
+        "vi": "chữ A",
+        "en": "A"
+      },
+      {
+        "vi": "chữ B",
+        "en": "B"
+      },
+      {
+        "vi": "chữ C",
+        "en": "C"
+      },
+      {
+        "vi": "chữ D",
+        "en": "D"
+      },
+      {
+        "vi": "chữ E",
+        "en": "E"
+      },
+      {
+        "vi": "chữ F",
+        "en": "F"
+      },
+      {
+        "vi": "chữ G",
+        "en": "G"
+      },
+      {
+        "vi": "chữ H",
+        "en": "H"
+      }
+    ]
+  },
+  {
+    "folder": "Dot Cards",
+    "title": {
+      "vi": "Thẻ chấm",
+      "en": "Dot Cards"
+    },
+    "free": false,
+    "items": [
+      {
+        "vi": "1 chấm",
+        "en": "1 dot"
+      },
+      {
+        "vi": "2 chấm",
+        "en": "2 dots"
+      },
+      {
+        "vi": "3 chấm",
+        "en": "3 dots"
+      },
+      {
+        "vi": "4 chấm",
+        "en": "4 dots"
+      },
+      {
+        "vi": "5 chấm",
+        "en": "5 dots"
+      },
+      {
+        "vi": "6 chấm",
+        "en": "6 dots"
+      },
+      {
+        "vi": "7 chấm",
+        "en": "7 dots"
+      },
+      {
+        "vi": "8 chấm",
+        "en": "8 dots"
+      }
+    ]
+  },
+  {
+    "folder": "Numbers",
+    "title": {
+      "vi": "Số đếm",
+      "en": "Numbers"
+    },
+    "free": false,
+    "items": [
+      {
+        "vi": "một",
+        "en": "one"
+      },
+      {
+        "vi": "hai",
+        "en": "two"
+      },
+      {
+        "vi": "ba",
+        "en": "three"
+      },
+      {
+        "vi": "bốn",
+        "en": "four"
+      },
+      {
+        "vi": "năm",
+        "en": "five"
+      },
+      {
+        "vi": "sáu",
+        "en": "six"
+      },
+      {
+        "vi": "bảy",
+        "en": "seven"
+      },
+      {
+        "vi": "tám",
+        "en": "eight"
+      }
+    ]
+  },
+  {
+    "folder": "2D Shapes",
+    "title": {
+      "vi": "Hình 2D",
+      "en": "2D Shapes"
+    },
+    "free": false,
+    "items": [
+      {
+        "vi": "hình tròn",
+        "en": "circle"
+      },
+      {
+        "vi": "hình vuông",
+        "en": "square"
+      },
+      {
+        "vi": "hình tam giác",
+        "en": "triangle"
+      },
+      {
+        "vi": "hình chữ nhật",
+        "en": "rectangle"
+      },
+      {
+        "vi": "hình bầu dục",
+        "en": "oval"
+      },
+      {
+        "vi": "hình thoi",
+        "en": "rhombus"
+      },
+      {
+        "vi": "hình ngũ giác",
+        "en": "pentagon"
+      },
+      {
+        "vi": "hình lục giác",
+        "en": "hexagon"
+      }
+    ]
+  },
+  {
+    "folder": "Clock",
+    "title": {
+      "vi": "Đồng hồ",
+      "en": "Clock"
+    },
+    "free": false,
+    "items": [
+      {
+        "vi": "12 giờ",
+        "en": "12 o'clock"
+      },
+      {
+        "vi": "3 giờ",
+        "en": "3 o'clock"
+      },
+      {
+        "vi": "6 giờ",
+        "en": "6 o'clock"
+      },
+      {
+        "vi": "9 giờ",
+        "en": "9 o'clock"
+      },
+      {
+        "vi": "1 giờ",
+        "en": "1 o'clock"
+      },
+      {
+        "vi": "7 giờ rưỡi",
+        "en": "half past 7"
+      },
+      {
+        "vi": "4 giờ rưỡi",
+        "en": "half past 4"
+      },
+      {
+        "vi": "10 giờ",
+        "en": "10 o'clock"
+      }
+    ]
+  },
+  {
+    "folder": "Digital Clock",
+    "title": {
+      "vi": "Đồng hồ điện tử",
+      "en": "Digital Clock"
+    },
+    "free": false,
+    "items": [
+      {
+        "vi": "sáu giờ",
+        "en": "06:00"
+      },
+      {
+        "vi": "bảy giờ ba mươi",
+        "en": "07:30"
+      },
+      {
+        "vi": "tám giờ mười lăm",
+        "en": "08:15"
+      },
+      {
+        "vi": "chín giờ bốn mươi lăm",
+        "en": "09:45"
+      },
+      {
+        "vi": "mười ba giờ",
+        "en": "13:00"
+      },
+      {
+        "vi": "mười lăm giờ ba mươi",
+        "en": "15:30"
+      },
+      {
+        "vi": "mười tám giờ",
+        "en": "18:00"
+      },
+      {
+        "vi": "hai mươi mốt giờ",
+        "en": "21:00"
+      }
+    ]
+  },
+  {
+    "folder": "Colors",
+    "title": {
+      "vi": "Màu sắc",
+      "en": "Colors"
+    },
+    "free": false,
+    "items": [
+      {
+        "vi": "đỏ",
+        "en": "red"
+      },
+      {
+        "vi": "vàng",
+        "en": "yellow"
+      },
+      {
+        "vi": "xanh dương",
+        "en": "blue"
+      },
+      {
+        "vi": "xanh lá",
+        "en": "green"
+      },
+      {
+        "vi": "cam",
+        "en": "orange"
+      },
+      {
+        "vi": "tím",
+        "en": "purple"
+      },
+      {
+        "vi": "trắng",
+        "en": "white"
+      },
+      {
+        "vi": "đen",
+        "en": "black"
+      }
+    ]
+  },
+  {
+    "folder": "Family",
+    "title": {
+      "vi": "Gia đình",
+      "en": "Family"
+    },
+    "free": false,
+    "items": [
+      {
+        "vi": "bố",
+        "en": "father"
+      },
+      {
+        "vi": "mẹ",
+        "en": "mother"
+      },
+      {
+        "vi": "ông",
+        "en": "grandfather"
+      },
+      {
+        "vi": "bà",
+        "en": "grandmother"
+      },
+      {
+        "vi": "anh trai",
+        "en": "older brother"
+      },
+      {
+        "vi": "chị gái",
+        "en": "older sister"
+      },
+      {
+        "vi": "em bé",
+        "en": "baby"
+      },
+      {
+        "vi": "cô",
+        "en": "aunt"
+      }
+    ]
+  },
+  {
+    "folder": "Music Notes",
+    "title": {
+      "vi": "Nốt nhạc",
+      "en": "Music Notes"
+    },
+    "free": false,
+    "items": [
+      {
+        "vi": "Đô",
+        "en": "do"
+      },
+      {
+        "vi": "Rê",
+        "en": "re"
+      },
+      {
+        "vi": "Mi",
+        "en": "mi"
+      },
+      {
+        "vi": "Fa",
+        "en": "fa"
+      },
+      {
+        "vi": "Sol",
+        "en": "sol"
+      },
+      {
+        "vi": "La",
+        "en": "la"
+      },
+      {
+        "vi": "Si",
+        "en": "si"
+      },
+      {
+        "vi": "Đô cao",
+        "en": "high do"
+      }
+    ]
+  },
+  {
+    "folder": "Weather",
+    "title": {
+      "vi": "Thời tiết",
+      "en": "Weather"
+    },
+    "free": false,
+    "items": [
+      {
+        "vi": "nắng",
+        "en": "sunny"
+      },
+      {
+        "vi": "mưa",
+        "en": "rain"
+      },
+      {
+        "vi": "mây",
+        "en": "cloudy"
+      },
+      {
+        "vi": "gió",
+        "en": "windy"
+      },
+      {
+        "vi": "tuyết",
+        "en": "snow"
+      },
+      {
+        "vi": "sương mù",
+        "en": "fog"
+      },
+      {
+        "vi": "giông bão",
+        "en": "thunderstorm"
+      },
+      {
+        "vi": "cầu vồng",
+        "en": "rainbow"
+      }
+    ]
+  },
+  {
+    "folder": "Body Parts",
+    "title": {
+      "vi": "Bộ phận cơ thể",
+      "en": "Body Parts"
+    },
+    "free": false,
+    "items": [
+      {
+        "vi": "đầu",
+        "en": "head"
+      },
+      {
+        "vi": "mắt",
+        "en": "eye"
+      },
+      {
+        "vi": "mũi",
+        "en": "nose"
+      },
+      {
+        "vi": "miệng",
+        "en": "mouth"
+      },
+      {
+        "vi": "tai",
+        "en": "ear"
+      },
+      {
+        "vi": "tay",
+        "en": "hand"
+      },
+      {
+        "vi": "chân",
+        "en": "leg"
+      },
+      {
+        "vi": "bụng",
+        "en": "belly"
+      }
+    ]
+  },
+  {
+    "folder": "Activities",
+    "title": {
+      "vi": "Hoạt động",
+      "en": "Activities"
+    },
+    "free": false,
+    "items": [
+      {
+        "vi": "chạy",
+        "en": "run"
+      },
+      {
+        "vi": "nhảy",
+        "en": "jump"
+      },
+      {
+        "vi": "đi bộ",
+        "en": "walk"
+      },
+      {
+        "vi": "ngồi",
+        "en": "sit"
+      },
+      {
+        "vi": "vẽ",
+        "en": "draw"
+      },
+      {
+        "vi": "hát",
+        "en": "sing"
+      },
+      {
+        "vi": "ăn",
+        "en": "eat"
+      },
+      {
+        "vi": "ngủ",
+        "en": "sleep"
+      }
+    ]
+  },
+  {
+    "folder": "Emotions",
+    "title": {
+      "vi": "Cảm xúc",
+      "en": "Emotions"
+    },
+    "free": false,
+    "items": [
+      {
+        "vi": "vui",
+        "en": "happy"
+      },
+      {
+        "vi": "buồn",
+        "en": "sad"
+      },
+      {
+        "vi": "tức giận",
+        "en": "angry"
+      },
+      {
+        "vi": "sợ",
+        "en": "scared"
+      },
+      {
+        "vi": "ngạc nhiên",
+        "en": "surprised"
+      },
+      {
+        "vi": "mệt",
+        "en": "tired"
+      },
+      {
+        "vi": "tự hào",
+        "en": "proud"
+      },
+      {
+        "vi": "lo lắng",
+        "en": "worried"
+      }
+    ]
+  },
+  {
+    "folder": "Farm Animals",
+    "title": {
+      "vi": "Động vật nuôi",
+      "en": "Farm Animals"
+    },
+    "free": true,
+    "items": [
+      {
+        "vi": "bò",
+        "en": "cow"
+      },
+      {
+        "vi": "lợn",
+        "en": "pig"
+      },
+      {
+        "vi": "gà",
+        "en": "chicken"
+      },
+      {
+        "vi": "vịt",
+        "en": "duck"
+      },
+      {
+        "vi": "ngựa",
+        "en": "horse"
+      },
+      {
+        "vi": "cừu",
+        "en": "sheep"
+      },
+      {
+        "vi": "dê",
+        "en": "goat"
+      },
+      {
+        "vi": "thỏ",
+        "en": "rabbit"
+      }
+    ]
+  },
+  {
+    "folder": "Aquatic Animals",
+    "title": {
+      "vi": "Động vật thủy sinh",
+      "en": "Aquatic Animals"
+    },
+    "free": true,
+    "items": [
+      {
+        "vi": "cá vàng",
+        "en": "goldfish"
+      },
+      {
+        "vi": "cá heo",
+        "en": "dolphin"
+      },
+      {
+        "vi": "cá voi",
+        "en": "whale"
+      },
+      {
+        "vi": "bạch tuộc",
+        "en": "octopus"
+      },
+      {
+        "vi": "cua",
+        "en": "crab"
+      },
+      {
+        "vi": "tôm",
+        "en": "shrimp"
+      },
+      {
+        "vi": "cá mập",
+        "en": "shark"
+      },
+      {
+        "vi": "sứa",
+        "en": "jellyfish"
+      }
+    ]
+  },
+  {
+    "folder": "Flying Animals",
+    "title": {
+      "vi": "Động vật có cánh",
+      "en": "Flying Animals"
+    },
+    "free": false,
+    "items": [
+      {
+        "vi": "chim sẻ",
+        "en": "sparrow"
+      },
+      {
+        "vi": "đại bàng",
+        "en": "eagle"
+      },
+      {
+        "vi": "cú",
+        "en": "owl"
+      },
+      {
+        "vi": "vẹt",
+        "en": "parrot"
+      },
+      {
+        "vi": "bồ câu",
+        "en": "pigeon"
+      },
+      {
+        "vi": "én",
+        "en": "swallow"
+      },
+      {
+        "vi": "hải âu",
+        "en": "seagull"
+      },
+      {
+        "vi": "dơi",
+        "en": "bat"
+      }
+    ]
+  },
+  {
+    "folder": "Wild Animals",
+    "title": {
+      "vi": "Động vật hoang dã",
+      "en": "Wild Animals"
+    },
+    "free": false,
+    "items": [
+      {
+        "vi": "sư tử",
+        "en": "lion"
+      },
+      {
+        "vi": "hổ",
+        "en": "tiger"
+      },
+      {
+        "vi": "voi",
+        "en": "elephant"
+      },
+      {
+        "vi": "hươu cao cổ",
+        "en": "giraffe"
+      },
+      {
+        "vi": "khỉ",
+        "en": "monkey"
+      },
+      {
+        "vi": "gấu",
+        "en": "bear"
+      },
+      {
+        "vi": "sói",
+        "en": "wolf"
+      },
+      {
+        "vi": "ngựa vằn",
+        "en": "zebra"
+      }
+    ]
+  },
+  {
+    "folder": "Insects",
+    "title": {
+      "vi": "Bọ & Côn trùng",
+      "en": "Bugs & Insects"
+    },
+    "free": false,
+    "items": [
+      {
+        "vi": "kiến",
+        "en": "ant"
+      },
+      {
+        "vi": "ong",
+        "en": "bee"
+      },
+      {
+        "vi": "bướm",
+        "en": "butterfly"
+      },
+      {
+        "vi": "bọ rùa",
+        "en": "ladybug"
+      },
+      {
+        "vi": "châu chấu",
+        "en": "grasshopper"
+      },
+      {
+        "vi": "chuồn chuồn",
+        "en": "dragonfly"
+      },
+      {
+        "vi": "muỗi",
+        "en": "mosquito"
+      },
+      {
+        "vi": "dế",
+        "en": "cricket"
+      }
+    ]
+  },
+  {
+    "folder": "Toys",
+    "title": {
+      "vi": "Đồ chơi",
+      "en": "Toys"
+    },
+    "free": false,
+    "items": [
+      {
+        "vi": "búp bê",
+        "en": "doll"
+      },
+      {
+        "vi": "xe đồ chơi",
+        "en": "toy car"
+      },
+      {
+        "vi": "gấu bông",
+        "en": "teddy bear"
+      },
+      {
+        "vi": "quả bóng",
+        "en": "ball"
+      },
+      {
+        "vi": "khối xếp hình",
+        "en": "building blocks"
+      },
+      {
+        "vi": "cái diều",
+        "en": "kite"
+      },
+      {
+        "vi": "yo-yo",
+        "en": "yo-yo"
+      },
+      {
+        "vi": "tàu đồ chơi",
+        "en": "toy train"
+      }
+    ]
+  },
+  {
+    "folder": "Foods",
+    "title": {
+      "vi": "Thực phẩm",
+      "en": "Foods"
+    },
+    "free": false,
+    "items": [
+      {
+        "vi": "cơm",
+        "en": "rice"
+      },
+      {
+        "vi": "bánh mì",
+        "en": "bread"
+      },
+      {
+        "vi": "sữa",
+        "en": "milk"
+      },
+      {
+        "vi": "trứng",
+        "en": "egg"
+      },
+      {
+        "vi": "phô mai",
+        "en": "cheese"
+      },
+      {
+        "vi": "mì",
+        "en": "noodles"
+      },
+      {
+        "vi": "cháo",
+        "en": "porridge"
+      },
+      {
+        "vi": "sữa chua",
+        "en": "yogurt"
+      }
+    ]
+  },
+  {
+    "folder": "Fruits",
+    "title": {
+      "vi": "Trái cây",
+      "en": "Fruits"
+    },
+    "free": false,
+    "items": [
+      {
+        "vi": "táo",
+        "en": "apple"
+      },
+      {
+        "vi": "chuối",
+        "en": "banana"
+      },
+      {
+        "vi": "cam",
+        "en": "orange"
+      },
+      {
+        "vi": "nho",
+        "en": "grape"
+      },
+      {
+        "vi": "dưa hấu",
+        "en": "watermelon"
+      },
+      {
+        "vi": "xoài",
+        "en": "mango"
+      },
+      {
+        "vi": "dứa",
+        "en": "pineapple"
+      },
+      {
+        "vi": "lê",
+        "en": "pear"
+      }
+    ]
+  },
+  {
+    "folder": "Vegetables",
+    "title": {
+      "vi": "Rau củ",
+      "en": "Vegetables"
+    },
+    "free": false,
+    "items": [
+      {
+        "vi": "cà rốt",
+        "en": "carrot"
+      },
+      {
+        "vi": "bắp cải",
+        "en": "cabbage"
+      },
+      {
+        "vi": "bông cải xanh",
+        "en": "broccoli"
+      },
+      {
+        "vi": "khoai tây",
+        "en": "potato"
+      },
+      {
+        "vi": "hành tây",
+        "en": "onion"
+      },
+      {
+        "vi": "rau chân vịt",
+        "en": "spinach"
+      },
+      {
+        "vi": "rau diếp",
+        "en": "lettuce"
+      },
+      {
+        "vi": "cần tây",
+        "en": "celery"
+      }
+    ]
+  },
+  {
+    "folder": "Occupation",
+    "title": {
+      "vi": "Nghề nghiệp",
+      "en": "Occupation"
+    },
+    "free": false,
+    "items": [
+      {
+        "vi": "bác sĩ",
+        "en": "doctor"
+      },
+      {
+        "vi": "giáo viên",
+        "en": "teacher"
+      },
+      {
+        "vi": "lính cứu hỏa",
+        "en": "firefighter"
+      },
+      {
+        "vi": "nông dân",
+        "en": "farmer"
+      },
+      {
+        "vi": "đầu bếp",
+        "en": "chef"
+      },
+      {
+        "vi": "cảnh sát",
+        "en": "police officer"
+      },
+      {
+        "vi": "phi công",
+        "en": "pilot"
+      },
+      {
+        "vi": "thợ xây",
+        "en": "builder"
+      }
+    ]
+  },
+  {
+    "folder": "Living Room",
+    "title": {
+      "vi": "Phòng khách",
+      "en": "Living Room"
+    },
+    "free": false,
+    "items": [
+      {
+        "vi": "ghế sofa",
+        "en": "sofa"
+      },
+      {
+        "vi": "bàn trà",
+        "en": "coffee table"
+      },
+      {
+        "vi": "ti vi",
+        "en": "television"
+      },
+      {
+        "vi": "đèn đứng",
+        "en": "floor lamp"
+      },
+      {
+        "vi": "thảm",
+        "en": "rug"
+      },
+      {
+        "vi": "kệ sách",
+        "en": "bookshelf"
+      },
+      {
+        "vi": "gối tựa",
+        "en": "cushion"
+      },
+      {
+        "vi": "rèm cửa",
+        "en": "curtain"
+      }
+    ]
+  },
+  {
+    "folder": "Kitchen",
+    "title": {
+      "vi": "Phòng bếp",
+      "en": "Kitchen"
+    },
+    "free": false,
+    "items": [
+      {
+        "vi": "tủ lạnh",
+        "en": "refrigerator"
+      },
+      {
+        "vi": "bếp",
+        "en": "stove"
+      },
+      {
+        "vi": "lò nướng",
+        "en": "oven"
+      },
+      {
+        "vi": "nồi",
+        "en": "pot"
+      },
+      {
+        "vi": "chảo",
+        "en": "frying pan"
+      },
+      {
+        "vi": "đĩa",
+        "en": "plate"
+      },
+      {
+        "vi": "bát",
+        "en": "bowl"
+      },
+      {
+        "vi": "thìa",
+        "en": "spoon"
+      }
+    ]
+  },
+  {
+    "folder": "Bath Room",
+    "title": {
+      "vi": "Phòng tắm",
+      "en": "Bath Room"
+    },
+    "free": false,
+    "items": [
+      {
+        "vi": "bồn tắm",
+        "en": "bathtub"
+      },
+      {
+        "vi": "vòi sen",
+        "en": "shower"
+      },
+      {
+        "vi": "bồn cầu",
+        "en": "toilet"
+      },
+      {
+        "vi": "gương",
+        "en": "mirror"
+      },
+      {
+        "vi": "khăn tắm",
+        "en": "towel"
+      },
+      {
+        "vi": "bàn chải đánh răng",
+        "en": "toothbrush"
+      },
+      {
+        "vi": "xà phòng",
+        "en": "soap"
+      },
+      {
+        "vi": "vòi nước",
+        "en": "faucet"
+      }
+    ]
+  },
+  {
+    "folder": "Bedroom",
+    "title": {
+      "vi": "Phòng ngủ",
+      "en": "Bedroom"
+    },
+    "free": false,
+    "items": [
+      {
+        "vi": "giường",
+        "en": "bed"
+      },
+      {
+        "vi": "gối",
+        "en": "pillow"
+      },
+      {
+        "vi": "chăn",
+        "en": "blanket"
+      },
+      {
+        "vi": "nệm",
+        "en": "mattress"
+      },
+      {
+        "vi": "tủ quần áo",
+        "en": "wardrobe"
+      },
+      {
+        "vi": "đèn ngủ",
+        "en": "bedside lamp"
+      },
+      {
+        "vi": "đồng hồ báo thức",
+        "en": "alarm clock"
+      },
+      {
+        "vi": "tủ đầu giường",
+        "en": "nightstand"
+      }
+    ]
+  },
+  {
+    "folder": "Clothes",
+    "title": {
+      "vi": "Quần áo",
+      "en": "Clothes"
+    },
+    "free": false,
+    "items": [
+      {
+        "vi": "áo thun",
+        "en": "t-shirt"
+      },
+      {
+        "vi": "quần dài",
+        "en": "pants"
+      },
+      {
+        "vi": "váy",
+        "en": "dress"
+      },
+      {
+        "vi": "áo khoác",
+        "en": "coat"
+      },
+      {
+        "vi": "mũ",
+        "en": "hat"
+      },
+      {
+        "vi": "giày",
+        "en": "shoes"
+      },
+      {
+        "vi": "tất",
+        "en": "socks"
+      },
+      {
+        "vi": "khăn quàng cổ",
+        "en": "scarf"
+      }
+    ]
+  },
+  {
+    "folder": "Flags",
+    "title": {
+      "vi": "Cờ các nước Châu Á",
+      "en": "Flags of Asian countries"
+    },
+    "free": false,
+    "items": [
+      {
+        "vi": "Việt Nam",
+        "en": "Vietnam"
+      },
+      {
+        "vi": "Nhật Bản",
+        "en": "Japan"
+      },
+      {
+        "vi": "Hàn Quốc",
+        "en": "South Korea"
+      },
+      {
+        "vi": "Trung Quốc",
+        "en": "China"
+      },
+      {
+        "vi": "Thái Lan",
+        "en": "Thailand"
+      },
+      {
+        "vi": "Ấn Độ",
+        "en": "India"
+      },
+      {
+        "vi": "In-đô-nê-xi-a",
+        "en": "Indonesia"
+      },
+      {
+        "vi": "Ma-lai-xi-a",
+        "en": "Malaysia"
+      }
+    ]
+  },
+  {
+    "folder": "Flags",
+    "title": {
+      "vi": "Cờ các nước Châu Âu",
+      "en": "Flags of European countries"
+    },
+    "free": false,
+    "items": [
+      {
+        "vi": "Pháp",
+        "en": "France"
+      },
+      {
+        "vi": "Đức",
+        "en": "Germany"
+      },
+      {
+        "vi": "Ý",
+        "en": "Italy"
+      },
+      {
+        "vi": "Tây Ban Nha",
+        "en": "Spain"
+      },
+      {
+        "vi": "Vương quốc Anh",
+        "en": "United Kingdom"
+      },
+      {
+        "vi": "Hà Lan",
+        "en": "Netherlands"
+      },
+      {
+        "vi": "Thụy Điển",
+        "en": "Sweden"
+      },
+      {
+        "vi": "Ba Lan",
+        "en": "Poland"
+      }
+    ]
+  },
+  {
+    "folder": "Flags",
+    "title": {
+      "vi": "Cờ các nước Châu Phi",
+      "en": "Flags of African countries"
+    },
+    "free": false,
+    "items": [
+      {
+        "vi": "Kê-ni-a",
+        "en": "Kenya"
+      },
+      {
+        "vi": "Ni-giê-ri-a",
+        "en": "Nigeria"
+      },
+      {
+        "vi": "Nam Phi",
+        "en": "South Africa"
+      },
+      {
+        "vi": "Ga-na",
+        "en": "Ghana"
+      },
+      {
+        "vi": "Ma-rốc",
+        "en": "Morocco"
+      },
+      {
+        "vi": "Ê-ti-ô-pi-a",
+        "en": "Ethiopia"
+      },
+      {
+        "vi": "Tan-da-ni-a",
+        "en": "Tanzania"
+      },
+      {
+        "vi": "Xê-nê-gan",
+        "en": "Senegal"
+      }
+    ]
+  },
+  {
+    "folder": "Flags",
+    "title": {
+      "vi": "Cờ các nước Bắc Mỹ",
+      "en": "Flags of North American countries"
+    },
+    "free": false,
+    "items": [
+      {
+        "vi": "Hoa Kỳ",
+        "en": "United States"
+      },
+      {
+        "vi": "Ca-na-đa",
+        "en": "Canada"
+      },
+      {
+        "vi": "Mê-hi-cô",
+        "en": "Mexico"
+      },
+      {
+        "vi": "Hôn-đu-rát",
+        "en": "Honduras"
+      },
+      {
+        "vi": "Goa-tê-ma-la",
+        "en": "Guatemala"
+      },
+      {
+        "vi": "Pa-na-ma",
+        "en": "Panama"
+      },
+      {
+        "vi": "Cốt-xta Ri-ca",
+        "en": "Costa Rica"
+      },
+      {
+        "vi": "Ni-ca-ra-goa",
+        "en": "Nicaragua"
+      }
+    ]
+  },
+  {
+    "folder": "Flags",
+    "title": {
+      "vi": "Cờ các nước Nam Mỹ",
+      "en": "Flags of South American countries"
+    },
+    "free": false,
+    "items": [
+      {
+        "vi": "Bra-xin",
+        "en": "Brazil"
+      },
+      {
+        "vi": "Ác-hen-ti-na",
+        "en": "Argentina"
+      },
+      {
+        "vi": "Chi-lê",
+        "en": "Chile"
+      },
+      {
+        "vi": "Pê-ru",
+        "en": "Peru"
+      },
+      {
+        "vi": "Cô-lôm-bi-a",
+        "en": "Colombia"
+      },
+      {
+        "vi": "Ê-cu-a-đo",
+        "en": "Ecuador"
+      },
+      {
+        "vi": "Bô-li-vi-a",
+        "en": "Bolivia"
+      },
+      {
+        "vi": "U-ru-goay",
+        "en": "Uruguay"
+      }
+    ]
+  },
+  {
+    "folder": "Flags",
+    "title": {
+      "vi": "Cờ các nước Châu Đại Dương",
+      "en": "Flags of Oceania countries"
+    },
+    "free": false,
+    "items": [
+      {
+        "vi": "Úc",
+        "en": "Australia"
+      },
+      {
+        "vi": "Niu Di-lân",
+        "en": "New Zealand"
+      },
+      {
+        "vi": "Phi-gi",
+        "en": "Fiji"
+      },
+      {
+        "vi": "Pa-pua Niu Ghi-nê",
+        "en": "Papua New Guinea"
+      },
+      {
+        "vi": "Xa-moa",
+        "en": "Samoa"
+      },
+      {
+        "vi": "Tông-ga",
+        "en": "Tonga"
+      },
+      {
+        "vi": "Va-nu-a-tu",
+        "en": "Vanuatu"
+      },
+      {
+        "vi": "Quần đảo Xô-lô-môn",
+        "en": "Solomon Islands"
+      }
+    ]
+  },
+  {
+    "folder": "Places",
+    "title": {
+      "vi": "Địa điểm",
+      "en": "Places"
+    },
+    "free": false,
+    "items": [
+      {
+        "vi": "trường học",
+        "en": "school"
+      },
+      {
+        "vi": "bệnh viện",
+        "en": "hospital"
+      },
+      {
+        "vi": "công viên",
+        "en": "park"
+      },
+      {
+        "vi": "chợ",
+        "en": "market"
+      },
+      {
+        "vi": "thư viện",
+        "en": "library"
+      },
+      {
+        "vi": "sân bay",
+        "en": "airport"
+      },
+      {
+        "vi": "nhà hát",
+        "en": "theater"
+      },
+      {
+        "vi": "cửa hàng",
+        "en": "shop"
+      }
+    ]
+  },
+  {
+    "folder": "Vehicles",
+    "title": {
+      "vi": "Phương tiện giao thông",
+      "en": "Vehicles"
+    },
+    "free": false,
+    "items": [
+      {
+        "vi": "xe đạp",
+        "en": "bicycle"
+      },
+      {
+        "vi": "ô tô",
+        "en": "car"
+      },
+      {
+        "vi": "xe buýt",
+        "en": "bus"
+      },
+      {
+        "vi": "tàu hỏa",
+        "en": "train"
+      },
+      {
+        "vi": "máy bay",
+        "en": "airplane"
+      },
+      {
+        "vi": "xe máy",
+        "en": "motorbike"
+      },
+      {
+        "vi": "taxi",
+        "en": "taxi"
+      },
+      {
+        "vi": "tàu điện",
+        "en": "tram"
+      }
+    ]
+  },
+  {
+    "folder": "Specialized Vehicles",
+    "title": {
+      "vi": "Các loại xe chuyên dụng",
+      "en": "Specialized Vehicles"
+    },
+    "free": false,
+    "items": [
+      {
+        "vi": "xe cứu thương",
+        "en": "ambulance"
+      },
+      {
+        "vi": "xe cứu hỏa",
+        "en": "fire engine"
+      },
+      {
+        "vi": "xe cảnh sát",
+        "en": "police car"
+      },
+      {
+        "vi": "xe chở rác",
+        "en": "garbage truck"
+      },
+      {
+        "vi": "xe kéo",
+        "en": "tow truck"
+      },
+      {
+        "vi": "xe đưa thư",
+        "en": "mail truck"
+      },
+      {
+        "vi": "xe quét đường",
+        "en": "street sweeper"
+      },
+      {
+        "vi": "xe bán kem",
+        "en": "ice cream truck"
+      }
+    ]
+  },
+  {
+    "folder": "Marine Vehicles",
+    "title": {
+      "vi": "Phương tiện dưới nước",
+      "en": "Marine Vehicles"
+    },
+    "free": false,
+    "items": [
+      {
+        "vi": "thuyền",
+        "en": "boat"
+      },
+      {
+        "vi": "tàu thủy",
+        "en": "ship"
+      },
+      {
+        "vi": "thuyền buồm",
+        "en": "sailboat"
+      },
+      {
+        "vi": "ca nô",
+        "en": "speedboat"
+      },
+      {
+        "vi": "xuồng",
+        "en": "canoe"
+      },
+      {
+        "vi": "phà",
+        "en": "ferry"
+      },
+      {
+        "vi": "tàu ngầm",
+        "en": "submarine"
+      },
+      {
+        "vi": "thuyền kayak",
+        "en": "kayak"
+      }
+    ]
+  },
+  {
+    "folder": "Construction Vehicles",
+    "title": {
+      "vi": "Xe công trình",
+      "en": "Construction Vehicles"
+    },
+    "free": false,
+    "items": [
+      {
+        "vi": "máy xúc",
+        "en": "excavator"
+      },
+      {
+        "vi": "xe ben",
+        "en": "dump truck"
+      },
+      {
+        "vi": "xe cần cẩu",
+        "en": "crane"
+      },
+      {
+        "vi": "xe ủi",
+        "en": "bulldozer"
+      },
+      {
+        "vi": "xe lu",
+        "en": "road roller"
+      },
+      {
+        "vi": "xe trộn bê tông",
+        "en": "concrete mixer"
+      },
+      {
+        "vi": "xe bơm bê tông",
+        "en": "concrete pump"
+      },
+      {
+        "vi": "máy khoan",
+        "en": "drilling rig"
+      }
+    ]
+  },
+  {
+    "folder": "Belongings",
+    "title": {
+      "vi": "Đồ cá nhân",
+      "en": "Belongings"
+    },
+    "free": false,
+    "items": [
+      {
+        "vi": "ba lô",
+        "en": "backpack"
+      },
+      {
+        "vi": "bình nước",
+        "en": "water bottle"
+      },
+      {
+        "vi": "ô",
+        "en": "umbrella"
+      },
+      {
+        "vi": "đồng hồ đeo tay",
+        "en": "wristwatch"
+      },
+      {
+        "vi": "khăn tay",
+        "en": "handkerchief"
+      },
+      {
+        "vi": "hộp bút",
+        "en": "pencil case"
+      },
+      {
+        "vi": "lược",
+        "en": "comb"
+      },
+      {
+        "vi": "kính",
+        "en": "glasses"
+      }
+    ]
+  },
+  {
+    "folder": "Musical Instruments",
+    "title": {
+      "vi": "Nhạc cụ",
+      "en": "Musical Instruments"
+    },
+    "free": false,
+    "items": [
+      {
+        "vi": "đàn piano",
+        "en": "piano"
+      },
+      {
+        "vi": "đàn ghi-ta",
+        "en": "guitar"
+      },
+      {
+        "vi": "trống",
+        "en": "drum"
+      },
+      {
+        "vi": "sáo",
+        "en": "flute"
+      },
+      {
+        "vi": "đàn violin",
+        "en": "violin"
+      },
+      {
+        "vi": "kèn trumpet",
+        "en": "trumpet"
+      },
+      {
+        "vi": "đàn xylophone",
+        "en": "xylophone"
+      },
+      {
+        "vi": "trống lắc",
+        "en": "tambourine"
+      }
+    ]
+  },
+  {
+    "folder": "Sports",
+    "title": {
+      "vi": "Môn thể thao",
+      "en": "Sports"
+    },
+    "free": false,
+    "items": [
+      {
+        "vi": "bóng đá",
+        "en": "football"
+      },
+      {
+        "vi": "bóng rổ",
+        "en": "basketball"
+      },
+      {
+        "vi": "bơi lội",
+        "en": "swimming"
+      },
+      {
+        "vi": "cầu lông",
+        "en": "badminton"
+      },
+      {
+        "vi": "chạy bộ",
+        "en": "running"
+      },
+      {
+        "vi": "đạp xe",
+        "en": "cycling"
+      },
+      {
+        "vi": "bóng chuyền",
+        "en": "volleyball"
+      },
+      {
+        "vi": "quần vợt",
+        "en": "tennis"
+      }
+    ]
+  },
+  {
+    "folder": "Sport Equipment",
+    "title": {
+      "vi": "Dụng cụ thể thao",
+      "en": "Sport Equipment"
+    },
+    "free": false,
+    "items": [
+      {
+        "vi": "quả bóng",
+        "en": "ball"
+      },
+      {
+        "vi": "vợt cầu lông",
+        "en": "badminton racket"
+      },
+      {
+        "vi": "vợt quần vợt",
+        "en": "tennis racket"
+      },
+      {
+        "vi": "găng tay thủ môn",
+        "en": "goalkeeper gloves"
+      },
+      {
+        "vi": "mũ bảo hiểm",
+        "en": "helmet"
+      },
+      {
+        "vi": "còi",
+        "en": "whistle"
+      },
+      {
+        "vi": "nón bơi",
+        "en": "swim cap"
+      },
+      {
+        "vi": "dây nhảy",
+        "en": "jump rope"
+      }
+    ]
+  },
+  {
+    "folder": "Study Tools",
+    "title": {
+      "vi": "Công cụ học tập",
+      "en": "Study Tools"
+    },
+    "free": false,
+    "items": [
+      {
+        "vi": "bút chì",
+        "en": "pencil"
+      },
+      {
+        "vi": "cục tẩy",
+        "en": "eraser"
+      },
+      {
+        "vi": "thước kẻ",
+        "en": "ruler"
+      },
+      {
+        "vi": "quyển vở",
+        "en": "notebook"
+      },
+      {
+        "vi": "bút sáp màu",
+        "en": "crayon"
+      },
+      {
+        "vi": "cái kéo",
+        "en": "scissors"
+      },
+      {
+        "vi": "hồ dán",
+        "en": "glue stick"
+      },
+      {
+        "vi": "bảng viết",
+        "en": "whiteboard"
+      }
+    ]
+  },
+  {
+    "folder": "Tools",
+    "title": {
+      "vi": "Công cụ",
+      "en": "Tools"
+    },
+    "free": false,
+    "items": [
+      {
+        "vi": "búa",
+        "en": "hammer"
+      },
+      {
+        "vi": "tua vít",
+        "en": "screwdriver"
+      },
+      {
+        "vi": "cưa",
+        "en": "saw"
+      },
+      {
+        "vi": "kìm",
+        "en": "pliers"
+      },
+      {
+        "vi": "cờ lê",
+        "en": "wrench"
+      },
+      {
+        "vi": "thước dây",
+        "en": "measuring tape"
+      },
+      {
+        "vi": "đinh",
+        "en": "nail"
+      },
+      {
+        "vi": "ốc vít",
+        "en": "screw"
+      }
+    ]
+  },
+  {
+    "folder": "Halloween",
+    "title": {
+      "vi": "Ngày lễ Halloween",
+      "en": "Halloween"
+    },
+    "free": false,
+    "items": [
+      {
+        "vi": "quả bí ngô",
+        "en": "pumpkin"
+      },
+      {
+        "vi": "con ma",
+        "en": "ghost"
+      },
+      {
+        "vi": "mũ phù thủy",
+        "en": "witch hat"
+      },
+      {
+        "vi": "kẹo",
+        "en": "candy"
+      },
+      {
+        "vi": "bộ xương",
+        "en": "skeleton"
+      },
+      {
+        "vi": "mạng nhện",
+        "en": "spider web"
+      },
+      {
+        "vi": "mèo đen",
+        "en": "black cat"
+      },
+      {
+        "vi": "đèn lồng bí ngô",
+        "en": "jack-o'-lantern"
+      }
+    ]
+  },
+  {
+    "folder": "Christmas",
+    "title": {
+      "vi": "Giáng sinh",
+      "en": "Christmas"
+    },
+    "free": false,
+    "items": [
+      {
+        "vi": "cây thông Noel",
+        "en": "Christmas tree"
+      },
+      {
+        "vi": "ông già Noel",
+        "en": "Santa Claus"
+      },
+      {
+        "vi": "tuần lộc",
+        "en": "reindeer"
+      },
+      {
+        "vi": "hộp quà",
+        "en": "gift box"
+      },
+      {
+        "vi": "ngôi sao",
+        "en": "star"
+      },
+      {
+        "vi": "chuông Noel",
+        "en": "Christmas bell"
+      },
+      {
+        "vi": "kẹo gậy",
+        "en": "candy cane"
+      },
+      {
+        "vi": "tất Noel",
+        "en": "Christmas stocking"
+      }
+    ]
+  },
+  {
+    "folder": "Tet",
+    "title": {
+      "vi": "Tết Nguyên Đán",
+      "en": "Tet"
+    },
+    "free": false,
+    "items": [
+      {
+        "vi": "bánh chưng",
+        "en": "square sticky rice cake"
+      },
+      {
+        "vi": "hoa mai",
+        "en": "yellow apricot blossom"
+      },
+      {
+        "vi": "hoa đào",
+        "en": "peach blossom"
+      },
+      {
+        "vi": "phong bao lì xì",
+        "en": "lucky money envelope"
+      },
+      {
+        "vi": "mâm ngũ quả",
+        "en": "five-fruit tray"
+      },
+      {
+        "vi": "pháo hoa",
+        "en": "fireworks"
+      },
+      {
+        "vi": "câu đối",
+        "en": "New Year couplet"
+      },
+      {
+        "vi": "múa lân",
+        "en": "lion dance"
+      }
+    ]
+  },
+  {
+    "folder": "Summer Holiday",
+    "title": {
+      "vi": "Kỳ nghỉ hè",
+      "en": "Summer Holiday"
+    },
+    "free": false,
+    "items": [
+      {
+        "vi": "bãi biển",
+        "en": "beach"
+      },
+      {
+        "vi": "que kem",
+        "en": "ice cream"
+      },
+      {
+        "vi": "kính râm",
+        "en": "sunglasses"
+      },
+      {
+        "vi": "mũ rộng vành",
+        "en": "sun hat"
+      },
+      {
+        "vi": "dép lê",
+        "en": "sandals"
+      },
+      {
+        "vi": "bóng biển",
+        "en": "beach ball"
+      },
+      {
+        "vi": "kem chống nắng",
+        "en": "sunscreen"
+      },
+      {
+        "vi": "phao bơi",
+        "en": "swim ring"
+      }
+    ]
+  },
+  {
+    "folder": "Camping",
+    "title": {
+      "vi": "Cắm trại",
+      "en": "Camping"
+    },
+    "free": false,
+    "items": [
+      {
+        "vi": "lều",
+        "en": "tent"
+      },
+      {
+        "vi": "lửa trại",
+        "en": "campfire"
+      },
+      {
+        "vi": "túi ngủ",
+        "en": "sleeping bag"
+      },
+      {
+        "vi": "đèn pin",
+        "en": "flashlight"
+      },
+      {
+        "vi": "la bàn",
+        "en": "compass"
+      },
+      {
+        "vi": "bếp gas mini",
+        "en": "camp stove"
+      },
+      {
+        "vi": "gậy leo núi",
+        "en": "hiking pole"
+      },
+      {
+        "vi": "bản đồ",
+        "en": "map"
+      }
+    ]
+  },
+  {
+    "folder": "Park",
+    "title": {
+      "vi": "Công viên",
+      "en": "Park"
+    },
+    "free": false,
+    "items": [
+      {
+        "vi": "cầu trượt",
+        "en": "slide"
+      },
+      {
+        "vi": "xích đu",
+        "en": "swing"
+      },
+      {
+        "vi": "bập bênh",
+        "en": "seesaw"
+      },
+      {
+        "vi": "hộp cát",
+        "en": "sandbox"
+      },
+      {
+        "vi": "ghế đá",
+        "en": "bench"
+      },
+      {
+        "vi": "đài phun nước",
+        "en": "fountain"
+      },
+      {
+        "vi": "bồn hoa",
+        "en": "flower bed"
+      },
+      {
+        "vi": "đường đi dạo",
+        "en": "walking path"
+      }
+    ]
+  },
+  {
+    "folder": "Universe",
+    "title": {
+      "vi": "Vũ trụ",
+      "en": "Universe"
+    },
+    "free": false,
+    "items": [
+      {
+        "vi": "Mặt Trời",
+        "en": "Sun"
+      },
+      {
+        "vi": "Mặt Trăng",
+        "en": "Moon"
+      },
+      {
+        "vi": "Trái Đất",
+        "en": "Earth"
+      },
+      {
+        "vi": "sao",
+        "en": "star"
+      },
+      {
+        "vi": "Sao Hỏa",
+        "en": "Mars"
+      },
+      {
+        "vi": "dải Ngân Hà",
+        "en": "Milky Way"
+      },
+      {
+        "vi": "sao chổi",
+        "en": "comet"
+      },
+      {
+        "vi": "vệ tinh",
+        "en": "satellite"
+      }
+    ]
+  },
+  {
+    "folder": "Natural Disasters",
+    "title": {
+      "vi": "Thảm họa thiên nhiên",
+      "en": "Natural Disasters"
+    },
+    "free": false,
+    "items": [
+      {
+        "vi": "bão",
+        "en": "typhoon"
+      },
+      {
+        "vi": "lũ lụt",
+        "en": "flood"
+      },
+      {
+        "vi": "động đất",
+        "en": "earthquake"
+      },
+      {
+        "vi": "hạn hán",
+        "en": "drought"
+      },
+      {
+        "vi": "núi lửa phun trào",
+        "en": "volcanic eruption"
+      },
+      {
+        "vi": "sóng thần",
+        "en": "tsunami"
+      },
+      {
+        "vi": "lở đất",
+        "en": "landslide"
+      },
+      {
+        "vi": "cháy rừng",
+        "en": "wildfire"
+      }
+    ]
+  },
+  {
+    "folder": "Construction Material",
+    "title": {
+      "vi": "Vật liệu xây dựng",
+      "en": "Construction Material"
+    },
+    "free": false,
+    "items": [
+      {
+        "vi": "gạch",
+        "en": "brick"
+      },
+      {
+        "vi": "xi măng",
+        "en": "cement"
+      },
+      {
+        "vi": "cát",
+        "en": "sand"
+      },
+      {
+        "vi": "gỗ",
+        "en": "wood"
+      },
+      {
+        "vi": "thép",
+        "en": "steel"
+      },
+      {
+        "vi": "tấm kính",
+        "en": "glass pane"
+      },
+      {
+        "vi": "ngói",
+        "en": "roof tile"
+      },
+      {
+        "vi": "sơn",
+        "en": "paint"
+      }
+    ]
+  },
+  {
+    "folder": "Famous Attractions",
+    "title": {
+      "vi": "Các điểm tham quan nổi tiếng",
+      "en": "Famous Attractions"
+    },
+    "free": false,
+    "items": [
+      {
+        "vi": "Tháp Eiffel",
+        "en": "Eiffel Tower"
+      },
+      {
+        "vi": "Vạn Lý Trường Thành",
+        "en": "Great Wall"
+      },
+      {
+        "vi": "Kim tự tháp Giza",
+        "en": "Pyramids of Giza"
+      },
+      {
+        "vi": "Tượng Nữ thần Tự do",
+        "en": "Statue of Liberty"
+      },
+      {
+        "vi": "Taj Mahal",
+        "en": "Taj Mahal"
+      },
+      {
+        "vi": "Đấu trường La Mã",
+        "en": "Colosseum"
+      },
+      {
+        "vi": "Tháp nghiêng Pisa",
+        "en": "Leaning Tower of Pisa"
+      },
+      {
+        "vi": "Vịnh Hạ Long",
+        "en": "Ha Long Bay"
+      }
+    ]
+  },
+  {
+    "folder": "Dinosaurs",
+    "title": {
+      "vi": "Khủng long",
+      "en": "Dinosaurs"
+    },
+    "free": false,
+    "items": [
+      {
+        "vi": "khủng long bạo chúa",
+        "en": "Tyrannosaurus"
+      },
+      {
+        "vi": "khủng long ba sừng",
+        "en": "Triceratops"
+      },
+      {
+        "vi": "khủng long cánh tay",
+        "en": "Brachiosaurus"
+      },
+      {
+        "vi": "khủng long gai lưng",
+        "en": "Stegosaurus"
+      },
+      {
+        "vi": "khủng long Velociraptor",
+        "en": "Velociraptor"
+      },
+      {
+        "vi": "khủng long bọc giáp",
+        "en": "Ankylosaurus"
+      },
+      {
+        "vi": "khủng long đuôi dài",
+        "en": "Diplodocus"
+      },
+      {
+        "vi": "khủng long vây buồm",
+        "en": "Spinosaurus"
+      }
+    ]
+  }
+]

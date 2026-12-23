@@ -1,0 +1,761 @@
+[
+  {
+    "id": "vocab_list_bongbay",
+    "subject": "vocab",
+    "title": {
+      "vi": "đập bóng bay",
+      "en": "tap balloon"
+    },
+    "difficulty": "A",
+    "free": false,
+    "screen": "BalloonGameFragment",
+    "mechanic": "match",
+    "objective_vi": "Chạm quả bóng in đúng từ tiếng Anh của vật được nêu.",
+    "practice": [
+      {
+        "prompt_vi": "Từ tiếng Anh của con mèo là gì?",
+        "answer": "cat"
+      },
+      {
+        "prompt_vi": "Từ tiếng Anh của quả táo là gì?",
+        "answer": "apple"
+      }
+    ]
+  },
+  {
+    "id": "vocab_list_bongnuoc",
+    "subject": "vocab",
+    "title": {
+      "vi": "bóng nước",
+      "en": "bubble"
+    },
+    "difficulty": "A",
+    "free": false,
+    "screen": "BubbleGameFragment",
+    "mechanic": "match",
+    "objective_vi": "Chọn bong bóng có từ tiếng Anh khớp với hình bên trong.",
+    "practice": [
+      {
+        "prompt_vi": "Hình con chó đi với từ nào?",
+        "answer": "dog"
+      },
+      {
+        "prompt_vi": "Hình ngôi nhà đi với từ nào?",
+        "answer": "house"
+      }
+    ]
+  },
+  {
+    "id": "vocab_list_ghephinhten",
+    "subject": "vocab",
+    "title": {
+      "vi": "ghép tên hình",
+      "en": "picture name combination"
+    },
+    "difficulty": "B",
+    "free": false,
+    "screen": "Puzzle2GameFragment",
+    "mechanic": "match",
+    "objective_vi": "Ghép tranh với từ tiếng Anh gọi đúng vật trong tranh.",
+    "practice": [
+      {
+        "prompt_vi": "Con chim trong tiếng Anh là từ nào?",
+        "answer": "bird"
+      },
+      {
+        "prompt_vi": "Quyển sách trong tiếng Anh là từ nào?",
+        "answer": "book"
+      }
+    ]
+  },
+  {
+    "id": "vocab_list_kinhlup",
+    "subject": "vocab",
+    "title": {
+      "vi": "kính lúp",
+      "en": "magnifying glass"
+    },
+    "difficulty": "A",
+    "free": false,
+    "screen": "MagnifyGameFragment",
+    "mechanic": "match",
+    "objective_vi": "Nhìn vật qua kính lúp rồi chọn từ tiếng Anh đúng.",
+    "practice": [
+      {
+        "prompt_vi": "Vật phóng to là bông hoa. Từ tiếng Anh là gì?",
+        "answer": "flower"
+      },
+      {
+        "prompt_vi": "Vật phóng to là cái cây. Từ tiếng Anh là gì?",
+        "answer": "tree"
+      }
+    ]
+  },
+  {
+    "id": "vocab_list_hinhvabong",
+    "subject": "vocab",
+    "title": {
+      "vi": "hình và bóng",
+      "en": "picture and shadow"
+    },
+    "difficulty": "C",
+    "free": false,
+    "screen": "ShadowGameFragment",
+    "mechanic": "match",
+    "objective_vi": "Chọn bóng đúng với vật rồi chọn từ tiếng Anh của vật đó.",
+    "practice": [
+      {
+        "prompt_vi": "Bóng con cá đi với từ nào?",
+        "answer": "fish"
+      },
+      {
+        "prompt_vi": "Bóng mặt trời đi với từ nào?",
+        "answer": "sun"
+      }
+    ]
+  },
+  {
+    "id": "vocab_list_ghephinhngang",
+    "subject": "vocab",
+    "title": {
+      "vi": "ghép hình ngang",
+      "en": "horizontal puzzle"
+    },
+    "difficulty": "B",
+    "free": false,
+    "screen": "Scroll3GameFragment",
+    "mechanic": "puzzle",
+    "objective_vi": "Ghép các mảnh ngang rồi chọn từ tiếng Anh của hình hoàn chỉnh.",
+    "practice": [
+      {
+        "prompt_vi": "Hình ghép là quả chuối. Từ tiếng Anh là gì?",
+        "answer": "banana"
+      },
+      {
+        "prompt_vi": "Hình ghép là chiếc thuyền. Từ tiếng Anh là gì?",
+        "answer": "boat"
+      }
+    ]
+  },
+  {
+    "id": "vocab_list_xepthanhngang",
+    "subject": "vocab",
+    "title": {
+      "vi": "xếp thanh ngang",
+      "en": "horizontal bar puzzle"
+    },
+    "difficulty": "C",
+    "free": false,
+    "screen": "BarHorizontalGameFragment",
+    "mechanic": "puzzle",
+    "objective_vi": "Xếp thanh ngang đúng hàng rồi gọi tên tiếng Anh của bức tranh.",
+    "practice": [
+      {
+        "prompt_vi": "Tranh một chiếc xe hơi. Từ tiếng Anh là gì?",
+        "answer": "car"
+      },
+      {
+        "prompt_vi": "Tranh một quả bóng. Từ tiếng Anh là gì?",
+        "answer": "ball"
+      }
+    ]
+  },
+  {
+    "id": "vocab_list_xepthanhdoc",
+    "subject": "vocab",
+    "title": {
+      "vi": "xếp thanh dọc",
+      "en": "vertical bar puzzle"
+    },
+    "difficulty": "C",
+    "free": false,
+    "screen": "BarVerticalGameFragment",
+    "mechanic": "puzzle",
+    "objective_vi": "Xếp thanh dọc đúng cột rồi chọn từ tiếng Anh của hình.",
+    "practice": [
+      {
+        "prompt_vi": "Hình một ngôi sao. Từ tiếng Anh là gì?",
+        "answer": "star"
+      },
+      {
+        "prompt_vi": "Hình một cái mũ. Từ tiếng Anh là gì?",
+        "answer": "hat"
+      }
+    ]
+  },
+  {
+    "id": "vocab_list_remdoc",
+    "subject": "vocab",
+    "title": {
+      "vi": "rèm dọc",
+      "en": "vertical curtain"
+    },
+    "difficulty": "A",
+    "free": false,
+    "screen": "Curtain1GameFragment",
+    "mechanic": "match",
+    "objective_vi": "Mở rèm dọc và chọn từ tiếng Anh của vật vừa hiện ra.",
+    "practice": [
+      {
+        "prompt_vi": "Sau rèm là một quả cam. Từ tiếng Anh là gì?",
+        "answer": "orange"
+      },
+      {
+        "prompt_vi": "Sau rèm là một con vịt. Từ tiếng Anh là gì?",
+        "answer": "duck"
+      }
+    ]
+  },
+  {
+    "id": "vocab_list_remngang",
+    "subject": "vocab",
+    "title": {
+      "vi": "rèm ngang",
+      "en": "horizontal curtain"
+    },
+    "difficulty": "A",
+    "free": false,
+    "screen": "Curtain2GameFragment",
+    "mechanic": "match",
+    "objective_vi": "Vén rèm ngang và chọn từ tiếng Anh khớp với hình lộ ra.",
+    "practice": [
+      {
+        "prompt_vi": "Hình lộ ra là cái ghế. Từ tiếng Anh là gì?",
+        "answer": "chair"
+      },
+      {
+        "prompt_vi": "Hình lộ ra là cái bàn. Từ tiếng Anh là gì?",
+        "answer": "table"
+      }
+    ]
+  },
+  {
+    "id": "vocab_list_phanbiet",
+    "subject": "vocab",
+    "title": {
+      "vi": "phân biệt",
+      "en": "recognition"
+    },
+    "difficulty": "A",
+    "free": false,
+    "screen": "PhanBietGameFragment",
+    "mechanic": "match",
+    "objective_vi": "Phân biệt hai hình và chọn từ tiếng Anh của hình đúng.",
+    "practice": [
+      {
+        "prompt_vi": "Con bò trong tiếng Anh là từ nào?",
+        "answer": "cow"
+      },
+      {
+        "prompt_vi": "Cái cốc trong tiếng Anh là từ nào?",
+        "answer": "cup"
+      }
+    ]
+  },
+  {
+    "id": "vocab_list_canhcua",
+    "subject": "vocab",
+    "title": {
+      "vi": "cánh cửa",
+      "en": "the door"
+    },
+    "difficulty": "B",
+    "free": false,
+    "screen": "DoorGameFragment",
+    "mechanic": "match",
+    "objective_vi": "Mở cửa đúng và chọn từ tiếng Anh của đồ vật phía sau.",
+    "practice": [
+      {
+        "prompt_vi": "Đồ sau cửa là đôi giày. Từ tiếng Anh là gì?",
+        "answer": "shoes"
+      },
+      {
+        "prompt_vi": "Đồ sau cửa là quả trứng. Từ tiếng Anh là gì?",
+        "answer": "egg"
+      }
+    ]
+  },
+  {
+    "id": "vocab_list_xoayhinh",
+    "subject": "vocab",
+    "title": {
+      "vi": "xoay hình",
+      "en": "Shape rotation"
+    },
+    "difficulty": "C",
+    "free": false,
+    "screen": "RotationGameFragment",
+    "mechanic": "puzzle",
+    "objective_vi": "Xoay hình về đúng chiều rồi chọn từ tiếng Anh của vật.",
+    "practice": [
+      {
+        "prompt_vi": "Vật là một chìa khóa. Từ tiếng Anh là gì?",
+        "answer": "key"
+      },
+      {
+        "prompt_vi": "Vật là một chiếc đồng hồ. Từ tiếng Anh là gì?",
+        "answer": "clock"
+      }
+    ]
+  },
+  {
+    "id": "vocab_list_phoido",
+    "subject": "vocab",
+    "title": {
+      "vi": "phơi đồ",
+      "en": "hang clothes"
+    },
+    "difficulty": "C",
+    "free": false,
+    "screen": "DryGameFragment",
+    "mechanic": "drag",
+    "objective_vi": "Kéo món đồ lên dây phơi và chọn từ tiếng Anh của món đó.",
+    "practice": [
+      {
+        "prompt_vi": "Món áo trong tiếng Anh là từ nào?",
+        "answer": "shirt"
+      },
+      {
+        "prompt_vi": "Món váy trong tiếng Anh là từ nào?",
+        "answer": "dress"
+      }
+    ]
+  },
+  {
+    "id": "vocab_list_ruottraicay",
+    "subject": "vocab",
+    "title": {
+      "vi": "ruột trái cây",
+      "en": "fruit pulp"
+    },
+    "difficulty": "B",
+    "free": false,
+    "screen": "InsideGameFragment",
+    "mechanic": "match",
+    "objective_vi": "Nhìn ruột quả và chọn từ tiếng Anh của quả đó.",
+    "practice": [
+      {
+        "prompt_vi": "Quả ruột đỏ, vỏ xanh sọc là từ nào?",
+        "answer": "watermelon"
+      },
+      {
+        "prompt_vi": "Quả thịt vàng, một hạt to là từ nào?",
+        "answer": "mango"
+      }
+    ]
+  },
+  {
+    "id": "vocab_list_tudo",
+    "subject": "vocab",
+    "title": {
+      "vi": "tủ đồ",
+      "en": "wardrobe"
+    },
+    "difficulty": "C",
+    "free": false,
+    "screen": "StorageGameFragment",
+    "mechanic": "drag",
+    "objective_vi": "Kéo đồ vào tủ và chọn từ tiếng Anh của đồ vừa cất.",
+    "practice": [
+      {
+        "prompt_vi": "Chiếc áo khoác trong tiếng Anh là từ nào?",
+        "answer": "coat"
+      },
+      {
+        "prompt_vi": "Đôi tất trong tiếng Anh là từ nào?",
+        "answer": "socks"
+      }
+    ]
+  },
+  {
+    "id": "vocab_list_upcoc",
+    "subject": "vocab",
+    "title": {
+      "vi": "úp cốc",
+      "en": "Shell game"
+    },
+    "difficulty": "B",
+    "free": false,
+    "screen": "ShellGameFragment",
+    "mechanic": "memory",
+    "objective_vi": "Nhớ đồ dưới cốc và chọn từ tiếng Anh của đồ đó.",
+    "practice": [
+      {
+        "prompt_vi": "Dưới cốc là một chiếc nhẫn. Từ tiếng Anh là gì?",
+        "answer": "ring"
+      },
+      {
+        "prompt_vi": "Dưới cốc là một viên bi. Từ tiếng Anh là gì?",
+        "answer": "marble"
+      }
+    ]
+  },
+  {
+    "id": "vocab_list_ongnhom",
+    "subject": "vocab",
+    "title": {
+      "vi": "ống nhòm",
+      "en": "binoculars"
+    },
+    "difficulty": "C",
+    "free": false,
+    "screen": "BinocularsGameFragment",
+    "mechanic": "match",
+    "objective_vi": "Soi ống nhòm, tìm vật và chọn đúng từ tiếng Anh.",
+    "practice": [
+      {
+        "prompt_vi": "Con vật có cổ rất dài. Từ tiếng Anh là gì?",
+        "answer": "giraffe"
+      },
+      {
+        "prompt_vi": "Con vật có vòi dài. Từ tiếng Anh là gì?",
+        "answer": "elephant"
+      }
+    ]
+  },
+  {
+    "id": "vocab_list_veduongvien",
+    "subject": "vocab",
+    "title": {
+      "vi": "vẽ đường viền",
+      "en": "draw outline"
+    },
+    "difficulty": "C",
+    "free": false,
+    "screen": "TracingGameFragment",
+    "mechanic": "draw",
+    "objective_vi": "Tô xong đường viền rồi chọn từ tiếng Anh của hình.",
+    "practice": [
+      {
+        "prompt_vi": "Hình tô là một trái tim. Từ tiếng Anh là gì?",
+        "answer": "heart"
+      },
+      {
+        "prompt_vi": "Hình tô là một đám mây. Từ tiếng Anh là gì?",
+        "answer": "cloud"
+      }
+    ]
+  },
+  {
+    "id": "vocab_list_xephinh4mieng",
+    "subject": "vocab",
+    "title": {
+      "vi": "xếp hình 4 miếng",
+      "en": "4 pieces puzzle"
+    },
+    "difficulty": "C",
+    "free": false,
+    "screen": "Puzzle4GameFragment",
+    "mechanic": "puzzle",
+    "objective_vi": "Ghép bốn mảnh rồi chọn từ tiếng Anh của hình hoàn chỉnh.",
+    "practice": [
+      {
+        "prompt_vi": "Hình ghép là con ong. Từ tiếng Anh là gì?",
+        "answer": "bee"
+      },
+      {
+        "prompt_vi": "Hình ghép là cái kéo. Từ tiếng Anh là gì?",
+        "answer": "scissors"
+      }
+    ]
+  },
+  {
+    "id": "vocab_list_latthehinh",
+    "subject": "vocab",
+    "title": {
+      "vi": "lật thẻ hình",
+      "en": "flip cards"
+    },
+    "difficulty": "A",
+    "free": false,
+    "screen": "CardGameFragment",
+    "mechanic": "memory",
+    "objective_vi": "Lật thẻ tìm cặp hình giống nhau và chọn từ tiếng Anh.",
+    "practice": [
+      {
+        "prompt_vi": "Cặp thẻ vẽ con thỏ. Từ tiếng Anh là gì?",
+        "answer": "rabbit"
+      },
+      {
+        "prompt_vi": "Cặp thẻ vẽ mặt trăng. Từ tiếng Anh là gì?",
+        "answer": "moon"
+      }
+    ]
+  },
+  {
+    "id": "vocab_list_wordpuzzle",
+    "subject": "vocab",
+    "title": {
+      "vi": "Sắp xếp chữ",
+      "en": "Word puzzle"
+    },
+    "difficulty": "C",
+    "free": false,
+    "screen": "WordPuzzleGameFragment",
+    "mechanic": "sequence",
+    "objective_vi": "Sắp các chữ cái thành đúng từ tiếng Anh của hình.",
+    "practice": [
+      {
+        "prompt_vi": "Các chữ f, r, o, g xếp thành từ nào?",
+        "answer": "frog"
+      },
+      {
+        "prompt_vi": "Các chữ m, i, l, k xếp thành từ nào?",
+        "answer": "milk"
+      }
+    ]
+  },
+  {
+    "id": "vocab_list_stickers",
+    "subject": "vocab",
+    "title": {
+      "vi": "Dán nhãn sticker",
+      "en": "Stickers"
+    },
+    "difficulty": "C",
+    "free": false,
+    "screen": "StickersGameFragment",
+    "mechanic": "drag",
+    "objective_vi": "Dán nhãn tiếng Anh đúng lên từng hình.",
+    "practice": [
+      {
+        "prompt_vi": "Nhãn nào dán lên hình quả nho?",
+        "answer": "grape"
+      },
+      {
+        "prompt_vi": "Nhãn nào dán lên hình con ngựa?",
+        "answer": "horse"
+      }
+    ]
+  },
+  {
+    "id": "vocab_list_spelltheword",
+    "subject": "vocab",
+    "title": {
+      "vi": "Đánh vần từ",
+      "en": "Spell the word"
+    },
+    "difficulty": "D",
+    "free": false,
+    "screen": "SpellTheWordGameFragment",
+    "mechanic": "sequence",
+    "objective_vi": "Chọn lần lượt từng chữ cái để đánh vần đúng từ tiếng Anh.",
+    "practice": [
+      {
+        "prompt_vi": "Đánh vần từ tiếng Anh của quả chuối là gì?",
+        "answer": "banana"
+      },
+      {
+        "prompt_vi": "Đánh vần từ tiếng Anh của cái giường là gì?",
+        "answer": "bed"
+      }
+    ]
+  },
+  {
+    "id": "vocab_list_listenandcheck",
+    "subject": "vocab",
+    "title": {
+      "vi": "Lắng nghe và chọn",
+      "en": "Listen and check"
+    },
+    "difficulty": "C",
+    "free": false,
+    "screen": "ListenAndCheckGameFragment",
+    "mechanic": "listen",
+    "objective_vi": "Nghe từ tiếng Anh rồi chọn hình khớp với từ vừa nghe.",
+    "practice": [
+      {
+        "prompt_vi": "Từ vừa nghe chỉ bánh mì là từ nào?",
+        "answer": "bread"
+      },
+      {
+        "prompt_vi": "Từ vừa nghe chỉ nước là từ nào?",
+        "answer": "water"
+      }
+    ]
+  },
+  {
+    "id": "vocab_list_unscramble",
+    "subject": "vocab",
+    "title": {
+      "vi": "Giải mã từ",
+      "en": "Unscramble"
+    },
+    "difficulty": "C",
+    "free": false,
+    "screen": "UnscrambleGameFragment",
+    "mechanic": "sequence",
+    "objective_vi": "Sắp lại chữ cái bị đảo để ra từ tiếng Anh đúng.",
+    "practice": [
+      {
+        "prompt_vi": "Chữ d, a, n, h đảo thành từ nào?",
+        "answer": "hand"
+      },
+      {
+        "prompt_vi": "Chữ f, a, e, l đảo thành từ nào?",
+        "answer": "leaf"
+      }
+    ]
+  },
+  {
+    "id": "vocab_list_readtheword",
+    "subject": "vocab",
+    "title": {
+      "vi": "Tập đọc từ",
+      "en": "Read the word"
+    },
+    "difficulty": "D",
+    "free": false,
+    "screen": "ReadTheWordGameFragment",
+    "mechanic": "speak",
+    "objective_vi": "Đọc to từ tiếng Anh trên thẻ cho đúng âm.",
+    "practice": [
+      {
+        "prompt_vi": "Từ chỉ con vịt trên thẻ đọc là gì?",
+        "answer": "duck"
+      },
+      {
+        "prompt_vi": "Từ chỉ cái ghế trên thẻ đọc là gì?",
+        "answer": "chair"
+      }
+    ]
+  },
+  {
+    "id": "vocab_list_readandcheck",
+    "subject": "vocab",
+    "title": {
+      "vi": "Đọc và chọn từ",
+      "en": "Read and check"
+    },
+    "difficulty": "C",
+    "free": false,
+    "screen": "ReadAndCheckGameFragment",
+    "mechanic": "match",
+    "objective_vi": "Đọc từ tiếng Anh rồi chọn hình có nghĩa đúng.",
+    "practice": [
+      {
+        "prompt_vi": "Đọc hình con chó rồi chọn từ nào?",
+        "answer": "dog"
+      },
+      {
+        "prompt_vi": "Đọc hình cái cửa sổ rồi chọn từ nào?",
+        "answer": "window"
+      }
+    ]
+  },
+  {
+    "id": "vocab_list_missingletter",
+    "subject": "vocab",
+    "title": {
+      "vi": "Chữ bị thiếu",
+      "en": "Missing letter"
+    },
+    "difficulty": "D",
+    "free": false,
+    "screen": "MissingLetterGameFragment",
+    "mechanic": "match",
+    "objective_vi": "Điền chữ cái còn thiếu để hoàn thành từ tiếng Anh.",
+    "practice": [
+      {
+        "prompt_vi": "Từ c_t, hình con mèo, thiếu chữ nào?",
+        "answer": "a"
+      },
+      {
+        "prompt_vi": "Từ s_n, hình mặt trời, thiếu chữ nào?",
+        "answer": "u"
+      }
+    ]
+  },
+  {
+    "id": "vocab_list_read",
+    "subject": "vocab",
+    "title": {
+      "vi": "Đọc từ",
+      "en": "Reading"
+    },
+    "difficulty": "D",
+    "free": false,
+    "screen": "ReadGameFragment",
+    "mechanic": "speak",
+    "objective_vi": "Nhìn từ tiếng Anh và đọc đúng từ đó.",
+    "practice": [
+      {
+        "prompt_vi": "Từ chỉ màu đỏ được đọc là gì?",
+        "answer": "red"
+      },
+      {
+        "prompt_vi": "Từ chỉ màu xanh dương được đọc là gì?",
+        "answer": "blue"
+      }
+    ]
+  },
+  {
+    "id": "vocab_list_xoay4hinh",
+    "subject": "vocab",
+    "title": {
+      "vi": "xoay 4 hình",
+      "en": "rotate 4 pieces"
+    },
+    "difficulty": "B",
+    "free": false,
+    "screen": "Xoay4HinhGameFragment",
+    "mechanic": "puzzle",
+    "objective_vi": "Xoay bốn mảnh về đúng chiều rồi chọn từ tiếng Anh của hình.",
+    "practice": [
+      {
+        "prompt_vi": "Hình hoàn chỉnh là một cái hộp. Từ nào đúng?",
+        "answer": "box"
+      },
+      {
+        "prompt_vi": "Hình hoàn chỉnh là một cái bút. Từ nào đúng?",
+        "answer": "pen"
+      }
+    ]
+  },
+  {
+    "id": "vocab_list_timbong",
+    "subject": "vocab",
+    "title": {
+      "vi": "Tìm bóng",
+      "en": "Find the shadow"
+    },
+    "difficulty": "A",
+    "free": false,
+    "screen": "TimBongGameFragment",
+    "mechanic": "match",
+    "objective_vi": "Tìm bóng khớp hình rồi chọn từ tiếng Anh của vật đó.",
+    "practice": [
+      {
+        "prompt_vi": "Bóng con rùa đi với từ nào?",
+        "answer": "turtle"
+      },
+      {
+        "prompt_vi": "Bóng cái ô đi với từ nào?",
+        "answer": "umbrella"
+      }
+    ]
+  },
+  {
+    "id": "vocab_list_ghinhothe",
+    "subject": "vocab",
+    "title": {
+      "vi": "Ghi nhớ thẻ",
+      "en": "Card Memory"
+    },
+    "difficulty": "A",
+    "free": false,
+    "screen": "GhiNhoTheGameFragment",
+    "mechanic": "memory",
+    "objective_vi": "Nhớ vị trí thẻ và ghép cặp với từ tiếng Anh tương ứng.",
+    "practice": [
+      {
+        "prompt_vi": "Cặp thẻ hình cái chuông đi với từ nào?",
+        "answer": "bell"
+      },
+      {
+        "prompt_vi": "Cặp thẻ hình cái bánh đi với từ nào?",
+        "answer": "cake"
+      }
+    ]
+  }
+]
