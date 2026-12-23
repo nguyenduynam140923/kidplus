@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="737.8" height="559.7" viewBox="0 0 737.8 559.7">
+  <rect x="6" y="6" width="725.8" height="547.7" rx="88" fill="#F59E0B"/>
+  <rect x="26" y="138" width="685.8" height="390" rx="64" fill="#FFFBEB"/>
+  <text x="368.9" y="96" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="48" font-weight="900" fill="#ffffff">Bài Hát Thiếu Nhi</text>
+  <!-- Colorful rainbow xylophone / piano keys -->
+  <g transform="translate(104,282)">
+    <rect x="0"   y="10" width="66" height="196" rx="18" fill="#EF4444" stroke="#ffffff" stroke-width="5"/>
+    <rect x="76"  y="10" width="66" height="196" rx="18" fill="#F97316" stroke="#ffffff" stroke-width="5"/>
+    <rect x="152" y="10" width="66" height="196" rx="18" fill="#FACC15" stroke="#ffffff" stroke-width="5"/>
+    <rect x="228" y="10" width="66" height="196" rx="18" fill="#22C55E" stroke="#ffffff" stroke-width="5"/>
+    <rect x="304" y="10" width="66" height="196" rx="18" fill="#38BDF8" stroke="#ffffff" stroke-width="5"/>
+    <rect x="380" y="10" width="66" height="196" rx="18" fill="#6366F1" stroke="#ffffff" stroke-width="5"/>
+    <rect x="456" y="10" width="66" height="196" rx="18" fill="#EC4899" stroke="#ffffff" stroke-width="5"/>
+  </g>
+  <!-- Floating music notes -->
+  <g fill="#EC4899">
+    <circle cx="242" cy="242" r="22"/>
+    <rect x="256" y="166" width="12" height="78" rx="6"/>
+    <circle cx="322" cy="228" r="22" fill="#8B5CF6"/>
+    <rect x="336" y="152" width="12" height="78" rx="6" fill="#8B5CF6"/>
+    <path d="M256,166 L348,152 L348,174 L256,188 Z" fill="#8B5CF6"/>
+  </g>
+  <g fill="#F59E0B">
+    <circle cx="482" cy="236" r="20"/>
+    <rect x="494" y="164" width="11" height="72" rx="5"/>
+    <path d="M494,164 Q532,170 530,204 Q514,190 494,186 Z"/>
+  </g>
+</svg>

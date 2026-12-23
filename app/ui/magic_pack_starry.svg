@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="737.8" height="559.7" viewBox="0 0 737.8 559.7">
+  <rect x="6" y="6" width="725.8" height="547.7" rx="88" fill="#6366F1"/>
+  <rect x="26" y="138" width="685.8" height="390" rx="64" fill="#1E1B4B"/>
+  <text x="368.9" y="96" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="48" font-weight="900" fill="#ffffff">Đũa Phép Đêm Đầy Sao</text>
+  <!-- Glowing moon & stars -->
+  <circle cx="369" cy="332" r="108" fill="#FEF08A" opacity="0.22"/>
+  <path d="M398,238 A88,88 0 1,0 448,392 A68,68 0 1,1 398,238 Z" fill="#FDE047"/>
+  <!-- Magic wand -->
+  <g transform="translate(265,365) rotate(-32)">
+    <rect x="-10" y="15" width="20" height="130" rx="10" fill="#F472B6"/>
+    <path d="M0,-42 l11,28 30,2 -23,19 7,30 -25,-16 -25,16 7,-30 -23,-19 30,-2z" fill="#FACC15"/>
+  </g>
+  <!-- Twinkling stars -->
+  <g fill="#FEF08A">
+    <circle cx="165" cy="235" r="9"/>
+    <circle cx="565" cy="225" r="11"/>
+    <circle cx="598" cy="340" r="8"/>
+    <circle cx="525" cy="445" r="10"/>
+    <circle cx="148" cy="425" r="8"/>
+  </g>
+</svg>

@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="737.8" height="559.7" viewBox="0 0 737.8 559.7">
+  <rect x="6" y="6" width="725.8" height="547.7" rx="88" fill="#F59E0B"/>
+  <rect x="26" y="138" width="685.8" height="390" rx="64" fill="#FFFBEB"/>
+  <text x="368.9" y="96" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="47" font-weight="900" fill="#ffffff">Phủi Cát Biển &amp; Khủng Long</text>
+  <!-- Cute turquoise whale/dino wave -->
+  <path d="M180,385 C180,260 285,220 390,235 C475,248 530,300 545,375 C575,365 605,345 612,315 C632,360 612,415 545,425 C460,445 250,455 180,385 Z" fill="#06B6D4"/>
+  <ellipse cx="320" cy="402" rx="115" ry="38" fill="#CFFAFE"/>
+  <circle cx="268" cy="325" r="14" fill="#0F172A"/>
+  <path d="M235,365 Q272,388 310,365" fill="none" stroke="#0F172A" stroke-width="8" stroke-linecap="round"/>
+  <!-- Golden sparkle sand dots -->
+  <g fill="#FBBF24">
+    <circle cx="145" cy="230" r="14"/>
+    <circle cx="575" cy="225" r="18"/>
+    <circle cx="622" cy="265" r="10"/>
+    <circle cx="135" cy="462" r="16"/>
+    <circle cx="602" cy="468" r="16"/>
+  </g>
+</svg>

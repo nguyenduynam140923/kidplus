@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="737.8" height="559.7" viewBox="0 0 737.8 559.7">
+  <rect x="6" y="6" width="725.8" height="547.7" rx="88" fill="#38BDF8"/>
+  <rect x="26" y="138" width="685.8" height="390" rx="64" fill="#EFF9FF"/>
+  <text x="368.9" y="96" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="50" font-weight="900" fill="#ffffff">Rửa Bọt &amp; Tô Xe</text>
+  <!-- Cute red car -->
+  <rect x="175" y="320" width="388" height="108" rx="44" fill="#EF4444"/>
+  <path d="M245,325 L290,235 Q304,215 330,215 L440,215 Q468,215 480,238 L520,325 Z" fill="#F87171"/>
+  <rect x="288" y="242" width="90" height="68" rx="18" fill="#BAE6FD"/>
+  <rect x="394" y="242" width="90" height="68" rx="18" fill="#BAE6FD"/>
+  <circle cx="268" cy="432" r="46" fill="#1E293B"/>
+  <circle cx="268" cy="432" r="22" fill="#CBD5E1"/>
+  <circle cx="472" cy="432" r="46" fill="#1E293B"/>
+  <circle cx="472" cy="432" r="22" fill="#CBD5E1"/>
+  <!-- Fluffy soap bubbles -->
+  <g fill="#ffffff" stroke="#7DD3FC" stroke-width="5">
+    <circle cx="535" cy="245" r="42" opacity="0.92"/>
+    <circle cx="585" cy="295" r="32" opacity="0.88"/>
+    <circle cx="190" cy="255" r="34" opacity="0.9"/>
+    <circle cx="145" cy="308" r="24" opacity="0.85"/>
+    <circle cx="488" cy="212" r="22" opacity="0.9"/>
+  </g>
+</svg>

@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="737.8" height="559.7" viewBox="0 0 737.8 559.7">
+  <rect x="6" y="6" width="725.8" height="547.7" rx="88" fill="#EC4899"/>
+  <rect x="26" y="138" width="685.8" height="390" rx="64" fill="#FFF4FA"/>
+  <text x="368.9" y="96" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="50" font-weight="900" fill="#ffffff">Cọ Cầu Vồng Kỳ Diệu</text>
+  <!-- Big rainbow -->
+  <path d="M168,440 A200,200 0 0,1 568,440" fill="none" stroke="#EF4444" stroke-width="34" stroke-linecap="round"/>
+  <path d="M202,440 A166,166 0 0,1 534,440" fill="none" stroke="#F59E0B" stroke-width="34" stroke-linecap="round"/>
+  <path d="M236,440 A132,132 0 0,1 500,440" fill="none" stroke="#FACC15" stroke-width="34" stroke-linecap="round"/>
+  <path d="M270,440 A98,98 0 0,1 466,440" fill="none" stroke="#22C55E" stroke-width="34" stroke-linecap="round"/>
+  <path d="M304,440 A64,64 0 0,1 432,440" fill="none" stroke="#3B82F6" stroke-width="34" stroke-linecap="round"/>
+  <!-- Clouds -->
+  <g fill="#ffffff" stroke="#E2E8F0" stroke-width="6">
+    <circle cx="170" cy="445" r="46"/>
+    <circle cx="220" cy="452" r="38"/>
+    <circle cx="132" cy="456" r="32"/>
+    <circle cx="566" cy="445" r="46"/>
+    <circle cx="516" cy="452" r="38"/>
+    <circle cx="604" cy="456" r="32"/>
+  </g>
+</svg>

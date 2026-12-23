@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="737.8" height="559.7" viewBox="0 0 737.8 559.7">
+  <rect x="6" y="6" width="725.8" height="547.7" rx="88" fill="#FF7A59"/>
+  <rect x="26" y="138" width="685.8" height="390" rx="64" fill="#FFF7F2"/>
+  <text x="368.9" y="96" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="50" font-weight="900" fill="#ffffff">Lau Sương Trái Cây</text>
+  <!-- Big happy apple -->
+  <path d="M369,240 C315,205 235,245 235,332 C235,418 300,482 369,465 C438,482 503,418 503,332 C503,245 423,205 369,240 Z" fill="#EF4444"/>
+  <path d="M369,242 Q378,195 398,180" fill="none" stroke="#78350F" stroke-width="14" stroke-linecap="round"/>
+  <path d="M376,220 C412,175 462,188 455,222 C432,245 395,245 376,220 Z" fill="#22C55E"/>
+  <ellipse cx="305" cy="308" rx="16" ry="30" transform="rotate(-22 305 308)" fill="#ffffff" opacity="0.4"/>
+  <!-- Cute smiling face -->
+  <circle cx="332" cy="348" r="12" fill="#1E293B"/>
+  <circle cx="406" cy="348" r="12" fill="#1E293B"/>
+  <path d="M346,386 Q369,408 392,386" fill="none" stroke="#1E293B" stroke-width="8" stroke-linecap="round"/>
+  <!-- Dewdrop sparkles -->
+  <g fill="#38BDF8" opacity="0.75">
+    <circle cx="168" cy="260" r="18"/>
+    <circle cx="578" cy="395" r="22"/>
+    <circle cx="565" cy="240" r="14"/>
+  </g>
+</svg>

@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 170">
+  <defs>
+    <linearGradient id="onbg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#FEF9C3"/>
+      <stop offset="50%" stop-color="#DCFCE7"/>
+      <stop offset="100%" stop-color="#CFFAFE"/>
+    </linearGradient>
+  </defs>
+  <rect width="220" height="170" rx="28" fill="url(#onbg)"/>
+  <!-- Glowing Zigzag Onet Path -->
+  <path d="M62 56 L62 24 L166 24 L166 112 L152 112" fill="none" stroke="#F59E0B" stroke-width="11" stroke-linecap="round" stroke-linejoin="round" opacity="0.45"/>
+  <path d="M62 56 L62 24 L166 24 L166 112 L152 112" fill="none" stroke="#FEF08A" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Tile 1 (Selected Top-Left) -->
+  <rect x="34" y="44" width="56" height="58" rx="16" fill="#FFFFFF" stroke="#F59E0B" stroke-width="4.5"/>
+  <circle cx="62" cy="70" r="18" fill="#FACC15"/>
+  <circle cx="56" cy="67" r="3" fill="#1E293B"/>
+  <circle cx="68" cy="67" r="3" fill="#1E293B"/>
+  <circle cx="51" cy="73" r="3.2" fill="#EF4444"/>
+  <circle cx="73" cy="73" r="3.2" fill="#EF4444"/>
+  <path d="M58 75 Q62 79 66 75" fill="none" stroke="#1E293B" stroke-width="2" stroke-linecap="round"/>
+  <!-- Middle Obstacle Tile -->
+  <rect x="86" y="64" width="48" height="50" rx="14" fill="#E0F2FE" stroke="#7DD3FC" stroke-width="3"/>
+  <circle cx="110" cy="89" r="13" fill="#38BDF8"/>
+  <!-- Tile 2 (Matching Bottom-Right) -->
+  <rect x="116" y="88" width="56" height="58" rx="16" fill="#FFFFFF" stroke="#22C55E" stroke-width="4.5"/>
+  <circle cx="144" cy="114" r="18" fill="#FACC15"/>
+  <circle cx="138" cy="111" r="3" fill="#1E293B"/>
+  <circle cx="150" cy="111" r="3" fill="#1E293B"/>
+  <circle cx="133" cy="117" r="3.2" fill="#EF4444"/>
+  <circle cx="155" cy="117" r="3.2" fill="#EF4444"/>
+  <path d="M140 119 Q144 123 148 119" fill="none" stroke="#1E293B" stroke-width="2" stroke-linecap="round"/>
+  <!-- Sparkles -->
+  <polygon points="116,14 119,21 126,24 119,27 116,34 113,27 106,24 113,21" fill="#F97316"/>
+  <polygon points="32,126 35,132 41,135 35,138 32,144 29,138 23,135 29,132" fill="#EC4899"/>
+</svg>

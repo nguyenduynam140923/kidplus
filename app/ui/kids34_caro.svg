@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 170">
+  <defs>
+    <linearGradient id="crbg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#FEF3C7"/>
+      <stop offset="55%" stop-color="#FDE68A"/>
+      <stop offset="100%" stop-color="#FED7AA"/>
+    </linearGradient>
+    <linearGradient id="crwin" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#F43F5E"/>
+      <stop offset="100%" stop-color="#FB7185"/>
+    </linearGradient>
+  </defs>
+  <rect width="220" height="170" rx="28" fill="url(#crbg)"/>
+  <circle cx="30" cy="142" r="18" fill="#F59E0B" opacity="0.24"/>
+  <circle cx="192" cy="30" r="15" fill="#EF4444" opacity="0.22"/>
+  <!-- Notebook / Wood Caro Board -->
+  <g transform="translate(46, 20)">
+    <rect x="0" y="0" width="128" height="128" rx="20" fill="#FFFBEB" stroke="#B45309" stroke-width="4"/>
+    <!-- Grid lines -->
+    <g stroke="#CBD5E1" stroke-width="2">
+      <line x1="32" y1="6" x2="32" y2="122"/>
+      <line x1="64" y1="6" x2="64" y2="122"/>
+      <line x1="96" y1="6" x2="96" y2="122"/>
+      <line x1="6" y1="32" x2="122" y2="32"/>
+      <line x1="6" y1="64" x2="122" y2="64"/>
+      <line x1="6" y1="96" x2="122" y2="96"/>
+    </g>
+    <!-- Diagonal winning highlight -->
+    <line x1="16" y1="16" x2="112" y2="112" stroke="#FDE047" stroke-width="14" stroke-linecap="round" opacity="0.72"/>
+    <!-- Red X Marks -->
+    <g stroke="#E11D48" stroke-width="5.5" stroke-linecap="round">
+      <line x1="11" y1="11" x2="23" y2="23"/><line x1="23" y1="11" x2="11" y2="23"/>
+      <line x1="43" y1="43" x2="55" y2="55"/><line x1="55" y1="43" x2="43" y2="55"/>
+      <line x1="75" y1="75" x2="87" y2="87"/><line x1="87" y1="75" x2="75" y2="87"/>
+      <line x1="104" y1="104" x2="116" y2="116"/><line x1="116" y1="104" x2="104" y2="116"/>
+    </g>
+    <!-- Blue O Marks -->
+    <g fill="none" stroke="#0284C7" stroke-width="5">
+      <circle cx="80" cy="17" r="9"/>
+      <circle cx="17" cy="80" r="9"/>
+      <circle cx="48" cy="111" r="9"/>
+      <circle cx="111" cy="48" r="9"/>
+    </g>
+  </g>
+  <!-- AI + 2P Trophy Badge -->
+  <circle cx="178" cy="40" r="20" fill="url(#crwin)" stroke="#FFFFFF" stroke-width="3.5"/>
+  <text x="178" y="46" text-anchor="middle" font-family="Arial,sans-serif" font-weight="900" font-size="14" fill="#FFFFFF">5★</text>
+</svg>

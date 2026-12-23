@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="737.8" height="559.7" viewBox="0 0 737.8 559.7">
+  <rect x="6" y="6" width="725.8" height="547.7" rx="88" fill="#10B981"/>
+  <rect x="26" y="138" width="685.8" height="390" rx="64" fill="#ECFDF5"/>
+  <text x="368.9" y="96" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="48" font-weight="900" fill="#ffffff">Chọn &amp; Xếp Theo Nhóm</text>
+  <!-- Left green animal basket -->
+  <rect x="86" y="330" width="248" height="162" rx="34" fill="#A7F3D0" stroke="#10B981" stroke-width="8"/>
+  <text x="210" y="428" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="44" font-weight="900" fill="#065F46">🐾 Động vật</text>
+  <!-- Right orange fruit basket -->
+  <rect x="404" y="330" width="248" height="162" rx="34" fill="#FED7AA" stroke="#F97316" stroke-width="8"/>
+  <text x="528" y="428" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="44" font-weight="900" fill="#9A3412">🍎 Hoa quả</text>
+  <!-- Floating cards with arrow -->
+  <g transform="translate(215,168)">
+    <rect width="124" height="114" rx="26" fill="#FFFFFF" stroke="#10B981" stroke-width="6"/>
+    <circle cx="62" cy="58" r="34" fill="#FBBF24"/>
+    <circle cx="50" cy="52" r="5" fill="#1E293B"/>
+    <circle cx="74" cy="52" r="5" fill="#1E293B"/>
+    <path d="M52,70 Q62,80 72,70" fill="none" stroke="#1E293B" stroke-width="5" stroke-linecap="round"/>
+  </g>
+  <g transform="translate(396,168)">
+    <rect width="124" height="114" rx="26" fill="#FFFFFF" stroke="#F97316" stroke-width="6"/>
+    <circle cx="62" cy="64" r="32" fill="#EF4444"/>
+    <path d="M62,34 C74,14 94,18 90,32 C82,42 70,42 62,34 Z" fill="#22C55E"/>
+  </g>
+</svg>

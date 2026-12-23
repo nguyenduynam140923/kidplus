@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="737.8" height="559.7" viewBox="0 0 737.8 559.7">
+  <rect x="6" y="6" width="725.8" height="547.7" rx="88" fill="#FB923C"/>
+  <rect x="26" y="138" width="685.8" height="390" rx="64" fill="#FFF7ED"/>
+  <text x="368.9" y="96" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="48" font-weight="900" fill="#ffffff">Bé Tập Nấu Ăn</text>
+  <!-- Cute chef hat on top-left -->
+  <g transform="translate(178,242) rotate(-14)">
+    <circle cx="-32" cy="-24" r="32" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="5"/>
+    <circle cx="0" cy="-38" r="36" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="5"/>
+    <circle cx="34" cy="-24" r="32" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="5"/>
+    <rect x="-44" y="-6" width="88" height="44" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="5"/>
+    <rect x="-44" y="14" width="88" height="12" fill="#F97316"/>
+  </g>
+  <!-- Big yummy pizza in center -->
+  <circle cx="385" cy="348" r="144" fill="#D97706"/>
+  <circle cx="385" cy="348" r="122" fill="#FDE047"/>
+  <!-- Pizza toppings -->
+  <circle cx="332" cy="296" r="22" fill="#EF4444"/>
+  <circle cx="438" cy="304" r="22" fill="#EF4444"/>
+  <circle cx="386" cy="356" r="22" fill="#EF4444"/>
+  <circle cx="330" cy="402" r="22" fill="#EF4444"/>
+  <circle cx="442" cy="404" r="22" fill="#EF4444"/>
+  <ellipse cx="386" cy="276" rx="16" ry="9" fill="#22C55E"/>
+  <ellipse cx="312" cy="352" rx="16" ry="9" transform="rotate(35 312 352)" fill="#22C55E"/>
+  <ellipse cx="462" cy="356" rx="16" ry="9" transform="rotate(-30 462 356)" fill="#22C55E"/>
+  <!-- Cute fruit smoothie cup on right -->
+  <g transform="translate(596,356)">
+    <path d="M-42,-48 H42 L32,88 H-32 Z" fill="#F472B6" stroke="#FFFFFF" stroke-width="6"/>
+    <ellipse cx="0" cy="-48" rx="44" ry="14" fill="#FBCFE8" stroke="#FFFFFF" stroke-width="5"/>
+    <path d="M8,-48 L22,-108 L46,-116" fill="none" stroke="#38BDF8" stroke-width="10" stroke-linecap="round"/>
+  </g>
+</svg>

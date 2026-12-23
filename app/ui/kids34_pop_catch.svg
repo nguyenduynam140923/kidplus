@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="737.8" height="559.7" viewBox="0 0 737.8 559.7">
+  <rect x="6" y="6" width="725.8" height="547.7" rx="88" fill="#F43F5E"/>
+  <rect x="26" y="138" width="685.8" height="390" rx="64" fill="#E0F2FE"/>
+  <text x="368.9" y="96" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="45" font-weight="900" fill="#ffffff">Bắn Bóng · Máy Bay · Mèo</text>
+  <!-- Fluffy clouds -->
+  <g fill="#FFFFFF" opacity="0.9">
+    <circle cx="150" cy="240" r="42"/><circle cx="198" cy="235" r="50"/><circle cx="246" cy="246" r="36"/>
+    <circle cx="520" cy="230" r="38"/><circle cx="566" cy="222" r="46"/><circle cx="614" cy="236" r="34"/>
+  </g>
+  <!-- Balloons -->
+  <ellipse cx="188" cy="360" rx="56" ry="68" fill="#EF4444"/>
+  <ellipse cx="168" cy="336" rx="14" ry="24" fill="#FFFFFF" opacity="0.4"/>
+  <path d="M188,428 Q178,468 198,505" fill="none" stroke="#94A3B8" stroke-width="5"/>
+  <ellipse cx="564" cy="355" rx="54" ry="66" fill="#FACC15"/>
+  <ellipse cx="544" cy="332" rx="13" ry="22" fill="#FFFFFF" opacity="0.45"/>
+  <path d="M564,421 Q574,464 554,502" fill="none" stroke="#94A3B8" stroke-width="5"/>
+  <!-- Cute flying plane in center -->
+  <g transform="translate(369,340)">
+    <ellipse cx="0" cy="0" rx="92" ry="44" fill="#38BDF8"/>
+    <path d="M-25,-34 L12,-96 L46,-30 Z" fill="#0284C7"/>
+    <path d="M-92,-6 L-126,-48 L-86,-44 L-66,-12 Z" fill="#EF4444"/>
+    <circle cx="48" cy="-4" r="18" fill="#E0F2FE"/>
+    <circle cx="4" cy="-4" r="16" fill="#E0F2FE"/>
+  </g>
+</svg>

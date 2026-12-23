@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="494.8" height="444" viewBox="0 0 494.8 444">
+  <defs>
+    <linearGradient id="bgGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#FFF3D6"/>
+      <stop offset="50%" stop-color="#FFE4F2"/>
+      <stop offset="100%" stop-color="#DFF6FF"/>
+    </linearGradient>
+    <linearGradient id="rb1" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#FF5252"/>
+      <stop offset="20%" stop-color="#FF9800"/>
+      <stop offset="40%" stop-color="#FFD600"/>
+      <stop offset="60%" stop-color="#4CAF50"/>
+      <stop offset="80%" stop-color="#00B0FF"/>
+      <stop offset="100%" stop-color="#AB47BC"/>
+    </linearGradient>
+  </defs>
+  <path d="M152.6,444c-20.6,0 -39.7,-11.1 -50,-28.9L7.7,250.9c-10.3,-17.8 -10.3,-40 0,-57.8l94.8,-164.2C112.8,11.1 132,0 152.6,0h189.6c20.6,0 39.7,11.1 50,28.9L487,193.1c10.3,17.8 10.3,40 0,57.8l-94.8,164.2c-10.3,17.8 -29.5,28.9 -50,28.9H152.6z" fill="#ffffff"/>
+  <path d="M342.2,23.5H152.6c-12.2,0 -23.6,6.5 -29.7,17.1L28.1,204.9c-6.1,10.6 -6.1,23.7 0,34.3l94.8,164.2c6.1,10.6 17.4,17.1 29.7,17.1h189.6c12.2,0 23.6,-6.5 29.7,-17.1l94.8,-164.2c6.1,-10.6 6.1,-23.7 0,-34.3L371.9,40.6C365.7,30 354.4,23.5 342.2,23.5z" fill="url(#bgGrad)"/>
+  <!-- Rainbow paint swoosh -->
+  <path d="M105,270 C135,175 215,135 280,155 C340,173 360,235 395,220" fill="none" stroke="url(#rb1)" stroke-width="46" stroke-linecap="round"/>
+  <path d="M115,272 C145,188 218,150 278,168 C332,184 352,238 386,225" fill="none" stroke="#ffffff" stroke-opacity="0.35" stroke-width="10" stroke-linecap="round"/>
+  <!-- Cute clouds -->
+  <g fill="#ffffff">
+    <circle cx="115" cy="276" r="28"/>
+    <circle cx="145" cy="282" r="24"/>
+    <circle cx="92" cy="286" r="22"/>
+  </g>
+  <!-- Magic paintbrush / wand -->
+  <g transform="translate(275,185) rotate(-35)">
+    <rect x="-14" y="18" width="28" height="142" rx="14" fill="#FF7043"/>
+    <rect x="-14" y="18" width="10" height="142" rx="5" fill="#FF9E80" opacity="0.65"/>
+    <rect x="-18" y="-4" width="36" height="28" rx="7" fill="#CFD8DC"/>
+    <rect x="-18" y="4" width="36" height="6" fill="#90A4AE"/>
+    <path d="M-16,-4 C-22,-42 -8,-64 0,-76 C12,-60 22,-36 16,-4 Z" fill="#FFD54F"/>
+    <path d="M-8,-4 C-10,-30 -2,-46 0,-60 C6,-46 12,-28 8,-4 Z" fill="#FF4081"/>
+  </g>
+  <!-- Sparkle stars -->
+  <g fill="#FFD600">
+    <path d="M168,95 l7,18 19,2 -14,12 4,19 -16,-10 -16,10 4,-19 -14,-12 19,-2z"/>
+    <path d="M352,96 l5,13 14,1 -11,9 3,14 -11,-8 -11,8 3,-14 -11,-9 14,-1z" fill="#FF4081"/>
+    <path d="M375,275 l5,12 13,2 -10,8 3,13 -11,-7 -11,7 3,-13 -10,-8 13,-2z" fill="#00B0FF"/>
+  </g>
+  <!-- Badge Theo độ tuổi -->
+  <rect x="148" y="314" width="199" height="46" rx="23" fill="#FF4081"/>
+  <text x="247.5" y="345" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="24" font-weight="900" fill="#ffffff">Theo độ tuổi</text>
+</svg>
