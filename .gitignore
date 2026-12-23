@@ -1,6 +1,5 @@
 # Bỏ qua model nhận diện giọng nói offline (~68MB, trình duyệt web không dùng tới)
 content/vocab/tu-lieu/model-en-us/
-_analysis/
 
 # File rác hệ điều hành & trình soạn thảo
 Thumbs.db

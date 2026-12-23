@@ -808,9 +808,14 @@
 
   function speakItem(helpers, obj) {
     if (!obj) return;
+    if (helpers.soundOn && !helpers.soundOn()) return;
     if (obj.sound && helpers.lang !== "en") {
       const a = helpers.playUrl(obj.sound, false);
-      if (a) a.onerror = () => helpers.speak(helpers.t(obj.vi, obj.en));
+      if (a) {
+        a.onerror = () => helpers.speak(helpers.t(obj.vi, obj.en));
+      } else {
+        helpers.speak(helpers.t(obj.vi, obj.en));
+      }
     } else {
       helpers.speak(helpers.t(obj.vi, obj.en));
     }
@@ -949,16 +954,16 @@
     });
     const deck = shuffle(rawTiles);
 
-    // Xếp tọa độ gọn đẹp trên bàn 760x330 (Responsive bằng % để không bao giờ tràn!)
+    // Xếp tọa độ thoáng rộng, hình to rõ trên bàn 840x390 (Responsive bằng % không bao giờ tràn!)
     const tiles = [];
     const total = deck.length;
     if (cfg.layers === 1) {
       const cols = total <= 9 ? 3 : (total <= 12 ? 4 : 5);
       const rows = Math.ceil(total / cols);
-      const cellW = Math.min(110, 620 / cols);
-      const cellH = Math.min(104, 290 / rows);
-      const startX = (760 - (cols - 1) * cellW - 86) / 2;
-      const startY = (330 - (rows - 1) * cellH - 92) / 2;
+      const cellW = Math.min(138, 720 / cols);
+      const cellH = Math.min(132, 345 / rows);
+      const startX = (840 - (cols - 1) * cellW - 110) / 2;
+      const startY = (390 - (rows - 1) * cellH - 118) / 2;
       deck.forEach((it, idx) => {
         const c = idx % cols;
         const r = Math.floor(idx / cols);
@@ -972,17 +977,17 @@
         });
       });
     } else {
-      // Xếp 2 hoặc 3 tầng tháp nhẹ (đảm bảo luôn mở dễ dàng cho bé 3–4 tuổi)
+      // Xếp 2 hoặc 3 tầng tháp rộng thoáng, to rõ dễ nhìn cho bé 3–4 tuổi
       const layerSpecs = cfg.layers === 2
-        ? [{ cols: 5, rows: 3, offX: 0, offY: 0 }, { cols: 4, rows: 2, offX: 52, offY: 46 }]
-        : [{ cols: 5, rows: 3, offX: 0, offY: 0 }, { cols: 4, rows: 2, offX: 52, offY: 44 }, { cols: 3, rows: 2, offX: 104, offY: 22 }];
+        ? [{ cols: 5, rows: 3, offX: 0, offY: 0 }, { cols: 4, rows: 2, offX: 60, offY: 54 }]
+        : [{ cols: 5, rows: 3, offX: 0, offY: 0 }, { cols: 4, rows: 2, offX: 60, offY: 50 }, { cols: 3, rows: 2, offX: 120, offY: 26 }];
 
       const slots = [];
       layerSpecs.forEach((sp, layerIdx) => {
-        const stepX = 112;
-        const stepY = 100;
-        const baseX = (760 - (sp.cols - 1) * stepX - 86) / 2;
-        const baseY = (330 - (sp.rows - 1) * stepY - 92) / 2;
+        const stepX = 136;
+        const stepY = 122;
+        const baseX = (840 - (sp.cols - 1) * stepX - 110) / 2;
+        const baseY = (390 - (sp.rows - 1) * stepY - 118) / 2;
         for (let r = 0; r < sp.rows; r++) {
           for (let c = 0; c < sp.cols; c++) {
             slots.push({
@@ -994,10 +999,9 @@
         }
       });
 
-      // Chọn đủ số slot từ tầng thấp đến cao
       const pickedSlots = slots.slice(0, total);
       deck.forEach((it, idx) => {
-        const sl = pickedSlots[idx] || { x: 100 + (idx % 6) * 100, y: 40 + Math.floor(idx / 6) * 95, layer: 0 };
+        const sl = pickedSlots[idx] || { x: 80 + (idx % 6) * 124, y: 30 + Math.floor(idx / 6) * 118, layer: 0 };
         tiles.push({
           uid: "t" + idx + "_" + Math.random().toString(36).slice(2, 6),
           item: it,
@@ -1029,8 +1033,8 @@
     if (tile.removed) return true;
     for (const other of allTiles) {
       if (other.removed || other.layer <= tile.layer) continue;
-      const overlapX = Math.abs(other.x - tile.x) < 68;
-      const overlapY = Math.abs(other.y - tile.y) < 74;
+      const overlapX = Math.abs(other.x - tile.x) < 82;
+      const overlapY = Math.abs(other.y - tile.y) < 88;
       if (overlapX && overlapY) return true;
     }
     return false;
@@ -1062,8 +1066,8 @@
       const boardTiles = s.tiles.filter((tl) => !tl.removed).map((tl) => {
         const blocked = isTileBlocked(tl, s.tiles);
         const isHint = !blocked && s.hintUid === tl.uid;
-        const leftPct = (tl.x / 760) * 100;
-        const topPct = (tl.y / 330) * 100;
+        const leftPct = (tl.x / 840) * 100;
+        const topPct = (tl.y / 390) * 100;
         const cls = ["tm-tile", blocked ? "is-blocked" : "", isHint ? "is-hint" : ""].filter(Boolean).join(" ");
         return `<button class="${cls}" data-tm-uid="${esc(tl.uid)}" style="left:${leftPct.toFixed(2)}%;top:${topPct.toFixed(2)}%;z-index:${10 + tl.layer * 10}" ${blocked ? "disabled" : ""} title="${esc(t(tl.item.vi, tl.item.en))}">
           <img src="${assetUrl(tl.item.img)}" alt="">
@@ -1097,10 +1101,17 @@
 
       const themeOpts = TM_THEMES.map((th) => `<option value="${th.key}"${s.activeTheme === th.key ? " selected" : ""}>${esc(t(th.label.vi, th.label.en))}</option>`).join("");
 
+      const diffMode = s.lvlIdx <= 2 ? "easy" : (s.lvlIdx <= 5 ? "med" : "hard");
+      const diffBtns = `<div class="k34-seg-group">
+        <button class="k34-btn${diffMode === "easy" ? " is-primary" : ""}" data-tm-lvl="0">🌱 ${esc(t("Dễ", "Easy"))}</button>
+        <button class="k34-btn${diffMode === "med" ? " is-primary" : ""}" data-tm-lvl="3">⭐ ${esc(t("Vừa", "Medium"))}</button>
+        <button class="k34-btn${diffMode === "hard" ? " is-primary" : ""}" data-tm-lvl="6">🔥 ${esc(t("Khó", "Hard"))}</button>
+      </div>`;
+
       container.innerHTML = `<div class="k34-shell">
         <div class="k34-topbar">
           <div class="k34-top-group">
-            <span class="k34-badge">🧩 ${esc(t(s.cfg.name.vi, s.cfg.name.en))}</span>
+            ${diffBtns}
             <select class="pr-select" id="tm-theme-select" aria-label="${esc(t("Chọn chủ đề hình", "Select theme"))}">${themeOpts}</select>
             <span class="k34-badge is-gold">⭐ ${s.clearedTriples}/${s.totalTriples} ${esc(t("bộ 3", "sets"))}</span>
             <div class="tm-levels">${lvlBtns}</div>
@@ -1109,7 +1120,9 @@
             <button class="k34-btn" data-tm-act="hint">💡 ${esc(t("Gợi ý", "Hint"))}</button>
             <button class="k34-btn" data-tm-act="undo">↩️ ${esc(t("Quay lại", "Undo"))}</button>
             <button class="k34-btn" data-tm-act="shuffle">🔀 ${esc(t("Xáo trộn", "Shuffle"))}</button>
-            <button class="k34-btn" data-tm-act="restart">🔄 ${esc(t("Chơi lại", "Reset"))}</button>
+            <button class="k34-btn aa-bgm-btn${isGameBgmOn() ? " is-on" : ""}" data-tm-act="bgm-toggle">${isGameBgmOn() ? "🔊" : "🔇"}</button>
+            <button class="k34-btn aa-bgm-track" data-tm-act="bgm-next">🎵 ${esc(currentBgmName())}</button>
+            <button class="k34-btn" data-tm-act="restart">🔄 ${esc(t("Lại", "Reset"))}</button>
           </div>
         </div>
 
@@ -1156,6 +1169,7 @@
       }
       s.tray.splice(insertIdx, 0, entry);
       s.history.push(entry);
+      if (helpers.soundOn()) playRichInstrumentNote(["c2", "d2", "e2", "g2"][s.tray.length % 4], "xylo", 0.25);
       helpers.playUrl(SFX("tap"), true);
       speakItem(helpers, entry.item);
 
@@ -1260,11 +1274,26 @@
       if (act === "hint") onHint();
       else if (act === "undo") onUndo();
       else if (act === "shuffle") onShuffle();
+      else if (act === "bgm-toggle") { toggleGameBgm(helpers); draw(); }
+      else if (act === "bgm-next") { nextGameBgm(helpers); draw(); }
       else if (act === "restart") { tmState = buildTripleLevel(tmState.lvlIdx, tmState.activeTheme); draw(); }
       else if (act === "next-lvl") { tmState = buildTripleLevel(Math.min(TM_LEVELS.length - 1, tmState.lvlIdx + 1)); draw(); }
     };
 
-    activeCleanup = () => { container.onclick = null; tmState = null; };
+    // Tự động gợi ý nhẹ sau 7.5 giây nếu bé đang phân vân chưa biết chọn hình nào!
+    let tmLastAct = performance.now();
+    const tmTouch = () => { tmLastAct = performance.now(); };
+    container.addEventListener("pointerdown", tmTouch);
+    const tmAutoHintIv = setInterval(() => {
+      if (!tmState || tmState.locked || tmState.status !== "play" || tmState.hintUid) return;
+      if (performance.now() - tmLastAct >= 7500) {
+        tmLastAct = performance.now();
+        onHint();
+      }
+    }, 1500);
+
+    activeCleanup = () => { clearInterval(tmAutoHintIv); container.removeEventListener("pointerdown", tmTouch); stopGameBgm(); container.onclick = null; tmState = null; };
+    startGameBgm(helpers, "chill");
     draw();
     speakGuideNow(helpers, helpers.t("Bé hãy chạm chọn 3 hình giống nhau đưa lên khay trên nhé!", "Tap 3 matching pictures into the top tray!"), "tm_start");
   }
@@ -3330,25 +3359,86 @@
   );
   let songAudioCtx = null;
 
-  function synthNote(pitch, durSec) {
+  const VALID_MP3_PITCHES = new Set(["c1", "d1", "e1", "f1", "g1", "a1", "b1", "c2", "d2", "e2", "f2", "g2"]);
+
+  // Bộ tổng hợp âm thanh nhạc cụ KHÔNG ĐỘ TRỄ (0ms, luôn kêu to rõ 100% trên iPad/Web/Offline!)
+  function playRichInstrumentNote(pitch, inst, durSec) {
     const AudioCtx = window.AudioContext || window.webkitAudioContext;
     if (!AudioCtx) return;
     try {
       if (!songAudioCtx) songAudioCtx = new AudioCtx();
       if (songAudioCtx.state === "suspended") songAudioCtx.resume().catch(() => {});
       const ctx = songAudioCtx;
-      const freq = PITCH_FREQ[pitch] || 392;
-      const osc = ctx.createOscillator();
-      const gain = ctx.createGain();
-      osc.type = "triangle";
-      osc.frequency.value = freq;
-      gain.gain.setValueAtTime(0.16, ctx.currentTime);
-      gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + Math.max(0.25, durSec));
-      osc.connect(gain);
-      gain.connect(ctx.destination);
-      osc.start();
-      osc.stop(ctx.currentTime + Math.max(0.26, durSec + 0.02));
+      const now = ctx.currentTime;
+      const freq = PITCH_FREQ[String(pitch || "c1").toLowerCase()] || 392;
+      const dur = Math.max(0.32, durSec || 0.48);
+
+      const master = ctx.createGain();
+      master.connect(ctx.destination);
+
+      if (inst === "xylo") {
+        // Mộc cầm trong trẻo, ngân vang vui tai
+        [1, 3.0].forEach((mul, idx) => {
+          const osc = ctx.createOscillator();
+          const g = ctx.createGain();
+          osc.type = "sine";
+          osc.frequency.setValueAtTime(freq * mul, now);
+          g.gain.setValueAtTime(idx === 0 ? 0.24 : 0.07, now);
+          g.gain.exponentialRampToValueAtTime(0.001, now + (idx === 0 ? dur : 0.14));
+          osc.connect(g); g.connect(master);
+          osc.start(now); osc.stop(now + dur + 0.04);
+        });
+      } else if (inst === "guitar") {
+        // Guitar dây gảy ấm áp
+        const osc = ctx.createOscillator();
+        const filt = ctx.createBiquadFilter();
+        const g = ctx.createGain();
+        osc.type = "sawtooth";
+        osc.frequency.setValueAtTime(freq, now);
+        filt.type = "lowpass";
+        filt.frequency.setValueAtTime(2200, now);
+        filt.frequency.exponentialRampToValueAtTime(420, now + dur);
+        g.gain.setValueAtTime(0.001, now);
+        g.gain.linearRampToValueAtTime(0.18, now + 0.012);
+        g.gain.exponentialRampToValueAtTime(0.001, now + dur);
+        osc.connect(filt); filt.connect(g); g.connect(master);
+        osc.start(now); osc.stop(now + dur + 0.04);
+      } else if (inst === "flute") {
+        // Sáo trúc dịu êm có rung nhẹ
+        const osc = ctx.createOscillator();
+        const vib = ctx.createOscillator();
+        const vibG = ctx.createGain();
+        const g = ctx.createGain();
+        osc.type = "sine";
+        osc.frequency.setValueAtTime(freq, now);
+        vib.frequency.value = 5.5;
+        vibG.gain.value = 3.2;
+        vib.connect(vibG); vibG.connect(osc.frequency);
+        g.gain.setValueAtTime(0.001, now);
+        g.gain.linearRampToValueAtTime(0.22, now + 0.05);
+        g.gain.exponentialRampToValueAtTime(0.001, now + dur * 1.15);
+        osc.connect(g); g.connect(master);
+        osc.start(now); vib.start(now);
+        osc.stop(now + dur * 1.2); vib.stop(now + dur * 1.2);
+      } else {
+        // Đàn Piano hòa âm 3 tầng tròn đầy, rõ nét
+        [[1, "triangle", 0.24], [2, "sine", 0.09], [3, "sine", 0.03]].forEach(([mul, wave, vol]) => {
+          const osc = ctx.createOscillator();
+          const g = ctx.createGain();
+          osc.type = wave;
+          osc.frequency.setValueAtTime(freq * mul, now);
+          g.gain.setValueAtTime(0.001, now);
+          g.gain.linearRampToValueAtTime(vol, now + 0.01);
+          g.gain.exponentialRampToValueAtTime(0.0008, now + dur * (mul === 1 ? 1.2 : 0.65));
+          osc.connect(g); g.connect(master);
+          osc.start(now); osc.stop(now + dur * 1.25);
+        });
+      }
     } catch (err) {}
+  }
+
+  function synthNote(pitch, durSec) {
+    playRichInstrumentNote(pitch, "piano", durSec);
   }
 
   function parseSongTokens(song) {
@@ -3770,7 +3860,7 @@
 
     let songIdx = 0;
     let instrument = "piano";
-    let waitMode = true;
+    let pianoDiff = "easy"; // "easy" (chờ bé bấm) | "med" (nhịp êm) | "hard" (nhịp nhanh)
     let alive = true;
     let rafId = 0;
     let won = false;
@@ -3818,11 +3908,14 @@
 
     function playLaneSound(laneIdx, pitchOverride) {
       if (!helpers.soundOn()) return;
-      const pitch = pitchOverride || PR_LANES[laneIdx].pitch;
-      const rel = `/content/amnhac/tu-lieu/sounds/effect/music/${instrument}_2${pitch}.mp3`;
-      const a = helpers.playUrl(rel, true);
-      if (a) a.onerror = () => synthNote(pitch, 0.35);
-      else synthNote(pitch, 0.35);
+      const rawPitch = String(pitchOverride || PR_LANES[laneIdx].pitch).toLowerCase();
+      // Luôn phát âm nhạc cụ tổng hợp ngay lập tức (0ms, không bao giờ mất tiếng trên iPad/Web!)
+      playRichInstrumentNote(rawPitch, instrument, 0.55);
+      // Kèm thêm tiếng thu âm mẫu nếu pitch có thật trong kho (0 lỗi 404!)
+      if (VALID_MP3_PITCHES.has(rawPitch)) {
+        const rel = `/content/amnhac/tu-lieu/sounds/effect/music/${instrument}_2${rawPitch}.mp3`;
+        helpers.playUrl(rel, true);
+      }
     }
 
     function burstAtLane(laneIdx, canvas, wordLabel) {
@@ -3860,10 +3953,9 @@
 
       const canvas = container.querySelector("#pr-canvas");
       const cur = notesPlan[nextIdx];
-      if (cur && cur.lane === laneIdx && (cur.beatAt - songClock) <= 1.9) {
+      if (cur && cur.lane === laneIdx && (cur.beatAt - songClock) <= 2.8) {
         cur.hit = true;
         playLaneSound(laneIdx, cur.pitch);
-        if (helpers.soundOn()) playCheerfulSynthBeat(cur.pitch, 0.22, score);
         score += 1;
         combo += 1;
         const cheerWords = ["✨ Hay quá!", "🌟 Giỏi quá!", "🎵 Tuyệt vời!", "💖 Xịn sò!"];
@@ -3931,9 +4023,9 @@
         const tNow = ts || 0;
 
         if (!won && notesPlan.length) {
-          const speedBeats = 2.05;
+          const speedBeats = pianoDiff === "hard" ? 2.35 : (pianoDiff === "med" ? 1.45 : 2.1);
           const cur = notesPlan[nextIdx];
-          if (waitMode && cur) {
+          if (pianoDiff === "easy" && cur) {
             if (songClock < cur.beatAt) {
               songClock = Math.min(cur.beatAt, songClock + dt * speedBeats);
             }
@@ -3953,121 +4045,138 @@
           }
         }
 
-        // 1. Nền bầu trời cực quang lấp lánh ánh sao
+        // 1. Nền bầu trời cổ tích tươi sáng, nịnh mắt bé (không tối om!)
         const bgG = ctx.createLinearGradient(0, 0, 0, H);
-        bgG.addColorStop(0, "#1E1B4B");
-        bgG.addColorStop(0.45, "#3B0764");
-        bgG.addColorStop(0.82, "#4C1D95");
-        bgG.addColorStop(1, "#1E3A8A");
+        bgG.addColorStop(0, "#BAE6FD");
+        bgG.addColorStop(0.5, "#FDF2F8");
+        bgG.addColorStop(1, "#FEF9C3");
         ctx.fillStyle = bgG;
         ctx.fillRect(0, 0, W, H);
 
-        // Ngôi sao nhấp nháy nền sân khấu
-        bgStars.forEach((st) => {
-          const al = 0.25 + 0.65 * Math.abs(Math.sin(tNow * 0.002 + st.phase));
-          ctx.fillStyle = `rgba(254, 249, 195, ${al.toFixed(2)})`;
-          ctx.beginPath(); ctx.arc(st.x, st.y, st.r, 0, Math.PI * 2); ctx.fill();
-        });
+        // Mây trắng bồng bềnh trôi êm trên bầu trời
+        ctx.fillStyle = "rgba(255, 255, 255, 0.72)";
+        for (let ci = 0; ci < 5; ci++) {
+          const cxCloud = ((ci * 220 + tNow * 0.015) % (W + 140)) - 70;
+          const cyCloud = 44 + (ci % 3) * 42;
+          ctx.beginPath();
+          ctx.arc(cxCloud, cyCloud, 22, 0, Math.PI * 2);
+          ctx.arc(cxCloud + 22, cyCloud - 8, 28, 0, Math.PI * 2);
+          ctx.arc(cxCloud + 46, cyCloud, 20, 0, Math.PI * 2);
+          ctx.fill();
+        }
 
-        // 2. 8 làn đàn cầu vồng + đèn sân khấu chiếu sáng làn mục tiêu
+        // Dây cờ tam giác lễ hội pastel trên đỉnh sân khấu
+        const flagCols = ["#FB7185", "#FBBF24", "#4ADE80", "#38BDF8", "#C084FC", "#F472B6"];
+        for (let fi = 0; fi < 16; fi++) {
+          const fx = fi * (W / 16);
+          ctx.fillStyle = flagCols[fi % flagCols.length];
+          ctx.beginPath();
+          ctx.moveTo(fx + 4, 0);
+          ctx.lineTo(fx + W / 16 - 4, 0);
+          ctx.lineTo(fx + W / 32, 22);
+          ctx.closePath();
+          ctx.fill();
+        }
+
+        // 2. 8 làn đàn pastel rõ nét + dải sáng chỉ đúng phím cần bấm!
         const laneW = W / 8;
         const targetLane = (!won && notesPlan[nextIdx]) ? notesPlan[nextIdx].lane : -1;
         for (let i = 0; i < 8; i++) {
           const x = i * laneW;
           if (i === targetLane) {
             const spot = ctx.createLinearGradient(x, 0, x, H);
-            spot.addColorStop(0, "rgba(255,255,255,0.02)");
-            spot.addColorStop(0.65, PR_LANES[i].color + "38");
-            spot.addColorStop(1, PR_LANES[i].color + "66");
+            spot.addColorStop(0, PR_LANES[i].color + "14");
+            spot.addColorStop(0.6, PR_LANES[i].color + "32");
+            spot.addColorStop(1, PR_LANES[i].color + "55");
             ctx.fillStyle = spot;
             ctx.fillRect(x, 0, laneW, H);
           } else {
-            ctx.fillStyle = i % 2 === 0 ? "rgba(255,255,255,0.03)" : "rgba(0,0,0,0.07)";
+            ctx.fillStyle = i % 2 === 0 ? "rgba(255,255,255,0.28)" : "rgba(255,255,255,0.1)";
             ctx.fillRect(x, 0, laneW, H);
           }
-          ctx.strokeStyle = "rgba(255,255,255,0.14)";
+          ctx.strokeStyle = "rgba(148, 163, 184, 0.25)";
           ctx.lineWidth = 1.5;
           ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, H); ctx.stroke();
 
-          // Đệm tròn sáng tại vạch đích mỗi làn
+          // Đệm tròn rõ nét tại vạch đích mỗi làn
           const cx = x + laneW / 2;
           ctx.save();
-          ctx.fillStyle = i === targetLane ? PR_LANES[i].color + "88" : "rgba(255,255,255,0.12)";
-          ctx.strokeStyle = i === targetLane ? "#FEF08A" : PR_LANES[i].color + "99";
-          ctx.lineWidth = i === targetLane ? 3.5 : 2;
-          ctx.beginPath(); ctx.ellipse(cx, HIT_Y, laneW * 0.34, 12, 0, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+          ctx.fillStyle = i === targetLane ? PR_LANES[i].color : "rgba(255,255,255,0.75)";
+          ctx.strokeStyle = i === targetLane ? "#FFFFFF" : PR_LANES[i].color;
+          ctx.lineWidth = i === targetLane ? 4 : 2.5;
+          ctx.beginPath(); ctx.ellipse(cx, HIT_Y, laneW * 0.36, 15, 0, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+          if (i === targetLane) {
+            // Mũi tên vàng nảy chỉ thẳng xuống phím đàn cần bấm!
+            const bob = Math.sin(tNow * 0.012) * 5;
+            ctx.font = "900 22px system-ui";
+            ctx.textAlign = "center";
+            ctx.fillStyle = "#FFFFFF";
+            ctx.fillText("⬇", cx, HIT_Y + 7 + bob * 0.35);
+          }
           ctx.restore();
         }
 
         // Vạch ánh sáng cầu vồng ngang đáy
         const barG = ctx.createLinearGradient(0, HIT_Y, W, HIT_Y);
-        barG.addColorStop(0, "#EF4444"); barG.addColorStop(0.25, "#FACC15"); barG.addColorStop(0.5, "#22C55E"); barG.addColorStop(0.75, "#38BDF8"); barG.addColorStop(1, "#EC4899");
+        barG.addColorStop(0, "#EF4444"); barG.addColorStop(0.25, "#F59E0B"); barG.addColorStop(0.5, "#22C55E"); barG.addColorStop(0.75, "#38BDF8"); barG.addColorStop(1, "#EC4899");
         ctx.strokeStyle = barG;
-        ctx.lineWidth = 4;
+        ctx.lineWidth = 5;
         ctx.beginPath(); ctx.moveTo(0, HIT_Y); ctx.lineTo(W, HIT_Y); ctx.stroke();
 
-        // 3. Nốt nhạc pha lê cầu vồng 3D rơi xuống
-        const pulse = 1 + 0.08 * Math.sin(tNow * 0.011);
+        // 3. Viên nốt nhạc kẹo ngọt TO RÕ 3D rơi xuống
+        const pulse = 1 + 0.09 * Math.sin(tNow * 0.011);
         for (let i = nextIdx; i < notesPlan.length; i++) {
           const n = notesPlan[i];
           if (n.hit) continue;
           const dyBeats = n.beatAt - songClock;
           const cy = HIT_Y - dyBeats * PX_PER_BEAT;
-          if (cy < -75) break;
-          if (cy > H + 65) continue;
+          if (cy < -85) break;
+          if (cy > H + 70) continue;
 
           const laneObj = PR_LANES[n.lane];
           const cx = (n.lane + 0.5) * laneW;
           const isCurrent = i === nextIdx;
-          const scale = isCurrent && dyBeats <= 0.18 ? pulse : 1;
-          const bw = (laneW - 16) * scale;
-          const bh = 58 * scale;
+          const scale = isCurrent && dyBeats <= 0.22 ? pulse : 1;
+          const bw = (laneW - 12) * scale;
+          const bh = 68 * scale;
           const rx = cx - bw / 2;
           const ry = cy - bh / 2;
 
           ctx.save();
-          // Đuôi sao băng mờ phía trên viên nốt
-          const tailG = ctx.createLinearGradient(cx, ry - 34, cx, ry);
-          tailG.addColorStop(0, laneObj.color + "00");
-          tailG.addColorStop(1, laneObj.color + "55");
-          ctx.fillStyle = tailG;
-          ctx.fillRect(rx + 8, ry - 34, bw - 16, 36);
-
           if (isCurrent) {
-            ctx.shadowColor = "#FEF08A";
-            ctx.shadowBlur = 22;
+            ctx.shadowColor = laneObj.color;
+            ctx.shadowBlur = 20;
           }
           const pillG = ctx.createLinearGradient(rx, ry, rx, ry + bh);
           pillG.addColorStop(0, laneObj.light);
           pillG.addColorStop(0.45, laneObj.color);
           pillG.addColorStop(1, laneObj.color);
           ctx.fillStyle = pillG;
-          ctx.strokeStyle = isCurrent ? "#FEF08A" : "#FFFFFF";
-          ctx.lineWidth = isCurrent ? 4.5 : 3;
+          ctx.strokeStyle = "#FFFFFF";
+          ctx.lineWidth = isCurrent ? 5 : 3.5;
           ctx.beginPath();
-          if (ctx.roundRect) ctx.roundRect(rx, ry, bw, bh, 18);
+          if (ctx.roundRect) ctx.roundRect(rx, ry, bw, bh, 22);
           else ctx.rect(rx, ry, bw, bh);
           ctx.fill();
           ctx.stroke();
 
-          // Vệt bóng sáng pha lê trên viên nốt
           ctx.shadowBlur = 0;
-          ctx.fillStyle = "rgba(255,255,255,0.38)";
+          ctx.fillStyle = "rgba(255,255,255,0.45)";
           ctx.beginPath();
-          if (ctx.roundRect) ctx.roundRect(rx + 8, ry + 5, bw - 16, 11, 6);
-          else ctx.rect(rx + 8, ry + 5, bw - 16, 11);
+          if (ctx.roundRect) ctx.roundRect(rx + 9, ry + 6, bw - 18, 13, 7);
+          else ctx.rect(rx + 9, ry + 6, bw - 18, 13);
           ctx.fill();
 
-          // Chữ lời bài hát + tên nốt dễ đọc
+          // Chữ lời bài hát TO ĐẬM siêu dễ đọc cho bé
           ctx.fillStyle = "#FFFFFF";
-          ctx.font = "900 18px 'Nunito', 'Segoe UI', sans-serif";
+          ctx.font = "900 21px 'Nunito', 'Segoe UI', sans-serif";
           ctx.textAlign = "center";
           ctx.textBaseline = "middle";
-          ctx.strokeStyle = "rgba(15, 23, 42, 0.35)";
-          ctx.lineWidth = 3;
-          const labelTxt = n.word ? n.word.slice(0, 8) : ("♪ " + laneObj.label);
-          ctx.strokeText(labelTxt, cx, cy + 2);
-          ctx.fillText(labelTxt, cx, cy + 2);
+          ctx.strokeStyle = "rgba(15, 23, 42, 0.32)";
+          ctx.lineWidth = 3.5;
+          const labelTxt = n.word ? n.word.slice(0, 7) : ("♪ " + laneObj.label);
+          ctx.strokeText(labelTxt, cx, cy + 3);
+          ctx.fillText(labelTxt, cx, cy + 3);
           ctx.restore();
         }
 
@@ -4144,7 +4253,7 @@
       ].map(([k, lbl]) => `<button class="sg-inst-pill${instrument === k ? " is-active" : ""}" data-pr-inst="${k}">${lbl}</button>`).join("");
 
       const keysHtml = PR_LANES.map((k) => `<button class="pr-key" style="--kcol:${k.color};--klight:${k.light}" data-pr-lane="${k.lane}">
-        <span class="pr-key-star" style="opacity:0">⭐</span>
+        <span class="pr-key-star" style="opacity:0">${pianoDiff === "easy" ? "👇⭐" : "⭐"}</span>
         <span class="pr-key-cap">${esc(k.label)}</span>
         <small>${k.kb}</small>
       </button>`).join("");
@@ -4170,9 +4279,11 @@
           </div>
           <div class="k34-top-group">
             <span class="k34-badge is-gold" id="pr-score-badge">⭐ ${score}/${notesPlan.length}</span>
-            <button class="k34-btn${waitMode ? " is-primary" : ""}" data-pr-act="toggle-wait">
-              ${waitMode ? esc(t("🌟 Chờ bé bấm", "🌟 Wait for Me")) : esc(t("🎵 Nhịp tự trôi", "🎵 Rhythm Flow"))}
-            </button>
+            <div class="k34-seg-group">
+              <button class="k34-btn${pianoDiff === "easy" ? " is-primary" : ""}" data-pr-diff="easy">🌱 ${esc(t("Dễ", "Easy"))}</button>
+              <button class="k34-btn${pianoDiff === "med" ? " is-primary" : ""}" data-pr-diff="med">⭐ ${esc(t("Vừa", "Medium"))}</button>
+              <button class="k34-btn${pianoDiff === "hard" ? " is-primary" : ""}" data-pr-diff="hard">🔥 ${esc(t("Khó", "Hard"))}</button>
+            </div>
             <button class="k34-btn" data-pr-act="restart">🔄 ${esc(t("Lại", "Reset"))}</button>
           </div>
         </div>
@@ -4235,11 +4346,12 @@
       if (kBtn) { pressLane(Number(kBtn.dataset.prLane)); return; }
       const iBtn = ev.target.closest("[data-pr-inst]");
       if (iBtn) { instrument = iBtn.dataset.prInst; renderUI(); return; }
+      const dBtn = ev.target.closest("[data-pr-diff]");
+      if (dBtn) { pianoDiff = dBtn.dataset.prDiff; renderUI(); return; }
       const aBtn = ev.target.closest("[data-pr-act]");
       if (!aBtn) return;
       const act = aBtn.dataset.prAct;
-      if (act === "toggle-wait") { waitMode = !waitMode; renderUI(); }
-      else if (act === "restart") { buildPlan(); renderUI(); }
+      if (act === "restart") { buildPlan(); renderUI(); }
       else if (act === "next-song") { songIdx = (songIdx + 1) % playlist.length; buildPlan(); renderUI(); }
       else if (act === "prev-song") { songIdx = (songIdx - 1 + playlist.length) % playlist.length; buildPlan(); renderUI(); }
       else if (act === "rand-song") { songIdx = Math.floor(Math.random() * playlist.length); buildPlan(); renderUI(); }
@@ -4286,17 +4398,17 @@
       });
       const deck = shuffle(raw);
       const total = deck.length;
-      const cols = total <= 8 ? 4 : (total <= 12 ? 4 : 5);
+      const cols = total <= 8 ? 4 : (total <= 10 ? 5 : (total <= 12 ? 4 : 5));
       const rows = Math.ceil(total / cols);
-      // Đặt vị trí gọn đẹp theo % (tránh chồng lên nhau lúc đầu, có chút lệch sinh động tự nhiên)
+      const cardColors = ["#FDA4AF", "#FDBA74", "#FDE047", "#86EFAC", "#7DD3FC", "#C4B5FD", "#F9A8D4", "#6EE7B7"];
+      // Xếp theo tâm cột đều nhau (transform translateX -50%) -> luôn cân giữa đẹp 100% trên cả Desktop, iPad lẫn Điện thoại 390px!
       const cards = deck.map((c, i) => {
         const col = i % cols;
         const row = Math.floor(i / cols);
-        const jitterX = ((i * 19) % 7) - 3;
-        const jitterY = ((i * 13) % 7) - 3;
-        const xPct = Math.max(4, Math.min(86, 8 + (col + 0.5) * (84 / cols) - 5.5 + jitterX * 0.4));
-        const yPct = Math.max(12, Math.min(76, 13 + (row + 0.5) * (78 / rows) - 9 + jitterY * 0.4));
-        return Object.assign(c, { xPct, yPct, matched: false });
+        const xPct = ((col + 0.5) / cols) * 94 + 3;
+        const yPct = 17 + ((row + 0.5) / rows) * 76;
+        const rot = ((i % 3) - 1) * 1.4;
+        return Object.assign(c, { xPct, yPct, rot, tint: cardColors[i % cardColors.length], matched: false });
       });
       return {
         lvlIdx,
@@ -4345,6 +4457,7 @@
       }
 
       helpers.playUrl(SFX("star2"), true);
+      if (helpers.soundOn()) playRichInstrumentNote(["c2", "e2", "g2"][sm.matchedPairs % 3], "xylo", 0.38);
       speakItem(helpers, cA.item);
 
       const scoreEl = container.querySelector("#sm-score-badge");
@@ -4381,7 +4494,7 @@
           sm.selectedUid === c.uid ? "is-selected" : "",
           sm.hintPairId === c.pairId ? "is-hint" : ""
         ].filter(Boolean).join(" ");
-        return `<div class="${cls}" data-sm-uid="${esc(c.uid)}" style="left:${c.xPct.toFixed(1)}%;top:${c.yPct.toFixed(1)}%" title="${esc(t(c.item.vi, c.item.en))}">
+        return `<div class="${cls}" data-sm-uid="${esc(c.uid)}" style="left:${c.xPct.toFixed(1)}%;top:${c.yPct.toFixed(1)}%;--sm-tint:${c.tint || "#7DD3FC"};--sm-rot:${(c.rot || 0).toFixed(1)}deg" title="${esc(t(c.item.vi, c.item.en))}">
           <img src="${assetUrl(c.item.img)}" alt="">
           <span>${esc(t(c.item.vi, c.item.en))}</span>
         </div>`;
@@ -4398,16 +4511,25 @@
         </div>
       </div>` : "";
 
+      const smDiff = sm.lvlIdx <= 1 ? "easy" : (sm.lvlIdx <= 3 ? "med" : "hard");
+      const smDiffBtns = `<div class="k34-seg-group">
+        <button class="k34-btn${smDiff === "easy" ? " is-primary" : ""}" data-sm-lvl="0">🌱 ${esc(t("Dễ", "Easy"))}</button>
+        <button class="k34-btn${smDiff === "med" ? " is-primary" : ""}" data-sm-lvl="2">⭐ ${esc(t("Vừa", "Medium"))}</button>
+        <button class="k34-btn${smDiff === "hard" ? " is-primary" : ""}" data-sm-lvl="5">🔥 ${esc(t("Khó", "Hard"))}</button>
+      </div>`;
+
       container.innerHTML = `<div class="k34-shell">
         <div class="k34-topbar">
           <div class="k34-top-group">
-            <span class="k34-badge">🥞 ${esc(t(sm.cfg.name.vi, sm.cfg.name.en))}</span>
+            ${smDiffBtns}
             <select class="pr-select" id="sm-theme-select" aria-label="${esc(t("Chọn chủ đề", "Select theme"))}">${themeOpts}</select>
             <span class="k34-badge is-gold" id="sm-score-badge">⭐ ${sm.matchedPairs}/${sm.totalPairs} ${esc(t("cặp", "pairs"))}</span>
             <div class="tm-levels">${lvlBtns}</div>
           </div>
           <div class="k34-top-group">
             <button class="k34-btn" data-sm-act="hint">💡 ${esc(t("Gợi ý", "Hint"))}</button>
+            <button class="k34-btn aa-bgm-btn${isGameBgmOn() ? " is-on" : ""}" data-sm-act="bgm-toggle">${isGameBgmOn() ? "🔊" : "🔇"}</button>
+            <button class="k34-btn aa-bgm-track" data-sm-act="bgm-next">🎵 ${esc(currentBgmName())}</button>
             <button class="k34-btn" data-sm-act="restart">🔄 ${esc(t("Chơi lại", "Reset"))}</button>
           </div>
         </div>
@@ -4462,20 +4584,30 @@
         try { cardEl.setPointerCapture(ev.pointerId); } catch (err) {}
         const aRect = arena.getBoundingClientRect();
         const cRect = cardEl.getBoundingClientRect();
+        // Chuyển tâm vị trí sang hệ tọa độ tâm thẻ (trùng khớp với translate(-50%,-50%))
         dragState = {
           pointerId: ev.pointerId,
           card,
           el: cardEl,
           startX: ev.clientX,
           startY: ev.clientY,
-          offX: ev.clientX - cRect.left,
-          offY: ev.clientY - cRect.top,
+          offX: ev.clientX - (cRect.left + cRect.width / 2),
+          offY: ev.clientY - (cRect.top + cRect.height / 2),
           origLeft: cardEl.style.left,
           origTop: cardEl.style.top,
           aRect,
           moved: false
         };
         cardEl.classList.add("is-dragging");
+        // Ở chế độ Dễ, làm sáng nhẹ hình song sinh để bé 3 tuổi dễ nhận biết ngay!
+        if (sm.lvlIdx <= 1) {
+          arena.querySelectorAll(".sm-card:not(.is-matched)").forEach((o) => {
+            if (o.dataset.smUid !== card.uid) {
+              const oc = sm.cards.find((x) => x.uid === o.dataset.smUid);
+              if (oc && oc.pairId === card.pairId) o.classList.add("is-hint");
+            }
+          });
+        }
       };
 
       arena.onpointermove = (ev) => {
@@ -4486,10 +4618,12 @@
         if (!dragState.moved) return;
 
         const { aRect, offX, offY, el, card } = dragState;
-        const leftPx = Math.max(4, Math.min(aRect.width - el.offsetWidth - 4, ev.clientX - aRect.left - offX));
-        const topPx = Math.max(4, Math.min(aRect.height - el.offsetHeight - 4, ev.clientY - aRect.top - offY));
-        el.style.left = leftPx + "px";
-        el.style.top = topPx + "px";
+        const halfW = el.offsetWidth / 2;
+        const halfH = el.offsetHeight / 2;
+        const cxPx = Math.max(halfW + 4, Math.min(aRect.width - halfW - 4, ev.clientX - aRect.left - offX));
+        const cyPx = Math.max(halfH + 4, Math.min(aRect.height - halfH - 4, ev.clientY - aRect.top - offY));
+        el.style.left = cxPx + "px";
+        el.style.top = cyPx + "px";
 
         // Làm sáng viền xanh hình đích giống hệt khi bé kéo đè lại gần!
         arena.querySelectorAll(".sm-card.is-snap-target").forEach((n) => n.classList.remove("is-snap-target"));
@@ -4572,6 +4706,12 @@
           speakGuideNow(helpers, helpers.t(`Bé hãy xếp đè hai hình ${open.item.vi} đang sáng đèn lên nhau nhé!`, `Stack the two glowing ${open.item.en} cards!`), "");
           draw();
         }
+      } else if (act === "bgm-toggle") {
+        toggleGameBgm(helpers);
+        draw();
+      } else if (act === "bgm-next") {
+        nextGameBgm(helpers);
+        draw();
       } else if (act === "restart") {
         sm = buildSmLevel(sm.lvlIdx, sm.activeTheme);
         draw();
@@ -4581,7 +4721,21 @@
       }
     };
 
-    activeCleanup = () => { container.onclick = null; dragState = null; sm = null; };
+    // Tự động bật gợi ý sáng cặp giống nhau sau 6.5 giây nếu bé đang nhìn tìm!
+    let smLastAct = performance.now();
+    const smTouch = () => { smLastAct = performance.now(); };
+    container.addEventListener("pointerdown", smTouch);
+    const smAutoHintIv = setInterval(() => {
+      if (!sm || sm.won || sm.hintPairId) return;
+      if (performance.now() - smLastAct >= 6500) {
+        smLastAct = performance.now();
+        const open = sm.cards.find((c) => !c.matched);
+        if (open) { sm.hintPairId = open.pairId; draw(); }
+      }
+    }, 1500);
+
+    activeCleanup = () => { clearInterval(smAutoHintIv); container.removeEventListener("pointerdown", smTouch); stopGameBgm(); container.onclick = null; dragState = null; sm = null; };
+    startGameBgm(helpers, "chill");
     sm = buildSmLevel(initialLvlIdx || 0);
     draw();
     speakGuideNow(helpers, helpers.t("Bé hãy tìm hai hình giống nhau rồi kéo xếp đè lên nhau nhé!", "Find two matching pictures and drag one on top of the other!"), "sm_start");

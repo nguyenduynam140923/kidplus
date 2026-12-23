@@ -35,22 +35,42 @@
     ]
   });
 
-  // Hộp 12 bút sáp màu cho bé 3–4 tuổi
+  // Hộp 16 màu tươi sáng + Cầu vồng + Tẩy màu cho bé & cả nhà thỏa sức sáng tạo
   const COLORS = [
-    { key: "red",     hex: "#EF4444", vi: "Đỏ",         en: "Red",        sound: COLOR_SND("red") },
-    { key: "orange",  hex: "#F97316", vi: "Cam",        en: "Orange",     sound: COLOR_SND("orange") },
-    { key: "yellow",  hex: "#FACC15", vi: "Vàng",       en: "Yellow",     sound: COLOR_SND("yellow") },
-    { key: "green",   hex: "#22C55E", vi: "Xanh lá",    en: "Green",      sound: COLOR_SND("green") },
-    { key: "sky",     hex: "#38BDF8", vi: "Xanh trời",  en: "Sky blue",   sound: COLOR_SND("blue") },
-    { key: "blue",    hex: "#2563EB", vi: "Xanh dương", en: "Blue",       sound: COLOR_SND("blue") },
-    { key: "purple",  hex: "#A855F7", vi: "Tím",        en: "Purple",     sound: COLOR_SND("purple") },
-    { key: "pink",    hex: "#F472B6", vi: "Hồng",       en: "Pink",       sound: COLOR_SND("pink") },
-    { key: "brown",   hex: "#A16207", vi: "Nâu",        en: "Brown",      sound: COLOR_SND("brown") },
-    { key: "dark",    hex: "#334155", vi: "Đen",        en: "Black",      sound: COLOR_SND("black") },
-    { key: "white",   hex: "#F1F5F9", vi: "Trắng",      en: "White",      sound: COLOR_SND("white") },
-    { key: "rainbow", hex: "rainbow", vi: "Cầu vồng",   en: "Rainbow",    sound: "" }
+    { key: "red",      hex: "#EF4444", vi: "Đỏ",         en: "Red",        sound: COLOR_SND("red") },
+    { key: "orange",   hex: "#F97316", vi: "Cam",        en: "Orange",     sound: COLOR_SND("orange") },
+    { key: "yellow",   hex: "#FACC15", vi: "Vàng",       en: "Yellow",     sound: COLOR_SND("yellow") },
+    { key: "peach",    hex: "#FDBA74", vi: "Vàng kem",   en: "Peach",      sound: COLOR_SND("orange") },
+    { key: "green",    hex: "#22C55E", vi: "Xanh lá",    en: "Green",      sound: COLOR_SND("green") },
+    { key: "mint",     hex: "#2DD4BF", vi: "Xanh ngọc",  en: "Mint",       sound: COLOR_SND("green") },
+    { key: "sky",      hex: "#38BDF8", vi: "Xanh trời",  en: "Sky blue",   sound: COLOR_SND("blue") },
+    { key: "blue",     hex: "#2563EB", vi: "Xanh dương", en: "Blue",       sound: COLOR_SND("blue") },
+    { key: "purple",   hex: "#A855F7", vi: "Tím",        en: "Purple",     sound: COLOR_SND("purple") },
+    { key: "lavender", hex: "#C084FC", vi: "Tím nhạt",   en: "Lavender",   sound: COLOR_SND("purple") },
+    { key: "pink",     hex: "#F472B6", vi: "Hồng",       en: "Pink",       sound: COLOR_SND("pink") },
+    { key: "brown",    hex: "#A16207", vi: "Nâu",        en: "Brown",      sound: COLOR_SND("brown") },
+    { key: "silver",   hex: "#94A3B8", vi: "Xám bạc",    en: "Silver",     sound: "" },
+    { key: "dark",     hex: "#334155", vi: "Đen",        en: "Black",      sound: COLOR_SND("black") },
+    { key: "white",    hex: "#F8FAFC", vi: "Trắng",      en: "White",      sound: COLOR_SND("white") },
+    { key: "rainbow",  hex: "rainbow", vi: "Cầu vồng",   en: "Rainbow",    sound: "" },
+    { key: "eraser",   hex: "eraser",  vi: "Tẩy màu",    en: "Eraser",     sound: "" }
   ];
   const COLOR_BY_KEY = new Map(COLORS.map((c) => [c.key, c]));
+
+  // Bảng phối màu hài hòa cho Hình Mẫu tự động của các tranh nét đen (svgBook)
+  const SAMPLE_PALETTES = {
+    red:     ["red", "yellow", "orange", "pink", "sky", "green", "peach", "mint"],
+    orange:  ["orange", "yellow", "peach", "brown", "red", "green", "sky", "mint"],
+    yellow:  ["yellow", "orange", "peach", "sky", "green", "pink", "red", "mint"],
+    green:   ["green", "mint", "yellow", "peach", "sky", "orange", "pink", "brown"],
+    sky:     ["sky", "mint", "blue", "yellow", "peach", "pink", "lavender", "silver"],
+    blue:    ["blue", "sky", "yellow", "mint", "red", "silver", "orange", "peach"],
+    purple:  ["purple", "lavender", "pink", "yellow", "sky", "mint", "peach", "orange"],
+    pink:    ["pink", "peach", "lavender", "yellow", "mint", "sky", "red", "purple"],
+    brown:   ["brown", "peach", "orange", "yellow", "red", "green", "sky", "silver"],
+    dark:    ["silver", "white", "dark", "sky", "red", "yellow", "mint", "pink"],
+    rainbow: ["red", "orange", "yellow", "green", "sky", "purple", "pink", "mint"]
+  };
 
   // 5 kiểu bút tô màu cho bé lựa chọn thoải mái
   const BRUSH_STYLES = [
@@ -229,6 +249,213 @@
             drawCuteFace(ctx, 442, 238, 38, 0.95);
             ctx.fillStyle = "#F472B6";
             ctx.beginPath(); ctx.ellipse(442, 255, 11, 8, 0, 0, Math.PI * 2); ctx.fill();
+          }
+        },
+        {
+          id: "elephant_cute",
+          vi: "Chú voi con phun nước",
+          en: "Baby Elephant",
+          sound: TOPIC_SND("Wild Animals", "elephant"),
+          regions: [
+            { id: "ears", vi: "Đôi tai voi to", en: "Big ears", hintColor: "sky", cx: 318, cy: 235,
+              d: ellipsePath(318, 235, 92, 112) + " " + ellipsePath(642, 235, 92, 112) },
+            { id: "body", vi: "Thân chú voi", en: "Elephant body", hintColor: "sky", cx: 480, cy: 408,
+              d: ellipsePath(480, 408, 134, 108) },
+            { id: "belly", vi: "Bụng voi xinh", en: "Belly", hintColor: "peach", cx: 480, cy: 422,
+              d: ellipsePath(480, 422, 76, 68) },
+            { id: "head", vi: "Đầu chú voi", en: "Elephant head", hintColor: "sky", cx: 480, cy: 230,
+              d: circlePath(480, 230, 116) },
+            { id: "trunk", vi: "Chiếc vòi dài", en: "Elephant trunk", hintColor: "blue", cx: 480, cy: 332,
+              d: "M 454 260 C 452 330 462 378 518 378 C 546 378 552 346 525 342 C 504 340 502 315 506 260 Z" },
+            { id: "spray", vi: "Tia nước mát", en: "Water splash", hintColor: "mint", cx: 588, cy: 312,
+              d: circlePath(574, 326, 22) + " " + circlePath(608, 294, 24) + " " + circlePath(626, 336, 18) }
+          ],
+          details(ctx) {
+            drawCuteFace(ctx, 480, 212, 46, 0.95);
+          }
+        },
+        {
+          id: "lion_cute",
+          vi: "Chú sư tử bờm nắng",
+          en: "Sunny Lion",
+          sound: TOPIC_SND("Wild Animals", "lion"),
+          regions: [
+            { id: "tail", vi: "Đuôi sư tử", en: "Lion tail", hintColor: "orange", cx: 668, cy: 410,
+              d: "M 578 430 C 642 444 694 405 688 355 C 685 335 662 338 662 360 C 660 390 628 408 576 400 Z" },
+            { id: "mane", vi: "Bờm sư tử rực rỡ", en: "Fluffy mane", hintColor: "orange", cx: 480, cy: 210,
+              d: circlePath(480, 210, 148) },
+            { id: "ears", vi: "Đôi tai tròn", en: "Round ears", hintColor: "yellow", cx: 382, cy: 112,
+              d: circlePath(384, 118, 36) + " " + circlePath(576, 118, 36) },
+            { id: "body", vi: "Thân sư tử", en: "Lion body", hintColor: "yellow", cx: 480, cy: 416,
+              d: ellipsePath(480, 418, 116, 102) },
+            { id: "belly", vi: "Bụng kem ấm", en: "Warm belly", hintColor: "peach", cx: 480, cy: 428,
+              d: ellipsePath(480, 428, 66, 62) },
+            { id: "face", vi: "Khuôn mặt sư tử", en: "Lion face", hintColor: "yellow", cx: 480, cy: 215,
+              d: circlePath(480, 215, 104) }
+          ],
+          details(ctx) {
+            drawCuteFace(ctx, 480, 206, 42, 0.98);
+            ctx.fillStyle = "#B45309";
+            ctx.beginPath(); ctx.moveTo(466, 224); ctx.lineTo(494, 224); ctx.lineTo(480, 240); ctx.closePath(); ctx.fill();
+          }
+        },
+        {
+          id: "frog_cute",
+          vi: "Chú ếch xanh lá sen",
+          en: "Happy Frog",
+          sound: TOPIC_SND("Wild Animals", "frog"),
+          regions: [
+            { id: "pad", vi: "Chiếc lá sen lớn", en: "Lily pad", hintColor: "mint", cx: 480, cy: 472,
+              d: ellipsePath(480, 472, 265, 58) },
+            { id: "eyes", vi: "Hai bầu mắt ếch", en: "Frog eyes", hintColor: "green", cx: 480, cy: 132,
+              d: circlePath(395, 134, 52) + " " + circlePath(565, 134, 52) },
+            { id: "body", vi: "Thân chú ếch", en: "Frog body", hintColor: "green", cx: 480, cy: 325,
+              d: ellipsePath(480, 326, 178, 148) },
+            { id: "belly", vi: "Bụng vàng tươi", en: "Yellow belly", hintColor: "yellow", cx: 480, cy: 378,
+              d: ellipsePath(480, 378, 110, 76) },
+            { id: "crown", vi: "Vương miện hoàng tử", en: "Tiny crown", hintColor: "yellow", cx: 480, cy: 84,
+              d: "M 436 124 L 444 68 L 468 96 L 480 58 L 492 96 L 516 68 L 524 124 Z" }
+          ],
+          details(ctx) {
+            [395, 565].forEach((ex) => {
+              ctx.fillStyle = "#FFFFFF"; ctx.beginPath(); ctx.arc(ex, 134, 30, 0, Math.PI * 2); ctx.fill();
+              ctx.fillStyle = "#1E293B"; ctx.beginPath(); ctx.arc(ex, 134, 15, 0, Math.PI * 2); ctx.fill();
+              ctx.fillStyle = "#FFFFFF"; ctx.beginPath(); ctx.arc(ex - 5, 128, 5, 0, Math.PI * 2); ctx.fill();
+            });
+            ctx.fillStyle = "rgba(244,114,182,0.5)";
+            ctx.beginPath(); ctx.ellipse(362, 245, 22, 13, 0, 0, Math.PI * 2); ctx.ellipse(598, 245, 22, 13, 0, 0, Math.PI * 2); ctx.fill();
+            ctx.strokeStyle = "#1E293B"; ctx.lineWidth = 6; ctx.lineCap = "round";
+            ctx.beginPath(); ctx.arc(480, 232, 56, 0.15 * Math.PI, 0.85 * Math.PI); ctx.stroke();
+          }
+        },
+        {
+          id: "panda_cute",
+          vi: "Gấu trúc ôm tre xanh",
+          en: "Bamboo Panda",
+          sound: TOPIC_SND("Wild Animals", "panda"),
+          regions: [
+            { id: "ears", vi: "Đôi tai đen", en: "Panda ears", hintColor: "dark", cx: 365, cy: 112,
+              d: circlePath(366, 118, 46) + " " + circlePath(594, 118, 46) },
+            { id: "limbs", vi: "Tay & chân đen", en: "Arms & legs", hintColor: "dark", cx: 345, cy: 390,
+              d: ellipsePath(345, 368, 58, 36) + " " + ellipsePath(615, 368, 58, 36) + " " + ellipsePath(395, 482, 54, 38) + " " + ellipsePath(565, 482, 54, 38) },
+            { id: "body", vi: "Bụng gấu trắng", en: "White belly", hintColor: "white", cx: 480, cy: 405,
+              d: ellipsePath(480, 405, 120, 108) },
+            { id: "head", vi: "Mặt gấu trúc", en: "Panda face", hintColor: "white", cx: 480, cy: 215,
+              d: ellipsePath(480, 215, 126, 108) },
+            { id: "patches", vi: "Quầng mắt đáng yêu", en: "Eye patches", hintColor: "dark", cx: 425, cy: 205,
+              d: ellipsePath(424, 205, 32, 26) + " " + ellipsePath(536, 205, 32, 26) },
+            { id: "bamboo", vi: "Cành tre xanh", en: "Green bamboo", hintColor: "green", cx: 695, cy: 300,
+              d: rrectPath(676, 118, 28, 368, 10) + " M 704 205 C 748 175 782 195 752 232 Z M 676 285 C 632 252 608 278 642 308 Z" }
+          ],
+          details(ctx) {
+            [424, 536].forEach((ex) => {
+              ctx.fillStyle = "#FFFFFF"; ctx.beginPath(); ctx.arc(ex, 202, 11, 0, Math.PI * 2); ctx.fill();
+              ctx.fillStyle = "#1E293B"; ctx.beginPath(); ctx.arc(ex, 202, 5, 0, Math.PI * 2); ctx.fill();
+            });
+            ctx.fillStyle = "#1E293B"; ctx.beginPath(); ctx.ellipse(480, 232, 15, 10, 0, 0, Math.PI * 2); ctx.fill();
+            ctx.strokeStyle = "#1E293B"; ctx.lineWidth = 5; ctx.lineCap = "round";
+            ctx.beginPath(); ctx.arc(480, 240, 18, 0.15 * Math.PI, 0.85 * Math.PI); ctx.stroke();
+          }
+        },
+        {
+          id: "pig_cute",
+          vi: "Chú heo hồng mũi tròn",
+          en: "Rosy Piggy",
+          sound: TOPIC_SND("Farm Animals", "pig"),
+          regions: [
+            { id: "ears", vi: "Đôi tai heo", en: "Pig ears", hintColor: "pink", cx: 368, cy: 116,
+              d: "M 358 178 C 325 112 365 76 426 122 Z M 602 178 C 635 112 595 76 534 122 Z" },
+            { id: "body", vi: "Thân chú heo", en: "Pig body", hintColor: "pink", cx: 480, cy: 408,
+              d: ellipsePath(480, 408, 134, 110) },
+            { id: "head", vi: "Mặt heo hồng", en: "Pig face", hintColor: "pink", cx: 480, cy: 222,
+              d: circlePath(480, 222, 116) },
+            { id: "snout", vi: "Chiếc mũi tròn", en: "Pig snout", hintColor: "peach", cx: 480, cy: 245,
+              d: ellipsePath(480, 245, 52, 34) },
+            { id: "overalls", vi: "Yếm xanh xinh", en: "Cute overalls", hintColor: "sky", cx: 480, cy: 438,
+              d: rrectPath(388, 376, 184, 128, 36) }
+          ],
+          details(ctx) {
+            drawCuteFace(ctx, 480, 194, 46, 0.9);
+            ctx.fillStyle = "#9D174D";
+            ctx.beginPath(); ctx.ellipse(462, 245, 9, 13, 0, 0, Math.PI * 2); ctx.ellipse(498, 245, 9, 13, 0, 0, Math.PI * 2); ctx.fill();
+          }
+        },
+        {
+          id: "penguin_cute",
+          vi: "Chim cánh cụt khăn đỏ",
+          en: "Winter Penguin",
+          sound: "",
+          regions: [
+            { id: "wings", vi: "Đôi cánh cụt", en: "Flippers", hintColor: "dark", cx: 332, cy: 342,
+              d: ellipsePath(335, 345, 42, 92) + " " + ellipsePath(625, 345, 42, 92) },
+            { id: "feet", vi: "Đôi chân cam", en: "Penguin feet", hintColor: "orange", cx: 480, cy: 500,
+              d: ellipsePath(425, 498, 48, 26) + " " + ellipsePath(535, 498, 48, 26) },
+            { id: "body", vi: "Áo khoác đen", en: "Penguin body", hintColor: "dark", cx: 480, cy: 310,
+              d: ellipsePath(480, 310, 146, 186) },
+            { id: "belly", vi: "Bụng & mặt trắng", en: "White belly", hintColor: "white", cx: 480, cy: 348,
+              d: ellipsePath(480, 365, 102, 122) + " " + ellipsePath(480, 212, 96, 76) },
+            { id: "scarf", vi: "Khăn choàng đỏ ấm", en: "Warm scarf", hintColor: "red", cx: 480, cy: 292,
+              d: rrectPath(358, 268, 244, 44, 22) + " " + rrectPath(515, 294, 46, 104, 16) },
+            { id: "beak", vi: "Chiếc mỏ xinh", en: "Beak", hintColor: "orange", cx: 480, cy: 236,
+              d: "M 452 222 H 508 L 480 258 Z" }
+          ],
+          details(ctx) {
+            [436, 524].forEach((ex) => {
+              ctx.fillStyle = "#1E293B"; ctx.beginPath(); ctx.arc(ex, 198, 12, 0, Math.PI * 2); ctx.fill();
+              ctx.fillStyle = "#FFFFFF"; ctx.beginPath(); ctx.arc(ex - 4, 194, 4, 0, Math.PI * 2); ctx.fill();
+            });
+            ctx.fillStyle = "rgba(244,114,182,0.5)";
+            ctx.beginPath(); ctx.ellipse(410, 224, 15, 9, 0, 0, Math.PI * 2); ctx.ellipse(550, 224, 15, 9, 0, 0, Math.PI * 2); ctx.fill();
+          }
+        },
+        {
+          id: "owl_cute",
+          vi: "Cú mèo thông thái",
+          en: "Wise Owl",
+          sound: "",
+          regions: [
+            { id: "wings", vi: "Đôi cánh cú", en: "Owl wings", hintColor: "purple", cx: 318, cy: 332,
+              d: ellipsePath(322, 336, 52, 108) + " " + ellipsePath(638, 336, 52, 108) },
+            { id: "ears", vi: "Chỏm tai nhọn", en: "Ear tufts", hintColor: "purple", cx: 382, cy: 108,
+              d: "M 358 176 L 348 76 L 434 128 Z M 602 176 L 612 76 L 526 128 Z" },
+            { id: "body", vi: "Thân cú mèo", en: "Owl body", hintColor: "lavender", cx: 480, cy: 312,
+              d: ellipsePath(480, 315, 156, 186) },
+            { id: "belly", vi: "Lông bụng sáng", en: "Belly feathers", hintColor: "peach", cx: 480, cy: 388,
+              d: ellipsePath(480, 392, 102, 94) },
+            { id: "eyes", vi: "Cặp mắt tròn to", en: "Big eyes", hintColor: "yellow", cx: 480, cy: 225,
+              d: circlePath(420, 225, 58) + " " + circlePath(540, 225, 58) },
+            { id: "beak", vi: "Chiếc mỏ vàng", en: "Beak", hintColor: "orange", cx: 480, cy: 274,
+              d: "M 458 256 H 502 L 480 298 Z" }
+          ],
+          details(ctx) {
+            [420, 540].forEach((ex) => {
+              ctx.fillStyle = "#FFFFFF"; ctx.beginPath(); ctx.arc(ex, 225, 36, 0, Math.PI * 2); ctx.fill();
+              ctx.fillStyle = "#1E293B"; ctx.beginPath(); ctx.arc(ex, 225, 18, 0, Math.PI * 2); ctx.fill();
+              ctx.fillStyle = "#FFFFFF"; ctx.beginPath(); ctx.arc(ex - 6, 218, 6, 0, Math.PI * 2); ctx.fill();
+            });
+          }
+        },
+        {
+          id: "giraffe_cute",
+          vi: "Hươu cao cổ đốm nâu",
+          en: "Friendly Giraffe",
+          sound: TOPIC_SND("Wild Animals", "giraffe"),
+          regions: [
+            { id: "horns", vi: "Cặp sừng xinh", en: "Ossicones", hintColor: "brown", cx: 480, cy: 76,
+              d: rrectPath(425, 62, 22, 68, 10) + " " + rrectPath(513, 62, 22, 68, 10) + " " + circlePath(436, 62, 18) + " " + circlePath(524, 62, 18) },
+            { id: "ears", vi: "Đôi tai hươu", en: "Giraffe ears", hintColor: "yellow", cx: 368, cy: 146,
+              d: ellipsePath(372, 146, 46, 22) + " " + ellipsePath(588, 146, 46, 22) },
+            { id: "neck_body", vi: "Cổ dài & thân vàng", en: "Neck & body", hintColor: "yellow", cx: 480, cy: 360,
+              d: rrectPath(436, 200, 88, 168, 22) + " " + ellipsePath(480, 424, 142, 92) },
+            { id: "head", vi: "Khuôn mặt hươu", en: "Giraffe head", hintColor: "yellow", cx: 480, cy: 168,
+              d: ellipsePath(480, 168, 86, 74) },
+            { id: "muzzle", vi: "Mõm kem dịu", en: "Muzzle", hintColor: "peach", cx: 480, cy: 204,
+              d: ellipsePath(480, 204, 62, 36) },
+            { id: "spots", vi: "Đốm nâu đáng yêu", en: "Brown spots", hintColor: "brown", cx: 480, cy: 408,
+              d: circlePath(478, 292, 22) + " " + circlePath(412, 405, 28) + " " + circlePath(538, 412, 30) + " " + circlePath(476, 456, 24) }
+          ],
+          details(ctx) {
+            drawCuteFace(ctx, 480, 164, 34, 0.86);
           }
         }
       ]
@@ -1017,6 +1244,10 @@
       svgBookItem("moon dog", "Chú chó mặt trăng", "Moon dog", "yellow", ""),
       svgBookItem("moon mouse", "Chuột nhỏ mặt trăng", "Moon mouse", "pink", ""),
       svgBookItem("ant", "Chú kiến chăm chỉ", "Little ant", "red", TOPIC_SND("Insects", "ant")),
+      svgBookItem("ant2", "Kiến thợ vui vẻ", "Worker ant", "brown", TOPIC_SND("Insects", "ant")),
+      svgBookItem("cicada", "Chú ve sầu mùa hè", "Cicada", "green", ""),
+      svgBookItem("fly", "Chú ruồi nhỏ", "Little fly", "sky", ""),
+      svgBookItem("scorpion", "Bọ cạp sa mạc", "Scorpion", "orange", ""),
       svgBookItem("beetle", "Bọ cánh cứng", "Beetle", "blue", ""),
       svgBookItem("bat", "Chú dơi nhỏ", "Cute bat", "purple", ""),
       svgBookItem("crow", "Chú chim quạ", "Crow", "dark", ""),
@@ -1048,7 +1279,8 @@
       svgBookItem("submarine", "Tàu ngầm đại dương", "Submarine", "yellow", TOPIC_SND("Marine Vehicles", "submarine")),
       svgBookItem("air balloon", "Khinh khí cầu xinh", "Air balloon", "pink", TOPIC_SND("Specialized Vehicles", "hot air balloon")),
       svgBookItem("firefighter", "Chú lính cứu hỏa", "Firefighter", "red", ""),
-      svgBookItem("fire extinguisher", "Bình chữa cháy", "Fire extinguisher", "red", "")
+      svgBookItem("fire extinguisher", "Bình chữa cháy", "Fire extinguisher", "red", ""),
+      svgBookItem("tank", "Xe tăng đồ chơi", "Toy tank", "green", "")
     ],
     mythuat_magic_fruits_34: [
       svgBookItem("apple", "Quả táo cười", "Smiling apple", "red", TOPIC_SND("Fruits", "apple")),
@@ -1157,6 +1389,12 @@
       svgBookItem("monster 1", "Quái vật dễ thương 1", "Cute monster 1", "green", ""),
       svgBookItem("monster 2", "Quái vật dễ thương 2", "Cute monster 2", "purple", ""),
       svgBookItem("monster 3", "Quái vật dễ thương 3", "Cute monster 3", "orange", ""),
+      svgBookItem("monster 4", "Quái vật dễ thương 4", "Cute monster 4", "sky", ""),
+      svgBookItem("monster 5", "Quái vật dễ thương 5", "Cute monster 5", "pink", ""),
+      svgBookItem("school girl", "Bạn gái đi học", "School girl", "pink", ""),
+      svgBookItem("witch", "Phù thủy nhỏ vui nhộn", "Cute witch", "purple", ""),
+      svgBookItem("float", "Phao bơi mùa hè", "Swim ring", "sky", ""),
+      svgBookItem("floppy hat", "Chiếc mũ rộng vành", "Sun hat", "yellow", ""),
       svgBookItem("easter egg", "Trứng phục sinh 1", "Easter egg", "rainbow", ""),
       svgBookItem("easter egg2", "Trứng phục sinh 2", "Easter egg 2", "pink", ""),
       svgBookItem("party hat", "Mũ sinh nhật", "Party hat", "yellow", ""),
@@ -1165,7 +1403,11 @@
       svgBookItem("Teapot", "Ấm trà xinh", "Teapot", "sky", ""),
       svgBookItem("sport soccer", "Bóng đá vui nhộn", "Soccer", "green", ""),
       svgBookItem("sport basketball", "Bóng rổ năng động", "Basketball", "orange", ""),
-      svgBookItem("sport swimming", "Bé tập bơi", "Swimming", "sky", "")
+      svgBookItem("sport swimming", "Bé tập bơi", "Swimming", "sky", ""),
+      svgBookItem("sport badminton", "Cầu lông năng động", "Badminton", "sky", ""),
+      svgBookItem("sport baseball", "Bóng chày khỏe khoắn", "Baseball", "red", ""),
+      svgBookItem("sport tennis", "Quần vợt vui vẻ", "Tennis", "green", ""),
+      svgBookItem("sport volleyball", "Bóng chuyền bãi biển", "Volleyball", "yellow", "")
     ],
     mythuat_magic_traffic_veg_34: [
       svgBookItem("traffic lights", "Đèn tín hiệu giao thông", "Traffic signal", "red", ""),
@@ -1223,9 +1465,16 @@
   }
 
   let magicStore = Object.assign(
-    { done: {}, hoverPaint: true, hintMode: true, brushScale: 1, selectedColor: "red", brushStyle: "marker" },
+    { done: {}, hoverPaint: false, hintMode: true, refMode: true, brushScale: 1, selectedColor: "red", brushStyle: "marker" },
     loadMagicStore()
   );
+  // Nâng cấp mặc định hoverPaint -> false 1 lần để tránh bé/bố mẹ di chuột ngang qua làm tô đè tứ tung
+  if (!magicStore.v3Migrated) {
+    magicStore.hoverPaint = false;
+    magicStore.refMode = true;
+    magicStore.v3Migrated = true;
+    saveMagicStore(magicStore);
+  }
   if (!magicStore.done || typeof magicStore.done !== "object") magicStore.done = {};
   if (!COLOR_BY_KEY.has(magicStore.selectedColor)) magicStore.selectedColor = "red";
   if (!BRUSH_BY_KEY.has(magicStore.brushStyle)) magicStore.brushStyle = "marker";
@@ -1377,12 +1626,11 @@
     const doneNow = isItemDone(activeId, pack.id, item.id);
     const hoverOn = !!magicStore.hoverPaint;
     const hintOn = !!magicStore.hintMode;
+    const refOn = magicStore.refMode !== false;
     const bigBrush = magicStore.brushScale > 1.1;
 
-    // Gợi ý vùng đầu tiên để hiện ngay khi render
     const firstReg = item.regions[0];
     const firstColor = COLOR_BY_KEY.get(firstReg.hintColor) || COLORS[0];
-    // Nếu bật gợi ý vùng tô lúc mới mở tranh, tự gợi ý màu khớp nhưng vẫn cho bé đổi bất cứ lúc nào
     const selKey = magicStore.selectedColor || firstColor.key;
 
     const swatchesHtml = COLORS.map((c) => {
@@ -1392,10 +1640,14 @@
         "mc-crayon",
         c.key === "white" ? "is-white" : "",
         c.key === "rainbow" ? "is-rainbow" : "",
+        c.key === "eraser" ? "is-eraser" : "",
         isSel ? "is-selected" : "",
         isSug ? "is-suggested" : ""
       ].filter(Boolean).join(" ");
-      return `<button class="${cls}" style="--sw:${c.hex === "rainbow" ? "#ec4899" : c.hex}" data-act="mc-color" data-color="${esc(c.key)}" title="${esc(t(c.vi, c.en))}" aria-label="${esc(t(c.vi, c.en))}">${isSug ? `<span class="mc-crayon-star">★</span>` : ""}</button>`;
+      const inner = c.key === "eraser"
+        ? `<span class="mc-crayon-ico">🧼</span>`
+        : (isSug ? `<span class="mc-crayon-star">★</span>` : "");
+      return `<button class="${cls}" style="--sw:${c.hex === "rainbow" || c.hex === "eraser" ? "#ec4899" : c.hex}" data-act="mc-color" data-color="${esc(c.key)}" title="${esc(t(c.vi, c.en))}" aria-label="${esc(t(c.vi, c.en))}">${inner}</button>`;
     }).join("");
 
     const thumbs = pack.items.map((it, i) => {
@@ -1410,6 +1662,15 @@
       </button>`;
     }).join("");
 
+    const galleryCards = pack.items.map((it, i) => {
+      const isDone = isItemDone(activeId, pack.id, it.id);
+      const art = it.svgBook ? `<img src="${helpers.assetUrl(it.svgBook)}" alt="">` : miniSvgFor(it, isDone);
+      return `<button class="mc-gal-card${i === idx ? " is-current" : ""}${isDone ? " is-done" : ""}" data-act="mc-pick" data-i="${i}">
+        <div class="mc-gal-art">${art}${isDone ? `<span class="mc-gal-star">★</span>` : ""}</div>
+        <span class="mc-gal-name">${esc(t(it.vi, it.en))}</span>
+      </button>`;
+    }).join("");
+
     const brushStyleBtns = BRUSH_STYLES.map((b) => `<button class="mc-brush-btn${magicStore.brushStyle === b.key ? " is-active" : ""}" data-act="mc-brush-style" data-style="${esc(b.key)}" title="${esc(t(b.vi, b.en))}" aria-label="${esc(t(b.vi, b.en))}">${b.icon}</button>`).join("");
 
     return `<div class="mc-stage-shell" id="mc-stage-shell" data-pack="${esc(pack.id)}" data-idx="${idx}">
@@ -1420,6 +1681,9 @@
             <span>${esc(itemName)}</span>
             ${doneNow ? `<span title="Đã tô">⭐</span>` : ""}
           </span>
+          <button class="mc-pill-btn is-gallery" id="mc-btn-gallery" data-mc-local="gallery" title="${esc(t("Mở kho xem tất cả tranh trong chủ đề", "Browse all pictures in this pack"))}">
+            📚 ${esc(t("Kho tranh (" + pack.items.length + ")", "Gallery (" + pack.items.length + ")"))}
+          </button>
           <span class="mc-hint-chip" id="mc-hint-chip" style="${hintOn ? "" : "display:none"}">
             <span class="mc-hint-dot" id="mc-hint-dot" style="background:${firstColor.hex}"></span>
             <span id="mc-hint-text">${esc(t("Gợi ý: Tô " + firstReg.vi + " (" + firstColor.vi + ")", "Hint: Color " + firstReg.en + " (" + firstColor.en + ")"))}</span>
@@ -1430,17 +1694,26 @@
           </div>
         </div>
         <div class="mc-toolbar-right">
-          <button class="mc-pill-btn${hintOn ? " is-hint-on" : ""}" id="mc-btn-hint" data-act="mc-toggle-hint" title="${esc(t("Bật/tắt gợi ý vùng cần tô và màu gợi ý", "Toggle region & color hints"))}">
-            ${hintOn ? esc(t("💡 Gợi ý vùng: BẬT", "💡 Hints: ON")) : esc(t("💡 Gợi ý vùng: TẮT", "💡 Hints: OFF"))}
+          <button class="mc-pill-btn${refOn ? " is-active" : ""}" id="mc-btn-ref" data-mc-local="toggle-ref" title="${esc(t("Hiện/ẩn hình mẫu có màu để bé tham khảo (không bắt buộc tô theo!)", "Toggle optional color sample"))}">
+            ${refOn ? esc(t("🖼️ Hình mẫu: BẬT", "🖼️ Sample: ON")) : esc(t("🖼️ Hình mẫu: TẮT", "🖼️ Sample: OFF"))}
           </button>
-          <button class="mc-pill-btn${hoverOn ? " is-active" : ""}" id="mc-btn-hover" data-act="mc-toggle-hover" title="${esc(t("Bật để bé chỉ cần di chuột là tô, không cần giữ nút", "Toggle hover-to-paint"))}">
-            ${hoverOn ? esc(t("🖱️ Di là tô: BẬT", "🖱️ Hover: ON")) : esc(t("🖱️ Giữ chuột để tô", "🖱️ Drag to Paint"))}
+          <button class="mc-pill-btn${hintOn ? " is-hint-on" : ""}" id="mc-btn-hint" data-act="mc-toggle-hint" title="${esc(t("Bật/tắt gợi ý đúng vùng cần tô tiếp theo", "Toggle exact region hints"))}">
+            ${hintOn ? esc(t("💡 Gợi ý: BẬT", "💡 Hints: ON")) : esc(t("💡 Gợi ý: TẮT", "💡 Hints: OFF"))}
+          </button>
+          <button class="mc-pill-btn${hoverOn ? " is-active" : ""}" id="mc-btn-hover" data-act="mc-toggle-hover" title="${esc(t("Chạm kéo để tô (không bị lem) hoặc Di chuột là tô", "Toggle drag vs hover paint"))}">
+            ${hoverOn ? esc(t("🖱️ Di là tô: BẬT", "🖱️ Hover: ON")) : esc(t("✍️ Chạm kéo để tô", "✍️ Drag to Paint"))}
           </button>
           <button class="mc-pill-btn${bigBrush ? " is-active" : ""}" id="mc-btn-size" data-act="mc-toggle-size" title="${esc(t("Đổi cỡ đầu bút", "Toggle brush size"))}">
-            ${bigBrush ? esc(t("⚪ Cọ siêu to", "⚪ Huge Brush")) : esc(t("🔵 Cọ vừa", "🔵 Big Brush"))}
+            ${bigBrush ? esc(t("⚪ Cọ to", "⚪ Huge")) : esc(t("🔵 Cọ vừa", "🔵 Normal"))}
+          </button>
+          <button class="mc-pill-btn" id="mc-btn-undo" data-mc-local="undo" disabled title="${esc(t("Hoàn tác nét tô vừa rồi", "Undo last stroke"))}">
+            ↩️ ${esc(t("Quay lại", "Undo"))}
+          </button>
+          <button class="mc-pill-btn" data-mc-local="save" title="${esc(t("Lưu bức tranh bé vừa tô về máy", "Save artwork PNG"))}">
+            💾 ${esc(t("Lưu tranh", "Save"))}
           </button>
           <button class="mc-pill-btn" data-act="mc-reset" title="${esc(t("Tô lại bức tranh này", "Reset picture"))}">
-            🔄 ${esc(t("Tô lại", "Replay"))}
+            🔄 ${esc(t("Tô lại", "Reset"))}
           </button>
         </div>
       </div>
@@ -1448,12 +1721,16 @@
       <div class="mc-workspace">
         <div class="mc-canvas-wrap" id="mc-canvas-wrap">
           <canvas class="mc-canvas-main" id="mc-canvas-main" width="960" height="560"></canvas>
-          ${item.svgBook ? `<img class="mc-svg-outline" src="${helpers.assetUrl(item.svgBook)}" alt="">` : ""}
           <canvas class="mc-canvas-fx" id="mc-canvas-fx" width="960" height="560"></canvas>
+
+          <button class="mc-ref-card${refOn ? "" : " is-hidden"}" id="mc-ref-card" data-mc-local="zoom-ref" title="${esc(t("Hình mẫu tham khảo (không bắt buộc tô theo!) · Bấm để phóng to / thu nhỏ", "Optional color sample · Tap to zoom"))}">
+            <canvas id="mc-ref-canvas" width="240" height="140"></canvas>
+            <span class="mc-ref-lbl">🖼️ ${esc(t("Hình mẫu · Tự do tô!", "Sample · Freestyle OK!"))}</span>
+          </button>
 
           <div class="mc-guide-hand" id="mc-guide-hand">
             <span class="mc-guide-hand-icon">🖍️</span>
-            <span class="mc-guide-hand-tip">${esc(t("Chọn màu rồi di tay để tô!", "Pick a color & move to paint!"))}</span>
+            <span class="mc-guide-hand-tip">${esc(t("Chạm vào vùng tranh và di tay để tô gọn trong viền!", "Touch inside a part & brush neatly inside the lines!"))}</span>
           </div>
 
           <div class="mc-cursor" id="mc-cursor"><div class="mc-cursor-nib" id="mc-cursor-nib"></div></div>
@@ -1461,14 +1738,23 @@
           <div class="mc-win-bar" id="mc-win-bar">
             <span class="mc-win-title">🎉 ${esc(itemName)}! ★★★</span>
             <button class="mc-pill-btn" data-act="mc-speak">🔊 ${esc(t("Nghe tên", "Hear name"))}</button>
+            <button class="mc-pill-btn" data-mc-local="save">💾 ${esc(t("Lưu tranh", "Save"))}</button>
             <button class="mc-win-next" data-act="mc-next">${esc(t("Tranh tiếp theo ➡️", "Next Picture ➡️"))}</button>
+          </div>
+
+          <div class="mc-gallery-modal" id="mc-gallery-modal" style="display:none">
+            <div class="mc-gal-head">
+              <span>${pack.cursor} ${esc(t(pack.title.vi, pack.title.en))} — ${pack.items.length} ${esc(t("bức tranh", "pictures"))}</span>
+              <button class="mc-pill-btn" data-mc-local="close-gallery">✕ ${esc(t("Đóng", "Close"))}</button>
+            </div>
+            <div class="mc-gal-grid">${galleryCards}</div>
           </div>
         </div>
 
         <aside class="mc-palette-box" id="mc-palette-box" aria-label="${esc(t("Hộp bút màu", "Color palette"))}">
           <span class="mc-palette-title">🖌️ ${esc(t("Kiểu bút", "Brush"))}</span>
           <div class="mc-brush-styles" id="mc-brush-styles">${brushStyleBtns}</div>
-          <span class="mc-palette-title">🎨 ${esc(t("Chọn màu", "Colors"))}</span>
+          <span class="mc-palette-title">🎨 ${esc(t("16 Màu & Tẩy", "Colors & Eraser"))}</span>
           <div class="mc-swatches" id="mc-swatches">${swatchesHtml}</div>
         </aside>
       </div>
@@ -1482,13 +1768,207 @@
   }
 
   // =========================================================
+  // Tách vùng kín chính xác 100% theo viền đen cho mọi tranh svgBook
+  // -> Không bao giờ tô ra ngoài hình! Không bao giờ tô đè sang vùng khác!
+  // =========================================================
+  function segmentSvgBook(img, W, H, mainColorKey) {
+    const AW = 480, AH = 280;
+    const natW = img.naturalWidth || 300;
+    const natH = img.naturalHeight || 300;
+    const padX = 110, padY = 24;
+    const scale = Math.min((W - padX * 2) / natW, (H - padY * 2) / natH);
+    const drawW = Math.round(natW * scale);
+    const drawH = Math.round(natH * scale);
+    const drawX = Math.round((W - drawW) / 2);
+    const drawY = Math.round((H - drawH) / 2);
+
+    const drawBox = { x: drawX, y: drawY, w: drawW, h: drawH };
+    const ana = document.createElement("canvas");
+    ana.width = AW; ana.height = AH;
+    const actx = ana.getContext("2d", { willReadFrequently: true });
+    actx.clearRect(0, 0, AW, AH);
+    actx.drawImage(img, drawX / 2, drawY / 2, drawW / 2, drawH / 2);
+
+    let data;
+    try {
+      data = actx.getImageData(0, 0, AW, AH).data;
+    } catch (e) {
+      return { ok: false, drawBox, regMap: null, regions: [], aw: AW, ah: AH };
+    }
+
+    const N = AW * AH;
+    const wall = new Uint8Array(N);
+    for (let i = 0; i < N; i++) {
+      const a = data[i * 4 + 3];
+      const lum = data[i * 4] + data[i * 4 + 1] + data[i * 4 + 2];
+      if (a > 65 && lum < 520) wall[i] = 1;
+    }
+    // Bịt kín các khe hở mảnh 1px ở đường viền khi phân tích vùng
+    const dWall = new Uint8Array(wall);
+    for (let y = 1; y < AH - 1; y++) {
+      const row = y * AW;
+      for (let x = 1; x < AW - 1; x++) {
+        const idx = row + x;
+        if (wall[idx]) {
+          dWall[idx - 1] = 1; dWall[idx + 1] = 1;
+          dWall[idx - AW] = 1; dWall[idx + AW] = 1;
+        }
+      }
+    }
+
+    // BFS 1: Đánh dấu toàn bộ nền TRẮNG NGOÀI HÌNH = 1 (cấm tô tuyệt đối!)
+    const regMap = new Int32Array(N);
+    const queue = new Int32Array(N);
+    let qh = 0, qt = 0;
+    const seedBg = (idx) => {
+      if (!dWall[idx] && regMap[idx] === 0) {
+        regMap[idx] = 1;
+        queue[qt++] = idx;
+      }
+    };
+    for (let x = 0; x < AW; x++) { seedBg(x); seedBg((AH - 1) * AW + x); }
+    for (let y = 0; y < AH; y++) { seedBg(y * AW); seedBg(y * AW + AW - 1); }
+
+    while (qh < qt) {
+      const cur = queue[qh++];
+      const cx = cur % AW, cy = (cur - cx) / AW;
+      if (cx > 0) { const n = cur - 1; if (!dWall[n] && regMap[n] === 0) { regMap[n] = 1; queue[qt++] = n; } }
+      if (cx < AW - 1) { const n = cur + 1; if (!dWall[n] && regMap[n] === 0) { regMap[n] = 1; queue[qt++] = n; } }
+      if (cy > 0) { const n = cur - AW; if (!dWall[n] && regMap[n] === 0) { regMap[n] = 1; queue[qt++] = n; } }
+      if (cy < AH - 1) { const n = cur + AW; if (!dWall[n] && regMap[n] === 0) { regMap[n] = 1; queue[qt++] = n; } }
+    }
+
+    // BFS 2: Khám phá từng vùng kín độc lập bên trong hình vẽ (id = 2, 3, 4...)
+    const comps = [];
+    let nextId = 2;
+    for (let i = 0; i < N; i++) {
+      if (dWall[i] || regMap[i] !== 0) continue;
+      const cid = nextId++;
+      qh = 0; qt = 0;
+      regMap[i] = cid;
+      queue[qt++] = i;
+      let area = 0, sumX = 0, sumY = 0;
+      let minX = AW, minY = AH, maxX = 0, maxY = 0;
+      while (qh < qt) {
+        const cur = queue[qh++];
+        const cx = cur % AW, cy = (cur - cx) / AW;
+        area++; sumX += cx; sumY += cy;
+        if (cx < minX) minX = cx; if (cx > maxX) maxX = cx;
+        if (cy < minY) minY = cy; if (cy > maxY) maxY = cy;
+        if (cx > 0) { const n = cur - 1; if (!dWall[n] && regMap[n] === 0) { regMap[n] = cid; queue[qt++] = n; } }
+        if (cx < AW - 1) { const n = cur + 1; if (!dWall[n] && regMap[n] === 0) { regMap[n] = cid; queue[qt++] = n; } }
+        if (cy > 0) { const n = cur - AW; if (!dWall[n] && regMap[n] === 0) { regMap[n] = cid; queue[qt++] = n; } }
+        if (cy < AH - 1) { const n = cur + AW; if (!dWall[n] && regMap[n] === 0) { regMap[n] = cid; queue[qt++] = n; } }
+      }
+      if (area >= 12) {
+        comps.push({ cid, area, cx: Math.round((sumX / area) * 2), cy: Math.round((sumY / area) * 2), minX, minY, maxX, maxY });
+      }
+    }
+
+    if (!comps.length) {
+      return { ok: false, drawBox, regMap: null, regions: [], aw: AW, ah: AH };
+    }
+
+    // Sắp xếp từ vùng lớn nhất đến nhỏ nhất; chọn tối đa 14 vùng chính làm mục tiêu hoàn thành
+    comps.sort((a, b) => b.area - a.area);
+    const palette = SAMPLE_PALETTES[mainColorKey] || SAMPLE_PALETTES.orange;
+    const cidToRegIdx = new Int32Array(nextId).fill(-1);
+    const regions = [];
+
+    // Đưa tất cả vùng >= 12px vào danh sách tô được, nhưng chỉ đánh dấu required cho các vùng rõ ràng (top 12 vùng diện tích >= 45px)
+    const maxTrack = Math.min(comps.length, 48);
+    let requiredCnt = 0;
+    for (let k = 0; k < maxTrack; k++) {
+      const cp = comps[k];
+      const isReq = (cp.area >= 45 && requiredCnt < 12) || (k === 0);
+      if (isReq) requiredCnt++;
+      const rIdx = regions.length;
+      cidToRegIdx[cp.cid] = rIdx;
+      const hintColor = palette[rIdx % palette.length];
+      const colObj = COLOR_BY_KEY.get(hintColor) || COLORS[0];
+
+      // Tạo maskCanvas riêng cho ĐÚNG vùng này (phình 2px để màu lọt êm dưới nét đen không bị viền trắng!)
+      const mCv = document.createElement("canvas");
+      mCv.width = AW; mCv.height = AH;
+      const mCtx = mCv.getContext("2d");
+      const mImg = mCtx.createImageData(AW, AH);
+      const md = mImg.data;
+      const pts = [];
+      const pad = 2;
+      const y0 = Math.max(0, cp.minY - pad), y1 = Math.min(AH - 1, cp.maxY + pad);
+      const x0 = Math.max(0, cp.minX - pad), x1 = Math.min(AW - 1, cp.maxX + pad);
+
+      for (let y = y0; y <= y1; y++) {
+        for (let x = x0; x <= x1; x++) {
+          const p = y * AW + x;
+          let hit = regMap[p] === cp.cid;
+          if (!hit) {
+            // Mở rộng 1-2px vào trong đường viền đen để khít tuyệt đối
+            if ((x > 0 && regMap[p - 1] === cp.cid) || (x < AW - 1 && regMap[p + 1] === cp.cid) ||
+                (y > 0 && regMap[p - AW] === cp.cid) || (y < AH - 1 && regMap[p + AW] === cp.cid) ||
+                (x > 1 && regMap[p - 2] === cp.cid) || (x < AW - 2 && regMap[p + 2] === cp.cid) ||
+                (y > 1 && regMap[p - AW * 2] === cp.cid) || (y < AH - 2 && regMap[p + AW * 2] === cp.cid)) {
+              if (wall[p] || dWall[p]) hit = true;
+            }
+          }
+          if (hit) {
+            const off = p * 4;
+            md[off] = 255; md[off + 1] = 255; md[off + 2] = 255; md[off + 3] = 255;
+            if (regMap[p] === cp.cid && (x % 7 === 0) && (y % 7 === 0)) pts.push([x * 2, y * 2]);
+          }
+        }
+      }
+      mCtx.putImageData(mImg, 0, 0);
+      if (!pts.length) pts.push([cp.cx, cp.cy]);
+
+      // Tạo tintCanvas riêng cho hiệu ứng gợi ý ĐÚNG vùng & Hình mẫu
+      const tCv = document.createElement("canvas");
+      tCv.width = AW; tCv.height = AH;
+      const tCtx = tCv.getContext("2d");
+      tCtx.drawImage(mCv, 0, 0);
+      tCtx.globalCompositeOperation = "source-in";
+      tCtx.fillStyle = colObj.hex === "rainbow" ? "#F472B6" : colObj.hex;
+      tCtx.fillRect(0, 0, AW, AH);
+
+      regions.push({
+        id: "seg_" + rIdx,
+        vi: "Vùng số " + (rIdx + 1),
+        en: "Part " + (rIdx + 1),
+        hintColor,
+        cx: cp.cx,
+        cy: cp.cy,
+        required: isReq,
+        maskCanvas: mCv,
+        tintCanvas: tCv,
+        pts,
+        hit: new Uint8Array(pts.length),
+        hitCount: 0,
+        done: false,
+        lastColor: colObj.hex
+      });
+    }
+
+    // Gán lại regMap thành index trực tiếp của mảng regions (-1 là ngoài hình / đường viền)
+    const fastMap = new Int16Array(N).fill(-1);
+    for (let i = 0; i < N; i++) {
+      const c = regMap[i];
+      if (c >= 2 && c < nextId && cidToRegIdx[c] >= 0) fastMap[i] = cidToRegIdx[c];
+    }
+
+    return { ok: true, drawBox, fastMap, regions, aw: AW, ah: AH };
+  }
+
+  // =========================================================
   // Khởi chạy phiên tương tác tô màu nhiều vùng (60fps)
   // =========================================================
   function mountStage(pack, itemIndex, helpers) {
     cleanupSession();
+    const shell = document.getElementById("mc-stage-shell");
     const wrap = document.getElementById("mc-canvas-wrap");
     const mainCanvas = document.getElementById("mc-canvas-main");
     const fxCanvas = document.getElementById("mc-canvas-fx");
+    const refCanvas = document.getElementById("mc-ref-canvas");
+    const refCard = document.getElementById("mc-ref-card");
     const cursorEl = document.getElementById("mc-cursor");
     const cursorNib = document.getElementById("mc-cursor-nib");
     const guideEl = document.getElementById("mc-guide-hand");
@@ -1497,6 +1977,7 @@
     const hintChip = document.getElementById("mc-hint-chip");
     const hintDot = document.getElementById("mc-hint-dot");
     const hintText = document.getElementById("mc-hint-text");
+    const btnUndo = document.getElementById("mc-btn-undo");
     if (!wrap || !mainCanvas || !fxCanvas) return;
 
     const idx = Math.max(0, Math.min(itemIndex || 0, pack.items.length - 1));
@@ -1506,40 +1987,55 @@
     const mainCtx = mainCanvas.getContext("2d");
     const fxCtx = fxCanvas.getContext("2d");
 
-    // Canvas lưu nét cọ thật của bé (mỗi nét được clip gọn trong Path2D của vùng tô)
+    // Canvas lưu nét cọ thật của bé + scratchCanvas để khóa tuyệt đối nét trong 1 vùng duy nhất
     const paintCanvas = document.createElement("canvas");
-    paintCanvas.width = W;
-    paintCanvas.height = H;
+    paintCanvas.width = W; paintCanvas.height = H;
     const paintCtx = paintCanvas.getContext("2d");
 
-    // Biên dịch từng vùng tô thành Path2D và lấy mẫu điểm phủ chính xác bên trong vùng
-    const regions = item.regions.map((raw) => {
+    const strokeCanvas = document.createElement("canvas");
+    strokeCanvas.width = W; strokeCanvas.height = H;
+    const strokeCtx = strokeCanvas.getContext("2d");
+
+    const undoStack = [];
+    function pushUndoSnapshot() {
+      const snap = document.createElement("canvas");
+      snap.width = W; snap.height = H;
+      snap.getContext("2d").drawImage(paintCanvas, 0, 0);
+      undoStack.push(snap);
+      if (undoStack.length > 12) undoStack.shift();
+      if (btnUndo) btnUndo.disabled = false;
+    }
+    function doUndo() {
+      if (!undoStack.length) return;
+      const snap = undoStack.pop();
+      paintCtx.clearRect(0, 0, W, H);
+      paintCtx.drawImage(snap, 0, 0);
+      if (btnUndo) btnUndo.disabled = undoStack.length === 0;
+      helpers.playUrl(SFX("tap"), true);
+    }
+
+    // Khởi tạo danh sách vùng tô (cho tranh vector nhiều vùng)
+    let regions = item.regions.map((raw) => {
       const path2d = new Path2D(raw.d);
       const pts = [];
       const STEP = 18;
       for (let y = 30; y < H - 15; y += STEP) {
         for (let x = 80; x < W - 80; x += STEP) {
-          if (paintCtx.isPointInPath(path2d, x, y)) {
-            pts.push([x, y]);
-          }
+          if (paintCtx.isPointInPath(path2d, x, y)) pts.push([x, y]);
         }
       }
       if (!pts.length) pts.push([raw.cx, raw.cy]);
       return {
-        id: raw.id,
-        vi: raw.vi,
-        en: raw.en,
-        hintColor: raw.hintColor,
-        cx: raw.cx,
-        cy: raw.cy,
-        path2d,
-        pts,
-        hit: new Uint8Array(pts.length),
-        hitCount: 0,
-        done: false,
+        id: raw.id, vi: raw.vi, en: raw.en, hintColor: raw.hintColor,
+        cx: raw.cx, cy: raw.cy, required: true,
+        path2d, maskCanvas: null, tintCanvas: null,
+        pts, hit: new Uint8Array(pts.length), hitCount: 0, done: false,
         lastColor: (COLOR_BY_KEY.get(raw.hintColor) || COLORS[0]).hex
       };
     });
+
+    let svgImg = null;
+    let svgSeg = null; // { ok, drawBox, fastMap, aw, ah }
 
     const session = {
       alive: true,
@@ -1547,12 +2043,75 @@
       completed: false,
       hue: 0,
       particles: [],
-      lastPoints: new Map(), // pointerId -> {x, y, down, regionIdx}
+      lastPoints: new Map(),
       hintRegionIdx: 0,
       hasStarted: false,
       helpers
     };
     activeSession = session;
+
+    // Vẽ Hình Mẫu Có Màu (tự động cho cả tranh vector lẫn tranh nét đen svgBook!)
+    function renderReferencePreview() {
+      if (!refCanvas) return;
+      const rCtx = refCanvas.getContext("2d");
+      const rw = refCanvas.width, rh = refCanvas.height;
+      rCtx.clearRect(0, 0, rw, rh);
+      rCtx.fillStyle = "#FFFFFF";
+      rCtx.fillRect(0, 0, rw, rh);
+      rCtx.save();
+      rCtx.scale(rw / W, rh / H);
+
+      if (item.svgBook) {
+        if (svgSeg && svgSeg.ok) {
+          regions.forEach((rg) => {
+            if (rg.tintCanvas) rCtx.drawImage(rg.tintCanvas, 0, 0, W, H);
+          });
+        }
+        if (svgImg && svgImg.complete && svgImg.naturalWidth > 0 && svgSeg) {
+          const b = svgSeg.drawBox;
+          rCtx.save();
+          rCtx.globalCompositeOperation = "multiply";
+          rCtx.drawImage(svgImg, b.x, b.y, b.w, b.h);
+          rCtx.restore();
+        }
+      } else {
+        regions.forEach((rg) => {
+          const c = COLOR_BY_KEY.get(rg.hintColor) || COLORS[0];
+          rCtx.fillStyle = c.hex === "rainbow" ? "#F472B6" : c.hex;
+          rCtx.fill(rg.path2d);
+        });
+        rCtx.strokeStyle = "#1E293B";
+        rCtx.lineWidth = 7;
+        rCtx.lineCap = "round";
+        rCtx.lineJoin = "round";
+        regions.forEach((rg) => rCtx.stroke(rg.path2d));
+        if (typeof item.details === "function") item.details(rCtx);
+      }
+      rCtx.restore();
+    }
+
+    // Nếu là tranh svgBook -> tải ảnh SVG nét đen và tự tách vùng kín chính xác 100%!
+    if (item.svgBook) {
+      svgImg = new Image();
+      svgImg.onload = () => {
+        if (!session.alive) return;
+        const seg = segmentSvgBook(svgImg, W, H, item.defaultHintColor || "orange");
+        svgSeg = seg;
+        if (seg.ok && seg.regions.length) {
+          regions = seg.regions;
+          session.hintRegionIdx = findNextUndoneRegion(0);
+          if (magicStore.hintMode && regions[session.hintRegionIdx]) {
+            magicStore.selectedColor = regions[session.hintRegionIdx].hintColor;
+          }
+          updateOverallProgress();
+          syncPaletteAndHintUI();
+        }
+        renderReferencePreview();
+      };
+      svgImg.src = helpers.assetUrl(item.svgBook);
+    } else {
+      renderReferencePreview();
+    }
 
     function currentColorObj() {
       return COLOR_BY_KEY.get(magicStore.selectedColor) || COLORS[0];
@@ -1562,33 +2121,46 @@
       const c = currentColorObj();
       if (!cursorNib) return;
       cursorNib.classList.toggle("is-rainbow", c.key === "rainbow");
-      if (c.key !== "rainbow") cursorNib.style.setProperty("--mc-cur-color", c.hex);
+      cursorNib.classList.toggle("is-eraser", c.key === "eraser");
+      if (c.key !== "rainbow" && c.key !== "eraser") cursorNib.style.setProperty("--mc-cur-color", c.hex);
     }
     syncCursorColor();
+
+    function requiredRegions() {
+      const req = regions.filter((r) => r.required !== false);
+      return req.length ? req : regions;
+    }
 
     function findNextUndoneRegion(fromIdx) {
       for (let step = 0; step < regions.length; step++) {
         const i = (fromIdx + step) % regions.length;
-        if (!regions[i].done) return i;
+        if (regions[i].required !== false && !regions[i].done) return i;
       }
       return -1;
     }
 
     function syncPaletteAndHintUI() {
       const hintOn = !!magicStore.hintMode;
+      const refOn = magicStore.refMode !== false;
       const hintReg = hintOn && session.hintRegionIdx >= 0 ? regions[session.hintRegionIdx] : null;
       const sugColor = hintReg ? (COLOR_BY_KEY.get(hintReg.hintColor) || COLORS[0]) : null;
       const selKey = magicStore.selectedColor;
 
-      // Cập nhật thanh gợi ý trên toolbar
+      if (refCard) refCard.classList.toggle("is-hidden", !refOn);
+      const btnRef = document.getElementById("mc-btn-ref");
+      if (btnRef) {
+        btnRef.classList.toggle("is-active", refOn);
+        btnRef.textContent = refOn ? helpers.t("🖼️ Hình mẫu: BẬT", "🖼️ Sample: ON") : helpers.t("🖼️ Hình mẫu: TẮT", "🖼️ Sample: OFF");
+      }
+
       if (hintChip) {
         if (hintOn && hintReg && !session.completed) {
           hintChip.style.display = "";
-          if (hintDot) hintDot.style.background = sugColor.hex;
+          if (hintDot) hintDot.style.background = sugColor.hex === "rainbow" ? "#EC4899" : sugColor.hex;
           if (hintText) {
             hintText.textContent = helpers.t(
-              `Gợi ý: Tô ${hintReg.vi} (màu ${sugColor.vi})`,
-              `Hint: Color ${hintReg.en} (${sugColor.en})`
+              `Gợi ý: Tô ${hintReg.vi} (màu ${sugColor.vi} hoặc màu bé thích!)`,
+              `Hint: Color ${hintReg.en} (${sugColor.en} or any color!)`
             );
           }
         } else {
@@ -1596,13 +2168,11 @@
         }
       }
 
-      // Cập nhật vị trí gợi ý bàn tay trên vùng cần tô nếu bé chưa bắt đầu
       if (guideEl && !session.hasStarted && hintReg) {
         guideEl.style.left = ((hintReg.cx / W) * 100) + "%";
         guideEl.style.top = ((hintReg.cy / H) * 100) + "%";
       }
 
-      // Cập nhật trạng thái chọn & ngôi sao gợi ý trên hộp bút màu
       const box = document.getElementById("mc-swatches");
       if (box) {
         box.querySelectorAll(".mc-crayon").forEach((btn) => {
@@ -1611,19 +2181,18 @@
           const isSug = !!(hintOn && sugColor && !session.completed && k === sugColor.key);
           btn.classList.toggle("is-selected", isSel);
           btn.classList.toggle("is-suggested", isSug);
-          let star = btn.querySelector(".mc-crayon-star");
-          if (isSug && !star) {
-            star = document.createElement("span");
-            star.className = "mc-crayon-star";
-            star.textContent = "★";
-            btn.appendChild(star);
-          } else if (!isSug && star) {
-            star.remove();
+          if (k !== "eraser") {
+            let star = btn.querySelector(".mc-crayon-star");
+            if (isSug && !star) {
+              star = document.createElement("span");
+              star.className = "mc-crayon-star";
+              star.textContent = "★";
+              btn.appendChild(star);
+            } else if (!isSug && star) star.remove();
           }
         });
       }
 
-      // Cập nhật kiểu bút đang chọn
       const brushBox = document.getElementById("mc-brush-styles");
       if (brushBox) {
         brushBox.querySelectorAll(".mc-brush-btn").forEach((btn) => {
@@ -1631,41 +2200,56 @@
         });
       }
 
-      // Cập nhật nút Gợi ý vùng / Di là tô / Cỡ cọ trên toolbar
       const btnHint = document.getElementById("mc-btn-hint");
       if (btnHint) {
         btnHint.classList.toggle("is-hint-on", hintOn);
-        btnHint.textContent = hintOn ? helpers.t("💡 Gợi ý vùng: BẬT", "💡 Hints: ON") : helpers.t("💡 Gợi ý vùng: TẮT", "💡 Hints: OFF");
+        btnHint.textContent = hintOn ? helpers.t("💡 Gợi ý: BẬT", "💡 Hints: ON") : helpers.t("💡 Gợi ý: TẮT", "💡 Hints: OFF");
       }
       const btnHover = document.getElementById("mc-btn-hover");
       if (btnHover) {
         btnHover.classList.toggle("is-active", !!magicStore.hoverPaint);
-        btnHover.textContent = magicStore.hoverPaint ? helpers.t("🖱️ Di là tô: BẬT", "🖱️ Hover: ON") : helpers.t("🖱️ Giữ chuột để tô", "🖱️ Drag to Paint");
+        btnHover.textContent = magicStore.hoverPaint ? helpers.t("🖱️ Di là tô: BẬT", "🖱️ Hover: ON") : helpers.t("✍️ Chạm kéo để tô", "✍️ Drag to Paint");
       }
       const btnSize = document.getElementById("mc-btn-size");
       if (btnSize) {
         const big = magicStore.brushScale > 1.1;
         btnSize.classList.toggle("is-active", big);
-        btnSize.textContent = big ? helpers.t("⚪ Cọ siêu to", "⚪ Huge Brush") : helpers.t("🔵 Cọ vừa", "🔵 Big Brush");
+        btnSize.textContent = big ? helpers.t("⚪ Cọ to", "⚪ Huge") : helpers.t("🔵 Cọ vừa", "🔵 Normal");
       }
-
       syncCursorColor();
     }
 
-    // Đặt màu mặc định khớp gợi ý vùng đầu tiên khi mới mở tranh nếu bé đang bật gợi ý
     if (magicStore.hintMode && regions[0]) {
       magicStore.selectedColor = regions[0].hintColor;
     }
     syncPaletteAndHintUI();
 
     function brushRadius() {
-      return Math.round(34 * (magicStore.brushScale || 1));
+      return Math.round(30 * (magicStore.brushScale || 1));
     }
 
-    // Tìm vùng tô nằm dưới điểm (x, y) — ưu tiên vùng vẽ trên cùng (từ cuối mảng về đầu)
+    // Tìm ĐÚNG vùng kín bên trong hình tại tọa độ (x, y) — trả về -1 nếu chạm ra ngoài hình!
     function hitTestRegion(x, y) {
+      if (item.svgBook && svgSeg && svgSeg.ok && svgSeg.fastMap) {
+        const ax = Math.floor(x / 2), ay = Math.floor(y / 2);
+        if (ax < 0 || ax >= svgSeg.aw || ay < 0 || ay >= svgSeg.ah) return -1;
+        const direct = svgSeg.fastMap[ay * svgSeg.aw + ax];
+        if (direct >= 0) return direct;
+        // Nếu ngón tay chạm sát đường viền đen 2px -> tìm vùng bên trong gần nhất (nhưng không bao giờ nhận nền ngoài!)
+        for (let r = 1; r <= 2; r++) {
+          const dirs = [[r,0],[-r,0],[0,r],[0,-r]];
+          for (const [dx, dy] of dirs) {
+            const nx = ax + dx, ny = ay + dy;
+            if (nx >= 0 && nx < svgSeg.aw && ny >= 0 && ny < svgSeg.ah) {
+              const nb = svgSeg.fastMap[ny * svgSeg.aw + nx];
+              if (nb >= 0) return nb;
+            }
+          }
+        }
+        return -1;
+      }
       for (let i = regions.length - 1; i >= 0; i--) {
-        if (paintCtx.isPointInPath(regions[i].path2d, x, y)) return i;
+        if (regions[i].path2d && paintCtx.isPointInPath(regions[i].path2d, x, y)) return i;
       }
       return -1;
     }
@@ -1691,11 +2275,10 @@
           vrot: (Math.random() - 0.5) * 0.25
         });
       }
-      if (session.particles.length > 260) {
-        session.particles.splice(0, session.particles.length - 260);
-      }
+      if (session.particles.length > 260) session.particles.splice(0, session.particles.length - 260);
     }
 
+    // Vẽ nét cọ bị KHÓA CỨNG trong ĐÚNG 1 vùng duy nhất (regIdx) — không bao giờ lem ra ngoài hay đè vùng kế bên!
     function paintInRegion(regIdx, x0, y0, x1, y1) {
       const reg = regions[regIdx];
       if (!reg) return;
@@ -1705,14 +2288,17 @@
       }
 
       const col = currentColorObj();
+      const isEraser = col.key === "eraser";
       const r = brushRadius();
       const dist = Math.hypot(x1 - x0, y1 - y0);
-      const steps = Math.max(1, Math.ceil(dist / 10));
+      const steps = Math.max(1, Math.ceil(dist / 9));
 
-      paintCtx.save();
-      if (!item.svgBook) paintCtx.clip(reg.path2d);
-      let strokeHex = col.hex;
-      const bStyle = magicStore.brushStyle || "marker";
+      strokeCtx.clearRect(0, 0, W, H);
+      strokeCtx.save();
+      if (!reg.maskCanvas && reg.path2d) strokeCtx.clip(reg.path2d);
+
+      let strokeHex = isEraser ? "#FFFFFF" : col.hex;
+      const bStyle = isEraser ? "marker" : (magicStore.brushStyle || "marker");
 
       for (let i = 0; i <= steps; i++) {
         const tVal = i / steps;
@@ -1725,102 +2311,93 @@
         }
 
         if (bStyle === "crayon") {
-          // Bút sáp hạt: lớp lõi màu + các hạt sáp lấm tấm tự nhiên
-          paintCtx.globalAlpha = 0.55;
-          paintCtx.fillStyle = strokeHex;
-          paintCtx.beginPath();
-          paintCtx.arc(px, py, r * 0.72, 0, Math.PI * 2);
-          paintCtx.fill();
-          paintCtx.globalAlpha = 0.88;
+          strokeCtx.globalAlpha = 0.58;
+          strokeCtx.fillStyle = strokeHex;
+          strokeCtx.beginPath(); strokeCtx.arc(px, py, r * 0.72, 0, Math.PI * 2); strokeCtx.fill();
+          strokeCtx.globalAlpha = 0.9;
           for (let gIdx = 0; gIdx < 16; gIdx++) {
-            const ang = Math.random() * Math.PI * 2;
-            const d = Math.random() * r;
-            const gr = 1.8 + Math.random() * 3.4;
-            paintCtx.beginPath();
-            paintCtx.arc(px + Math.cos(ang) * d, py + Math.sin(ang) * d, gr, 0, Math.PI * 2);
-            paintCtx.fill();
+            const ang = Math.random() * Math.PI * 2, d = Math.random() * r;
+            strokeCtx.beginPath(); strokeCtx.arc(px + Math.cos(ang) * d, py + Math.sin(ang) * d, 1.8 + Math.random() * 3.2, 0, Math.PI * 2); strokeCtx.fill();
           }
-          paintCtx.globalAlpha = 1;
+          strokeCtx.globalAlpha = 1;
         } else if (bStyle === "watercolor") {
-          // Cọ màu nước trong nhẹ, loang mềm
-          const wg = paintCtx.createRadialGradient(px, py, r * 0.1, px, py, r * 1.18);
-          paintCtx.globalAlpha = 0.24;
-          wg.addColorStop(0, strokeHex);
-          wg.addColorStop(0.65, strokeHex);
-          wg.addColorStop(1, "rgba(255,255,255,0)");
-          paintCtx.fillStyle = wg;
-          paintCtx.beginPath();
-          paintCtx.arc(px, py, r * 1.18, 0, Math.PI * 2);
-          paintCtx.fill();
-          paintCtx.globalAlpha = 1;
+          const wg = strokeCtx.createRadialGradient(px, py, r * 0.1, px, py, r * 1.15);
+          strokeCtx.globalAlpha = 0.25;
+          wg.addColorStop(0, strokeHex); wg.addColorStop(0.65, strokeHex); wg.addColorStop(1, "rgba(255,255,255,0)");
+          strokeCtx.fillStyle = wg;
+          strokeCtx.beginPath(); strokeCtx.arc(px, py, r * 1.15, 0, Math.PI * 2); strokeCtx.fill();
+          strokeCtx.globalAlpha = 1;
         } else if (bStyle === "glitter") {
-          // Bút kim tuyến: nền màu tươi + rắc sao lấp lánh trắng & vàng trực tiếp lên nét
-          const gg = paintCtx.createRadialGradient(px, py, r * 0.3, px, py, r);
-          gg.addColorStop(0, strokeHex);
-          gg.addColorStop(0.8, strokeHex);
-          gg.addColorStop(1, "rgba(255,255,255,0)");
-          paintCtx.fillStyle = gg;
-          paintCtx.beginPath();
-          paintCtx.arc(px, py, r, 0, Math.PI * 2);
-          paintCtx.fill();
+          const gg = strokeCtx.createRadialGradient(px, py, r * 0.3, px, py, r);
+          gg.addColorStop(0, strokeHex); gg.addColorStop(0.82, strokeHex); gg.addColorStop(1, "rgba(255,255,255,0)");
+          strokeCtx.fillStyle = gg;
+          strokeCtx.beginPath(); strokeCtx.arc(px, py, r, 0, Math.PI * 2); strokeCtx.fill();
           for (let sp = 0; sp < 6; sp++) {
-            const sx = px + (Math.random() - 0.5) * r * 1.5;
-            const sy = py + (Math.random() - 0.5) * r * 1.5;
-            const sr = 2 + Math.random() * 3.5;
-            paintCtx.fillStyle = sp % 2 === 0 ? "#FFFFFF" : "#FEF08A";
-            paintCtx.beginPath();
-            paintCtx.arc(sx, sy, sr, 0, Math.PI * 2);
-            paintCtx.fill();
+            strokeCtx.fillStyle = sp % 2 === 0 ? "#FFFFFF" : "#FEF08A";
+            strokeCtx.beginPath(); strokeCtx.arc(px + (Math.random() - 0.5) * r * 1.4, py + (Math.random() - 0.5) * r * 1.4, 2 + Math.random() * 3.2, 0, Math.PI * 2); strokeCtx.fill();
           }
         } else if (bStyle === "spray") {
-          // Bình xịt màu (airbrush): phun hạt màu tán rộng cực vui mắt
-          paintCtx.fillStyle = strokeHex;
+          strokeCtx.fillStyle = strokeHex;
           for (let sp = 0; sp < 26; sp++) {
-            const ang = Math.random() * Math.PI * 2;
-            const d = Math.pow(Math.random(), 0.75) * r * 1.32;
-            const sr = 1.6 + Math.random() * 3.6;
-            paintCtx.globalAlpha = 0.55 + Math.random() * 0.4;
-            paintCtx.beginPath();
-            paintCtx.arc(px + Math.cos(ang) * d, py + Math.sin(ang) * d, sr, 0, Math.PI * 2);
-            paintCtx.fill();
+            const ang = Math.random() * Math.PI * 2, d = Math.pow(Math.random(), 0.75) * r * 1.28;
+            strokeCtx.globalAlpha = 0.55 + Math.random() * 0.4;
+            strokeCtx.beginPath(); strokeCtx.arc(px + Math.cos(ang) * d, py + Math.sin(ang) * d, 1.6 + Math.random() * 3.4, 0, Math.PI * 2); strokeCtx.fill();
           }
-          paintCtx.globalAlpha = 1;
+          strokeCtx.globalAlpha = 1;
         } else {
-          // Bút dạ mịn (mặc định): đều màu rực rỡ
-          const g = paintCtx.createRadialGradient(px, py, r * 0.35, px, py, r);
-          g.addColorStop(0, strokeHex);
-          g.addColorStop(0.82, strokeHex);
-          g.addColorStop(1, "rgba(255,255,255,0)");
-          paintCtx.fillStyle = g;
-          paintCtx.beginPath();
-          paintCtx.arc(px, py, r, 0, Math.PI * 2);
-          paintCtx.fill();
+          const g = strokeCtx.createRadialGradient(px, py, r * 0.35, px, py, r);
+          g.addColorStop(0, strokeHex); g.addColorStop(0.84, strokeHex); g.addColorStop(1, "rgba(255,255,255,0)");
+          strokeCtx.fillStyle = g;
+          strokeCtx.beginPath(); strokeCtx.arc(px, py, r, 0, Math.PI * 2); strokeCtx.fill();
         }
 
-        // Cập nhật độ phủ điểm bên trong chính vùng này
-        const rr = (r * 0.86) * (r * 0.86);
-        for (let k = 0; k < reg.pts.length; k++) {
-          if (reg.hit[k]) continue;
-          const dx = reg.pts[k][0] - px;
-          const dy = reg.pts[k][1] - py;
-          if (dx * dx + dy * dy <= rr) {
-            reg.hit[k] = 1;
-            reg.hitCount += 1;
+        if (!isEraser) {
+          const rr = (r * 0.9) * (r * 0.9);
+          for (let k = 0; k < reg.pts.length; k++) {
+            if (reg.hit[k]) continue;
+            const dx = reg.pts[k][0] - px, dy = reg.pts[k][1] - py;
+            if (dx * dx + dy * dy <= rr) { reg.hit[k] = 1; reg.hitCount += 1; }
           }
         }
       }
+      strokeCtx.restore();
+
+      // Khóa cắt nét vẽ gọn tuyệt đối trong mặt nạ maskCanvas của ĐÚNG vùng regIdx!
+      if (reg.maskCanvas) {
+        strokeCtx.save();
+        strokeCtx.globalCompositeOperation = "destination-in";
+        strokeCtx.drawImage(reg.maskCanvas, 0, 0, W, H);
+        strokeCtx.restore();
+      }
+
+      paintCtx.save();
+      paintCtx.globalCompositeOperation = isEraser ? "destination-out" : "source-over";
+      paintCtx.drawImage(strokeCanvas, 0, 0);
       paintCtx.restore();
+
+      if (isEraser) return;
       reg.lastColor = strokeHex;
 
       if (Math.random() < 0.72) spawnParticles(x1, y1, 2, false, col.key === "rainbow" ? null : col.hex);
       playMarimba(helpers.soundOn());
 
-      // Kiểm tra hoàn thành vùng tô (~68% cho vector nhiều vùng, ~58% cho tranh sách SVG)
-      const regThreshold = item.svgBook ? 0.56 : 0.68;
-      if (!reg.done && reg.hitCount / reg.pts.length >= regThreshold) {
+      const regThreshold = reg.maskCanvas ? 0.65 : 0.68;
+      if (!reg.done && reg.hitCount / Math.max(1, reg.pts.length) >= regThreshold) {
         reg.done = true;
-        if (!item.svgBook) {
-          // Tô êm các khoảng hở li ti còn lại trong vùng bằng màu bé vừa tô
+        // Lấp êm các khe trắng li ti còn sót bên trong ĐÚNG vùng này bằng chính màu bé vừa tô
+        if (reg.maskCanvas) {
+          strokeCtx.clearRect(0, 0, W, H);
+          strokeCtx.save();
+          strokeCtx.fillStyle = reg.lastColor;
+          strokeCtx.fillRect(0, 0, W, H);
+          strokeCtx.globalCompositeOperation = "destination-in";
+          strokeCtx.drawImage(reg.maskCanvas, 0, 0, W, H);
+          strokeCtx.restore();
+          paintCtx.save();
+          paintCtx.globalCompositeOperation = "destination-over";
+          paintCtx.drawImage(strokeCanvas, 0, 0);
+          paintCtx.restore();
+        } else if (reg.path2d) {
           paintCtx.save();
           paintCtx.clip(reg.path2d);
           paintCtx.globalCompositeOperation = "destination-over";
@@ -1832,7 +2409,6 @@
         spawnParticles(reg.cx, reg.cy, 22, true, col.key === "rainbow" ? null : col.hex);
         helpers.playUrl(SFX("star1"), true);
 
-        // Chuyển gợi ý sang vùng chưa tô kế tiếp
         session.hintRegionIdx = findNextUndoneRegion(regIdx + 1);
         updateOverallProgress();
         syncPaletteAndHintUI();
@@ -1842,13 +2418,14 @@
     }
 
     function updateOverallProgress() {
-      const doneRegs = regions.filter((r) => r.done).length;
-      const partial = regions.reduce((sum, r) => sum + (r.done ? 1 : Math.min(0.95, r.hitCount / Math.max(1, r.pts.length * 0.68))), 0);
-      const pct = Math.min(100, Math.round((partial / Math.max(1, regions.length)) * 100));
+      const reqs = requiredRegions();
+      const doneRegs = reqs.filter((r) => r.done).length;
+      const partial = reqs.reduce((sum, r) => sum + (r.done ? 1 : Math.min(0.95, r.hitCount / Math.max(1, r.pts.length * 0.65))), 0);
+      const pct = Math.min(100, Math.round((partial / Math.max(1, reqs.length)) * 100));
       if (pctFill) pctFill.style.width = pct + "%";
-      if (pctText) pctText.textContent = `${doneRegs}/${regions.length}`;
+      if (pctText) pctText.textContent = `${doneRegs}/${reqs.length}`;
 
-      if (!session.completed && doneRegs >= regions.length) {
+      if (!session.completed && doneRegs >= reqs.length) {
         completePicture();
       }
     }
@@ -1856,26 +2433,23 @@
     function completePicture() {
       if (session.completed) return;
       session.completed = true;
+      const reqs = requiredRegions();
       if (pctFill) pctFill.style.width = "100%";
-      if (pctText) pctText.textContent = `${regions.length}/${regions.length}`;
+      if (pctText) pctText.textContent = `${reqs.length}/${reqs.length}`;
       if (guideEl) guideEl.classList.add("is-hidden");
       wrap.classList.add("is-complete");
       syncPaletteAndHintUI();
 
-      // Lưu tiến độ & sao
       markItemDone(helpers.activeId, pack.id, item.id);
       const doneCnt = packDoneCount(helpers.activeId, pack.id);
       helpers.onPackProgress(pack.id, doneCnt, pack.items.length);
 
-      // Cập nhật thumbnail ở dải dưới đáy thành bản có màu + ngôi sao
       const strip = document.getElementById("mc-picker-strip");
       if (strip) {
         const thumbBtn = strip.querySelector(`.mc-thumb[data-i="${idx}"]`);
         if (thumbBtn) {
           thumbBtn.classList.add("is-done");
-          const art = item.svgBook
-            ? `<img src="${helpers.assetUrl(item.svgBook)}" alt="">`
-            : miniSvgFor(item, true);
+          const art = item.svgBook ? `<img src="${helpers.assetUrl(item.svgBook)}" alt="">` : miniSvgFor(item, true);
           thumbBtn.innerHTML = `${art}<span class="mc-thumb-star">★</span>`;
         }
       }
@@ -1886,9 +2460,7 @@
 
       playSparkleArpeggio(helpers.soundOn());
       if (pack.doneSfx) helpers.playUrl(pack.doneSfx, true);
-      setTimeout(() => {
-        if (session.alive) speakCurrentItem();
-      }, 520);
+      setTimeout(() => { if (session.alive) speakCurrentItem(); }, 520);
     }
 
     function speakCurrentItem() {
@@ -1898,6 +2470,58 @@
       } else {
         helpers.speak(helpers.t(item.vi, item.en));
       }
+    }
+
+    function saveArtworkPng() {
+      try {
+        const out = document.createElement("canvas");
+        out.width = W; out.height = H;
+        const octx = out.getContext("2d");
+        octx.fillStyle = "#FFFFFF"; octx.fillRect(0, 0, W, H);
+        octx.drawImage(paintCanvas, 0, 0);
+        if (item.svgBook && svgImg && svgImg.complete && svgSeg) {
+          const b = svgSeg.drawBox;
+          octx.save();
+          octx.globalCompositeOperation = "multiply";
+          octx.drawImage(svgImg, b.x, b.y, b.w, b.h);
+          octx.restore();
+        } else {
+          octx.strokeStyle = "#1E293B"; octx.lineWidth = 6.5; octx.lineCap = "round"; octx.lineJoin = "round";
+          regions.forEach((rg) => { if (rg.path2d) octx.stroke(rg.path2d); });
+          if (typeof item.details === "function") item.details(octx);
+        }
+        const a = document.createElement("a");
+        a.download = `KidPlus-${item.id}.png`;
+        a.href = out.toDataURL("image/png");
+        a.click();
+        helpers.playUrl(SFX("star1"), true);
+      } catch (e) {}
+    }
+
+    // Xử lý các nút riêng (Hình mẫu, Phóng to mẫu, Hoàn tác, Kho tranh, Lưu tranh)
+    if (shell) {
+      shell.addEventListener("click", (ev) => {
+        const btn = ev.target.closest("[data-mc-local]");
+        if (!btn) return;
+        const loc = btn.dataset.mcLocal;
+        if (loc === "toggle-ref") {
+          magicStore.refMode = magicStore.refMode === false ? true : false;
+          saveMagicStore(magicStore);
+          syncPaletteAndHintUI();
+        } else if (loc === "zoom-ref" && refCard) {
+          refCard.classList.toggle("is-zoomed");
+        } else if (loc === "undo") {
+          doUndo();
+        } else if (loc === "save") {
+          saveArtworkPng();
+        } else if (loc === "gallery") {
+          const gm = document.getElementById("mc-gallery-modal");
+          if (gm) gm.style.display = gm.style.display === "none" ? "flex" : "none";
+        } else if (loc === "close-gallery") {
+          const gm = document.getElementById("mc-gallery-modal");
+          if (gm) gm.style.display = "none";
+        }
+      });
     }
 
     function toCanvasPoint(ev) {
@@ -1918,21 +2542,21 @@
       cursorEl.classList.toggle("is-active", !!active);
     }
 
-    // Xử lý thao tác chạm/kéo và di chuyển chuột để tô (luôn khóa gọn trong vùng tô)
+    // Xử lý chạm/kéo để tô — KHÓA CỨNG vào vùng lúc bắt đầu chạm (không bao giờ lem ra ngoài hoặc đè vùng khác!)
     mainCanvas.onpointerdown = (ev) => {
       try { mainCanvas.setPointerCapture(ev.pointerId); } catch (err) {}
       const pt = toCanvasPoint(ev);
       const hitIdx = hitTestRegion(pt.x, pt.y);
-      // Nếu bé bấm trực tiếp vào 1 vùng khác khi đang bật gợi ý -> chuyển gợi ý sang vùng bé chọn!
-      if (hitIdx >= 0 && magicStore.hintMode && !regions[hitIdx].done && hitIdx !== session.hintRegionIdx) {
-        session.hintRegionIdx = hitIdx;
-        syncPaletteAndHintUI();
+      if (hitIdx >= 0) {
+        pushUndoSnapshot();
+        if (magicStore.hintMode && regions[hitIdx].required !== false && !regions[hitIdx].done && hitIdx !== session.hintRegionIdx) {
+          session.hintRegionIdx = hitIdx;
+          syncPaletteAndHintUI();
+        }
       }
       session.lastPoints.set(ev.pointerId, { x: pt.x, y: pt.y, down: true, regionIdx: hitIdx });
       moveCursor(pt.cssX, pt.cssY, hitIdx >= 0);
-      if (hitIdx >= 0) {
-        paintInRegion(hitIdx, pt.x, pt.y, pt.x + 0.1, pt.y + 0.1);
-      }
+      if (hitIdx >= 0) paintInRegion(hitIdx, pt.x, pt.y, pt.x + 0.1, pt.y + 0.1);
     };
 
     mainCanvas.onpointermove = (ev) => {
@@ -1943,22 +2567,18 @@
       const shouldPaint = isDown || (isMouse && magicStore.hoverPaint);
 
       const hoverHit = hitTestRegion(pt.x, pt.y);
-      moveCursor(pt.cssX, pt.cssY, shouldPaint && hoverHit >= 0);
+      moveCursor(pt.cssX, pt.cssY, shouldPaint && (isDown ? (prev && prev.regionIdx >= 0) : hoverHit >= 0));
 
       if (!shouldPaint) {
         session.lastPoints.set(ev.pointerId, { x: pt.x, y: pt.y, down: false, regionIdx: -1 });
         return;
       }
 
-      // Xác định vùng tô:
-      // - Khi đang giữ chuột/ngón tay (isDown): khóa vào vùng lúc bắt đầu chạm (nếu có), tránh lem sang vùng khác!
-      // - Khi lướt chuột không giữ nút (hoverPaint):
-      //   + Nếu Gợi ý vùng đang BẬT và chưa xong hết: chỉ tô vùng đang được gợi ý khi lướt qua (tránh tô nhầm vùng khác lúc di chuột sang!), nhưng sau khi xong hết hoặc tắt gợi ý thì lướt vùng nào tô vùng đó!
+      // Khi giữ chuột / di tay (isDown): CHỈ tô đúng vùng đã chạm lúc bắt đầu (prev.regionIdx)!
+      // Nếu bắt đầu ở ngoài nền trắng -> không tô lung tung khi lướt vào hình!
       let targetIdx = -1;
-      if (isDown && prev && prev.regionIdx >= 0) {
-        targetIdx = prev.regionIdx;
-      } else if (isDown) {
-        targetIdx = hoverHit;
+      if (isDown) {
+        targetIdx = (prev && prev.regionIdx >= 0) ? prev.regionIdx : -1;
       } else if (magicStore.hintMode && session.hintRegionIdx >= 0 && !session.completed) {
         if (hoverHit === session.hintRegionIdx) targetIdx = session.hintRegionIdx;
       } else {
@@ -1977,54 +2597,56 @@
       session.lastPoints.set(ev.pointerId, { x: pt.x, y: pt.y, down: isDown, regionIdx: isDown ? targetIdx : hoverHit });
     };
 
-    mainCanvas.onpointerup = (ev) => {
-      session.lastPoints.delete(ev.pointerId);
-      if (cursorEl) cursorEl.classList.remove("is-active");
-    };
-    mainCanvas.onpointercancel = (ev) => {
-      session.lastPoints.delete(ev.pointerId);
-      if (cursorEl) cursorEl.classList.remove("is-active");
-    };
-    mainCanvas.onpointerleave = (ev) => {
-      session.lastPoints.delete(ev.pointerId);
-      if (cursorEl) cursorEl.classList.remove("is-visible", "is-active");
-    };
+    mainCanvas.onpointerup = (ev) => { session.lastPoints.delete(ev.pointerId); if (cursorEl) cursorEl.classList.remove("is-active"); };
+    mainCanvas.onpointercancel = (ev) => { session.lastPoints.delete(ev.pointerId); if (cursorEl) cursorEl.classList.remove("is-active"); };
+    mainCanvas.onpointerleave = (ev) => { session.lastPoints.delete(ev.pointerId); if (cursorEl) cursorEl.classList.remove("is-visible", "is-active"); };
 
-    // Vòng lặp vẽ bức tranh + đường gợi ý vùng nhấp nháy + hạt lấp lánh
+    // Vòng lặp vẽ bức tranh + đường gợi ý ĐÚNG VÙNG nhấp nháy + hạt lấp lánh
     function loop(ts) {
       if (!session.alive) return;
       const tSec = (ts || 0) * 0.001;
 
-      // 1. Nền giấy trắng tinh
       mainCtx.clearRect(0, 0, W, H);
       mainCtx.fillStyle = "#FFFFFF";
       mainCtx.fillRect(0, 0, W, H);
 
-      // 2. Vẽ màu nền trắng cho từng vùng + sắc màu gợi ý mờ cho vùng đang được gợi ý
       const hintOn = !!magicStore.hintMode && !session.completed && session.hintRegionIdx >= 0;
       const hintReg = hintOn ? regions[session.hintRegionIdx] : null;
 
+      // 1. Vẽ nền vùng + ánh gợi ý dịu đúng chính xác vào vùng cần tô
       if (!item.svgBook) {
         regions.forEach((reg, i) => {
           mainCtx.fillStyle = "#FFFFFF";
           mainCtx.fill(reg.path2d);
           if (hintOn && i === session.hintRegionIdx && !reg.done) {
             const c = COLOR_BY_KEY.get(reg.hintColor) || COLORS[0];
-            const pulse = 0.16 + 0.10 * Math.sin(tSec * 4.2);
             mainCtx.save();
-            mainCtx.globalAlpha = pulse;
+            mainCtx.globalAlpha = 0.18 + 0.12 * Math.sin(tSec * 4.2);
             mainCtx.fillStyle = c.hex === "rainbow" ? "#F472B6" : c.hex;
             mainCtx.fill(reg.path2d);
             mainCtx.restore();
           }
         });
+      } else if (hintReg && !hintReg.done && hintReg.tintCanvas) {
+        mainCtx.save();
+        mainCtx.globalAlpha = 0.24 + 0.14 * Math.sin(tSec * 4.4);
+        mainCtx.drawImage(hintReg.tintCanvas, 0, 0, W, H);
+        mainCtx.restore();
       }
 
-      // 3. Ghép toàn bộ nét cọ bé đã di chuyển tô lên trên
+      // 2. Vẽ toàn bộ nét cọ của bé (đã khóa gọn 100% trong từng vùng)
       mainCtx.drawImage(paintCanvas, 0, 0);
 
-      // 4. Vẽ đường viền đen nét đậm sắc nét cho từng vùng (chỉ cho tranh vector nhiều vùng)
-      if (!item.svgBook) {
+      // 3. Vẽ đường viền đen nét đậm sắc nét LÊN TRÊN CÙNG để viền luôn rõ đẹp!
+      if (item.svgBook) {
+        if (svgImg && svgImg.complete && svgImg.naturalWidth > 0 && svgSeg) {
+          const b = svgSeg.drawBox;
+          mainCtx.save();
+          mainCtx.globalCompositeOperation = "multiply";
+          mainCtx.drawImage(svgImg, b.x, b.y, b.w, b.h);
+          mainCtx.restore();
+        }
+      } else {
         mainCtx.save();
         mainCtx.strokeStyle = "#1E293B";
         mainCtx.lineWidth = 6.5;
@@ -2034,75 +2656,63 @@
         mainCtx.restore();
       }
 
-      // 5. Vẽ chi tiết đáng yêu (mắt, miệng, má hồng, hạt, cửa sổ...) lên trên cùng
       if (typeof item.details === "function") {
         mainCtx.save();
         item.details(mainCtx);
         mainCtx.restore();
       }
 
-      // 6. Vẽ viền nét đứt sáng chạy quanh vùng đang được gợi ý
+      // 4. Hiệu ứng chỉ điểm ĐÚNG vùng gợi ý
       if (hintReg && !hintReg.done) {
         const c = COLOR_BY_KEY.get(hintReg.hintColor) || COLORS[0];
+        const colHex = c.key === "white" ? "#38BDF8" : (c.hex === "rainbow" ? "#EC4899" : c.hex);
         mainCtx.save();
-        mainCtx.lineCap = "round";
-        mainCtx.lineJoin = "round";
-        if (item.svgBook) {
-          // Vòng gợi ý tròn mềm nhấp nháy trên góc tranh sách tô màu
-          const rad = 74 + Math.sin(tSec * 4) * 6;
-          mainCtx.strokeStyle = "rgba(250, 204, 21, 0.85)";
-          mainCtx.lineWidth = 5;
-          mainCtx.setLineDash([12, 10]);
-          mainCtx.lineDashOffset = -tSec * 30;
-          mainCtx.beginPath();
-          mainCtx.arc(hintReg.cx, hintReg.cy, rad, 0, Math.PI * 2);
-          mainCtx.stroke();
+        if (!item.svgBook && hintReg.path2d) {
+          mainCtx.lineCap = "round"; mainCtx.lineJoin = "round";
+          mainCtx.strokeStyle = "#FFFFFF"; mainCtx.lineWidth = 10;
+          mainCtx.setLineDash([16, 12]); mainCtx.lineDashOffset = -tSec * 36;
+          mainCtx.stroke(hintReg.path2d);
+          mainCtx.strokeStyle = colHex; mainCtx.lineWidth = 5.5;
+          mainCtx.stroke(hintReg.path2d);
         } else {
-          mainCtx.strokeStyle = "#FFFFFF";
-          mainCtx.lineWidth = 10;
-          mainCtx.setLineDash([16, 12]);
-          mainCtx.lineDashOffset = -tSec * 36;
-          mainCtx.stroke(hintReg.path2d);
-
-          mainCtx.strokeStyle = c.key === "white" ? "#38BDF8" : (c.hex === "rainbow" ? "#EC4899" : c.hex);
-          mainCtx.lineWidth = 5.5;
-          mainCtx.setLineDash([16, 12]);
-          mainCtx.lineDashOffset = -tSec * 36;
-          mainCtx.stroke(hintReg.path2d);
+          // Chấm sao sáng nhấp nháy ngay tâm ĐÚNG vùng cần tô (không vẽ vòng tròn to che hình!)
+          const pulseR = 11 + Math.sin(tSec * 5) * 4;
+          mainCtx.beginPath();
+          mainCtx.arc(hintReg.cx, hintReg.cy, pulseR + 7, 0, Math.PI * 2);
+          mainCtx.fillStyle = "rgba(255, 255, 255, 0.85)";
+          mainCtx.fill();
+          mainCtx.beginPath();
+          mainCtx.arc(hintReg.cx, hintReg.cy, pulseR, 0, Math.PI * 2);
+          mainCtx.fillStyle = colHex;
+          mainCtx.fill();
+          mainCtx.fillStyle = "#FFFFFF";
+          mainCtx.font = "900 13px system-ui";
+          mainCtx.textAlign = "center";
+          mainCtx.textBaseline = "middle";
+          mainCtx.fillText("★", hintReg.cx, hintReg.cy + 1);
         }
         mainCtx.restore();
       }
 
-      // 7. Vẽ hạt lấp lánh / pháo giấy trên fxCanvas
+      // 5. Vẽ hạt lấp lánh / pháo giấy
       fxCtx.clearRect(0, 0, W, H);
       for (let i = session.particles.length - 1; i >= 0; i--) {
         const p = session.particles[i];
-        p.x += p.vx;
-        p.y += p.vy;
+        p.x += p.vx; p.y += p.vy;
         if (p.kind === "confetti") p.vy += 0.18;
-        p.rot += p.vrot;
-        p.life -= p.decay;
-        if (p.life <= 0) {
-          session.particles.splice(i, 1);
-          continue;
-        }
+        p.rot += p.vrot; p.life -= p.decay;
+        if (p.life <= 0) { session.particles.splice(i, 1); continue; }
         fxCtx.save();
         fxCtx.globalAlpha = Math.max(0, Math.min(1, p.life));
-        fxCtx.translate(p.x, p.y);
-        fxCtx.rotate(p.rot);
+        fxCtx.translate(p.x, p.y); fxCtx.rotate(p.rot);
         if (p.kind === "confetti") {
-          fxCtx.fillStyle = p.color;
-          fxCtx.fillRect(-p.size, -p.size * 0.5, p.size * 2, p.size);
+          fxCtx.fillStyle = p.color; fxCtx.fillRect(-p.size, -p.size * 0.5, p.size * 2, p.size);
         } else {
-          const s = p.size;
-          fxCtx.fillStyle = p.color;
+          const s = p.size; fxCtx.fillStyle = p.color;
           fxCtx.beginPath();
-          fxCtx.moveTo(0, -s);
-          fxCtx.quadraticCurveTo(0, 0, s, 0);
-          fxCtx.quadraticCurveTo(0, 0, 0, s);
-          fxCtx.quadraticCurveTo(0, 0, -s, 0);
-          fxCtx.quadraticCurveTo(0, 0, 0, -s);
-          fxCtx.fill();
+          fxCtx.moveTo(0, -s); fxCtx.quadraticCurveTo(0, 0, s, 0);
+          fxCtx.quadraticCurveTo(0, 0, 0, s); fxCtx.quadraticCurveTo(0, 0, -s, 0);
+          fxCtx.quadraticCurveTo(0, 0, 0, -s); fxCtx.fill();
         }
         fxCtx.restore();
       }
