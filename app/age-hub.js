@@ -70,8 +70,8 @@
       label: { vi: "Cả nhà cùng chơi", en: "Family Classics" },
       title: { vi: "Trò Chơi Phổ Biến · Cả Nhà Cùng Chơi", en: "Popular Classic Games for All Ages" },
       desc: {
-        vi: "10 siêu phẩm giải trí kinh điển cho cả người lớn lẫn trẻ em kèm 5 bản nhạc nền riêng: Bắn Bóng 10 cấp, Match-3, Pikachu Onet, Block Blast, 2048, Cờ Ca-rô AI & 2 Người, Dò Mìn, Rắn Săn Mồi, Phá Gạch & Chim Bay!",
-        en: "10 timeless entertainment classics with 5 custom BGM tracks: Bubble Shooter, Match-3, Onet Pikachu, Block Blast, 2048, Caro AI & 2P, Minesweeper, Snake, Brick Breaker & Flappy Sky!"
+        vi: "14 siêu phẩm giải trí phổ biến nhất thế giới cho cả nhà & người lớn kèm 5 bản nhạc nền riêng: Bắn Bóng, Match-3, Pikachu Onet, Block Blast, 2048, Cờ Ca-rô, Dò Mìn, Rắn Săn Mồi, Phá Gạch, Chim Bay, Tetris, Ghép Dưa Hấu Suika, Đập Chuột Chũi & Lật Thẻ 3D!",
+        en: "14 world-famous classics with 5 custom BGM tracks: Bubble Shooter, Match-3, Onet Pikachu, Block Blast, 2048, Caro, Minesweeper, Snake, Brick Breaker, Flappy, Tetris, Suika Fruit Merge, Whack-a-Mole & 3D Memory Flip!"
       },
       bg: "#FDF2F8",
       accent: "#EC4899",

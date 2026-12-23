@@ -872,7 +872,7 @@
         <div class="mc-hub-banner-text">
           <span class="mc-hub-banner-badge" style="background:linear-gradient(135deg,#ec4899,#6366f1)">👨‍👩‍👧 ${esc(t("Kho Giải Trí Người Lớn & Gia Đình · 5 Bản Nhạc Nền Riêng!", "Family & Adult Arcade · 5 Custom BGM Tracks!"))}</span>
           <h2>${esc(t(`${familyGames.length} Siêu Phẩm Giải Trí Kinh Điển Cho Cả Nhà & Người Lớn`, `${familyGames.length} Timeless Entertainment Classics for Adults & Kids`))}</h2>
-          <p>${esc(t("Bắn Bóng 10 cấp · Ghép 3 Kim Cương · Nối Hình Pikachu · Block Blast 8×8 · 2048 · Cờ Ca-rô AI & 2 Người · Dò Mìn · Rắn Săn Mồi · Phá Gạch 6 màn · Chim Bay Vượt Ống!", "Bubble Shooter, Candy Match-3, Onet Pikachu, Block Blast, 2048, Caro AI & 2P, Minesweeper, Fruit Snake, Brick Breaker & Flappy Sky!"))}</p>
+          <p>${esc(t("Bắn Bóng 10 cấp · Ghép 3 Kim Cương · Nối Hình Pikachu · Block Blast · 2048 · Cờ Ca-rô AI/2P · Dò Mìn · Rắn Săn Mồi · Phá Gạch · Chim Bay · Tetris · Ghép Dưa Hấu Suika · Đập Chuột Chũi · Lật Thẻ 3D!", "Bubble Shooter, Match-3, Onet Pikachu, Block Blast, 2048, Caro, Minesweeper, Snake, Brick Breaker, Flappy, Tetris, Suika Merge, Whack-a-Mole & 3D Memory Flip!"))}</p>
         </div>
       </div>
       <div class="mc-pack-grid">${familyGames.map(renderOneCard).join("")}</div>`;

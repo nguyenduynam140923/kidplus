@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 170">
+  <defs>
+    <linearGradient id="fmbg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FEF3C7"/>
+      <stop offset="55%" stop-color="#FFEDD5"/>
+      <stop offset="100%" stop-color="#FED7AA"/>
+    </linearGradient>
+  </defs>
+  <rect width="220" height="170" rx="28" fill="url(#fmbg)"/>
+  <!-- Wooden Suika Crate -->
+  <rect x="44" y="26" width="132" height="128" rx="18" fill="#FFFBEB" stroke="#D97706" stroke-width="5"/>
+  <!-- Aiming dashed line + Dropping Strawberry -->
+  <line x1="110" y1="40" x2="110" y2="90" stroke="#F59E0B" stroke-width="2.5" stroke-dasharray="5 5"/>
+  <circle cx="110" cy="40" r="14" fill="#F43F5E" stroke="#FFFFFF" stroke-width="2.5"/>
+  <path d="M104 28 Q110 22 116 28" fill="none" stroke="#22C55E" stroke-width="3.5" stroke-linecap="round"/>
+  <!-- Giant Smiling Watermelon -->
+  <circle cx="94" cy="116" r="34" fill="#16A34A" stroke="#14532D" stroke-width="3"/>
+  <circle cx="94" cy="116" r="27" fill="#4ADE80"/>
+  <circle cx="94" cy="116" r="22" fill="#F43F5E"/>
+  <circle cx="86" cy="112" r="3" fill="#0F172A"/><circle cx="102" cy="112" r="3" fill="#0F172A"/>
+  <path d="M88 122 Q94 128 100 122" fill="none" stroke="#0F172A" stroke-width="2.5" stroke-linecap="round"/>
+  <!-- Cute Orange & Grape beside it -->
+  <circle cx="144" cy="126" r="22" fill="#FB923C" stroke="#C2410C" stroke-width="2.5"/>
+  <circle cx="139" cy="120" r="4" fill="#FED7AA"/>
+  <circle cx="146" cy="92" r="15" fill="#A855F7" stroke="#6B21A8" stroke-width="2.2"/>
+  <circle cx="142" cy="88" r="3" fill="#E9D5FF"/>
+  <!-- Sparkles -->
+  <text x="176" y="42" font-size="22">✨</text>
+</svg>

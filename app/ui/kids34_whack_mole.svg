@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 170">
+  <defs>
+    <linearGradient id="wmbg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#BAE6FD"/>
+      <stop offset="52%" stop-color="#BBF7D0"/>
+      <stop offset="100%" stop-color="#4ADE80"/>
+    </linearGradient>
+  </defs>
+  <rect width="220" height="170" rx="28" fill="url(#wmbg)"/>
+  <circle cx="38" cy="34" r="16" fill="#FEF08A"/>
+  <!-- Back Burrows -->
+  <ellipse cx="64" cy="96" rx="30" ry="12" fill="#78350F"/>
+  <ellipse cx="158" cy="96" rx="30" ry="12" fill="#78350F"/>
+  <!-- Front Center Burrow + Cute Mole -->
+  <ellipse cx="110" cy="134" rx="46" ry="16" fill="#78350F"/>
+  <!-- Cute Mole Popping Out -->
+  <path d="M78 132 C78 88 142 88 142 132 Z" fill="#B45309" stroke="#78350F" stroke-width="3"/>
+  <ellipse cx="110" cy="114" rx="20" ry="14" fill="#FDE68A"/>
+  <circle cx="99" cy="102" r="4.5" fill="#0F172A"/><circle cx="121" cy="102" r="4.5" fill="#0F172A"/>
+  <circle cx="97.5" cy="100.5" r="1.6" fill="#FFFFFF"/><circle cx="119.5" cy="100.5" r="1.6" fill="#FFFFFF"/>
+  <ellipse cx="110" cy="112" rx="6" ry="4.5" fill="#F43F5E"/>
+  <!-- Golden Crown -->
+  <polygon points="94,88 98,74 105,82 110,70 115,82 122,74 126,88" fill="#FACC15" stroke="#B45309" stroke-width="2"/>
+  <!-- Dirt Rim -->
+  <ellipse cx="110" cy="138" rx="48" ry="11" fill="#92400E"/>
+  <!-- Cute Toy Hammer -->
+  <g transform="translate(158, 56) rotate(-28)">
+    <rect x="-5" y="10" width="10" height="44" rx="5" fill="#F59E0B" stroke="#92400E" stroke-width="2"/>
+    <rect x="-22" y="-12" width="44" height="24" rx="8" fill="#EF4444" stroke="#FFFFFF" stroke-width="2.5"/>
+  </g>
+</svg>
