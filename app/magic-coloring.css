@@ -1013,3 +1013,92 @@
   overflow-x: auto;
   overflow-y: hidden;
 }
+
+
+/* Thông báo giọng nói & báo chọn đúng/sai màu dịu dàng trong Tô Màu Di Chuyển */
+.mc-hint-chip {
+  cursor: pointer;
+  border: 2px solid #fde047;
+  transition: transform 0.14s ease, box-shadow 0.14s ease;
+}
+.mc-hint-chip:hover {
+  transform: scale(1.03);
+  box-shadow: 0 4px 12px rgba(245, 158, 11, 0.28);
+}
+.mc-color-toast {
+  position: absolute;
+  left: 50%;
+  top: 12px;
+  transform: translateX(-50%);
+  z-index: 25;
+  max-width: calc(100% - 28px);
+  padding: 8px 18px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #dcfce7, #bbf7d0);
+  border: 3px solid #22c55e;
+  color: #14532d;
+  font-size: 13.5px;
+  font-weight: 900;
+  text-align: center;
+  box-shadow: 0 10px 26px rgba(15, 23, 42, 0.18);
+  pointer-events: none;
+  animation: mc-toast-in 0.24s ease;
+}
+.mc-color-toast.is-warn {
+  background: linear-gradient(135deg, #fef9c3, #ffedd5);
+  border-color: #f59e0b;
+  color: #9a3412;
+}
+@keyframes mc-toast-in {
+  from { opacity: 0; transform: translate(-50%, -10px) scale(0.95); }
+  to   { opacity: 1; transform: translate(-50%, 0) scale(1); }
+}
+
+
+/* Con trỏ Bình xịt màu / Cọ vẽ SVG vector sắc nét & nút đọc tên con vật */
+.mc-item-badge {
+  border: 2px solid #bae6fd;
+  cursor: pointer;
+  transition: transform 0.12s ease, background 0.12s ease;
+}
+.mc-item-badge:hover {
+  background: #e0f2fe;
+  transform: scale(1.03);
+}
+.mc-cursor {
+  transform: translate(-14%, -14%);
+}
+.mc-cursor.is-active {
+  transform: translate(-14%, -14%) scale(1.12) rotate(-8deg);
+}
+.mc-cursor-nib {
+  width: 58px !important;
+  height: 58px !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  transform: none !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  display: grid;
+  place-items: center;
+  filter: drop-shadow(0 5px 8px rgba(15, 23, 42, 0.28));
+}
+.mc-cursor-nib.is-rainbow,
+.mc-cursor-nib.is-eraser {
+  background: transparent !important;
+}
+
+
+/* Ngôi sao gợi ý màu to sáng lấp lánh rõ nét cho bé 3–4 tuổi */
+.mc-crayon-star {
+  width: 26px !important;
+  height: 26px !important;
+  top: -9px !important;
+  right: -9px !important;
+  font-size: 15px !important;
+  background: linear-gradient(135deg, #fef08a, #f59e0b) !important;
+  color: #78350f !important;
+  border: 2.5px solid #ffffff !important;
+  box-shadow: 0 3px 10px rgba(245, 158, 11, 0.7) !important;
+  z-index: 4;
+}

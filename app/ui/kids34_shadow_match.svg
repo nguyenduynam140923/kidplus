@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 170">
+  <defs>
+    <linearGradient id="shbg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#FEF9C3"/>
+      <stop offset="55%" stop-color="#E0F2FE"/>
+      <stop offset="100%" stop-color="#DCFCE7"/>
+    </linearGradient>
+  </defs>
+  <rect width="220" height="170" rx="28" fill="url(#shbg)"/>
+  <!-- Left Card: Cute Golden Duck -->
+  <rect x="20" y="34" width="76" height="100" rx="20" fill="#FFFFFF" stroke="#F59E0B" stroke-width="4"/>
+  <circle cx="58" cy="74" r="20" fill="#FACC15" stroke="#B45309" stroke-width="2.5"/>
+  <ellipse cx="58" cy="100" rx="24" ry="15" fill="#FACC15" stroke="#B45309" stroke-width="2.5"/>
+  <circle cx="52" cy="70" r="3" fill="#0F172A"/>
+  <polygon points="38,74 28,78 38,82" fill="#F97316"/>
+  <!-- Connecting Sparkle Arrow -->
+  <path d="M100 84 L118 84 M113 78 L120 84 L113 90" fill="none" stroke="#EC4899" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Right Card: Matching Dark Silhouette Shadow -->
+  <rect x="124" y="34" width="76" height="100" rx="20" fill="#F1F5F9" stroke="#6366F1" stroke-width="4" stroke-dasharray="7 5"/>
+  <circle cx="162" cy="74" r="20" fill="#334155"/>
+  <ellipse cx="162" cy="100" rx="24" ry="15" fill="#334155"/>
+  <polygon points="142,74 132,78 142,82" fill="#334155"/>
+  <text x="162" y="81" text-anchor="middle" font-family="Arial,sans-serif" font-weight="900" font-size="18" fill="#FEF08A">?</text>
+</svg>

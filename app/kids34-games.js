@@ -883,7 +883,7 @@
         <div class="mc-hub-banner-text">
           <span class="mc-hub-banner-badge">🌟 ${esc(t("Bộ Trò Chơi & Âm Nhạc Bé 3–4 Tuổi · Gọn Gàng Dễ Chọn", "Ages 3–4 All-in-One Pack"))}</span>
           <h2>${esc(t("Bộ Trò Chơi & Bài Hát Hay Nhất Cho Bé 3–4 Tuổi", "Best Games & Songs for Ages 3–4"))}</h2>
-          <p>${esc(t("Tô màu di chuyển (222 tranh), Xếp đè hình, Tìm bộ 3 hình, Phân loại, Bắn bóng 10 cấp · 10 chủ đề, Căn bếp nhí 8 món, Đàn Piano & 100 Bài hát thiếu nhi!", "Move-to-Color (222 pages), Stack Pairs, Triple Match, Sorting, 10-Level Bubble Shooter, 8-Dish Guided Kitchen, Rainbow Piano & 100 Kids Songs!"))}</p>
+          <p>${esc(t("Tô màu v3 (250+ tranh, có hình mẫu & khóa viền), Ghép bóng đen, Tìm hình khác biệt, Hứng trái cây, Đập bóng bay, Xếp đè hình, Tìm bộ 3, Phân loại, Bắn bóng, Bếp nhí 8 món, Đàn Piano & 100 Bài hát!", "Move-to-Color v3 (250+ pages), Shadow Match, Odd One Out, Fruit Catch, Balloon Pop, Stack Pairs, Triple Match, Sorting, Bubble Shooter, Guided Kitchen, Rainbow Piano & 100 Kids Songs!"))}</p>
         </div>
       </div>
       <div class="mc-pack-grid">${cardsHtml}</div>
@@ -1212,6 +1212,9 @@
       if (s.tray.length >= 7) {
         s.status = "full";
         helpers.playUrl(SFX("answer_wrong"), true);
+      } else if (s.tray.length >= 4 && !s.hintUid) {
+        // Nếu bé xếp 4+ hình lên khay mà mãi chưa ghép được bộ 3 -> tự động gợi ý sáng hình trùng ngay!
+        setTimeout(() => { if (tmState === s && s.status === "play" && !s.locked) onHint(); }, 450);
       }
       draw();
     }
@@ -1280,17 +1283,17 @@
       else if (act === "next-lvl") { tmState = buildTripleLevel(Math.min(TM_LEVELS.length - 1, tmState.lvlIdx + 1)); draw(); }
     };
 
-    // Tự động gợi ý nhẹ sau 7.5 giây nếu bé đang phân vân chưa biết chọn hình nào!
+    // Tự động gợi ý sau 5.5 giây nếu bé đang phân vân chưa biết chọn hình nào!
     let tmLastAct = performance.now();
     const tmTouch = () => { tmLastAct = performance.now(); };
     container.addEventListener("pointerdown", tmTouch);
     const tmAutoHintIv = setInterval(() => {
       if (!tmState || tmState.locked || tmState.status !== "play" || tmState.hintUid) return;
-      if (performance.now() - tmLastAct >= 7500) {
+      if (performance.now() - tmLastAct >= 5500) {
         tmLastAct = performance.now();
         onHint();
       }
-    }, 1500);
+    }, 1400);
 
     activeCleanup = () => { clearInterval(tmAutoHintIv); container.removeEventListener("pointerdown", tmTouch); stopGameBgm(); container.onclick = null; tmState = null; };
     startGameBgm(helpers, "chill");
@@ -1380,6 +1383,8 @@
         total: cards.length,
         doneCount: 0,
         shakeKey: "",
+        hintBasketKey: "",
+        wrongStreak: 0,
         won: false
       };
     }
@@ -1393,6 +1398,8 @@
         sa.placed[basketKey].push(card.item);
         sa.doneCount += 1;
         sa.selectedUid = "";
+        sa.hintBasketKey = "";
+        sa.wrongStreak = 0;
         helpers.playUrl(SFX("star1"), true);
         speakItem(helpers, card.item);
         if (sa.pool.length === 0) {
@@ -1403,7 +1410,17 @@
         }
       } else {
         sa.shakeKey = basketKey;
+        sa.wrongStreak = (sa.wrongStreak || 0) + 1;
         helpers.playUrl(SFX("answer_wrong"), true);
+        if (sa.wrongStreak >= 2) {
+          sa.hintBasketKey = card.group;
+          sa.selectedUid = card.uid;
+          sa.wrongStreak = 0;
+          setTimeout(() => {
+            helpers.playUrl(SFX("hint"), true);
+            speakGuideNow(helpers, helpers.t("Gợi ý nè bé ơi! Bé bỏ vào chiếc giỏ đang phát sáng vàng nhé!", "Drop into the glowing basket!"), "");
+          }, 320);
+        }
         setTimeout(() => { sa.shakeKey = ""; draw(); }, 380);
       }
       draw();
@@ -1428,7 +1445,8 @@
       const basketsHtml = sa.cfg.baskets.map((b) => {
         const placedHtml = (sa.placed[b.key] || []).map((it) => `<div class="sa-mini-placed"><img src="${assetUrl(it.img)}" alt=""></div>`).join("");
         const shake = sa.shakeKey === b.key ? " is-shake" : "";
-        return `<div class="sa-basket${shake}" style="--b-bg:${b.bg};--b-accent:${b.accent};--b-ink:${b.ink}" data-sa-basket="${esc(b.key)}">
+        const hintCls = sa.hintBasketKey === b.key ? " is-hint" : "";
+        return `<div class="sa-basket${shake}${hintCls}" style="--b-bg:${b.bg};--b-accent:${b.accent};--b-ink:${b.ink}" data-sa-basket="${esc(b.key)}">
           <div class="sa-basket-title">${b.icon} ${esc(t(b.vi, b.en))} (${(sa.placed[b.key] || []).length}/${b.count})</div>
           <div class="sa-basket-items">${placedHtml}</div>
         </div>`;
@@ -4045,86 +4063,86 @@
           }
         }
 
-        // 1. Nền bầu trời cổ tích tươi sáng, nịnh mắt bé (không tối om!)
+        // 1. Bối cảnh sân khấu Piano cổ tích pastel sang trọng (dải trời hoàng hôn mơ mộng + hạt sáng bokeh)
         const bgG = ctx.createLinearGradient(0, 0, 0, H);
-        bgG.addColorStop(0, "#BAE6FD");
-        bgG.addColorStop(0.5, "#FDF2F8");
-        bgG.addColorStop(1, "#FEF9C3");
+        bgG.addColorStop(0, "#1E1B4B");
+        bgG.addColorStop(0.32, "#3B2F7E");
+        bgG.addColorStop(0.68, "#7C3AED");
+        bgG.addColorStop(1, "#EC4899");
         ctx.fillStyle = bgG;
         ctx.fillRect(0, 0, W, H);
 
-        // Mây trắng bồng bềnh trôi êm trên bầu trời
-        ctx.fillStyle = "rgba(255, 255, 255, 0.72)";
-        for (let ci = 0; ci < 5; ci++) {
-          const cxCloud = ((ci * 220 + tNow * 0.015) % (W + 140)) - 70;
-          const cyCloud = 44 + (ci % 3) * 42;
-          ctx.beginPath();
-          ctx.arc(cxCloud, cyCloud, 22, 0, Math.PI * 2);
-          ctx.arc(cxCloud + 22, cyCloud - 8, 28, 0, Math.PI * 2);
-          ctx.arc(cxCloud + 46, cyCloud, 20, 0, Math.PI * 2);
-          ctx.fill();
+        // Ánh đèn sân khấu tỏa ấm áp phía trên
+        const stageGlow = ctx.createRadialGradient(W * 0.5, 0, 20, W * 0.5, 40, W * 0.62);
+        stageGlow.addColorStop(0, "rgba(254, 240, 138, 0.34)");
+        stageGlow.addColorStop(0.55, "rgba(244, 114, 182, 0.14)");
+        stageGlow.addColorStop(1, "rgba(30, 27, 75, 0)");
+        ctx.fillStyle = stageGlow;
+        ctx.fillRect(0, 0, W, H);
+
+        // Hạt sáng bokeh & nốt nhạc bay lơ lửng dịu dàng
+        for (let bi = 0; bi < 14; bi++) {
+          const bx = ((bi * 97 + tNow * 0.012 * (bi % 2 ? 1 : -0.7)) % (W + 40) + W + 40) % (W + 40) - 20;
+          const by = 24 + ((bi * 53) % (H - 70)) + Math.sin(tNow * 0.002 + bi) * 8;
+          const br = 6 + (bi % 4) * 5;
+          const alpha = 0.14 + 0.14 * Math.sin(tNow * 0.003 + bi * 1.3);
+          ctx.fillStyle = bi % 3 === 0 ? `rgba(254, 240, 138, ${alpha.toFixed(2)})` : `rgba(255, 255, 255, ${alpha.toFixed(2)})`;
+          ctx.beginPath(); ctx.arc(bx, by, br, 0, Math.PI * 2); ctx.fill();
         }
 
-        // Dây cờ tam giác lễ hội pastel trên đỉnh sân khấu
-        const flagCols = ["#FB7185", "#FBBF24", "#4ADE80", "#38BDF8", "#C084FC", "#F472B6"];
-        for (let fi = 0; fi < 16; fi++) {
-          const fx = fi * (W / 16);
-          ctx.fillStyle = flagCols[fi % flagCols.length];
-          ctx.beginPath();
-          ctx.moveTo(fx + 4, 0);
-          ctx.lineTo(fx + W / 16 - 4, 0);
-          ctx.lineTo(fx + W / 32, 22);
-          ctx.closePath();
-          ctx.fill();
-        }
-
-        // 2. 8 làn đàn pastel rõ nét + dải sáng chỉ đúng phím cần bấm!
+        // 2. 8 làn đàn thủy tinh lung linh khớp tuyệt đối với 8 phím đàn bên dưới
         const laneW = W / 8;
         const targetLane = (!won && notesPlan[nextIdx]) ? notesPlan[nextIdx].lane : -1;
         for (let i = 0; i < 8; i++) {
           const x = i * laneW;
           if (i === targetLane) {
             const spot = ctx.createLinearGradient(x, 0, x, H);
-            spot.addColorStop(0, PR_LANES[i].color + "14");
-            spot.addColorStop(0.6, PR_LANES[i].color + "32");
-            spot.addColorStop(1, PR_LANES[i].color + "55");
+            spot.addColorStop(0, PR_LANES[i].color + "08");
+            spot.addColorStop(0.55, PR_LANES[i].color + "36");
+            spot.addColorStop(1, PR_LANES[i].color + "88");
             ctx.fillStyle = spot;
             ctx.fillRect(x, 0, laneW, H);
           } else {
-            ctx.fillStyle = i % 2 === 0 ? "rgba(255,255,255,0.28)" : "rgba(255,255,255,0.1)";
+            ctx.fillStyle = i % 2 === 0 ? "rgba(255, 255, 255, 0.06)" : "rgba(15, 23, 42, 0.08)";
             ctx.fillRect(x, 0, laneW, H);
           }
-          ctx.strokeStyle = "rgba(148, 163, 184, 0.25)";
+          ctx.strokeStyle = "rgba(255, 255, 255, 0.14)";
           ctx.lineWidth = 1.5;
           ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, H); ctx.stroke();
 
-          // Đệm tròn rõ nét tại vạch đích mỗi làn
+          // Vòng ánh sáng đích phát sáng trực tiếp ngay trên đỉnh phím đàn
           const cx = x + laneW / 2;
           ctx.save();
-          ctx.fillStyle = i === targetLane ? PR_LANES[i].color : "rgba(255,255,255,0.75)";
-          ctx.strokeStyle = i === targetLane ? "#FFFFFF" : PR_LANES[i].color;
-          ctx.lineWidth = i === targetLane ? 4 : 2.5;
-          ctx.beginPath(); ctx.ellipse(cx, HIT_Y, laneW * 0.36, 15, 0, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
           if (i === targetLane) {
-            // Mũi tên vàng nảy chỉ thẳng xuống phím đàn cần bấm!
-            const bob = Math.sin(tNow * 0.012) * 5;
-            ctx.font = "900 22px system-ui";
+            ctx.shadowColor = PR_LANES[i].color;
+            ctx.shadowBlur = 22;
+          }
+          ctx.fillStyle = i === targetLane ? PR_LANES[i].color : "rgba(255, 255, 255, 0.16)";
+          ctx.strokeStyle = i === targetLane ? "#FEF08A" : "rgba(255, 255, 255, 0.42)";
+          ctx.lineWidth = i === targetLane ? 3.5 : 2;
+          ctx.beginPath(); ctx.ellipse(cx, HIT_Y, laneW * 0.34, 13, 0, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+          if (i === targetLane) {
+            const bob = Math.sin(tNow * 0.011) * 5;
+            ctx.shadowBlur = 0;
+            ctx.font = "900 20px system-ui";
             ctx.textAlign = "center";
-            ctx.fillStyle = "#FFFFFF";
-            ctx.fillText("⬇", cx, HIT_Y + 7 + bob * 0.35);
+            ctx.fillStyle = "#FEF08A";
+            ctx.fillText("⬇", cx, HIT_Y + 6 + bob * 0.35);
           }
           ctx.restore();
         }
 
-        // Vạch ánh sáng cầu vồng ngang đáy
+        // Vạch ánh sáng cầu vồng mảnh mượt ngang vạch chạm phím
         const barG = ctx.createLinearGradient(0, HIT_Y, W, HIT_Y);
-        barG.addColorStop(0, "#EF4444"); barG.addColorStop(0.25, "#F59E0B"); barG.addColorStop(0.5, "#22C55E"); barG.addColorStop(0.75, "#38BDF8"); barG.addColorStop(1, "#EC4899");
+        barG.addColorStop(0, "#FB7185"); barG.addColorStop(0.25, "#FACC15"); barG.addColorStop(0.5, "#4ADE80"); barG.addColorStop(0.75, "#38BDF8"); barG.addColorStop(1, "#F472B6");
         ctx.strokeStyle = barG;
-        ctx.lineWidth = 5;
+        ctx.lineWidth = 3.5;
+        ctx.globalAlpha = 0.85;
         ctx.beginPath(); ctx.moveTo(0, HIT_Y); ctx.lineTo(W, HIT_Y); ctx.stroke();
+        ctx.globalAlpha = 1;
 
-        // 3. Viên nốt nhạc kẹo ngọt TO RÕ 3D rơi xuống
-        const pulse = 1 + 0.09 * Math.sin(tNow * 0.011);
+        // 3. Viên ngọc nốt nhạc 3D pha lê phát sáng rơi mượt xuống đúng phím đàn
+        const pulse = 1 + 0.08 * Math.sin(tNow * 0.011);
         for (let i = nextIdx; i < notesPlan.length; i++) {
           const n = notesPlan[i];
           if (n.hit) continue;
@@ -4136,43 +4154,50 @@
           const laneObj = PR_LANES[n.lane];
           const cx = (n.lane + 0.5) * laneW;
           const isCurrent = i === nextIdx;
-          const scale = isCurrent && dyBeats <= 0.22 ? pulse : 1;
-          const bw = (laneW - 12) * scale;
-          const bh = 68 * scale;
+          const scale = isCurrent && dyBeats <= 0.28 ? pulse : 1;
+          const bw = (laneW - 18) * scale;
+          const bh = 62 * scale;
           const rx = cx - bw / 2;
           const ry = cy - bh / 2;
 
           ctx.save();
+          // Vệt đuôi ánh sáng sao băng phía trên viên nốt nhạc
+          const trailG = ctx.createLinearGradient(cx, ry - 44, cx, ry);
+          trailG.addColorStop(0, laneObj.color + "00");
+          trailG.addColorStop(1, laneObj.color + "66");
+          ctx.fillStyle = trailG;
+          ctx.fillRect(rx + 14, ry - 44, bw - 28, 46);
+
           if (isCurrent) {
             ctx.shadowColor = laneObj.color;
-            ctx.shadowBlur = 20;
+            ctx.shadowBlur = 26;
           }
           const pillG = ctx.createLinearGradient(rx, ry, rx, ry + bh);
-          pillG.addColorStop(0, laneObj.light);
-          pillG.addColorStop(0.45, laneObj.color);
+          pillG.addColorStop(0, "#FFFFFF");
+          pillG.addColorStop(0.24, laneObj.light);
+          pillG.addColorStop(0.65, laneObj.color);
           pillG.addColorStop(1, laneObj.color);
           ctx.fillStyle = pillG;
-          ctx.strokeStyle = "#FFFFFF";
-          ctx.lineWidth = isCurrent ? 5 : 3.5;
+          ctx.strokeStyle = isCurrent ? "#FEF08A" : "#FFFFFF";
+          ctx.lineWidth = isCurrent ? 4.5 : 3;
           ctx.beginPath();
-          if (ctx.roundRect) ctx.roundRect(rx, ry, bw, bh, 22);
+          if (ctx.roundRect) ctx.roundRect(rx, ry, bw, bh, 31);
           else ctx.rect(rx, ry, bw, bh);
           ctx.fill();
           ctx.stroke();
 
           ctx.shadowBlur = 0;
-          ctx.fillStyle = "rgba(255,255,255,0.45)";
+          ctx.fillStyle = "rgba(255,255,255,0.52)";
           ctx.beginPath();
-          if (ctx.roundRect) ctx.roundRect(rx + 9, ry + 6, bw - 18, 13, 7);
-          else ctx.rect(rx + 9, ry + 6, bw - 18, 13);
+          if (ctx.roundRect) ctx.roundRect(rx + 14, ry + 6, bw - 28, 11, 6);
+          else ctx.rect(rx + 14, ry + 6, bw - 28, 11);
           ctx.fill();
 
-          // Chữ lời bài hát TO ĐẬM siêu dễ đọc cho bé
           ctx.fillStyle = "#FFFFFF";
-          ctx.font = "900 21px 'Nunito', 'Segoe UI', sans-serif";
+          ctx.font = "900 19px 'Nunito', 'Segoe UI', sans-serif";
           ctx.textAlign = "center";
           ctx.textBaseline = "middle";
-          ctx.strokeStyle = "rgba(15, 23, 42, 0.32)";
+          ctx.strokeStyle = "rgba(15, 23, 42, 0.45)";
           ctx.lineWidth = 3.5;
           const labelTxt = n.word ? n.word.slice(0, 7) : ("♪ " + laneObj.label);
           ctx.strokeText(labelTxt, cx, cy + 3);
@@ -4288,23 +4313,21 @@
           </div>
         </div>
 
-        <div class="pr-stage">
+        <div class="pr-stage pr-grand-stage">
           <div class="pr-stage-head">
             <div class="pr-mascot-ring" id="pr-mascot-ring"><img src="${assetUrl(mascotAnimal.img)}" alt=""></div>
             <div class="pr-head-mid">
-              <div class="pr-lyric-banner" id="pr-lyric-banner">🎹 ${esc(song ? song.name : "")} · ${esc(t("Bấm phím có ngôi sao ⭐ nhé!", "Tap the ⭐ key!"))}</div>
+              <div class="pr-lyric-banner" id="pr-lyric-banner">🎹 ${esc(song ? song.name : "")}</div>
               <div class="pr-prog-track"><div class="pr-prog-fill" id="pr-prog-fill" style="width:${progPct}%"></div></div>
             </div>
-            <div class="pr-combo-pill" id="pr-combo-pill">🔥 Combo x${combo}</div>
+            <div class="sg-inst-row pr-head-insts">${insts}</div>
+            <div class="pr-combo-pill" id="pr-combo-pill">🔥 x${combo}</div>
           </div>
 
-          <canvas class="pr-canvas" id="pr-canvas" width="960" height="310"></canvas>
+          <canvas class="pr-canvas" id="pr-canvas" width="960" height="290"></canvas>
 
-          <div class="pr-keys-deck">
-            <div class="pr-deck-bar">
-              <span class="sg-deck-title">🌈 ${esc(t("Đàn Piano Ánh Sao", "Starlight Rainbow Piano"))}</span>
-              <div class="sg-inst-row">${insts}</div>
-            </div>
+          <div class="pr-velvet-strip" aria-hidden="true"></div>
+          <div class="pr-keys-deck pr-grand-deck">
             <div class="pr-keys-wrap">
               <div class="pr-sharps" aria-hidden="true">
                 <i style="left:12.5%"></i><i style="left:25%"></i>
@@ -4652,12 +4675,21 @@
           } else {
             const first = sm.cards.find((c) => c.uid === sm.selectedUid && !c.matched);
             if (first && first.pairId === card.pairId) {
+              sm.wrongStreak = 0;
               matchTwoCards(first, card, arena);
             } else {
+              sm.wrongStreak = (sm.wrongStreak || 0) + 1;
               arena.querySelectorAll(".sm-card.is-selected").forEach((n) => n.classList.remove("is-selected"));
               sm.selectedUid = card.uid;
               el.classList.add("is-selected");
               speakItem(helpers, card.item);
+              if (sm.wrongStreak >= 2) {
+                sm.wrongStreak = 0;
+                sm.hintPairId = card.pairId;
+                helpers.playUrl(SFX("hint"), true);
+                speakGuideNow(helpers, helpers.t(`Gợi ý nè bé ơi! Hai hình đang phát sáng vàng là giống nhau đó, bé xếp đè lên nhau nhé!`, `Stack the two glowing matching cards!`), "");
+                draw();
+              }
             }
           }
           return;
@@ -4667,15 +4699,26 @@
         const target = findOverlapTarget(el, card);
         if (target && target.card) {
           if (target.card.pairId === card.pairId) {
+            sm.wrongStreak = 0;
             matchTwoCards(card, target.card, arena);
             return;
           } else {
-            // Đè nhầm hình khác -> rung nhẹ và trả về chỗ cũ hiền hòa
+            sm.wrongStreak = (sm.wrongStreak || 0) + 1;
             el.classList.add("is-wrong");
             helpers.playUrl(SFX("answer_wrong"), true);
             setTimeout(() => el.classList.remove("is-wrong"), 320);
             el.style.left = origLeft;
             el.style.top = origTop;
+            if (sm.wrongStreak >= 2) {
+              sm.wrongStreak = 0;
+              sm.hintPairId = card.pairId;
+              setTimeout(() => {
+                if (!sm || sm.won) return;
+                helpers.playUrl(SFX("hint"), true);
+                speakGuideNow(helpers, helpers.t(`Gợi ý nè bé ơi! Hai hình đang phát sáng vàng là giống nhau đó, bé xếp đè lên nhau nhé!`, `Stack the two glowing matching cards!`), "");
+                draw();
+              }, 360);
+            }
             return;
           }
         }
@@ -4727,12 +4770,17 @@
     container.addEventListener("pointerdown", smTouch);
     const smAutoHintIv = setInterval(() => {
       if (!sm || sm.won || sm.hintPairId) return;
-      if (performance.now() - smLastAct >= 6500) {
+      if (performance.now() - smLastAct >= 5500) {
         smLastAct = performance.now();
         const open = sm.cards.find((c) => !c.matched);
-        if (open) { sm.hintPairId = open.pairId; draw(); }
+        if (open) {
+          sm.hintPairId = open.pairId;
+          helpers.playUrl(SFX("hint"), true);
+          speakGuideNow(helpers, helpers.t(`Gợi ý nè bé ơi! Hai hình đang phát sáng vàng là giống nhau đó, bé xếp đè lên nhau nhé!`, `Stack the two glowing cards!`), "");
+          draw();
+        }
       }
-    }, 1500);
+    }, 1400);
 
     activeCleanup = () => { clearInterval(smAutoHintIv); container.removeEventListener("pointerdown", smTouch); stopGameBgm(); container.onclick = null; dragState = null; sm = null; };
     startGameBgm(helpers, "chill");
@@ -4843,6 +4891,55 @@
     item("cook", "Foods", "ice cream", "Kem tươi", "Ice Cream"),
     item("cook", "Foods", "cookie", "Bánh quy", "Cookie"),
     item("cook", "Foods", "candy", "Kẹo màu", "Candy")
+  ];
+
+  const NOODLE_ITEMS = [
+    item("cook", "Foods", "boiled egg", "Trứng luộc", "Boiled Egg"),
+    item("cook", "Foods", "meat", "Thịt ngon", "Sliced Meat"),
+    item("cook", "Foods", "salmon", "Cá hồi", "Salmon"),
+    item("cook", "Foods", "sausage", "Xúc xích", "Sausage"),
+    item("cook", "Vegetables", "corn", "Ngô ngọt", "Sweet Corn"),
+    item("cook", "Vegetables", "mushroom", "Nấm hương", "Mushroom"),
+    item("cook", "Vegetables", "broccoli", "Bông cải", "Broccoli"),
+    item("cook", "Vegetables", "carrot", "Cà rốt", "Carrot"),
+    item("cook", "Vegetables", "tomato", "Cà chua", "Tomato"),
+    item("cook", "Vegetables", "cabbage", "Rau cải", "Greens")
+  ];
+  const SUSHI_ITEMS = [
+    item("cook", "Foods", "salmon", "Cá hồi tươi", "Salmon"),
+    item("cook", "Fruits", "avocado", "Bơ béo ngậy", "Avocado"),
+    item("cook", "Vegetables", "cucumber", "Dưa chuột", "Cucumber"),
+    item("cook", "Foods", "boiled egg", "Trứng cuộn", "Egg"),
+    item("cook", "Foods", "sausage", "Xúc xích", "Sausage"),
+    item("cook", "Vegetables", "carrot", "Cà rốt", "Carrot"),
+    item("cook", "Foods", "cheese", "Phô mai", "Cheese"),
+    item("cook", "Vegetables", "corn", "Ngô ngọt", "Corn"),
+    item("cook", "Foods", "meat", "Thịt nướng", "Roast Meat"),
+    item("cook", "Vegetables", "bell pepper", "Ớt chuông", "Bell Pepper")
+  ];
+  const SANDWICH_ITEMS = [
+    item("cook", "Foods", "fried egg", "Trứng ốp la", "Fried Egg"),
+    item("cook", "Foods", "cheese", "Phô mai", "Cheese"),
+    item("cook", "Foods", "steak", "Thịt bò", "Steak"),
+    item("cook", "Foods", "sausage", "Xúc xích", "Sausage"),
+    item("cook", "Foods", "fried chicken", "Gà rán", "Chicken"),
+    item("cook", "Vegetables", "tomato", "Cà chua", "Tomato"),
+    item("cook", "Vegetables", "cucumber", "Dưa chuột", "Cucumber"),
+    item("cook", "Vegetables", "cabbage", "Xà lách", "Lettuce"),
+    item("cook", "Vegetables", "onion", "Hành tây", "Onion"),
+    item("cook", "Vegetables", "carrot", "Cà rốt", "Carrot")
+  ];
+  const SALAD_ITEMS = [
+    item("cook", "Vegetables", "tomato", "Cà chua bi", "Tomato"),
+    item("cook", "Vegetables", "cucumber", "Dưa chuột", "Cucumber"),
+    item("cook", "Fruits", "avocado", "Quả bơ", "Avocado"),
+    item("cook", "Vegetables", "corn", "Ngô ngọt", "Corn"),
+    item("cook", "Vegetables", "carrot", "Cà rốt", "Carrot"),
+    item("cook", "Vegetables", "broccoli", "Bông cải", "Broccoli"),
+    item("cook", "Fruits", "strawberry", "Dâu tây", "Strawberry"),
+    item("cook", "Fruits", "apple", "Quả táo", "Apple"),
+    item("cook", "Foods", "boiled egg", "Trứng luộc", "Boiled Egg"),
+    item("cook", "Foods", "cheese", "Phô mai", "Cheese")
   ];
 
   const KITCHEN_SAUCES = {
@@ -4956,6 +5053,50 @@
       step4Hint: { vi: "Bước 4: Bấm \"Cắm Bánh Quế & Ướp Lạnh\" hoàn thiện ly kem siêu khổng lồ!", en: "Step 4: Tap \"Add Wafer & Chill\"!" },
       cookingTxt:{ vi: "❄️ Làn khói mát lạnh tỏa ra… Ly kem cầu vồng tuyệt đẹp!", en: "❄️ Chilling your rainbow sundae…" },
       applianceImg: KIMG("cup"), sfx: "star2", list: ICECREAM_TOPPINGS
+    },
+    {
+      id: "noodle", vi: "Mì & Phở", en: "Hot Noodles", thumb: FIMG("noodle"), sauceType: "savory",
+      toolImg: KIMG("pitcher"), toolName: { vi: "Chan nước dùng vào tô mì", en: "Pour Hot Broth" },
+      step1Hint: { vi: "Bước 1: Chạm bình nước dùng 3 lần để chan nước súp thơm vào tô mì nóng hổi nhé!", en: "Step 1: Tap the pitcher 3 times to pour hot broth over the noodles!" },
+      step2Hint: { vi: "Bước 2: Chọn ít nhất 3 đồ ăn kèm trong tủ lạnh (trứng luộc, thịt, nấm, ngô, rau xanh...) cho vào tô!", en: "Step 2: Add at least 3 tasty noodle toppings!" },
+      step3Hint: { vi: "Bước 3: Nêm chút tiêu thơm hoặc nước sốt đậm đà cho tô mì thêm tuyệt hảo!", en: "Step 3: Season your hot noodle bowl!" },
+      step4Btn:  { vi: "🍜 Đun Nóng & Cắm Đũa!", en: "🍜 Simmer & Serve!" },
+      step4Hint: { vi: "Bước 4: Đủ topping rồi! Bấm \"Đun Nóng & Cắm Đũa\" cho tô mì bốc khói nghi ngút nào!", en: "Step 4: Tap \"Simmer & Serve\"!" },
+      cookingTxt:{ vi: "🍜 Sùng sục thơm lừng… Tô mì nóng hổi sắp xong rồi!", en: "🍜 Steaming hot noodle bowl almost ready…" },
+      applianceImg: KIMG("ladle"), sfx: "rotnuoc", list: NOODLE_ITEMS
+    },
+    {
+      id: "sushi", vi: "Sushi Cuộn", en: "Sushi Roll", thumb: FIMG("sushi"), sauceType: "savory",
+      toolImg: KIMG("spoon"), toolName: { vi: "Trải rong biển & Dàn cơm", en: "Spread Seaweed & Rice" },
+      step1Hint: { vi: "Bước 1: Chạm chiếc muỗng 3 lần để trải lá rong biển xanh và dàn cơm trắng dẻo thơm nhé!", en: "Step 1: Tap the spoon 3 times to spread seaweed & sushi rice!" },
+      step2Hint: { vi: "Bước 2: Chọn ít nhất 3 nhân tươi ngon (cá hồi, quả bơ, dưa chuột, trứng...) xếp dọc lên cơm!", en: "Step 2: Line up at least 3 fresh sushi fillings!" },
+      step3Hint: { vi: "Bước 3: Rưới chút sốt thơm hoặc gia vị lên nhân cho thật tròn vị Nhật Bản!", en: "Step 3: Drizzle tasty sushi sauce!" },
+      step4Btn:  { vi: "🍣 Cuộn Tròn & Cắt Khoanh!", en: "🍣 Roll & Slice Sushi!" },
+      step4Hint: { vi: "Bước 4: Nhân đầy ắp rồi! Bấm \"Cuộn Tròn & Cắt Khoanh\" để tạo đĩa Sushi siêu đẹp!", en: "Step 4: Tap \"Roll & Slice Sushi\"!" },
+      cookingTxt:{ vi: "🍣 Cuộn thật chặt tay… cắt từng khoanh Sushi tròn xoe!", en: "🍣 Rolling & slicing neat sushi rolls…" },
+      applianceImg: KIMG("chopping board"), sfx: "star1", list: SUSHI_ITEMS
+    },
+    {
+      id: "sandwich", vi: "Bánh Mì Kẹp", en: "Sandwich", thumb: FIMG("sandwich"), sauceType: "savory",
+      toolImg: KIMG("knife"), toolName: { vi: "Cắt bánh mì & Phết bơ", en: "Slice & Butter Bread" },
+      step1Hint: { vi: "Bước 1: Chạm con dao 3 lần để đặt lát bánh mì gối vàng ươm và phết bơ thơm nhé!", en: "Step 1: Tap the knife 3 times to prep buttered toast!" },
+      step2Hint: { vi: "Bước 2: Chọn ít nhất 3 tầng nhân (trứng ốp la, phô mai, thịt, cà chua, xà lách...) xếp lên bánh!", en: "Step 2: Stack at least 3 sandwich layers!" },
+      step3Hint: { vi: "Bước 3: Rưới tương cà hoặc sốt phô mai béo ngậy cho chiếc bánh thêm ngon!", en: "Step 3: Squeeze sauce on your sandwich!" },
+      step4Btn:  { vi: "🥪 Úp Bánh & Cắt Đôi!", en: "🥪 Press & Cut Half!" },
+      step4Hint: { vi: "Bước 4: Xếp tầng siêu ngon rồi! Bấm \"Úp Bánh & Cắt Đôi\" để hoàn thành bữa sáng nào!", en: "Step 4: Tap \"Press & Cut Half\"!" },
+      cookingTxt:{ vi: "🥪 Ép bánh nóng giòn & cắt đôi đẹp mắt quá!", en: "🥪 Toasting crispy golden sandwich…" },
+      applianceImg: KIMG("chopping board"), sfx: "star1", list: SANDWICH_ITEMS
+    },
+    {
+      id: "salad", vi: "Salad Tươi", en: "Fresh Salad", thumb: FIMG("salad"), sauceType: "savory",
+      toolImg: KIMG("spoon"), toolName: { vi: "Rửa sạch rau xanh vào bát", en: "Wash Fresh Greens" },
+      step1Hint: { vi: "Bước 1: Chạm chiếc muỗng gỗ 3 lần để rửa sạch rau xanh tươi giòn cho vào tô lớn nhé!", en: "Step 1: Tap the spoon 3 times to wash crisp salad greens!" },
+      step2Hint: { vi: "Bước 2: Chọn ít nhất 3 loại rau củ & trái cây (cà chua, bơ, ngô, dâu tây, trứng...) cho vào tô!", en: "Step 2: Toss in at least 3 fresh veggies & fruits!" },
+      step3Hint: { vi: "Bước 3: Rưới dầu ô-liu hoặc nước sốt trộn salad cho giòn ngon đậm vị!", en: "Step 3: Drizzle olive oil or dressing!" },
+      step4Btn:  { vi: "🥗 Trộn Đều Bát Salad!", en: "🥗 Toss Fresh Salad!" },
+      step4Hint: { vi: "Bước 4: Đầy màu sắc vitamin rồi! Bấm \"Trộn Đều Bát Salad\" để hoàn thành nhé!", en: "Step 4: Tap \"Toss Fresh Salad\"!" },
+      cookingTxt:{ vi: "🥗 Trộn đều tay… Bát Salad giòn rụm đầy đủ dinh dưỡng!", en: "🥗 Tossing colorful crunchy salad…" },
+      applianceImg: KIMG("spoon"), sfx: "star2", list: SALAD_ITEMS
     }
   ];
 
@@ -4991,25 +5132,40 @@
 
     function speakCookingStep(rec, guest, stepNum, force) {
       const { t } = helpers;
+      const key = force ? "" : `ck_${recipe}_${guestIdx}_${stepNum}_${stage}`;
+      if (key && key === lastSpokenKey) return;
+      if (key) lastSpokenKey = key;
+
+      // Phát đúng file giọng cô giáo tiếng Việt thu âm riêng cho TỪNG MÓN & TỪNG BƯỚC NẤU!
+      if (helpers.lang !== "en") {
+        const isColdDish = (recipe === "cake" || recipe === "smoothie" || recipe === "icecream" || recipe === "sushi" || recipe === "salad");
+        let clipName = `cook_s1_${recipe}`;
+        if (stage === "eaten") clipName = "cook_s6_eaten";
+        else if (stage === "serve") clipName = "cook_s5_serve";
+        else if (stage === "cooking") clipName = isColdDish ? "cook_doing_cold" : "cook_doing_heat";
+        else if (stepNum === 1) clipName = `cook_s1_${recipe}`;
+        else if (stepNum === 2) clipName = "cook_s2";
+        else if (stepNum === 3) clipName = rec.sauceType === "sweet" ? "cook_s3_sweet" : "cook_s3_savory";
+        else clipName = isColdDish ? "cook_s4_cold" : "cook_s4_heat";
+
+        clearTimeout(guideSpeakTimer);
+        guideSpeakTimer = setTimeout(() => {
+          if (helpers.soundOn && !helpers.soundOn()) return;
+          helpers.playUrl(`/app/voices/vi/${clipName}.mp3`, false);
+        }, force ? 60 : 380);
+        return;
+      }
+
       const ordNames = order.map((o) => t(o.vi, o.en)).join(", ");
       let voiceLine = "";
-      if (stage === "eaten") {
-        voiceLine = t(`Hoan hô! Bạn ${guest.vi} ăn sạch sẽ khen ngon tuyệt vời! Đầu bếp nhí giỏi quá! Bé bấm nút để nấu món mới nhé!`, `Hooray! ${guest.en} loved your food! Great job little chef!`);
-      } else if (stage === "serve") {
-        voiceLine = t(`Xong rồi! Món ${rec.vi} nóng hổi thơm ngon quá! Bé chạm vào món ăn để đút cho bạn ${guest.vi} ăn nhé!`, `All done! Tap the ${rec.en} to feed ${guest.en}!`);
-      } else if (stage === "cooking") {
-        voiceLine = t(rec.cookingTxt.vi, rec.cookingTxt.en);
-      } else if (stepNum === 1) {
-        voiceLine = t(`Bạn ${guest.vi} đang gọi món ${rec.vi}. ${rec.step1Hint.vi}`, `${guest.en} ordered ${rec.en}. ${rec.step1Hint.en}`);
-      } else if (stepNum === 2) {
-        voiceLine = t(`Giỏi quá! Bước 2: Bé chọn trong tủ lạnh bên phải những món có ngôi sao sáng là ${ordNames} cho vào nhé!`, `Awesome! Step 2: Pick ${ordNames} with the glowing stars from the fridge!`);
-      } else if (stepNum === 3) {
-        voiceLine = t(`Tuyệt vời! ${rec.step3Hint.vi}`, `Yummy! ${rec.step3Hint.en}`);
-      } else {
-        voiceLine = t(`Thơm quá đi! ${rec.step4Hint.vi}`, `Almost ready! ${rec.step4Hint.en}`);
-      }
-      const key = force ? "" : `ck_${recipe}_${guestIdx}_${stepNum}_${stage}`;
-      speakGuideNow(helpers, voiceLine, key);
+      if (stage === "eaten") voiceLine = `Hooray! ${guest.en} loved your food! Great job little chef!`;
+      else if (stage === "serve") voiceLine = `All done! Tap the ${rec.en} to feed ${guest.en}!`;
+      else if (stage === "cooking") voiceLine = rec.cookingTxt.en;
+      else if (stepNum === 1) voiceLine = `${guest.en} ordered ${rec.en}. ${rec.step1Hint.en}`;
+      else if (stepNum === 2) voiceLine = `Awesome! Step 2: Pick ${ordNames} with the glowing stars from the fridge!`;
+      else if (stepNum === 3) voiceLine = `Yummy! ${rec.step3Hint.en}`;
+      else voiceLine = `Almost ready! ${rec.step4Hint.en}`;
+      speakGuideNow(helpers, voiceLine, "");
     }
 
     function pickOrder() {
@@ -5231,6 +5387,45 @@
           </div>
           <div class="ck-blender-base">${stage === "cooking" ? "⚡ VÙ VÙ..." : "🥤 MÁY XAY"}</div>
         </div>`;
+      } else if (recipe === "noodle") {
+        const toppings = placed.map((p) => `<img class="ck-placed-top is-bobbing" src="${assetUrl(p.item.img)}" style="left:${p.x.toFixed(1)}%;top:${Math.min(72, Math.max(30, p.y)).toFixed(1)}%;width:48px;height:48px" alt="">`).join("");
+        core = `<div class="ck-soup-wrap">
+          ${(stage === "cooking" || stage === "serve") ? `<div class="ck-steam"><span>♨️</span><span>🍜</span><span>♨️</span></div>` : ""}
+          <div class="ck-noodle-bowl${stage === "cooking" ? " is-simmering" : ""}">
+            <div class="ck-noodle-broth" style="height:${prepHits === 0 ? 0 : Math.min(88, prepHits * 26 + 10)}%"></div>
+            ${prepHits >= 1 ? `<div class="ck-noodle-waves">〰️〰️〰️</div>` : ""}
+            ${toppings}${sauceSvg}
+          </div>
+          <div class="ck-stove-burner${stage === "cooking" ? " is-lit" : ""}">🍜 ${esc(t("TÔ MÌ NÓNG", "NOODLE BOWL"))}</div>
+        </div>`;
+      } else if (recipe === "sushi") {
+        const fillings = placed.slice(0, 8).map((p, i) => `<img class="ck-placed-top" src="${assetUrl(p.item.img)}" style="left:${20 + (i % 4) * 20}%;top:${i < 4 ? 42 : 64}%;width:46px;height:46px" alt="">`).join("");
+        core = `<div class="ck-sushi-wrap">
+          <div class="ck-bamboo-mat">
+            ${prepHits >= 1 ? `<div class="ck-nori-sheet">${prepHits >= 2 ? `<div class="ck-sushi-rice">${fillings}${sauceSvg}</div>` : ""}</div>` : `<div class="ck-prep-msg">🍣 ${esc(t("Trải rong biển & cơm trắng!", "Spread seaweed & rice!"))}</div>`}
+          </div>
+          ${(stage === "serve" || stage === "eaten") ? `<div class="ck-sushi-badge">🍣 ${esc(t("Đĩa Sushi Cuộn Tròn!", "Fresh Sushi Rolls!"))}</div>` : ""}
+        </div>`;
+      } else if (recipe === "sandwich") {
+        const layers = placed.slice(0, 6).map((p, i) => `<div class="ck-b-item" style="--idx:${i}"><img src="${assetUrl(p.item.img)}" alt=""></div>`).join("");
+        const showTopSlice = stage === "cooking" || stage === "serve" || stage === "eaten";
+        core = `<div class="ck-burger-real">
+          <img class="ck-board-bg" src="${assetUrl(KIMG("chopping board"))}" alt="">
+          <div class="ck-burger-tower">
+            ${showTopSlice ? `<div class="ck-flag-pick">🥪 NGON!</div><div class="ck-toast-slice is-top"></div>` : ""}
+            <div class="ck-b-fillings">${layers}${sauces.length ? `<div class="ck-b-sauce" style="background:${sauces[0].color}"></div>` : ""}</div>
+            ${prepHits >= 1 ? `<div class="ck-toast-slice is-bot"></div>` : `<div class="ck-prep-msg">🥪 ${esc(t("Cắt bánh mì & phết bơ!", "Prep buttered bread!"))}</div>`}
+          </div>
+        </div>`;
+      } else if (recipe === "salad") {
+        const itemsInBowl = placed.map((p) => `<img class="ck-placed-top" src="${assetUrl(p.item.img)}" style="left:${p.x.toFixed(1)}%;top:${Math.min(72, Math.max(26, p.y)).toFixed(1)}%;width:50px;height:50px" alt="">`).join("");
+        core = `<div class="ck-salad-wrap">
+          <div class="ck-salad-bowl${stage === "cooking" ? " is-simmering" : ""}">
+            ${prepHits >= 1 ? `<div class="ck-salad-greens" style="opacity:${(0.35 + prepHits * 0.22).toFixed(2)}"></div>` : ""}
+            ${itemsInBowl}${sauceSvg}
+          </div>
+          <div class="ck-cake-plate"></div>
+        </div>`;
       } else {
         const tops = placed.map((p, i) => `<img class="ck-placed-top" src="${assetUrl(p.item.img)}" style="left:${24 + (i % 4) * 18}%;top:${24 + Math.floor(i / 4) * 20}%;width:42px;height:42px" alt="">`).join("");
         core = `<div class="ck-ice-wrap">
@@ -5339,6 +5534,8 @@
           <div class="ck-recipe-strip">${tabs}</div>
           <div class="k34-top-group">
             <span class="k34-badge is-gold">👨‍🍳 ${dishesServed} ${esc(t("món", "served"))}</span>
+            <button class="k34-btn is-primary" data-ck-act="say-guide">🔊 ${esc(t("Nghe hướng dẫn", "Voice Guide"))}</button>
+            <button class="k34-btn aa-bgm-btn${isGameBgmOn() ? " is-on" : ""}" data-ck-act="bgm-toggle">${isGameBgmOn() ? "🔊" : "🔇"}</button>
             <button class="k34-btn" data-ck-act="reset">🔄 ${esc(t("Làm lại", "Reset"))}</button>
           </div>
         </div>
@@ -5443,6 +5640,7 @@
       else if (act === "cook") runCookAction();
       else if (act === "feed") feedBite();
       else if (act === "clear-top") { placed = []; sauces = []; draw(); }
+      else if (act === "bgm-toggle") { toggleGameBgm(helpers); draw(); }
       else if (act === "reset") { pickOrder(); draw(); }
       else if (act === "new-dish") { guestIdx = Math.floor(Math.random() * Math.max(5, getRichBank().animals.length)); pickOrder(); draw(); }
     };

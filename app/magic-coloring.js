@@ -72,15 +72,75 @@
     rainbow: ["red", "orange", "yellow", "green", "sky", "purple", "pink", "mint"]
   };
 
-  // 5 kiểu bút tô màu cho bé lựa chọn thoải mái
+  // 5 kiểu bút tô màu — MẶC ĐỊNH BÌNH XỊT MÀU KIM TUYẾN đầu tiên, con trỏ SVG sắc nét!
   const BRUSH_STYLES = [
-    { key: "marker",     icon: "🖍️", vi: "Bút dạ mịn",   en: "Marker" },
-    { key: "crayon",     icon: "✏️", vi: "Bút sáp hạt",  en: "Crayon" },
-    { key: "watercolor", icon: "🖌️", vi: "Màu nước",     en: "Watercolor" },
-    { key: "glitter",    icon: "✨", vi: "Kim tuyến",    en: "Glitter" },
-    { key: "spray",      icon: "🎨", vi: "Bình xịt màu", en: "Spray" }
+    { key: "spray",      icon: "💨", vi: "Bình xịt kim tuyến", en: "Glitter Spray" },
+    { key: "watercolor", icon: "🖌️", vi: "Cọ màu nước",        en: "Watercolor" },
+    { key: "marker",     icon: "🖊️", vi: "Bút dạ mịn",         en: "Marker" },
+    { key: "crayon",     icon: "🖍️", vi: "Bút sáp hạt",        en: "Crayon" },
+    { key: "glitter",    icon: "✨", vi: "Đũa kim tuyến",      en: "Glitter Wand" }
   ];
   const BRUSH_BY_KEY = new Map(BRUSH_STYLES.map((b) => [b.key, b]));
+
+  function makeToolCursorSvg(styleKey, hex, isRainbow, isEraser) {
+    const fill = isRainbow ? "url(#mcRbGrad)" : (hex || "#EF4444");
+    const defs = `<defs><linearGradient id="mcRbGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#EF4444"/><stop offset="28%" stop-color="#FACC15"/><stop offset="56%" stop-color="#22C55E"/><stop offset="82%" stop-color="#38BDF8"/><stop offset="100%" stop-color="#EC4899"/></linearGradient></defs>`;
+    if (isEraser) {
+      return `<svg viewBox="0 0 64 64" width="54" height="54">${defs}
+        <g transform="rotate(-35 32 32)">
+          <rect x="14" y="18" width="36" height="28" rx="7" fill="#F472B6" stroke="#1E293B" stroke-width="3"/>
+          <rect x="32" y="18" width="18" height="28" rx="5" fill="#38BDF8" stroke="#1E293B" stroke-width="3"/>
+          <rect x="18" y="22" width="10" height="5" rx="2.5" fill="#FFFFFF" opacity="0.65"/>
+        </g>
+      </svg>`;
+    }
+    if (styleKey === "spray") {
+      return `<svg viewBox="0 0 64 64" width="58" height="58">${defs}
+        <!-- Hạt sương màu + kim tuyến lấp lánh phun ra ngay đầu vòi -->
+        <circle cx="9" cy="11" r="3.4" fill="${fill}" opacity="0.92"/>
+        <circle cx="16" cy="7" r="2.2" fill="#FACC15" opacity="0.95"/>
+        <circle cx="6" cy="18" r="2.2" fill="#FFFFFF" opacity="0.95"/>
+        <path d="M14 14 L15.5 17 L18.5 18.5 L15.5 20 L14 23 L12.5 20 L9.5 18.5 L12.5 17 Z" fill="#FDE047"/>
+        <!-- Thân bình xịt màu 3D dễ thương nghiêng 32 độ -->
+        <g transform="translate(8,8) rotate(-32 28 28)">
+          <rect x="17" y="20" width="24" height="32" rx="7" fill="${fill}" stroke="#1E293B" stroke-width="2.8"/>
+          <path d="M19 20 C19 13 39 13 39 20 Z" fill="#E2E8F0" stroke="#1E293B" stroke-width="2.6"/>
+          <rect x="24" y="7" width="10" height="8" rx="3" fill="#FFFFFF" stroke="#1E293B" stroke-width="2.5"/>
+          <circle cx="27" cy="11" r="1.8" fill="#1E293B"/>
+          <rect x="21" y="25" width="4.5" height="21" rx="2.2" fill="#FFFFFF" opacity="0.45"/>
+          <circle cx="30" cy="36" r="5.5" fill="#FFFFFF" opacity="0.88"/>
+          <circle cx="30" cy="36" r="3" fill="${fill}"/>
+        </g>
+      </svg>`;
+    }
+    if (styleKey === "watercolor") {
+      return `<svg viewBox="0 0 64 64" width="56" height="56">${defs}
+        <g transform="rotate(-42 32 32)">
+          <path d="M10 32 C10 24 20 22 24 27 L24 37 C20 42 10 40 10 32 Z" fill="${fill}" stroke="#1E293B" stroke-width="2.6"/>
+          <rect x="24" y="26" width="9" height="12" rx="2" fill="#CBD5E1" stroke="#1E293B" stroke-width="2.5"/>
+          <rect x="33" y="27" width="25" height="10" rx="5" fill="#F59E0B" stroke="#1E293B" stroke-width="2.5"/>
+          <rect x="36" y="29.5" width="18" height="2.6" rx="1.3" fill="#FEF08A" opacity="0.75"/>
+        </g>
+      </svg>`;
+    }
+    if (styleKey === "glitter") {
+      return `<svg viewBox="0 0 64 64" width="56" height="56">${defs}
+        <line x1="22" y1="22" x2="54" y2="54" stroke="#F472B6" stroke-width="7" stroke-linecap="round"/>
+        <line x1="22" y1="22" x2="54" y2="54" stroke="#FEF08A" stroke-width="2.5" stroke-dasharray="5 5" stroke-linecap="round"/>
+        <path d="M18 4 L22 14 L32 16 L24 23 L26 33 L18 28 L10 33 L12 23 L4 16 L14 14 Z" fill="${fill}" stroke="#FEF08A" stroke-width="2.4"/>
+      </svg>`;
+    }
+    return `<svg viewBox="0 0 64 64" width="56" height="56">${defs}
+      <g transform="rotate(-42 32 32)">
+        <polygon points="8,32 20,24 20,40" fill="${fill}" stroke="#1E293B" stroke-width="2.6" stroke-linejoin="round"/>
+        <rect x="20" y="23" width="34" height="18" rx="6" fill="${fill}" stroke="#1E293B" stroke-width="2.8"/>
+        <rect x="26" y="23" width="16" height="18" fill="#FFFFFF" opacity="0.82"/>
+        <rect x="29" y="23" width="3" height="18" fill="#1E293B" opacity="0.35"/>
+        <rect x="36" y="23" width="3" height="18" fill="#1E293B" opacity="0.35"/>
+        <rect x="22" y="26" width="28" height="3.2" rx="1.6" fill="#FFFFFF" opacity="0.45"/>
+      </g>
+    </svg>`;
+  }
 
   // Helpers tạo SVG path chuẩn trong hệ tọa độ 960x560
   const circlePath = (cx, cy, r) =>
@@ -1465,19 +1525,20 @@
   }
 
   let magicStore = Object.assign(
-    { done: {}, hoverPaint: false, hintMode: true, refMode: true, brushScale: 1, selectedColor: "red", brushStyle: "marker" },
+    { done: {}, hoverPaint: false, hintMode: true, refMode: true, brushScale: 1, selectedColor: "red", brushStyle: "spray" },
     loadMagicStore()
   );
-  // Nâng cấp mặc định hoverPaint -> false 1 lần để tránh bé/bố mẹ di chuột ngang qua làm tô đè tứ tung
-  if (!magicStore.v3Migrated) {
+  // Nâng cấp mặc định: Bình xịt kim tuyến + Chạm kéo để tô (không bị lem/tô đè lung tung!)
+  if (!magicStore.v4SprayDefault) {
     magicStore.hoverPaint = false;
     magicStore.refMode = true;
-    magicStore.v3Migrated = true;
+    magicStore.brushStyle = "spray";
+    magicStore.v4SprayDefault = true;
     saveMagicStore(magicStore);
   }
   if (!magicStore.done || typeof magicStore.done !== "object") magicStore.done = {};
   if (!COLOR_BY_KEY.has(magicStore.selectedColor)) magicStore.selectedColor = "red";
-  if (!BRUSH_BY_KEY.has(magicStore.brushStyle)) magicStore.brushStyle = "marker";
+  if (!BRUSH_BY_KEY.has(magicStore.brushStyle)) magicStore.brushStyle = "spray";
 
   function profileKey(activeId) { return activeId || "default"; }
   function isItemDone(activeId, packId, itemId) {
@@ -1676,18 +1737,18 @@
     return `<div class="mc-stage-shell" id="mc-stage-shell" data-pack="${esc(pack.id)}" data-idx="${idx}">
       <div class="mc-toolbar">
         <div class="mc-toolbar-left">
-          <span class="mc-item-badge">
-            <span>${pack.cursor}</span>
+          <button type="button" class="mc-item-badge" data-act="mc-speak" title="${esc(t("Bấm để nghe đọc tên hình!", "Tap to hear picture name!"))}">
+            <span>🔊</span>
             <span>${esc(itemName)}</span>
             ${doneNow ? `<span title="Đã tô">⭐</span>` : ""}
-          </span>
+          </button>
           <button class="mc-pill-btn is-gallery" id="mc-btn-gallery" data-mc-local="gallery" title="${esc(t("Mở kho xem tất cả tranh trong chủ đề", "Browse all pictures in this pack"))}">
             📚 ${esc(t("Kho tranh (" + pack.items.length + ")", "Gallery (" + pack.items.length + ")"))}
           </button>
-          <span class="mc-hint-chip" id="mc-hint-chip" style="${hintOn ? "" : "display:none"}">
+          <button type="button" class="mc-hint-chip" id="mc-hint-chip" data-mc-local="say-hint" style="${hintOn ? "" : "display:none"}" title="${esc(t("Bấm để nghe cô giáo gợi ý màu tô bằng giọng nói!", "Tap to hear color voice hint!"))}">
             <span class="mc-hint-dot" id="mc-hint-dot" style="background:${firstColor.hex}"></span>
-            <span id="mc-hint-text">${esc(t("Gợi ý: Tô " + firstReg.vi + " (" + firstColor.vi + ")", "Hint: Color " + firstReg.en + " (" + firstColor.en + ")"))}</span>
-          </span>
+            <span id="mc-hint-text">🔊 ${esc(t("Gợi ý: Tô " + firstReg.vi + " (" + firstColor.vi + ")", "Hint: Color " + firstReg.en + " (" + firstColor.en + ")"))}</span>
+          </button>
           <div class="mc-pct-pill">
             <div class="mc-pct-bar"><i id="mc-pct-fill" style="width:0%"></i></div>
             <span id="mc-pct-text">0/${item.regions.length}</span>
@@ -1697,8 +1758,8 @@
           <button class="mc-pill-btn${refOn ? " is-active" : ""}" id="mc-btn-ref" data-mc-local="toggle-ref" title="${esc(t("Hiện/ẩn hình mẫu có màu để bé tham khảo (không bắt buộc tô theo!)", "Toggle optional color sample"))}">
             ${refOn ? esc(t("🖼️ Hình mẫu: BẬT", "🖼️ Sample: ON")) : esc(t("🖼️ Hình mẫu: TẮT", "🖼️ Sample: OFF"))}
           </button>
-          <button class="mc-pill-btn${hintOn ? " is-hint-on" : ""}" id="mc-btn-hint" data-act="mc-toggle-hint" title="${esc(t("Bật/tắt gợi ý đúng vùng cần tô tiếp theo", "Toggle exact region hints"))}">
-            ${hintOn ? esc(t("💡 Gợi ý: BẬT", "💡 Hints: ON")) : esc(t("💡 Gợi ý: TẮT", "💡 Hints: OFF"))}
+          <button class="mc-pill-btn${hintOn ? " is-hint-on" : ""}" id="mc-btn-hint" data-act="mc-toggle-hint" title="${esc(t("Bật để chỉ tô đúng vùng có ngôi sao sáng · Tắt để tô tự do mọi vùng", "ON: lock to glowing region · OFF: free coloring"))}">
+            ${hintOn ? esc(t("🎯 Tô đúng vùng: BẬT", "🎯 Guided: ON")) : esc(t("🎨 Tô tự do", "🎨 Free Mode"))}
           </button>
           <button class="mc-pill-btn${hoverOn ? " is-active" : ""}" id="mc-btn-hover" data-act="mc-toggle-hover" title="${esc(t("Chạm kéo để tô (không bị lem) hoặc Di chuột là tô", "Toggle drag vs hover paint"))}">
             ${hoverOn ? esc(t("🖱️ Di là tô: BẬT", "🖱️ Hover: ON")) : esc(t("✍️ Chạm kéo để tô", "✍️ Drag to Paint"))}
@@ -1727,6 +1788,8 @@
             <canvas id="mc-ref-canvas" width="240" height="140"></canvas>
             <span class="mc-ref-lbl">🖼️ ${esc(t("Hình mẫu · Tự do tô!", "Sample · Freestyle OK!"))}</span>
           </button>
+
+          <div class="mc-color-toast" id="mc-color-toast" style="display:none"></div>
 
           <div class="mc-guide-hand" id="mc-guide-hand">
             <span class="mc-guide-hand-icon">🖍️</span>
@@ -1930,10 +1993,19 @@
       tCtx.fillStyle = colObj.hex === "rainbow" ? "#F472B6" : colObj.hex;
       tCtx.fillRect(0, 0, AW, AH);
 
+      // Đặt tên gợi ý bộ phận theo vị trí trên hình để bé dễ hình dung (Đầu/Trên, Thân/Giữa, Chân/Dưới...)
+      const relY = (cp.cy - drawBox.y) / Math.max(1, drawBox.h);
+      const relX = (cp.cx - drawBox.x) / Math.max(1, drawBox.w);
+      let partVi = "Phần thân giữa", partEn = "Center part";
+      if (relY < 0.34) { partVi = "Phần đầu / phía trên"; partEn = "Top / Head part"; }
+      else if (relY > 0.68) { partVi = "Phần chân / phía dưới"; partEn = "Bottom / Feet part"; }
+      else if (relX < 0.34) { partVi = "Phần bên trái"; partEn = "Left side"; }
+      else if (relX > 0.66) { partVi = "Phần bên phải"; partEn = "Right side"; }
+
       regions.push({
         id: "seg_" + rIdx,
-        vi: "Vùng số " + (rIdx + 1),
-        en: "Part " + (rIdx + 1),
+        vi: partVi,
+        en: partEn,
         hintColor,
         cx: cp.cx,
         cy: cp.cy,
@@ -2120,9 +2192,11 @@
     function syncCursorColor() {
       const c = currentColorObj();
       if (!cursorNib) return;
-      cursorNib.classList.toggle("is-rainbow", c.key === "rainbow");
-      cursorNib.classList.toggle("is-eraser", c.key === "eraser");
-      if (c.key !== "rainbow" && c.key !== "eraser") cursorNib.style.setProperty("--mc-cur-color", c.hex);
+      const isRainbow = c.key === "rainbow";
+      const isEraser = c.key === "eraser";
+      cursorNib.classList.toggle("is-rainbow", isRainbow);
+      cursorNib.classList.toggle("is-eraser", isEraser);
+      cursorNib.innerHTML = makeToolCursorSvg(magicStore.brushStyle || "spray", c.hex, isRainbow, isEraser);
     }
     syncCursorColor();
 
@@ -2203,7 +2277,7 @@
       const btnHint = document.getElementById("mc-btn-hint");
       if (btnHint) {
         btnHint.classList.toggle("is-hint-on", hintOn);
-        btnHint.textContent = hintOn ? helpers.t("💡 Gợi ý: BẬT", "💡 Hints: ON") : helpers.t("💡 Gợi ý: TẮT", "💡 Hints: OFF");
+        btnHint.textContent = hintOn ? helpers.t("🎯 Tô đúng vùng: BẬT", "🎯 Guided: ON") : helpers.t("🎨 Tô tự do", "🎨 Free Mode");
       }
       const btnHover = document.getElementById("mc-btn-hover");
       if (btnHover) {
@@ -2337,11 +2411,32 @@
             strokeCtx.beginPath(); strokeCtx.arc(px + (Math.random() - 0.5) * r * 1.4, py + (Math.random() - 0.5) * r * 1.4, 2 + Math.random() * 3.2, 0, Math.PI * 2); strokeCtx.fill();
           }
         } else if (bStyle === "spray") {
+          // Bình xịt màu mịn pha kim tuyến sao lấp lánh cực đẹp!
+          const sg = strokeCtx.createRadialGradient(px, py, r * 0.1, px, py, r * 1.15);
+          sg.addColorStop(0, strokeHex);
+          sg.addColorStop(0.58, strokeHex);
+          sg.addColorStop(1, "rgba(255,255,255,0)");
+          strokeCtx.globalAlpha = 0.42;
+          strokeCtx.fillStyle = sg;
+          strokeCtx.beginPath(); strokeCtx.arc(px, py, r * 1.15, 0, Math.PI * 2); strokeCtx.fill();
+
           strokeCtx.fillStyle = strokeHex;
-          for (let sp = 0; sp < 26; sp++) {
-            const ang = Math.random() * Math.PI * 2, d = Math.pow(Math.random(), 0.75) * r * 1.28;
-            strokeCtx.globalAlpha = 0.55 + Math.random() * 0.4;
-            strokeCtx.beginPath(); strokeCtx.arc(px + Math.cos(ang) * d, py + Math.sin(ang) * d, 1.6 + Math.random() * 3.4, 0, Math.PI * 2); strokeCtx.fill();
+          for (let sp = 0; sp < 22; sp++) {
+            const ang = Math.random() * Math.PI * 2, d = Math.pow(Math.random(), 0.72) * r * 1.28;
+            strokeCtx.globalAlpha = 0.58 + Math.random() * 0.38;
+            strokeCtx.beginPath(); strokeCtx.arc(px + Math.cos(ang) * d, py + Math.sin(ang) * d, 1.5 + Math.random() * 3.1, 0, Math.PI * 2); strokeCtx.fill();
+          }
+          // Hạt kim tuyến vàng/trắng/hồng 4 cánh lung linh lẫn trong sương màu!
+          for (let gl = 0; gl < 5; gl++) {
+            const ang = Math.random() * Math.PI * 2, d = Math.random() * r * 1.1;
+            const gx = px + Math.cos(ang) * d, gy = py + Math.sin(ang) * d;
+            const gs = 2.6 + Math.random() * 3.2;
+            strokeCtx.globalAlpha = 0.88;
+            strokeCtx.fillStyle = gl % 3 === 0 ? "#FFFFFF" : (gl % 3 === 1 ? "#FEF08A" : "#FBCFE8");
+            strokeCtx.beginPath();
+            strokeCtx.moveTo(gx, gy - gs); strokeCtx.quadraticCurveTo(gx, gy, gx + gs, gy);
+            strokeCtx.quadraticCurveTo(gx, gy, gx, gy + gs); strokeCtx.quadraticCurveTo(gx, gy, gx - gs, gy);
+            strokeCtx.quadraticCurveTo(gx, gy, gx, gy - gs); strokeCtx.fill();
           }
           strokeCtx.globalAlpha = 1;
         } else {
@@ -2412,6 +2507,22 @@
         session.hintRegionIdx = findNextUndoneRegion(regIdx + 1);
         updateOverallProgress();
         syncPaletteAndHintUI();
+
+        // Khen + gọi tên BỘ PHẬN đang sáng gợi ý tiếp theo + nhắc bé chọn màu có dấu sao nếu khác màu!
+        if (!session.completed && helpers.soundOn && helpers.soundOn() && helpers.lang !== "en") {
+          const nextReg = session.hintRegionIdx >= 0 ? regions[session.hintRegionIdx] : null;
+          setTimeout(() => {
+            if (!session.alive || session.completed || !nextReg) return;
+            speakHintPart(nextReg);
+            if (magicStore.hintMode && nextReg.hintColor && magicStore.selectedColor !== nextReg.hintColor) {
+              setTimeout(() => {
+                if (session.alive && !session.completed && magicStore.selectedColor !== nextReg.hintColor) {
+                  helpers.playUrl("/app/voices/vi/mc_pick_star.mp3", false);
+                }
+              }, 2000);
+            }
+          }, 360);
+        }
       } else {
         updateOverallProgress();
       }
@@ -2460,15 +2571,131 @@
 
       playSparkleArpeggio(helpers.soundOn());
       if (pack.doneSfx) helpers.playUrl(pack.doneSfx, true);
-      setTimeout(() => { if (session.alive) speakCurrentItem(); }, 520);
+      setTimeout(() => {
+        if (!session.alive) return;
+        if (helpers.soundOn && helpers.soundOn() && helpers.lang !== "en") {
+          helpers.playUrl("/app/voices/vi/mc_win.mp3", false);
+          setTimeout(() => { if (session.alive) speakCurrentItem(); }, 3400);
+        } else {
+          speakCurrentItem();
+        }
+      }, 480);
+    }
+
+    let lastWrongToastT = 0;
+    let toastTimer = 0;
+    const colorToastEl = document.getElementById("mc-color-toast");
+
+    function showColorToast(msg, isWarn) {
+      if (!colorToastEl) return;
+      clearTimeout(toastTimer);
+      colorToastEl.textContent = msg;
+      colorToastEl.classList.toggle("is-warn", !!isWarn);
+      colorToastEl.style.display = "flex";
+      toastTimer = setTimeout(() => { if (colorToastEl) colorToastEl.style.display = "none"; }, 3200);
+    }
+
+    function partVoiceClipFor(reg) {
+      if (!reg) return "/app/voices/vi/mc_intro.mp3";
+      const s = String(reg.vi || "").toLowerCase();
+      const V = (k) => `/app/voices/vi/${k}.mp3`;
+      if (/tay.*chân|chân.*tay/.test(s)) return V("part_taychan");
+      if (/chân/.test(s)) return V("part_chan");
+      if (/tay/.test(s)) return V("part_tay");
+      if (/mắt/.test(s)) return V("part_mat_eye");
+      if (/mặt/.test(s)) return V("part_mat_face");
+      if (/tai/.test(s)) return V("part_tai");
+      if (/đầu/.test(s)) return V("part_dau");
+      if (/bụng/.test(s)) return V("part_bung");
+      if (/đuôi/.test(s)) return V("part_duoi");
+      if (/cánh hoa|hoa/.test(s)) return V("part_hoa");
+      if (/cánh/.test(s)) return V("part_canh");
+      if (/mỏ/.test(s)) return V("part_mo");
+      if (/vòi/.test(s)) return V("part_voi");
+      if (/bờm/.test(s)) return V("part_bom");
+      if (/vây/.test(s)) return V("part_vay");
+      if (/nơ/.test(s)) return V("part_no");
+      if (/vương miện/.test(s)) return V("part_vuongmien");
+      if (/mai rùa|\bmai\b/.test(s)) return V("part_mai");
+      if (/bánh xe/.test(s)) return V("part_banhxe");
+      if (/mái/.test(s)) return V("part_mainha");
+      if (/cửa/.test(s)) return V("part_cuaso");
+      if (/lá/.test(s)) return V("part_la");
+      if (/đèn/.test(s)) return V("part_den");
+      if (/thân/.test(s)) return V("part_than");
+      if (/trên/.test(s)) return V("part_tren");
+      if (/dưới/.test(s)) return V("part_duoi_bot");
+      return V("part_giua");
+    }
+
+    function speakHintPart(reg) {
+      if (!helpers.soundOn || !helpers.soundOn() || !reg) return;
+      if (helpers.lang === "en") {
+        helpers.speak(`Color the ${reg.en}!`);
+        return;
+      }
+      helpers.playUrl(partVoiceClipFor(reg), false);
+    }
+
+    function speakColorHintNow(forceIntro) {
+      if (!helpers.soundOn || !helpers.soundOn()) return;
+      const hr = session.hintRegionIdx >= 0 ? regions[session.hintRegionIdx] : null;
+      if (helpers.lang === "en") {
+        const c = hr ? (COLOR_BY_KEY.get(hr.hintColor) || COLORS[0]) : COLORS[0];
+        helpers.speak(forceIntro ? `Let's color ${item.en}! Start with the ${hr ? hr.en : "glowing part"} in ${c.en}!` : `Hint: Color ${hr ? hr.en : "the glowing part"} in ${c.en}!`);
+        return;
+      }
+      if (hr) {
+        speakHintPart(hr);
+        return;
+      }
+      if (forceIntro) {
+        helpers.playUrl("/app/voices/vi/mc_intro.mp3", false);
+        return;
+      }
+      const cKey = (hr && hr.hintColor && COLOR_BY_KEY.has(hr.hintColor)) ? hr.hintColor : "red";
+      const validKey = cKey === "eraser" ? "red" : cKey;
+      helpers.playUrl(`/app/voices/vi/mc_pick_${validKey}.mp3`, false);
+    }
+
+    function checkWrongColorFeedback(regIdx) {
+      if (!magicStore.hintMode || session.completed) return;
+      const reg = regions[regIdx];
+      if (!reg || reg.done || !reg.hintColor) return;
+      const curKey = magicStore.selectedColor;
+      if (!curKey || curKey === "eraser" || curKey === "rainbow") return;
+      // Nhóm màu gần giống (vd: xanh trời/xanh dương, tím/tím nhạt, xanh lá/xanh ngọc, cam/vàng kem) vẫn coi là đẹp!
+      const familyOf = (k) => {
+        if (k === "sky" || k === "blue") return "blue";
+        if (k === "green" || k === "mint") return "green";
+        if (k === "purple" || k === "lavender") return "purple";
+        if (k === "orange" || k === "peach") return "orange";
+        return k;
+      };
+      if (familyOf(curKey) === familyOf(reg.hintColor)) return;
+      const now = performance.now();
+      if (now - lastWrongToastT < 4500) return;
+      lastWrongToastT = now;
+      const wantCol = COLOR_BY_KEY.get(reg.hintColor) || COLORS[0];
+      const curCol = COLOR_BY_KEY.get(curKey) || COLORS[0];
+      helpers.playUrl(SFX("hint"), true);
+      showColorToast(helpers.t(
+        `🎨 Hình mẫu dùng màu ${wantCol.vi} (bé đang chọn ${curCol.vi}) · Chọn bút có ⭐ hoặc tô tự do cũng được nha!`,
+        `🎨 Sample uses ${wantCol.en} (picked ${curCol.en}) · Tap the ⭐ crayon or freestyle!`
+      ), true);
+      if (helpers.soundOn && helpers.soundOn() && helpers.lang !== "en") {
+        helpers.playUrl("/app/voices/vi/mc_wrong_color.mp3", false);
+      }
     }
 
     function speakCurrentItem() {
+      if (helpers.soundOn && !helpers.soundOn()) return;
       if (item.sound && helpers.lang !== "en") {
         const audio = helpers.playUrl(item.sound, false);
         if (audio) audio.onerror = () => helpers.speak(helpers.t(item.vi, item.en));
       } else {
-        helpers.speak(helpers.t(item.vi, item.en));
+        const fallbackKey = helpers.lang !== "en" ? (item.vi || item.en) : item.en;
+        helpers.speak(fallbackKey);
       }
     }
 
@@ -2508,18 +2735,28 @@
           magicStore.refMode = magicStore.refMode === false ? true : false;
           saveMagicStore(magicStore);
           syncPaletteAndHintUI();
+          if (helpers.lang !== "en") helpers.playUrl(magicStore.refMode ? "/app/voices/vi/mc_act_ref_on.mp3" : "/app/voices/vi/mc_act_ref_off.mp3", false);
         } else if (loc === "zoom-ref" && refCard) {
           refCard.classList.toggle("is-zoomed");
+          if (helpers.lang !== "en") helpers.playUrl("/app/voices/vi/mc_act_ref_on.mp3", false);
         } else if (loc === "undo") {
           doUndo();
+          if (helpers.lang !== "en") helpers.playUrl("/app/voices/vi/mc_act_undo.mp3", false);
         } else if (loc === "save") {
           saveArtworkPng();
+          if (helpers.lang !== "en") helpers.playUrl("/app/voices/vi/mc_act_save.mp3", false);
         } else if (loc === "gallery") {
           const gm = document.getElementById("mc-gallery-modal");
-          if (gm) gm.style.display = gm.style.display === "none" ? "flex" : "none";
+          if (gm) {
+            const opening = gm.style.display === "none";
+            gm.style.display = opening ? "flex" : "none";
+            if (opening && helpers.lang !== "en") helpers.playUrl("/app/voices/vi/mc_act_gallery.mp3", false);
+          }
         } else if (loc === "close-gallery") {
           const gm = document.getElementById("mc-gallery-modal");
           if (gm) gm.style.display = "none";
+        } else if (loc === "say-hint") {
+          speakColorHintNow(false);
         }
       });
     }
@@ -2542,21 +2779,46 @@
       cursorEl.classList.toggle("is-active", !!active);
     }
 
-    // Xử lý chạm/kéo để tô — KHÓA CỨNG vào vùng lúc bắt đầu chạm (không bao giờ lem ra ngoài hoặc đè vùng khác!)
+    // Xử lý chạm/kéo để tô — KHÓA CỨNG vào ĐÚNG VÙNG (không bao giờ tô loạn sang vùng khác hay lem ra ngoài!)
+    let lastWrongRegionT = 0;
+    function notifyWrongRegion() {
+      const now = performance.now();
+      if (now - lastWrongRegionT < 3400) return;
+      lastWrongRegionT = now;
+      const hr = session.hintRegionIdx >= 0 ? regions[session.hintRegionIdx] : null;
+      const wantCol = hr ? (COLOR_BY_KEY.get(hr.hintColor) || COLORS[0]) : COLORS[0];
+      helpers.playUrl(SFX("hint"), true);
+      showColorToast(helpers.t(
+        `⭐ Bé hãy tô đúng vào ${hr ? hr.vi : "vùng đang có ngôi sao sáng"} (màu ${wantCol.vi}) trước nhé!`,
+        `⭐ Please color the glowing ⭐ part (${wantCol.en}) first!`
+      ), true);
+      if (helpers.soundOn && helpers.soundOn() && helpers.lang !== "en") {
+        helpers.playUrl(hr ? partVoiceClipFor(hr) : "/app/voices/vi/mc_wrong_region.mp3", false);
+      }
+    }
+
     mainCanvas.onpointerdown = (ev) => {
       try { mainCanvas.setPointerCapture(ev.pointerId); } catch (err) {}
       const pt = toCanvasPoint(ev);
       const hitIdx = hitTestRegion(pt.x, pt.y);
-      if (hitIdx >= 0) {
-        pushUndoSnapshot();
-        if (magicStore.hintMode && regions[hitIdx].required !== false && !regions[hitIdx].done && hitIdx !== session.hintRegionIdx) {
-          session.hintRegionIdx = hitIdx;
-          syncPaletteAndHintUI();
-        }
+      const isEraser = magicStore.selectedColor === "eraser";
+      const guidedLock = !!magicStore.hintMode && !session.completed && session.hintRegionIdx >= 0 && !isEraser;
+
+      // Chế độ "🎯 Tô đúng vùng: BẬT": CHỈ cho phép tô đúng vùng đang phát sáng ngôi sao, không nhảy loạn!
+      if (guidedLock && hitIdx !== session.hintRegionIdx) {
+        session.lastPoints.set(ev.pointerId, { x: pt.x, y: pt.y, down: true, regionIdx: -1 });
+        moveCursor(pt.cssX, pt.cssY, false);
+        if (hitIdx >= 0) notifyWrongRegion();
+        return;
       }
+
+      if (hitIdx >= 0) pushUndoSnapshot();
       session.lastPoints.set(ev.pointerId, { x: pt.x, y: pt.y, down: true, regionIdx: hitIdx });
       moveCursor(pt.cssX, pt.cssY, hitIdx >= 0);
-      if (hitIdx >= 0) paintInRegion(hitIdx, pt.x, pt.y, pt.x + 0.1, pt.y + 0.1);
+      if (hitIdx >= 0) {
+        checkWrongColorFeedback(hitIdx);
+        paintInRegion(hitIdx, pt.x, pt.y, pt.x + 0.1, pt.y + 0.1);
+      }
     };
 
     mainCanvas.onpointermove = (ev) => {
@@ -2727,7 +2989,38 @@
     }
 
     session.speakCurrentItem = speakCurrentItem;
+    session.speakColorHintNow = speakColorHintNow;
+    session.checkWrongColorOnPick = (pickedKey) => {
+      if (!magicStore.hintMode || session.completed || session.hintRegionIdx < 0) return;
+      const hr = regions[session.hintRegionIdx];
+      if (!hr || hr.done || !hr.hintColor || pickedKey === "eraser" || pickedKey === "rainbow") return;
+      const fam = (k) => (k === "sky" || k === "blue") ? "blue" : (k === "green" || k === "mint") ? "green" : (k === "purple" || k === "lavender") ? "purple" : (k === "orange" || k === "peach") ? "orange" : k;
+      if (fam(pickedKey) !== fam(hr.hintColor)) {
+        const wantCol = COLOR_BY_KEY.get(hr.hintColor) || COLORS[0];
+        const pickedCol = COLOR_BY_KEY.get(pickedKey) || COLORS[0];
+        showColorToast(helpers.t(
+          `💡 Hình mẫu gợi ý màu ${wantCol.vi} (bé vừa chọn ${pickedCol.vi}) — bé có thể đổi màu có ⭐ hoặc tô tự do nhé!`,
+          `💡 Sample suggests ${wantCol.en} (picked ${pickedCol.en}) — switch to ⭐ or color freely!`
+        ), true);
+        if (helpers.soundOn && helpers.soundOn() && helpers.lang !== "en") {
+          setTimeout(() => { if (session.alive) helpers.playUrl("/app/voices/vi/mc_wrong_color.mp3", false); }, 720);
+        }
+      } else {
+        showColorToast(helpers.t(`✅ Đúng màu gợi ý rồi! Bé di tay tô vào vùng đang sáng nhé!`, `✅ Perfect color match! Brush inside the glowing area!`), false);
+      }
+    };
     session.syncUI = syncPaletteAndHintUI;
+
+    // Đọc tên con vật/đồ vật NGAY KHI BÉ CHỌN, sau đó đọc ngay BỘ PHẬN ĐANG SÁNG GỢI Ý (tai, mắt, bụng, chân, tay...)!
+    setTimeout(() => {
+      if (!session.alive || session.completed) return;
+      speakCurrentItem();
+      setTimeout(() => {
+        if (session.alive && !session.completed && !session.hasStarted && magicStore.hintMode && session.hintRegionIdx >= 0) {
+          speakHintPart(regions[session.hintRegionIdx]);
+        }
+      }, 1350);
+    }, 180);
   }
 
   window.KIDPLUS_MAGIC_COLORING = {
@@ -2757,6 +3050,7 @@
         } else {
           activeSession.helpers.speak(activeSession.helpers.t(c.vi, c.en));
         }
+        if (activeSession.checkWrongColorOnPick) activeSession.checkWrongColorOnPick(c.key);
       }
     },
     selectBrushStyle: (styleKey) => {
@@ -2767,12 +3061,24 @@
       if (activeSession) {
         activeSession.syncUI();
         activeSession.helpers.playUrl(SFX("tap"), true);
+        if (activeSession.helpers.lang !== "en") {
+          activeSession.helpers.playUrl(`/app/voices/vi/mc_tool_${b.key}.mp3`, false);
+        } else {
+          activeSession.helpers.speak(b.en);
+        }
       }
     },
     toggleHintMode: () => {
       magicStore.hintMode = !magicStore.hintMode;
       saveMagicStore(magicStore);
-      if (activeSession) activeSession.syncUI();
+      if (activeSession) {
+        activeSession.syncUI();
+        if (activeSession.helpers.lang !== "en") {
+          activeSession.helpers.playUrl(magicStore.hintMode ? "/app/voices/vi/mc_act_guided.mp3" : "/app/voices/vi/mc_act_free.mp3", false);
+        } else if (magicStore.hintMode && activeSession.speakColorHintNow) {
+          activeSession.speakColorHintNow(false);
+        }
+      }
       return magicStore.hintMode;
     },
     toggleHoverPaint: () => {

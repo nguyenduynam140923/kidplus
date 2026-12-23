@@ -1012,10 +1012,11 @@
         deck.push({ uid: idx * 2 + 1, pairId: it.id, item: it, open: false, done: false });
       });
       cards = S.shuffle(deck);
-      flipped = []; locked = false; moves = 0; matched = 0; combo = 0; won = false;
+      flipped = []; locked = false; moves = 0; matched = 0; combo = 0; wrongStreak = 0; won = false;
       peekIds.clear();
       draw();
     }
+    let wrongStreak = 0;
 
     function flipCard(idx) {
       if (locked || won) return;
@@ -1036,6 +1037,7 @@
           flipped = [];
           matched += 1;
           combo += 1;
+          wrongStreak = 0;
           helpers.playUrl(S.SFX("star2"), true);
           if (matched >= DIFFS[diffIdx].pairs) {
             won = true;
@@ -1048,10 +1050,19 @@
         } else {
           locked = true;
           combo = 0;
+          wrongStreak += 1;
           addTimer(() => {
             a.open = false; b.open = false;
             flipped = []; locked = false;
             draw();
+            if (wrongStreak >= 3) {
+              wrongStreak = 0;
+              addTimer(() => {
+                if (won || locked) return;
+                doPeekHint();
+                if (helpers.lang !== "en") helpers.playUrl("/app/voices/vi/hint_glow.mp3", false);
+              }, 260);
+            }
           }, 760);
         }
       }

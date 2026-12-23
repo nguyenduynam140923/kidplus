@@ -1894,16 +1894,124 @@ function cleanSpeechText(text) {
     .replace(/\s+/g, " ")
     .trim();
 }
+let flashcardViMap = null;
+function findFlashcardViAudio(cleanText) {
+  if (!flashcardViMap) {
+    flashcardViMap = new Map();
+    const gds = (window.KIDPLUS_DATA && window.KIDPLUS_DATA.gds) || [];
+    const addKey = (k, url) => { if (k && !flashcardViMap.has(k)) flashcardViMap.set(k, url); };
+    gds.forEach((deck) => {
+      if (!deck || !deck.folder || !Array.isArray(deck.items)) return;
+      deck.items.forEach((it) => {
+        if (!it || !it.path) return;
+        const stem = String(it.path).replace(/\.(svg|png|jpg|jpeg|webp)$/i, "");
+        const url = `/content/flashcards/tu-lieu/sounds/vi/topics/${deck.folder}/${stem}.mp3`;
+        addKey(norm(stem), url);
+        addKey(norm(stem).replace(/[_-]+/g, " "), url);
+        if (it.name && it.name.vi) {
+          const vi = norm(it.name.vi);
+          addKey(vi, url);
+          const stripped = vi.replace(/^(con|quả|trái|củ|cây|xe|chiếc|cái|bông|hoa|bạn|chú)\s+/i, "");
+          if (stripped && stripped !== vi) addKey(stripped, url);
+        }
+        if (it.name && it.name.en) addKey(norm(it.name.en), url);
+      });
+    });
+  }
+  const k = norm(cleanText);
+  if (flashcardViMap.has(k)) return flashcardViMap.get(k);
+  const stripped = k.replace(/^(con|quả|trái|củ|cây|xe|chiếc|cái|bông|hoa|bạn|chú)\s+/i, "");
+  if (stripped && flashcardViMap.has(stripped)) return flashcardViMap.get(stripped);
+  return "";
+}
+function resolveLocalViVoice(cleanText) {
+  const s = norm(cleanText);
+  if (!s) return "";
+  const V = (name) => `/app/voices/vi/${name}.mp3`;
+  // 1. Tên màu sắc trong game Tô Màu
+  if (/^(màu )?đỏ\b/.test(s)) return V("col_red");
+  if (/^(màu )?cam\b/.test(s)) return V("col_orange");
+  if (/^(màu )?vàng\b/.test(s)) return V("col_yellow");
+  if (/xanh lá|xanh cây|xanh lục/.test(s)) return V("col_green");
+  if (/xanh dương|xanh trời|xanh biển|xanh lam/.test(s)) return V("col_blue");
+  if (/xanh ngọc/.test(s)) return V("col_cyan");
+  if (/^(màu )?tím\b/.test(s)) return V("col_purple");
+  if (/^(màu )?hồng\b/.test(s)) return V("col_pink");
+  if (/^(màu )?nâu\b/.test(s)) return V("col_brown");
+  if (/^(màu )?đen\b/.test(s)) return V("col_black");
+  if (/^(màu )?trắng\b/.test(s)) return V("col_white");
+  if (/cầu vồng/.test(s)) return V("col_rainbow");
+  if (/tẩy màu|cục tẩy/.test(s)) return V("col_eraser");
+
+  // 2. Câu gợi ý khi bé bấm nút Gợi ý hoặc hướng dẫn phát sáng
+  if (/gợi ý|sáng vàng|phát sáng|sáng đèn|lấp lánh|vùng đang sáng/.test(s)) {
+    if (/bóng đen|chiếc bóng/.test(s)) return V("hint_shadow");
+    if (/khác biệt/.test(s)) return V("hint_odd");
+    if (/xếp đè/.test(s)) return V("hint_stack");
+    if (/khay|3 hình|ba hình/.test(s)) return V("hint_triple");
+    if (/phím đàn|ngôi sao/.test(s)) return V("hint_piano");
+    if (/vùng|tô màu|tô vào/.test(s)) return V("hint_coloring");
+    return V("hint_glow");
+  }
+
+  // 3. Lời hướng dẫn mở đầu từng trò chơi
+  if (/3 hình giống nhau|ba hình giống nhau|khay trên/.test(s)) return V("guide_triple_match");
+  if (/xếp đè|hai hình giống nhau|2 hình giống nhau/.test(s)) return V("guide_stack_match");
+  if (/rổ |giỏ |cùng nhóm/.test(s)) return V("guide_sort_arrange");
+  if (/chiếc bóng|bóng đen/.test(s)) return V("guide_shadow_match");
+  if (/khác biệt/.test(s)) return V("guide_odd_one_out");
+  if (/hứng|giỏ mây/.test(s)) return V("guide_fruit_catch");
+  if (/đập quả bóng|bóng bay/.test(s)) return V("guide_balloon_pop");
+  if (/máy bay|ú òa|thò đầu/.test(s)) return V("guide_pop_catch");
+  if (/bắn nổ|bắn bóng|nạp bom|bắt đầu bắn/.test(s)) return V("guide_bubble");
+  if (/phím đàn|đánh bài/.test(s)) return V("guide_piano");
+  if (/nguyên liệu|nấu|bếp|chảo|nồi|cắt|xào|nướng|khuấy|trộn|rắc|rót/.test(s)) return V("guide_cooking");
+  if (/tô màu|chọn màu/.test(s)) return V("guide_coloring");
+  if (/lật.*thẻ/.test(s)) return V("guide_memory");
+
+  // 4. Lời khen, hoàn thành & thử lại
+  if (/món ăn|ngon miệng/.test(s)) return V("cook_done");
+  if (/khay đầy/.test(s)) return V("tray_full");
+  if (/chưa đúng|thử lại/.test(s)) return V("try_again");
+  if (/hoan hô|xuất sắc|vượt qua/.test(s)) return V("praise_wow");
+  if (/chúc mừng|chiến thắng/.test(s)) return V("praise_win");
+  if (/tuyệt vời|chính xác|đúng rồi/.test(s)) return V("praise_great");
+  if (/giỏi quá|giỏi lắm/.test(s)) return V("praise_good");
+  return "";
+}
 function speak(text, lang) {
-  if (!state.sound || !text || !window.speechSynthesis) return;
+  if (!state.sound || !text) return;
   const clean = cleanSpeechText(text);
   if (!clean) return;
   const langCode = lang || (state.lang === "en" ? "en-US" : "vi-VN");
+  const isVi = langCode.toLowerCase().startsWith("vi");
+
+  // Ưu tiên tuyệt đối file thu âm giọng tiếng Việt thật (chạy chuẩn trên mọi máy Windows/iPad/điện thoại!)
+  if (isVi) {
+    const localClip = resolveLocalViVoice(clean);
+    if (localClip) {
+      playUrl(localClip, false);
+      return;
+    }
+    const fcClip = findFlashcardViAudio(clean);
+    if (fcClip) {
+      playUrl(fcClip, false);
+      return;
+    }
+  }
+
+  if (!window.speechSynthesis) return;
+  const v = pickBestVoice(langCode);
+  // TUYỆT ĐỐI KHÔNG để giọng tiếng Anh (Microsoft David/Zira) đọc tiếng Việt!
+  if (isVi && !v) {
+    if (clean.length > 18) playUrl("/app/voices/vi/hint_glow.mp3", false);
+    return;
+  }
+
   const utter = new SpeechSynthesisUtterance(clean);
   utter.lang = langCode;
-  utter.rate = langCode.startsWith("vi") ? 0.96 : 0.94;
+  utter.rate = isVi ? 0.96 : 0.94;
   utter.pitch = 1.08;
-  const v = pickBestVoice(langCode);
   if (v) utter.voice = v;
   try {
     window.speechSynthesis.cancel();

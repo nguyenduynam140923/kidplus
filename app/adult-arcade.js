@@ -581,22 +581,23 @@
   }
 
   // =====================================================================
-  // GAME 3: 🐍 RẮN SĂN MỒI HOA QUẢ (VƯỜN ĐOM ĐÓM HIDPI · 3 TỐC ĐỘ)
+  // GAME 3: 🐍 RẮN SĂN MỒI HOA QUẢ (ĐỒNG CỎ NẮNG MAI 3D · CHẬM DỄ CHƠI · TAB 4 HƯỚNG)
   // =====================================================================
   function mountSnake(container, helpers) {
     S.cleanup();
-    const COLS = 18, ROWS = 14, CELL = 32;
+    const COLS = 16, ROWS = 12, CELL = 38;
     const W = COLS * CELL, H = ROWS * CELL;
 
     const SPEEDS = [
-      { id: "slow",   vi: "🐢 Thư giãn", en: "🐢 Chill",  ms: 170 },
-      { id: "normal", vi: "🐇 Tiêu chuẩn", en: "🐇 Normal", ms: 122 },
-      { id: "fast",   vi: "⚡ Siêu Tốc", en: "⚡ Turbo",  ms: 86 }
+      { id: "slow",   vi: "🐢 Rất chậm", en: "🐢 Gentle", ms: 285 },
+      { id: "normal", vi: "⭐ Vừa phải", en: "⭐ Normal", ms: 195 },
+      { id: "fast",   vi: "⚡ Nhanh",    en: "⚡ Fast",   ms: 130 }
     ];
 
-    let speedIdx = 1;
+    let speedIdx = 0; // Mặc định Rất chậm để dễ điều khiển nhất!
     let wrapWalls = true;
     let snake = [];
+    let prevSnake = [];
     let dir = { x: 1, y: 0 };
     let dirQueue = [];
     let food = null;
@@ -606,10 +607,11 @@
     let state = "ready";
     let particles = [];
     let floaters = [];
-    let fireflies = Array.from({ length: 16 }, () => ({
+    let petals = Array.from({ length: 12 }, () => ({
       x: Math.random() * W, y: Math.random() * H,
-      vx: (Math.random() - 0.5) * 0.45, vy: (Math.random() - 0.5) * 0.45,
-      ph: Math.random() * Math.PI * 2
+      vx: 0.18 + Math.random() * 0.25, vy: (Math.random() - 0.5) * 0.2,
+      ph: Math.random() * Math.PI * 2,
+      col: ["#FEF08A", "#FBCFE8", "#FFFFFF", "#BAE6FD"][Math.floor(Math.random() * 4)]
     }));
     let rafId = 0;
     let lastStepT = 0;
@@ -635,8 +637,21 @@
       return { x: pt.x, y: pt.y, fIdx: Math.floor(Math.random() * Math.max(1, fruitImgs.length)) };
     }
 
+    function cloneSnake(arr) {
+      return arr.map((p) => ({ x: p.x, y: p.y }));
+    }
+
+    function syncDirButtons() {
+      const ref = dirQueue.length ? dirQueue[dirQueue.length - 1] : dir;
+      const curKey = `${ref.x},${ref.y}`;
+      container.querySelectorAll("[data-sn-dir]").forEach((btn) => {
+        btn.classList.toggle("is-active-dir", btn.dataset.snDir === curKey);
+      });
+    }
+
     function resetSnake(autoStart) {
-      snake = [{ x: 6, y: 7 }, { x: 5, y: 7 }, { x: 4, y: 7 }, { x: 3, y: 7 }];
+      snake = [{ x: 6, y: 6 }, { x: 5, y: 6 }, { x: 4, y: 6 }, { x: 3, y: 6 }];
+      prevSnake = cloneSnake(snake);
       dir = { x: 1, y: 0 };
       dirQueue = [];
       score = 0;
@@ -647,28 +662,36 @@
       state = autoStart ? "play" : "ready";
       lastStepT = performance.now();
       updateHud();
+      syncDirButtons();
     }
 
     function queueDir(dx, dy) {
-      if (state === "ready") state = "play";
+      if (state === "over") return;
+      if (state === "ready") {
+        state = "play";
+        lastStepT = performance.now();
+      }
       if (state !== "play") return;
       const ref = dirQueue.length ? dirQueue[dirQueue.length - 1] : dir;
       if (ref.x + dx === 0 && ref.y + dy === 0) return;
-      if (ref.x === dx && ref.y === dy) return;
+      if (ref.x === dx && ref.y === dy) { syncDirButtons(); return; }
       if (dirQueue.length < 2) dirQueue.push({ x: dx, y: dy });
+      helpers.playUrl(S.SFX("tap"), true);
+      syncDirButtons();
     }
 
     function spawnSparks(gx, gy, col, count, label) {
       const cx = gx * CELL + CELL / 2, cy = gy * CELL + CELL / 2;
       for (let i = 0; i < count; i++) {
         const a = Math.random() * Math.PI * 2, sp = 1.6 + Math.random() * 3.8;
-        particles.push({ x: cx, y: cy, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp, r: 3 + Math.random() * 4, col, life: 1 });
+        particles.push({ x: cx, y: cy, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp, r: 3.5 + Math.random() * 4.5, col, life: 1 });
       }
-      if (label) floaters.push({ x: cx, y: cy - 8, text: label, col, life: 1 });
+      if (label) floaters.push({ x: cx, y: cy - 10, text: label, col, life: 1 });
     }
 
     function stepSnake() {
       if (state !== "play") return;
+      prevSnake = cloneSnake(snake);
       if (dirQueue.length) dir = dirQueue.shift();
       let nx = snake[0].x + dir.x;
       let ny = snake[0].y + dir.y;
@@ -689,12 +712,14 @@
 
       if (eatingFood) {
         score += 10;
-        spawnSparks(nx, ny, "#FEF08A", 16, "+10 🍎");
+        const eatenObj = fruitImgs[food.fIdx];
+        spawnSparks(nx, ny, "#F59E0B", 18, "+10 🍎");
         helpers.playUrl(S.SFX("star1"), true);
+        if (eatenObj && eatenObj.item) S.speakItem(helpers, eatenObj.item);
         food = spawnFood();
         if (!bonus && score > 0 && score % 50 === 0) {
           const bp = spawnFood();
-          if (bp) bonus = { x: bp.x, y: bp.y, ttl: 65 };
+          if (bp) bonus = { x: bp.x, y: bp.y, ttl: 55 };
         }
       } else {
         snake.pop();
@@ -702,7 +727,7 @@
 
       if (eatingBonus) {
         score += 30;
-        spawnSparks(nx, ny, "#F472B6", 26, "+30 ⭐");
+        spawnSparks(nx, ny, "#EC4899", 26, "+30 ⭐");
         helpers.playUrl(S.SFX("star2"), true);
         bonus = null;
       }
@@ -714,6 +739,7 @@
         helpers.onPackProgress("kids34_snake", S.doneLevelCount(helpers.activeId, "kids34_snake"), 3);
       }
       updateHud();
+      syncDirButtons();
     }
 
     function endSnake() {
@@ -743,114 +769,174 @@
       }
     }
 
+    function interpSeg(i, alpha) {
+      const cur = snake[i];
+      const prv = prevSnake[Math.min(i, prevSnake.length - 1)] || cur;
+      const dx = cur.x - prv.x;
+      const dy = cur.y - prv.y;
+      // Nếu xuyên tường thì nhảy tức thì để không kẻ vệt ngang màn hình
+      if (Math.abs(dx) > 1 || Math.abs(dy) > 1) return { x: cur.x * CELL + CELL / 2, y: cur.y * CELL + CELL / 2 };
+      return {
+        x: (prv.x + dx * alpha) * CELL + CELL / 2,
+        y: (prv.y + dy * alpha) * CELL + CELL / 2
+      };
+    }
+
     function renderCanvas(now) {
       rafId = requestAnimationFrame(renderCanvas);
       if (!ctx) return;
       frameT = now * 0.001;
-      if (state === "play" && now - lastStepT >= SPEEDS[speedIdx].ms) {
+      const stepMs = SPEEDS[speedIdx].ms;
+      if (state === "play" && now - lastStepT >= stepMs) {
         lastStepT = now;
         stepSnake();
       }
+      const alpha = state === "play" ? Math.min(1, Math.max(0, (now - lastStepT) / stepMs)) : 1;
 
-      // Nền vườn ngọc lục bảo kẻ ô sâu sang trọng
+      // 1. Nền đồng cỏ mùa xuân tươi sáng pastel cực nịnh mắt!
       for (let r = 0; r < ROWS; r++) {
         for (let c = 0; c < COLS; c++) {
-          ctx.fillStyle = (r + c) % 2 === 0 ? "#064E3B" : "#065F46";
+          ctx.fillStyle = (r + c) % 2 === 0 ? "#BBF7D0" : "#A7F3D0";
           ctx.fillRect(c * CELL, r * CELL, CELL, CELL);
         }
       }
-      // Ánh sáng tâm dịu mắt
-      const vig = ctx.createRadialGradient(W / 2, H / 2, 40, W / 2, H / 2, W * 0.72);
-      vig.addColorStop(0, "rgba(52, 211, 153, 0.14)");
-      vig.addColorStop(1, "rgba(2, 6, 23, 0.36)");
-      ctx.fillStyle = vig;
-      ctx.fillRect(0, 0, W, H);
-
-      // Đom đóm bay nhẹ tạo không gian sống động
-      fireflies.forEach((ff) => {
-        ff.x = (ff.x + ff.vx + W) % W;
-        ff.y = (ff.y + ff.vy + H) % H;
-        const glow = 0.25 + 0.45 * Math.sin(frameT * 2.8 + ff.ph);
-        ctx.fillStyle = `rgba(254, 240, 138, ${glow.toFixed(2)})`;
-        ctx.beginPath(); ctx.arc(ff.x, ff.y, 2.2, 0, Math.PI * 2); ctx.fill();
+      // Điểm vài bông hoa nhỏ dễ thương ở 4 góc thảm cỏ
+      [[24, 24], [W - 24, 24], [24, H - 24], [W - 24, H - 24]].forEach(([fx, fy]) => {
+        ctx.fillStyle = "rgba(255,255,255,0.65)";
+        for (let k = 0; k < 5; k++) {
+          const a = (k * Math.PI * 2) / 5;
+          ctx.beginPath(); ctx.arc(fx + Math.cos(a) * 6, fy + Math.sin(a) * 6, 4.2, 0, Math.PI * 2); ctx.fill();
+        }
+        ctx.fillStyle = "#FACC15"; ctx.beginPath(); ctx.arc(fx, fy, 4, 0, Math.PI * 2); ctx.fill();
       });
+
+      // Cánh hoa nắng trôi nhẹ nhàng
+      petals.forEach((pt) => {
+        pt.x = (pt.x + pt.vx + W) % W;
+        pt.y = (pt.y + pt.vy + Math.sin(frameT * 2 + pt.ph) * 0.15 + H) % H;
+        ctx.fillStyle = pt.col;
+        ctx.globalAlpha = 0.55;
+        ctx.beginPath(); ctx.arc(pt.x, pt.y, 2.8, 0, Math.PI * 2); ctx.fill();
+      });
+      ctx.globalAlpha = 1;
 
       if (!wrapWalls) {
         ctx.strokeStyle = "#F59E0B";
-        ctx.lineWidth = 6;
-        ctx.strokeRect(3, 3, W - 6, H - 6);
+        ctx.lineWidth = 8;
+        ctx.strokeRect(4, 4, W - 8, H - 8);
       }
 
-      // Mồi hoa quả có hào quang tỏa sáng
+      // 2. Mồi trái cây TO RÕ có đĩa sáng trắng & bóng đổ êm ái
       if (food) {
         const fx = food.x * CELL + CELL / 2, fy = food.y * CELL + CELL / 2;
-        const bob = Math.sin(frameT * 6) * 2.5;
-        const halo = ctx.createRadialGradient(fx, fy + bob, 2, fx, fy + bob, CELL * 0.65);
-        halo.addColorStop(0, "rgba(254, 240, 138, 0.65)");
-        halo.addColorStop(1, "rgba(254, 240, 138, 0)");
-        ctx.fillStyle = halo;
-        ctx.beginPath(); ctx.arc(fx, fy + bob, CELL * 0.65, 0, Math.PI * 2); ctx.fill();
+        const bob = Math.sin(frameT * 5) * 3;
+        ctx.fillStyle = "rgba(21, 128, 61, 0.18)";
+        ctx.beginPath(); ctx.ellipse(fx, fy + CELL * 0.36, CELL * 0.36, CELL * 0.14, 0, 0, Math.PI * 2); ctx.fill();
+
+        ctx.fillStyle = "rgba(255, 255, 255, 0.85)";
+        ctx.beginPath(); ctx.arc(fx, fy + bob, CELL * 0.48, 0, Math.PI * 2); ctx.fill();
+        ctx.strokeStyle = "#FACC15"; ctx.lineWidth = 2.6; ctx.stroke();
+
         const fObj = fruitImgs[food.fIdx];
         if (fObj && fObj.img.complete && fObj.img.naturalWidth > 0) {
-          ctx.drawImage(fObj.img, fx - CELL * 0.46, fy - CELL * 0.46 + bob, CELL * 0.92, CELL * 0.92);
+          ctx.drawImage(fObj.img, fx - CELL * 0.44, fy - CELL * 0.44 + bob, CELL * 0.88, CELL * 0.88);
         } else {
           ctx.beginPath(); ctx.arc(fx, fy + bob, CELL * 0.36, 0, Math.PI * 2);
           ctx.fillStyle = "#EF4444"; ctx.fill();
         }
       }
 
-      // Ngôi sao vàng thưởng +30
+      // 3. Ngôi sao vàng thưởng +30
       if (bonus) {
         const bx = bonus.x * CELL + CELL / 2, by = bonus.y * CELL + CELL / 2;
-        const pulse = 1 + Math.sin(frameT * 10) * 0.16;
+        const pulse = 1 + Math.sin(frameT * 9) * 0.15;
         ctx.save();
         ctx.translate(bx, by);
         ctx.rotate(frameT * 1.4);
         ctx.scale(pulse, pulse);
         ctx.beginPath();
         for (let i = 0; i < 10; i++) {
-          const rad = i % 2 === 0 ? CELL * 0.48 : CELL * 0.21;
+          const rad = i % 2 === 0 ? CELL * 0.48 : CELL * 0.22;
           const ang = -Math.PI / 2 + (i * Math.PI) / 5;
           if (i === 0) ctx.moveTo(Math.cos(ang) * rad, Math.sin(ang) * rad);
           else ctx.lineTo(Math.cos(ang) * rad, Math.sin(ang) * rad);
         }
         ctx.closePath();
-        ctx.fillStyle = "#FACC15"; ctx.strokeStyle = "#FFFFFF"; ctx.lineWidth = 2.2;
+        ctx.fillStyle = "#FACC15"; ctx.strokeStyle = "#FFFFFF"; ctx.lineWidth = 2.8;
         ctx.fill(); ctx.stroke();
         ctx.restore();
       }
 
-      // Thân rắn 3D bóng mượt chuyển sắc neon
-      for (let i = snake.length - 1; i >= 0; i--) {
-        const seg = snake[i];
-        const cx = seg.x * CELL + CELL / 2, cy = seg.y * CELL + CELL / 2;
-        const ratio = i / Math.max(1, snake.length);
-        const rad = i === 0 ? CELL * 0.5 : CELL * (0.45 - ratio * 0.12);
-        const hue = (146 + i * 5) % 360;
-        const g = ctx.createRadialGradient(cx - rad * 0.3, cy - rad * 0.3, 1, cx, cy, rad);
-        g.addColorStop(0, i === 0 ? "#BBF7D0" : `hsl(${hue}, 92%, 75%)`);
-        g.addColorStop(0.55, i === 0 ? "#4ADE80" : `hsl(${hue}, 82%, 52%)`);
-        g.addColorStop(1, i === 0 ? "#15803D" : `hsl(${hue}, 78%, 34%)`);
-        ctx.beginPath(); ctx.arc(cx, cy, rad, 0, Math.PI * 2);
-        ctx.fillStyle = g; ctx.fill();
-        ctx.lineWidth = 1.6; ctx.strokeStyle = "rgba(255,255,255,0.45)"; ctx.stroke();
+      // 4. Chú rắn hoạt hình 3D siêu dễ thương (nội suy mượt 60fps!)
+      const pts = snake.map((_, i) => interpSeg(i, alpha));
+      // Bóng đổ mềm dưới thân rắn
+      ctx.fillStyle = "rgba(21, 128, 61, 0.18)";
+      for (let i = pts.length - 1; i >= 0; i--) {
+        const ratio = i / Math.max(1, pts.length);
+        const rad = i === 0 ? CELL * 0.5 : CELL * (0.45 - ratio * 0.16);
+        ctx.beginPath(); ctx.arc(pts[i].x, pts[i].y + 4, rad, 0, Math.PI * 2); ctx.fill();
+      }
 
+      // Vẽ thân nối liền mượt mà từ đuôi lên đầu
+      for (let i = pts.length - 1; i >= 0; i--) {
+        const p = pts[i];
+        const ratio = i / Math.max(1, pts.length);
+        const rad = i === 0 ? CELL * 0.52 : CELL * (0.46 - ratio * 0.16);
+        // Sắc xanh cầu vồng dịu mắt (xanh trời -> xanh ngọc -> xanh lá tươi)
+        const hue = (195 - i * 8 + 360) % 360;
+        const g = ctx.createRadialGradient(p.x - rad * 0.3, p.y - rad * 0.32, 2, p.x, p.y, rad);
+        g.addColorStop(0, i === 0 ? "#BAE6FD" : `hsl(${hue}, 95%, 82%)`);
+        g.addColorStop(0.55, i === 0 ? "#38BDF8" : `hsl(${hue}, 88%, 58%)`);
+        g.addColorStop(1, i === 0 ? "#0284C7" : `hsl(${hue}, 82%, 40%)`);
+
+        // Nếu có đoạn kế tiếp không xuyên tường, vẽ cầu nối tròn trịa để thân liền mạch
+        if (i > 0) {
+          const nxt = pts[i - 1];
+          if (Math.hypot(nxt.x - p.x, nxt.y - p.y) < CELL * 1.6) {
+            ctx.strokeStyle = `hsl(${hue}, 86%, 54%)`;
+            ctx.lineWidth = rad * 1.85;
+            ctx.lineCap = "round";
+            ctx.beginPath(); ctx.moveTo(p.x, p.y); ctx.lineTo(nxt.x, nxt.y); ctx.stroke();
+          }
+        }
+
+        ctx.beginPath(); ctx.arc(p.x, p.y, rad, 0, Math.PI * 2);
+        ctx.fillStyle = g; ctx.fill();
+        ctx.lineWidth = 2; ctx.strokeStyle = "rgba(255,255,255,0.65)"; ctx.stroke();
+
+        // Đốm sáng bóng 3D trên từng đốt
+        if (i > 0 && i % 2 === 1) {
+          ctx.fillStyle = "rgba(255,255,255,0.45)";
+          ctx.beginPath(); ctx.arc(p.x - rad * 0.25, p.y - rad * 0.28, rad * 0.22, 0, Math.PI * 2); ctx.fill();
+        }
+
+        // Khuôn mặt chú rắn cực cute: 2 mắt to long lanh, má hồng & lưỡi đỏ nhỏ
         if (i === 0) {
           const ang = Math.atan2(dir.y, dir.x);
-          ctx.save(); ctx.translate(cx, cy); ctx.rotate(ang);
-          if (Math.sin(frameT * 8) > 0.2) {
-            ctx.strokeStyle = "#FB7185"; ctx.lineWidth = 2.5;
-            ctx.beginPath(); ctx.moveTo(rad - 1, 0); ctx.lineTo(rad + 9, 0);
-            ctx.moveTo(rad + 6, -3.5); ctx.lineTo(rad + 9, 0); ctx.lineTo(rad + 6, 3.5); ctx.stroke();
+          ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(ang);
+
+          // Lưỡi đỏ dễ thương thè nhẹ
+          if (Math.sin(frameT * 6) > 0.35) {
+            ctx.strokeStyle = "#F43F5E"; ctx.lineWidth = 3; ctx.lineCap = "round";
+            ctx.beginPath(); ctx.moveTo(rad - 2, 0); ctx.lineTo(rad + 10, 0);
+            ctx.moveTo(rad + 7, -4); ctx.lineTo(rad + 10, 0); ctx.lineTo(rad + 7, 4); ctx.stroke();
           }
-          const blink = Math.sin(frameT * 1.9) > 0.96;
-          [-6.2, 6.2].forEach((ey) => {
-            ctx.beginPath(); ctx.ellipse(5.5, ey, 4.5, blink ? 1.1 : 4.5, 0, 0, Math.PI * 2);
+
+          // Hai má hồng kawaii
+          ctx.fillStyle = "rgba(251, 113, 133, 0.55)";
+          ctx.beginPath(); ctx.ellipse(2, -11, 3.8, 2.5, 0, 0, Math.PI * 2); ctx.fill();
+          ctx.beginPath(); ctx.ellipse(2, 11, 3.8, 2.5, 0, 0, Math.PI * 2); ctx.fill();
+
+          // Mắt to long lanh
+          const blink = Math.sin(frameT * 1.8) > 0.96;
+          [-7.5, 7.5].forEach((ey) => {
+            ctx.beginPath(); ctx.ellipse(6.5, ey, 5.8, blink ? 1.4 : 5.8, 0, 0, Math.PI * 2);
             ctx.fillStyle = "#FFFFFF"; ctx.fill();
+            ctx.strokeStyle = "#0369A1"; ctx.lineWidth = 1.4; ctx.stroke();
             if (!blink) {
-              ctx.beginPath(); ctx.arc(7.2, ey, 2.3, 0, Math.PI * 2);
+              ctx.beginPath(); ctx.arc(8.6, ey, 3.0, 0, Math.PI * 2);
               ctx.fillStyle = "#0F172A"; ctx.fill();
-              ctx.beginPath(); ctx.arc(6.3, ey - 1.2, 0.9, 0, Math.PI * 2);
+              ctx.beginPath(); ctx.arc(7.5, ey - 1.5, 1.3, 0, Math.PI * 2);
               ctx.fillStyle = "#FFFFFF"; ctx.fill();
             }
           });
@@ -858,7 +944,7 @@
         }
       }
 
-      // Hạt lấp lánh & điểm bay
+      // 5. Hạt lấp lánh & điểm bay
       for (let i = particles.length - 1; i >= 0; i--) {
         const p = particles[i];
         p.x += p.vx; p.y += p.vy; p.life -= 0.04;
@@ -868,21 +954,21 @@
       }
       for (let i = floaters.length - 1; i >= 0; i--) {
         const fl = floaters[i];
-        fl.y -= 1.1; fl.life -= 0.032;
+        fl.y -= 1.2; fl.life -= 0.03;
         if (fl.life <= 0) { floaters.splice(i, 1); continue; }
         ctx.globalAlpha = fl.life;
-        ctx.font = "900 17px system-ui, sans-serif"; ctx.textAlign = "center";
-        ctx.strokeStyle = "#022C22"; ctx.lineWidth = 4; ctx.strokeText(fl.text, fl.x, fl.y);
+        ctx.font = "900 19px system-ui, sans-serif"; ctx.textAlign = "center";
+        ctx.strokeStyle = "#FFFFFF"; ctx.lineWidth = 5; ctx.strokeText(fl.text, fl.x, fl.y);
         ctx.fillStyle = fl.col; ctx.fillText(fl.text, fl.x, fl.y);
       }
       ctx.globalAlpha = 1;
 
       if (state === "ready") {
-        ctx.fillStyle = "rgba(2, 44, 34, 0.78)";
-        ctx.beginPath(); ctx.roundRect(W / 2 - 185, H / 2 - 34, 370, 68, 18); ctx.fill();
-        ctx.strokeStyle = "#4ADE80"; ctx.lineWidth = 3; ctx.stroke();
-        ctx.fillStyle = "#FEF08A"; ctx.font = "900 18px system-ui, sans-serif"; ctx.textAlign = "center";
-        ctx.fillText(helpers.t("🐍 Bấm phím mũi tên / vuốt để bắt đầu!", "🐍 Press Arrows or Swipe to Start!"), W / 2, H / 2 + 6);
+        ctx.fillStyle = "rgba(255, 255, 255, 0.92)";
+        ctx.beginPath(); ctx.roundRect(W / 2 - 210, H / 2 - 36, 420, 72, 22); ctx.fill();
+        ctx.strokeStyle = "#38BDF8"; ctx.lineWidth = 4; ctx.stroke();
+        ctx.fillStyle = "#0369A1"; ctx.font = "900 17px system-ui, sans-serif"; ctx.textAlign = "center";
+        ctx.fillText(helpers.t("🐍 Chạm nút ⬆️ ⬇️ ⬅️ ➡️ trên màn hình để rắn bắt đầu bò!", "🐍 Tap the On-Screen ⬆️ ⬇️ ⬅️ ➡️ Buttons to Start!"), W / 2, H / 2 + 6);
       }
     }
 
@@ -909,13 +995,17 @@
               <canvas id="sn-canvas" class="sn-canvas" style="aspect-ratio:${W}/${H}"></canvas>
               <div class="k34-overlay" id="sn-overlay" style="display:none"></div>
             </div>
-            <div class="g2-pad-col">
-              <div class="bb-side-title" style="color:#fef08a">🕹️ ${esc(t("Điều khiển Rắn", "Snake Controls"))}</div>
-              <div class="g2-dpad">
-                <span></span><button class="g2-dir-btn" data-sn-dir="0,-1">⬆️</button><span></span>
-                <button class="g2-dir-btn" data-sn-dir="-1,0">⬅️</button><button class="g2-dir-btn" data-sn-dir="0,1">⬇️</button><button class="g2-dir-btn" data-sn-dir="1,0">➡️</button>
+            <div class="sn-pad-panel">
+              <div class="sn-pad-title">🎮 ${esc(t("Chạm chọn hướng đi", "Tap Direction"))}</div>
+              <div class="sn-dpad-big">
+                <span></span>
+                <button class="sn-dir-tab is-up" data-sn-dir="0,-1"><b>⬆️</b><span>${esc(t("Lên", "Up"))}</span></button>
+                <span></span>
+                <button class="sn-dir-tab is-left" data-sn-dir="-1,0"><b>⬅️</b><span>${esc(t("Trái", "Left"))}</span></button>
+                <button class="sn-dir-tab is-down" data-sn-dir="0,1"><b>⬇️</b><span>${esc(t("Xuống", "Down"))}</span></button>
+                <button class="sn-dir-tab is-right" data-sn-dir="1,0"><b>➡️</b><span>${esc(t("Phải", "Right"))}</span></button>
               </div>
-              <div class="bb-tip-box" style="color:#ecfdf5">🍎 ${esc(t("Ăn trái cây +10 · ⭐ Ngôi sao vàng +30! Dùng phím Mũi tên, WASD hoặc vuốt trực tiếp lên màn hình.", "Eat fruit +10 · Golden Star +30! Use Arrows, WASD, or swipe!"))}</div>
+              <div class="sn-pad-tip">🍎 ${esc(t("Bấm trực tiếp các nút trên màn hình (hoặc chạm vào khu vực cỏ / dùng phím mũi tên) để điều khiển chú rắn!", "Tap the big direction buttons (or tap the meadow / arrow keys) to guide the cute snake!"))}</div>
             </div>
           </div>
         </div>
@@ -923,16 +1013,42 @@
 
       const cv = container.querySelector("#sn-canvas");
       ctx = setupHiDpiCanvas(cv, W, H);
-      cv.addEventListener("pointerdown", (e) => { touchStart = { x: e.clientX, y: e.clientY }; if (state === "ready") state = "play"; });
+
+      // Nút chọn hướng phản hồi tức thì ngay khi chạm (pointerdown — 0ms trễ!)
+      container.querySelectorAll("[data-sn-dir]").forEach((btn) => {
+        btn.addEventListener("pointerdown", (e) => {
+          e.preventDefault();
+          const [dx, dy] = btn.dataset.snDir.split(",").map(Number);
+          queueDir(dx, dy);
+        });
+      });
+
+      // Chạm hoặc vuốt trực tiếp trên bãi cỏ cũng rẽ hướng thông minh theo đầu rắn!
+      cv.addEventListener("pointerdown", (e) => {
+        touchStart = { x: e.clientX, y: e.clientY };
+        if (state === "ready") { state = "play"; lastStepT = performance.now(); }
+      });
       cv.addEventListener("pointerup", (e) => {
         if (!touchStart) return;
         const dx = e.clientX - touchStart.x, dy = e.clientY - touchStart.y;
         touchStart = null;
-        if (Math.hypot(dx, dy) < 18) return;
-        if (Math.abs(dx) > Math.abs(dy)) queueDir(dx > 0 ? 1 : -1, 0);
-        else queueDir(0, dy > 0 ? 1 : -1);
+        if (Math.hypot(dx, dy) >= 18) {
+          if (Math.abs(dx) > Math.abs(dy)) queueDir(dx > 0 ? 1 : -1, 0);
+          else queueDir(0, dy > 0 ? 1 : -1);
+        } else if (snake.length) {
+          // Chạm điểm trên sân cỏ -> rẽ về phía điểm chạm
+          const rect = cv.getBoundingClientRect();
+          const px = ((e.clientX - rect.left) / Math.max(1, rect.width)) * W;
+          const py = ((e.clientY - rect.top) / Math.max(1, rect.height)) * H;
+          const hx = snake[0].x * CELL + CELL / 2;
+          const hy = snake[0].y * CELL + CELL / 2;
+          const vx = px - hx, vy = py - hy;
+          if (Math.abs(vx) > Math.abs(vy)) queueDir(vx > 0 ? 1 : -1, 0);
+          else queueDir(0, vy > 0 ? 1 : -1);
+        }
       });
       updateHud();
+      syncDirButtons();
     }
 
     const onKey = (ev) => {
@@ -945,8 +1061,6 @@
     window.addEventListener("keydown", onKey);
 
     container.onclick = (ev) => {
-      const dBtn = ev.target.closest("[data-sn-dir]");
-      if (dBtn) { const [dx, dy] = dBtn.dataset.snDir.split(",").map(Number); queueDir(dx, dy); return; }
       const spBtn = ev.target.closest("[data-sn-spd]");
       if (spBtn) { speedIdx = Number(spBtn.dataset.snSpd); buildUI(); return; }
       const aBtn = ev.target.closest("[data-sn-act]");
