@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#FFF1F2"/>
+      <stop offset="55%" stop-color="#FEF3C7"/>
+      <stop offset="100%" stop-color="#E0F2FE"/>
+    </linearGradient>
+    <linearGradient id="fur" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FDBA74"/>
+      <stop offset="100%" stop-color="#F97316"/>
+    </linearGradient>
+  </defs>
+  <rect width="120" height="120" rx="28" fill="url(#bg)"/>
+  <!-- Tai mèo -->
+  <polygon points="28,46 34,16 54,34" fill="url(#fur)" stroke="#9A3412" stroke-width="3.2" stroke-linejoin="round"/>
+  <polygon points="33,40 37,24 48,35" fill="#FBCFE8"/>
+  <polygon points="92,46 86,16 66,34" fill="url(#fur)" stroke="#9A3412" stroke-width="3.2" stroke-linejoin="round"/>
+  <polygon points="87,40 83,24 72,35" fill="#FBCFE8"/>
+  <!-- Thân & áo siêu xinh -->
+  <ellipse cx="60" cy="96" rx="28" ry="22" fill="#38BDF8" stroke="#0369A1" stroke-width="3"/>
+  <path d="M52 84 L60 92 L68 84" fill="#FEF08A"/>
+  <!-- Đầu mèo -->
+  <ellipse cx="60" cy="56" rx="34" ry="29" fill="url(#fur)" stroke="#9A3412" stroke-width="3.2"/>
+  <!-- Mắt to long lanh -->
+  <circle cx="47" cy="52" r="7.5" fill="#FFFFFF" stroke="#1E293B" stroke-width="2"/>
+  <circle cx="73" cy="52" r="7.5" fill="#FFFFFF" stroke="#1E293B" stroke-width="2"/>
+  <circle cx="48.5" cy="52.5" r="4.2" fill="#0F172A"/>
+  <circle cx="71.5" cy="52.5" r="4.2" fill="#0F172A"/>
+  <circle cx="46.5" cy="50" r="1.8" fill="#FFFFFF"/>
+  <circle cx="69.5" cy="50" r="1.8" fill="#FFFFFF"/>
+  <!-- Má hồng & mũi miệng -->
+  <ellipse cx="36" cy="61" rx="5.5" ry="3.2" fill="#FB7185" opacity="0.55"/>
+  <ellipse cx="84" cy="61" rx="5.5" ry="3.2" fill="#FB7185" opacity="0.55"/>
+  <polygon points="56,60 64,60 60,65" fill="#F43F5E"/>
+  <path d="M53 68 Q60 74 67 68" fill="none" stroke="#7C2D12" stroke-width="2.6" stroke-linecap="round"/>
+  <!-- Vương miện & nốt nhạc -->
+  <path d="M48 27 L52 15 L60 22 L68 15 L72 27 Z" fill="#FACC15" stroke="#B45309" stroke-width="2.2" stroke-linejoin="round"/>
+  <text x="92" y="30" font-size="20">🎵</text>
+  <text x="10" y="96" font-size="18">💖</text>
+</svg>

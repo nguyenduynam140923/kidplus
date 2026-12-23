@@ -2544,6 +2544,7 @@
     function completePicture() {
       if (session.completed) return;
       session.completed = true;
+      if (window.KIDPLUS_VOICE_COACH) window.KIDPLUS_VOICE_COACH.clear();
       const reqs = requiredRegions();
       if (pctFill) pctFill.style.width = "100%";
       if (pctText) pctText.textContent = `${reqs.length}/${reqs.length}`;
@@ -2634,7 +2635,16 @@
         helpers.speak(`Color the ${reg.en}!`);
         return;
       }
-      helpers.playUrl(partVoiceClipFor(reg), false);
+      const clip = partVoiceClipFor(reg);
+      helpers.playUrl(clip, false);
+      // Nếu bé chưa tô -> tự động nhắc lại tối đa 2 lần nữa (tổng 3 lần rồi nghỉ để không làm phiền nếu bé ngủ quên!)
+      if (window.KIDPLUS_VOICE_COACH) {
+        window.KIDPLUS_VOICE_COACH.registerPrompt(() => {
+          if (!session.alive || session.completed || !helpers.soundOn || !helpers.soundOn()) return;
+          const curReg = session.hintRegionIdx >= 0 ? regions[session.hintRegionIdx] : reg;
+          if (curReg && !curReg.done) helpers.playUrl(partVoiceClipFor(curReg), false);
+        });
+      }
     }
 
     function speakColorHintNow(forceIntro) {

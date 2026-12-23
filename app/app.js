@@ -173,6 +173,70 @@ function stopAudio() {
     try { window.speechSynthesis.cancel(); } catch (err) {}
   }
 }
+
+// =====================================================================
+// HỆ THỐNG NHẮC GIỌNG NÓI THÔNG MINH (NHẮC LẠI NẾU BÉ CHƯA LÀM · LẦN 3 THÌ THÔI!)
+// Nếu bé đã ngủ quên hoặc không cầm máy -> tự im lặng hoàn toàn sau tổng 3 lần nói!
+// =====================================================================
+const voiceCoach = (() => {
+  let timerId = 0;
+  let repeatFn = null;
+  let spokenCount = 0; // 1 = nói lần đầu, 2 = nhắc lần 1, 3 = nhắc lần cuối -> DỪNG!
+  const MAX_TOTAL_SPEAKS = 3;
+
+  function cancel() {
+    clearTimeout(timerId);
+    timerId = 0;
+  }
+
+  function clear() {
+    cancel();
+    repeatFn = null;
+    spokenCount = 0;
+  }
+
+  function scheduleNext() {
+    cancel();
+    if (!repeatFn || spokenCount >= MAX_TOTAL_SPEAKS || !state.sound) return;
+    // Đợi 9.5 giây cho lần nhắc thứ 2, 11.5 giây cho lần nhắc thứ 3 rồi dừng hẳn!
+    const waitMs = spokenCount === 1 ? 9500 : 11500;
+    timerId = setTimeout(() => {
+      if (!repeatFn || spokenCount >= MAX_TOTAL_SPEAKS || !state.sound) return;
+      spokenCount += 1;
+      try { repeatFn(spokenCount); } catch (err) {}
+      if (spokenCount < MAX_TOTAL_SPEAKS) scheduleNext();
+      else cancel(); // Đủ 3 lần -> dừng hẳn để không làm phiền nếu bé ngủ quên!
+    }, waitMs);
+  }
+
+  function registerPrompt(fn) {
+    cancel();
+    repeatFn = typeof fn === "function" ? fn : null;
+    spokenCount = 1; // Lần 1 vừa mới phát xong
+    if (repeatFn) scheduleNext();
+  }
+
+  function replayNow() {
+    if (!repeatFn || !state.sound) return;
+    cancel();
+    spokenCount = 1;
+    try { repeatFn(1); } catch (err) {}
+    scheduleNext();
+  }
+
+  // Khi bé chạm màn hình hoặc bấm phím -> đặt lại nhịp đợi, dừng nhắc dồn!
+  const onUserAct = () => {
+    if (!repeatFn) return;
+    cancel();
+    // Sau khi bé thao tác, nếu vẫn đang ở cùng 1 bước và im ắng tiếp -> chỉ nhắc lại nhẹ nếu chưa quá giới hạn
+    if (spokenCount < MAX_TOTAL_SPEAKS) scheduleNext();
+  };
+  window.addEventListener("pointerdown", onUserAct, { passive: true });
+  window.addEventListener("keydown", onUserAct, { passive: true });
+
+  return { registerPrompt, replayNow, cancel, clear };
+})();
+window.KIDPLUS_VOICE_COACH = voiceCoach;
 function playUrl(rel, isSfx) {
   if (!state.sound || !rel) return;
   const audio = new Audio(assetUrl(rel));
@@ -2038,23 +2102,33 @@ function tone(freq) {
 
 function onAct(act, data) {
   const lesson = route.id ? byId.get(route.id) : null;
-  if (act === "home") { stopAudio(); route = { name: "home", dailyDone: isDailyDone(profile()) }; render(); return; }
-  if (act === "profiles") { stopAudio(); route = { name: "profiles" }; render(); return; }
-  if (act === "search") { stopAudio(); route = { name: "search", q: "" }; render(); return; }
-  if (act === "badges") { stopAudio(); route = { name: "badges" }; render(); return; }
-  if (act === "parent") { stopAudio(); route = { name: "parent", pinEntry: "", pinOk: false }; render(); return; }
-  if (act === "survey") { stopAudio(); route = { name: "survey" }; render(); return; }
-  if (act === "subject") { stopAudio(); route = { name: "subject", key: data.key, diff: "all" }; render(); return; }
-  if (act === "subjects") { stopAudio(); route = { name: "subjects" }; render(); return; }
-  if (act === "daily") { stopAudio(); route = { name: "daily" }; render(); return; }
+  if (act === "home") { stopAudio(); voiceCoach.clear(); route = { name: "home", dailyDone: isDailyDone(profile()) }; render(); return; }
+  if (act === "profiles") { stopAudio(); voiceCoach.clear(); route = { name: "profiles" }; render(); return; }
+  if (act === "search") { stopAudio(); voiceCoach.clear(); route = { name: "search", q: "" }; render(); return; }
+  if (act === "badges") { stopAudio(); voiceCoach.clear(); route = { name: "badges" }; render(); return; }
+  if (act === "parent") { stopAudio(); voiceCoach.clear(); route = { name: "parent", pinEntry: "", pinOk: false }; render(); return; }
+  if (act === "survey") { stopAudio(); voiceCoach.clear(); route = { name: "survey" }; render(); return; }
+  if (act === "subject") { stopAudio(); voiceCoach.clear(); route = { name: "subject", key: data.key, diff: "all" }; render(); return; }
+  if (act === "subjects") { stopAudio(); voiceCoach.clear(); route = { name: "subjects" }; render(); return; }
+  if (act === "daily") { stopAudio(); voiceCoach.clear(); route = { name: "daily" }; render(); return; }
   if (act === "magic-hub") {
     stopAudio();
+    voiceCoach.clear();
     const defAge = window.KIDPLUS_AGE_HUB ? window.KIDPLUS_AGE_HUB.defaultAgeGroupFor(profile()?.age) : "3-4";
     route = { name: "magic-hub", ageGroup: defAge };
     render();
     return;
   }
-  if (act === "magic-coloring-hub") { stopAudio(); route = { name: "magic-coloring-hub" }; render(); return; }
+  if (act === "magic-coloring-hub") {
+    stopAudio();
+    voiceCoach.clear();
+    route = { name: "magic-coloring-hub" };
+    render();
+    if (state.sound && state.lang !== "en") {
+      setTimeout(() => playUrl("/app/voices/vi/intro_coloring_hub.mp3", false), 220);
+    }
+    return;
+  }
   if (act === "age-tab") {
     stopAudio();
     route = { name: "magic-hub", ageGroup: data.age || "3-4" };
@@ -2093,7 +2167,48 @@ function onAct(act, data) {
     else { stopAudio(); route = { name: "subject", key: data.key, diff: "all" }; render(); }
     return;
   }
-  if (act === "lesson") { openLesson(data.id); return; }
+  if (act === "lesson") {
+    openLesson(data.id);
+    // Đọc giọng tiếng Việt giới thiệu TÊN TRÒ CHƠI & CÁCH CHƠI ngay khi bé bấm chọn vào trò!
+    const introMap = {
+      kids34_stack_match: "intro_stack_match",
+      kids34_triple_match: "intro_triple_match",
+      kids34_sort_arrange: "intro_sort_arrange",
+      kids34_pop_catch: "intro_pop_catch",
+      kids34_songs: "intro_songs",
+      kids34_piano_rhythm: "intro_piano",
+      kids34_shadow_match: "intro_shadow_match",
+      kids34_odd_one_out: "intro_odd_one_out",
+      kids34_fruit_catch: "intro_fruit_catch",
+      kids34_balloon_pop: "intro_balloon_pop",
+      kids34_match3_swap: "intro_match3",
+      kids34_onet_connect: "intro_onet",
+      kids34_block_blast: "intro_blockblast",
+      kids34_2048: "intro_2048",
+      kids34_caro: "intro_caro",
+      kids34_minesweeper: "intro_mines",
+      kids34_snake: "intro_snake",
+      kids34_brick_breaker: "intro_bricks",
+      kids34_flappy: "intro_flappy",
+      kids34_tetris: "intro_tetris",
+      kids34_suika: "intro_suika",
+      kids34_whack_mole: "intro_whack",
+      kids34_memory_flip: "intro_memory"
+    };
+    const introClip = introMap[data.id];
+    if (introClip && state.sound && state.lang !== "en") {
+      const url = `/app/voices/vi/${introClip}.mp3`;
+      setTimeout(() => {
+        if (route.name === "lesson" && route.id === data.id && state.sound) {
+          playUrl(url, false);
+          voiceCoach.registerPrompt(() => {
+            if (route.name === "lesson" && route.id === data.id && state.sound) playUrl(url, false);
+          });
+        }
+      }, 240);
+    }
+    return;
+  }
   if (act === "diff") { route.diff = data.diff; render(); return; }
   if (act === "lang") { state.lang = state.lang === "vi" ? "en" : "vi"; save(); render(); return; }
   if (act === "music") { state.music = !state.music; save(); syncMusic(); render(); return; }

@@ -581,25 +581,36 @@
   }
 
   // =====================================================================
-  // GAME 3: 🐍 RẮN SĂN MỒI HOA QUẢ (ĐỒNG CỎ NẮNG MAI 3D · CHẬM DỄ CHƠI · TAB 4 HƯỚNG)
+  // GAME 3: 🐍 RẮN SĂN MỒI HOA QUẢ (GOOGLE-SNAKE 60FPS THÂN LIỀN MẠCH · 2 KIỂU LÁI · 3 MÀU RẮN)
   // =====================================================================
   function mountSnake(container, helpers) {
     S.cleanup();
-    const COLS = 16, ROWS = 12, CELL = 38;
+    const COLS = 16, ROWS = 12, CELL = 40;
     const W = COLS * CELL, H = ROWS * CELL;
 
     const SPEEDS = [
-      { id: "slow",   vi: "🐢 Rất chậm", en: "🐢 Gentle", ms: 285 },
-      { id: "normal", vi: "⭐ Vừa phải", en: "⭐ Normal", ms: 195 },
-      { id: "fast",   vi: "⚡ Nhanh",    en: "⚡ Fast",   ms: 130 }
+      { id: "slow",   vi: "🐢 Chậm mượt", en: "🐢 Gentle", ms: 215 },
+      { id: "normal", vi: "⭐ Vừa phải",  en: "⭐ Normal", ms: 155 },
+      { id: "fast",   vi: "⚡ Nhanh",     en: "⚡ Fast",   ms: 112 }
+    ];
+    const SKINS = [
+      { id: "sky",     vi: "💙 Xanh Biển",  outline: "#1D4ED8", body: "#3B82F6", light: "#93C5FD", head: "#2563EB", stripe: "#60A5FA" },
+      { id: "coral",   vi: "🍓 Dâu Hồng",   outline: "#BE123C", body: "#FB7185", light: "#FECDD3", head: "#F43F5E", stripe: "#FDA4AF" },
+      { id: "rainbow", vi: "🌈 Cầu Vồng",   outline: "#6D28D9", body: "#A855F7", light: "#E9D5FF", head: "#8B5CF6", stripe: "#FACC15" }
     ];
 
-    let speedIdx = 0; // Mặc định Rất chậm để dễ điều khiển nhất!
+    let speedIdx = 0; // Mặc định Chậm mượt (215ms/ô, nội suy 60fps liên tục)
+    let skinIdx = 0;
     let wrapWalls = true;
+    let pointerSteer = false; // false = Nút 4 hướng + Phím mũi tên | true = Lái theo chuột / ngón tay!
+    let pointerPos = null;
+
     let snake = [];
     let prevSnake = [];
     let dir = { x: 1, y: 0 };
     let dirQueue = [];
+    let headAngle = 0;
+    let chompT = 0;
     let food = null;
     let bonus = null;
     let score = 0;
@@ -607,14 +618,17 @@
     let state = "ready";
     let particles = [];
     let floaters = [];
-    let petals = Array.from({ length: 12 }, () => ({
-      x: Math.random() * W, y: Math.random() * H,
-      vx: 0.18 + Math.random() * 0.25, vy: (Math.random() - 0.5) * 0.2,
-      ph: Math.random() * Math.PI * 2,
-      col: ["#FEF08A", "#FBCFE8", "#FFFFFF", "#BAE6FD"][Math.floor(Math.random() * 4)]
-    }));
+
+    // Bông hoa dại cố định dễ thương rải nhẹ trên thảm cỏ
+    const flowers = [
+      { x: 26, y: 26, c: "#FFFFFF" }, { x: W - 28, y: 28, c: "#FEF08A" },
+      { x: 30, y: H - 26, c: "#FBCFE8" }, { x: W - 28, y: H - 28, c: "#FFFFFF" },
+      { x: 175, y: 22, c: "#FEF08A" }, { x: W - 185, y: H - 20, c: "#FBCFE8" }
+    ];
+
     let rafId = 0;
     let lastStepT = 0;
+    let lastFrameT = 0;
     let frameT = 0;
     let touchStart = null;
     let ctx = null;
@@ -627,6 +641,8 @@
       fruitImgs.push({ img, item: f });
     });
 
+    function cloneSnake(arr) { return arr.map((p) => ({ x: p.x, y: p.y })); }
+
     function spawnFood() {
       const occ = new Set(snake.map((p) => `${p.x},${p.y}`));
       if (bonus) occ.add(`${bonus.x},${bonus.y}`);
@@ -634,11 +650,7 @@
       for (let x = 0; x < COLS; x++) for (let y = 0; y < ROWS; y++) if (!occ.has(`${x},${y}`)) free.push({ x, y });
       if (!free.length) return null;
       const pt = free[Math.floor(Math.random() * free.length)];
-      return { x: pt.x, y: pt.y, fIdx: Math.floor(Math.random() * Math.max(1, fruitImgs.length)) };
-    }
-
-    function cloneSnake(arr) {
-      return arr.map((p) => ({ x: p.x, y: p.y }));
+      return { x: pt.x, y: pt.y, fIdx: Math.floor(Math.random() * Math.max(1, fruitImgs.length)), born: performance.now() };
     }
 
     function syncDirButtons() {
@@ -654,6 +666,8 @@
       prevSnake = cloneSnake(snake);
       dir = { x: 1, y: 0 };
       dirQueue = [];
+      headAngle = 0;
+      chompT = 0;
       score = 0;
       bonus = null;
       particles = [];
@@ -665,32 +679,70 @@
       syncDirButtons();
     }
 
-    function queueDir(dx, dy) {
+    // Hàng đợi 3 lệnh + rẽ tức thì không độ trễ khi vừa chạm nút!
+    function queueDir(dx, dy, silent) {
       if (state === "over") return;
       if (state === "ready") {
         state = "play";
+        // Cho phép quay ngay lập tức bước đầu nếu khác hướng ngược lại!
+        if (!(dir.x + dx === 0 && dir.y + dy === 0)) dir = { x: dx, y: dy };
+        dirQueue = [];
         lastStepT = performance.now();
+        stepSnake();
+        if (!silent) helpers.playUrl(S.SFX("tap"), true);
+        syncDirButtons();
+        return;
       }
       if (state !== "play") return;
       const ref = dirQueue.length ? dirQueue[dirQueue.length - 1] : dir;
       if (ref.x + dx === 0 && ref.y + dy === 0) return;
       if (ref.x === dx && ref.y === dy) { syncDirButtons(); return; }
-      if (dirQueue.length < 2) dirQueue.push({ x: dx, y: dy });
-      helpers.playUrl(S.SFX("tap"), true);
+      if (dirQueue.length < 3) dirQueue.push({ x: dx, y: dy });
+      else dirQueue[dirQueue.length - 1] = { x: dx, y: dy };
+
+      // Nếu rắn đã đi qua >68% ô hiện tại và chưa có lệnh chờ trước đó, chốt nhẹ cho cảm giác cực nhạy!
+      const stepMs = SPEEDS[speedIdx].ms;
+      if (dirQueue.length === 1 && (performance.now() - lastStepT) >= stepMs * 0.68) {
+        lastStepT = performance.now();
+        stepSnake();
+      }
+      if (!silent) helpers.playUrl(S.SFX("tap"), true);
       syncDirButtons();
+    }
+
+    function steerTowardPointer() {
+      if (!pointerSteer || !pointerPos || state !== "play" || !snake.length) return;
+      const hx = snake[0].x * CELL + CELL / 2;
+      const hy = snake[0].y * CELL + CELL / 2;
+      const dx = pointerPos.x - hx;
+      const dy = pointerPos.y - hy;
+      if (Math.hypot(dx, dy) < CELL * 0.45) return;
+      let tx = 0, ty = 0;
+      if (Math.abs(dx) > Math.abs(dy)) tx = dx > 0 ? 1 : -1;
+      else ty = dy > 0 ? 1 : -1;
+      if (dir.x + tx === 0 && dir.y + ty === 0) {
+        // Nếu chuột ở phía sau lưng rắn -> rẽ vuông góc mượt sang hướng gần chuột nhất
+        if (dir.x !== 0) { tx = 0; ty = dy >= 0 ? 1 : -1; }
+        else { ty = 0; tx = dx >= 0 ? 1 : -1; }
+      }
+      if (tx !== dir.x || ty !== dir.y) {
+        dirQueue = [{ x: tx, y: ty }];
+        syncDirButtons();
+      }
     }
 
     function spawnSparks(gx, gy, col, count, label) {
       const cx = gx * CELL + CELL / 2, cy = gy * CELL + CELL / 2;
       for (let i = 0; i < count; i++) {
-        const a = Math.random() * Math.PI * 2, sp = 1.6 + Math.random() * 3.8;
+        const a = Math.random() * Math.PI * 2, sp = 1.8 + Math.random() * 4.2;
         particles.push({ x: cx, y: cy, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp, r: 3.5 + Math.random() * 4.5, col, life: 1 });
       }
-      if (label) floaters.push({ x: cx, y: cy - 10, text: label, col, life: 1 });
+      if (label) floaters.push({ x: cx, y: cy - 12, text: label, col, life: 1 });
     }
 
     function stepSnake() {
       if (state !== "play") return;
+      if (pointerSteer) steerTowardPointer();
       prevSnake = cloneSnake(snake);
       if (dirQueue.length) dir = dirQueue.shift();
       let nx = snake[0].x + dir.x;
@@ -712,8 +764,9 @@
 
       if (eatingFood) {
         score += 10;
+        chompT = 1;
         const eatenObj = fruitImgs[food.fIdx];
-        spawnSparks(nx, ny, "#F59E0B", 18, "+10 🍎");
+        spawnSparks(nx, ny, "#FACC15", 20, "+10 🍎");
         helpers.playUrl(S.SFX("star1"), true);
         if (eatenObj && eatenObj.item) S.speakItem(helpers, eatenObj.item);
         food = spawnFood();
@@ -727,6 +780,7 @@
 
       if (eatingBonus) {
         score += 30;
+        chompT = 1;
         spawnSparks(nx, ny, "#EC4899", 26, "+30 ⭐");
         helpers.playUrl(S.SFX("star2"), true);
         bonus = null;
@@ -769,90 +823,172 @@
       }
     }
 
-    function interpSeg(i, alpha) {
-      const cur = snake[i];
-      const prv = prevSnake[Math.min(i, prevSnake.length - 1)] || cur;
-      const dx = cur.x - prv.x;
-      const dy = cur.y - prv.y;
-      // Nếu xuyên tường thì nhảy tức thì để không kẻ vệt ngang màn hình
-      if (Math.abs(dx) > 1 || Math.abs(dy) > 1) return { x: cur.x * CELL + CELL / 2, y: cur.y * CELL + CELL / 2 };
-      return {
-        x: (prv.x + dx * alpha) * CELL + CELL / 2,
-        y: (prv.y + dy * alpha) * CELL + CELL / 2
-      };
+    function lerpAngle(a, b, t) {
+      let diff = ((b - a + Math.PI * 3) % (Math.PI * 2)) - Math.PI;
+      return a + diff * t;
+    }
+
+    // Dựng đường xương sống liền mạch chuẩn Google Snake:
+    // - Đầu trượt mượt từ prevSnake[0] -> snake[0]
+    // - Tất cả các khớp ở giữa KHÓA ĐÚNG TÂM Ô GÓC (không bao giờ cắt góc giật cục!)
+    // - Đuôi rút mượt từ prevSnake[last] -> snake[last]
+    function buildSmoothPolylines(alpha) {
+      if (!snake.length) return [];
+      const toPx = (gx, gy) => ({ x: gx * CELL + CELL / 2, y: gy * CELL + CELL / 2 });
+      const raw = [];
+
+      // 1. Đầu rắn trượt mượt
+      const hCur = snake[0];
+      const hPrv = prevSnake[0] || hCur;
+      if (Math.abs(hCur.x - hPrv.x) <= 1 && Math.abs(hCur.y - hPrv.y) <= 1) {
+        raw.push(toPx(hPrv.x + (hCur.x - hPrv.x) * alpha, hPrv.y + (hCur.y - hPrv.y) * alpha));
+      } else {
+        raw.push(toPx(hCur.x, hCur.y));
+      }
+
+      // 2. Các khớp góc bên trong giữ nguyên tọa độ ô chuẩn để rẽ 90 độ mượt như nhung!
+      for (let i = 1; i < snake.length; i++) {
+        raw.push(toPx(snake[i].x, snake[i].y));
+      }
+
+      // 3. Đuôi rút mượt từ ô cũ của đuôi
+      const tCur = snake[snake.length - 1];
+      const tPrv = prevSnake[prevSnake.length - 1] || tCur;
+      if (Math.abs(tCur.x - tPrv.x) <= 1 && Math.abs(tCur.y - tPrv.y) <= 1 && (tCur.x !== tPrv.x || tCur.y !== tPrv.y)) {
+        raw.push(toPx(tPrv.x + (tCur.x - tPrv.x) * alpha, tPrv.y + (tCur.y - tPrv.y) * alpha));
+      }
+
+      // Tách thành từng nhánh liên tục nếu rắn đang xuyên qua mép tường
+      const chunks = [];
+      let curChunk = [raw[0]];
+      for (let i = 1; i < raw.length; i++) {
+        const prev = raw[i - 1], pt = raw[i];
+        if (Math.hypot(pt.x - prev.x, pt.y - prev.y) > CELL * 1.65) {
+          if (curChunk.length) chunks.push(curChunk);
+          curChunk = [pt];
+        } else {
+          curChunk.push(pt);
+        }
+      }
+      if (curChunk.length) chunks.push(curChunk);
+      return chunks;
+    }
+
+    function strokePolyline(pts, dx, dy) {
+      if (!pts.length) return;
+      ctx.beginPath();
+      ctx.moveTo(pts[0].x + dx, pts[0].y + dy);
+      if (pts.length === 1) {
+        ctx.lineTo(pts[0].x + dx + 0.1, pts[0].y + dy);
+      } else {
+        for (let i = 1; i < pts.length; i++) ctx.lineTo(pts[i].x + dx, pts[i].y + dy);
+      }
+      ctx.stroke();
     }
 
     function renderCanvas(now) {
       rafId = requestAnimationFrame(renderCanvas);
       if (!ctx) return;
+      const dt = lastFrameT ? Math.min(0.05, (now - lastFrameT) * 0.001) : 0.016;
+      lastFrameT = now;
       frameT = now * 0.001;
       const stepMs = SPEEDS[speedIdx].ms;
-      if (state === "play" && now - lastStepT >= stepMs) {
-        lastStepT = now;
-        stepSnake();
+
+      // Vòng lặp fixed-timestep chuẩn (không bao giờ rơi nhịp hay giật!)
+      if (state === "play") {
+        if (now - lastStepT > stepMs * 3) lastStepT = now - stepMs;
+        while (now - lastStepT >= stepMs && state === "play") {
+          lastStepT += stepMs;
+          stepSnake();
+        }
       }
       const alpha = state === "play" ? Math.min(1, Math.max(0, (now - lastStepT) / stepMs)) : 1;
 
-      // 1. Nền đồng cỏ mùa xuân tươi sáng pastel cực nịnh mắt!
+      const targetAng = Math.atan2(dir.y, dir.x);
+      headAngle = lerpAngle(headAngle, targetAng, Math.min(1, dt * 18));
+      if (chompT > 0) chompT = Math.max(0, chompT - dt * 3.8);
+
+      // 1. Thảm cỏ xanh nắng ấm kiểu Google Snake (rực rỡ, chiều sâu tự nhiên, không nhợt nhạt!)
       for (let r = 0; r < ROWS; r++) {
         for (let c = 0; c < COLS; c++) {
-          ctx.fillStyle = (r + c) % 2 === 0 ? "#BBF7D0" : "#A7F3D0";
+          ctx.fillStyle = (r + c) % 2 === 0 ? "#A3E635" : "#95DA2E";
           ctx.fillRect(c * CELL, r * CELL, CELL, CELL);
         }
       }
-      // Điểm vài bông hoa nhỏ dễ thương ở 4 góc thảm cỏ
-      [[24, 24], [W - 24, 24], [24, H - 24], [W - 24, H - 24]].forEach(([fx, fy]) => {
-        ctx.fillStyle = "rgba(255,255,255,0.65)";
-        for (let k = 0; k < 5; k++) {
-          const a = (k * Math.PI * 2) / 5;
-          ctx.beginPath(); ctx.arc(fx + Math.cos(a) * 6, fy + Math.sin(a) * 6, 4.2, 0, Math.PI * 2); ctx.fill();
-        }
-        ctx.fillStyle = "#FACC15"; ctx.beginPath(); ctx.arc(fx, fy, 4, 0, Math.PI * 2); ctx.fill();
-      });
+      // Ánh nắng nhẹ ấm áp từ góc trên trái
+      const sunVig = ctx.createRadialGradient(W * 0.25, H * 0.18, 30, W * 0.5, H * 0.5, W * 0.85);
+      sunVig.addColorStop(0, "rgba(254, 249, 195, 0.22)");
+      sunVig.addColorStop(1, "rgba(21, 128, 61, 0.16)");
+      ctx.fillStyle = sunVig;
+      ctx.fillRect(0, 0, W, H);
 
-      // Cánh hoa nắng trôi nhẹ nhàng
-      petals.forEach((pt) => {
-        pt.x = (pt.x + pt.vx + W) % W;
-        pt.y = (pt.y + pt.vy + Math.sin(frameT * 2 + pt.ph) * 0.15 + H) % H;
-        ctx.fillStyle = pt.col;
-        ctx.globalAlpha = 0.55;
-        ctx.beginPath(); ctx.arc(pt.x, pt.y, 2.8, 0, Math.PI * 2); ctx.fill();
+      // Hoa dại nhỏ xinh điểm xuyết nhẹ nhàng
+      flowers.forEach((fl) => {
+        ctx.fillStyle = fl.c;
+        ctx.globalAlpha = 0.72;
+        for (let k = 0; k < 5; k++) {
+          const a = (k * Math.PI * 2) / 5 + frameT * 0.25;
+          ctx.beginPath(); ctx.arc(fl.x + Math.cos(a) * 5.2, fl.y + Math.sin(a) * 5.2, 3.6, 0, Math.PI * 2); ctx.fill();
+        }
+        ctx.globalAlpha = 0.9;
+        ctx.fillStyle = "#F59E0B"; ctx.beginPath(); ctx.arc(fl.x, fl.y, 3.2, 0, Math.PI * 2); ctx.fill();
       });
       ctx.globalAlpha = 1;
 
       if (!wrapWalls) {
-        ctx.strokeStyle = "#F59E0B";
-        ctx.lineWidth = 8;
-        ctx.strokeRect(4, 4, W - 8, H - 8);
+        ctx.strokeStyle = "#B45309";
+        ctx.lineWidth = 10;
+        ctx.strokeRect(5, 5, W - 10, H - 10);
+        ctx.strokeStyle = "#FDE68A";
+        ctx.lineWidth = 2.5;
+        ctx.strokeRect(10, 10, W - 20, H - 20);
       }
 
-      // 2. Mồi trái cây TO RÕ có đĩa sáng trắng & bóng đổ êm ái
+      // Nếu đang bật chế độ Lái theo chuột/tay -> vẽ chấm mục tiêu nhỏ xinh theo tay
+      if (pointerSteer && pointerPos && state === "play") {
+        ctx.save();
+        ctx.strokeStyle = "rgba(255,255,255,0.8)";
+        ctx.lineWidth = 2.5;
+        ctx.setLineDash([5, 4]);
+        ctx.beginPath(); ctx.arc(pointerPos.x, pointerPos.y, 13 + Math.sin(frameT * 8) * 2, 0, Math.PI * 2); ctx.stroke();
+        ctx.restore();
+      }
+
+      // 2. Trái cây ngon mọng TO RÕ với hiệu ứng nảy êm khi mới xuất hiện
       if (food) {
         const fx = food.x * CELL + CELL / 2, fy = food.y * CELL + CELL / 2;
-        const bob = Math.sin(frameT * 5) * 3;
-        ctx.fillStyle = "rgba(21, 128, 61, 0.18)";
-        ctx.beginPath(); ctx.ellipse(fx, fy + CELL * 0.36, CELL * 0.36, CELL * 0.14, 0, 0, Math.PI * 2); ctx.fill();
+        const popScale = Math.min(1, (now - (food.born || 0)) / 180);
+        const bob = Math.sin(frameT * 5.2) * 3.2;
+        ctx.save();
+        ctx.fillStyle = "rgba(20, 83, 45, 0.22)";
+        ctx.beginPath(); ctx.ellipse(fx, fy + CELL * 0.36, CELL * 0.36 * popScale, CELL * 0.13 * popScale, 0, 0, Math.PI * 2); ctx.fill();
 
-        ctx.fillStyle = "rgba(255, 255, 255, 0.85)";
-        ctx.beginPath(); ctx.arc(fx, fy + bob, CELL * 0.48, 0, Math.PI * 2); ctx.fill();
-        ctx.strokeStyle = "#FACC15"; ctx.lineWidth = 2.6; ctx.stroke();
+        ctx.translate(fx, fy + bob);
+        ctx.scale(popScale, popScale);
+        const glow = ctx.createRadialGradient(0, 0, 4, 0, 0, CELL * 0.58);
+        glow.addColorStop(0, "rgba(255, 255, 255, 0.92)");
+        glow.addColorStop(0.65, "rgba(254, 240, 138, 0.38)");
+        glow.addColorStop(1, "rgba(254, 240, 138, 0)");
+        ctx.fillStyle = glow;
+        ctx.beginPath(); ctx.arc(0, 0, CELL * 0.58, 0, Math.PI * 2); ctx.fill();
 
         const fObj = fruitImgs[food.fIdx];
         if (fObj && fObj.img.complete && fObj.img.naturalWidth > 0) {
-          ctx.drawImage(fObj.img, fx - CELL * 0.44, fy - CELL * 0.44 + bob, CELL * 0.88, CELL * 0.88);
+          ctx.drawImage(fObj.img, -CELL * 0.45, -CELL * 0.45, CELL * 0.9, CELL * 0.9);
         } else {
-          ctx.beginPath(); ctx.arc(fx, fy + bob, CELL * 0.36, 0, Math.PI * 2);
+          ctx.beginPath(); ctx.arc(0, 0, CELL * 0.36, 0, Math.PI * 2);
           ctx.fillStyle = "#EF4444"; ctx.fill();
         }
+        ctx.restore();
       }
 
       // 3. Ngôi sao vàng thưởng +30
       if (bonus) {
         const bx = bonus.x * CELL + CELL / 2, by = bonus.y * CELL + CELL / 2;
-        const pulse = 1 + Math.sin(frameT * 9) * 0.15;
+        const pulse = 1 + Math.sin(frameT * 9) * 0.14;
         ctx.save();
         ctx.translate(bx, by);
-        ctx.rotate(frameT * 1.4);
+        ctx.rotate(frameT * 1.6);
         ctx.scale(pulse, pulse);
         ctx.beginPath();
         for (let i = 0; i < 10; i++) {
@@ -862,89 +998,126 @@
           else ctx.lineTo(Math.cos(ang) * rad, Math.sin(ang) * rad);
         }
         ctx.closePath();
-        ctx.fillStyle = "#FACC15"; ctx.strokeStyle = "#FFFFFF"; ctx.lineWidth = 2.8;
+        ctx.fillStyle = "#FACC15"; ctx.strokeStyle = "#FFFFFF"; ctx.lineWidth = 3;
         ctx.fill(); ctx.stroke();
         ctx.restore();
       }
 
-      // 4. Chú rắn hoạt hình 3D siêu dễ thương (nội suy mượt 60fps!)
-      const pts = snake.map((_, i) => interpSeg(i, alpha));
-      // Bóng đổ mềm dưới thân rắn
-      ctx.fillStyle = "rgba(21, 128, 61, 0.18)";
-      for (let i = pts.length - 1; i >= 0; i--) {
-        const ratio = i / Math.max(1, pts.length);
-        const rad = i === 0 ? CELL * 0.5 : CELL * (0.45 - ratio * 0.16);
-        ctx.beginPath(); ctx.arc(pts[i].x, pts[i].y + 4, rad, 0, Math.PI * 2); ctx.fill();
+      // 4. THÂN RẮN ỐNG 3D LIỀN MẠCH 60FPS (CHUẨN GOOGLE SNAKE — KHÔNG TÁCH HẠT, KHÔNG GIẬT GÓC!)
+      const skin = SKINS[skinIdx] || SKINS[0];
+      const chunks = buildSmoothPolylines(alpha);
+      const bodyW = CELL * 0.68;
+
+      ctx.save();
+      ctx.lineCap = "round";
+      ctx.lineJoin = "round";
+
+      // Lớp 4a: Bóng đổ mềm toàn thân trên cỏ
+      ctx.strokeStyle = "rgba(20, 83, 45, 0.24)";
+      ctx.lineWidth = bodyW + 6;
+      chunks.forEach((ch) => strokePolyline(ch, 0, 5));
+
+      // Lớp 4b: Viền ngoài mượt mà liền một khối
+      ctx.strokeStyle = skin.outline;
+      ctx.lineWidth = bodyW + 7;
+      chunks.forEach((ch) => strokePolyline(ch, 0, 0));
+
+      // Lớp 4c: Ruột thân rắn chính căng bóng (hỗ trợ cả dải cầu vồng!)
+      if (skin.id === "rainbow") {
+        const rg = ctx.createLinearGradient(0, 0, W, H);
+        rg.addColorStop(0, "#FB7185"); rg.addColorStop(0.25, "#FBBF24");
+        rg.addColorStop(0.5, "#34D399"); rg.addColorStop(0.75, "#38BDF8"); rg.addColorStop(1, "#C084FC");
+        ctx.strokeStyle = rg;
+      } else {
+        ctx.strokeStyle = skin.body;
       }
+      ctx.lineWidth = bodyW;
+      chunks.forEach((ch) => strokePolyline(ch, 0, 0));
 
-      // Vẽ thân nối liền mượt mà từ đuôi lên đầu
-      for (let i = pts.length - 1; i >= 0; i--) {
-        const p = pts[i];
-        const ratio = i / Math.max(1, pts.length);
-        const rad = i === 0 ? CELL * 0.52 : CELL * (0.46 - ratio * 0.16);
-        // Sắc xanh cầu vồng dịu mắt (xanh trời -> xanh ngọc -> xanh lá tươi)
-        const hue = (195 - i * 8 + 360) % 360;
-        const g = ctx.createRadialGradient(p.x - rad * 0.3, p.y - rad * 0.32, 2, p.x, p.y, rad);
-        g.addColorStop(0, i === 0 ? "#BAE6FD" : `hsl(${hue}, 95%, 82%)`);
-        g.addColorStop(0.55, i === 0 ? "#38BDF8" : `hsl(${hue}, 88%, 58%)`);
-        g.addColorStop(1, i === 0 ? "#0284C7" : `hsl(${hue}, 82%, 40%)`);
+      // Lớp 4d: Dải sáng 3D óng mượt chạy dọc sống lưng
+      ctx.strokeStyle = "rgba(255, 255, 255, 0.36)";
+      ctx.lineWidth = bodyW * 0.34;
+      chunks.forEach((ch) => strokePolyline(ch, -2, -4));
 
-        // Nếu có đoạn kế tiếp không xuyên tường, vẽ cầu nối tròn trịa để thân liền mạch
-        if (i > 0) {
-          const nxt = pts[i - 1];
-          if (Math.hypot(nxt.x - p.x, nxt.y - p.y) < CELL * 1.6) {
-            ctx.strokeStyle = `hsl(${hue}, 86%, 54%)`;
-            ctx.lineWidth = rad * 1.85;
-            ctx.lineCap = "round";
-            ctx.beginPath(); ctx.moveTo(p.x, p.y); ctx.lineTo(nxt.x, nxt.y); ctx.stroke();
-          }
+      // Lớp 4e: Hoa văn đốm mềm dịu dọc thân
+      ctx.fillStyle = skin.light;
+      ctx.globalAlpha = 0.42;
+      for (let i = 1; i < snake.length; i += 2) {
+        const sx = snake[i].x * CELL + CELL / 2, sy = snake[i].y * CELL + CELL / 2;
+        ctx.beginPath(); ctx.arc(sx, sy, CELL * 0.13, 0, Math.PI * 2); ctx.fill();
+      }
+      ctx.globalAlpha = 1;
+      ctx.restore();
+
+      // 5. ĐẦU RẮN HOẠT HÌNH 3D MẮT LIẾC NHÌN MỒI & HÁ MIỆNG KHI SẮP ĂN!
+      if (chunks.length && chunks[0].length) {
+        const head = chunks[0][0];
+        const hr = CELL * 0.47 * (1 + chompT * 0.14);
+        const nearFood = food ? (Math.hypot((food.x * CELL + CELL / 2) - head.x, (food.y * CELL + CELL / 2) - head.y) < CELL * 2.6) : false;
+
+        ctx.save();
+        ctx.translate(head.x, head.y);
+        ctx.rotate(headAngle);
+
+        // Lưỡi hồng nhỏ tinh nghịch khi không há miệng
+        if (!nearFood && Math.sin(frameT * 5.5) > 0.45) {
+          ctx.strokeStyle = "#FB7185"; ctx.lineWidth = 3.2; ctx.lineCap = "round";
+          ctx.beginPath(); ctx.moveTo(hr - 1, 0); ctx.lineTo(hr + 11, 0);
+          ctx.moveTo(hr + 8, -4); ctx.lineTo(hr + 11, 0); ctx.lineTo(hr + 8, 4); ctx.stroke();
         }
 
-        ctx.beginPath(); ctx.arc(p.x, p.y, rad, 0, Math.PI * 2);
-        ctx.fillStyle = g; ctx.fill();
-        ctx.lineWidth = 2; ctx.strokeStyle = "rgba(255,255,255,0.65)"; ctx.stroke();
+        // Đầu hình bầu dục mũm mĩm mượt mà
+        ctx.fillStyle = skin.head;
+        ctx.strokeStyle = skin.outline;
+        ctx.lineWidth = 3.5;
+        ctx.beginPath();
+        ctx.ellipse(3, 0, hr * 1.08, hr * 0.94, 0, 0, Math.PI * 2);
+        ctx.fill(); ctx.stroke();
 
-        // Đốm sáng bóng 3D trên từng đốt
-        if (i > 0 && i % 2 === 1) {
-          ctx.fillStyle = "rgba(255,255,255,0.45)";
-          ctx.beginPath(); ctx.arc(p.x - rad * 0.25, p.y - rad * 0.28, rad * 0.22, 0, Math.PI * 2); ctx.fill();
+        // Ánh bóng đỉnh đầu
+        ctx.fillStyle = "rgba(255,255,255,0.34)";
+        ctx.beginPath(); ctx.ellipse(0, -hr * 0.34, hr * 0.55, hr * 0.24, 0, 0, Math.PI * 2); ctx.fill();
+
+        // Miệng cười há nhỏ khi tiến gần mồi ngon!
+        if (nearFood || chompT > 0.1) {
+          ctx.fillStyle = "#9F1239";
+          ctx.beginPath(); ctx.ellipse(hr * 0.72, 0, 5.5, 6.5, 0, 0, Math.PI * 2); ctx.fill();
+          ctx.fillStyle = "#FDA4AF";
+          ctx.beginPath(); ctx.arc(hr * 0.65, 0, 3, 0, Math.PI * 2); ctx.fill();
+        } else {
+          // 2 lỗ mũi siêu nhỏ dễ thương
+          ctx.fillStyle = skin.outline;
+          ctx.beginPath(); ctx.arc(hr * 0.72, -4, 1.8, 0, Math.PI * 2); ctx.arc(hr * 0.72, 4, 1.8, 0, Math.PI * 2); ctx.fill();
         }
 
-        // Khuôn mặt chú rắn cực cute: 2 mắt to long lanh, má hồng & lưỡi đỏ nhỏ
-        if (i === 0) {
-          const ang = Math.atan2(dir.y, dir.x);
-          ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(ang);
+        // Má hồng kawaii
+        ctx.fillStyle = "rgba(251, 113, 133, 0.55)";
+        ctx.beginPath(); ctx.ellipse(2, -12.5, 4.2, 2.8, 0, 0, Math.PI * 2); ctx.fill();
+        ctx.beginPath(); ctx.ellipse(2, 12.5, 4.2, 2.8, 0, 0, Math.PI * 2); ctx.fill();
 
-          // Lưỡi đỏ dễ thương thè nhẹ
-          if (Math.sin(frameT * 6) > 0.35) {
-            ctx.strokeStyle = "#F43F5E"; ctx.lineWidth = 3; ctx.lineCap = "round";
-            ctx.beginPath(); ctx.moveTo(rad - 2, 0); ctx.lineTo(rad + 10, 0);
-            ctx.moveTo(rad + 7, -4); ctx.lineTo(rad + 10, 0); ctx.lineTo(rad + 7, 4); ctx.stroke();
-          }
-
-          // Hai má hồng kawaii
-          ctx.fillStyle = "rgba(251, 113, 133, 0.55)";
-          ctx.beginPath(); ctx.ellipse(2, -11, 3.8, 2.5, 0, 0, Math.PI * 2); ctx.fill();
-          ctx.beginPath(); ctx.ellipse(2, 11, 3.8, 2.5, 0, 0, Math.PI * 2); ctx.fill();
-
-          // Mắt to long lanh
-          const blink = Math.sin(frameT * 1.8) > 0.96;
-          [-7.5, 7.5].forEach((ey) => {
-            ctx.beginPath(); ctx.ellipse(6.5, ey, 5.8, blink ? 1.4 : 5.8, 0, 0, Math.PI * 2);
+        // Tính hướng con ngươi mắt nhìn thẳng về quả trái cây!
+        let lookX = 2.2, lookY = 0;
+        if (food) {
+          const toFoodAng = Math.atan2((food.y * CELL + CELL / 2) - head.y, (food.x * CELL + CELL / 2) - head.x) - headAngle;
+          lookX = Math.cos(toFoodAng) * 2.5;
+          lookY = Math.sin(toFoodAng) * 2.5;
+        }
+        const blink = Math.sin(frameT * 1.7) > 0.97;
+        [-8.5, 8.5].forEach((ey) => {
+          ctx.beginPath(); ctx.ellipse(5, ey, 6.4, blink ? 1.5 : 6.4, 0, 0, Math.PI * 2);
+          ctx.fillStyle = "#FFFFFF"; ctx.fill();
+          ctx.strokeStyle = skin.outline; ctx.lineWidth = 1.8; ctx.stroke();
+          if (!blink) {
+            ctx.beginPath(); ctx.arc(5 + lookX, ey + lookY, 3.3, 0, Math.PI * 2);
+            ctx.fillStyle = "#0F172A"; ctx.fill();
+            ctx.beginPath(); ctx.arc(4 + lookX * 0.6, ey - 1.6 + lookY * 0.6, 1.4, 0, Math.PI * 2);
             ctx.fillStyle = "#FFFFFF"; ctx.fill();
-            ctx.strokeStyle = "#0369A1"; ctx.lineWidth = 1.4; ctx.stroke();
-            if (!blink) {
-              ctx.beginPath(); ctx.arc(8.6, ey, 3.0, 0, Math.PI * 2);
-              ctx.fillStyle = "#0F172A"; ctx.fill();
-              ctx.beginPath(); ctx.arc(7.5, ey - 1.5, 1.3, 0, Math.PI * 2);
-              ctx.fillStyle = "#FFFFFF"; ctx.fill();
-            }
-          });
-          ctx.restore();
-        }
+          }
+        });
+        ctx.restore();
       }
 
-      // 5. Hạt lấp lánh & điểm bay
+      // 6. Hạt pháo sao & điểm bay
       for (let i = particles.length - 1; i >= 0; i--) {
         const p = particles[i];
         p.x += p.vx; p.y += p.vy; p.life -= 0.04;
@@ -954,27 +1127,35 @@
       }
       for (let i = floaters.length - 1; i >= 0; i--) {
         const fl = floaters[i];
-        fl.y -= 1.2; fl.life -= 0.03;
+        fl.y -= 1.25; fl.life -= 0.03;
         if (fl.life <= 0) { floaters.splice(i, 1); continue; }
         ctx.globalAlpha = fl.life;
-        ctx.font = "900 19px system-ui, sans-serif"; ctx.textAlign = "center";
+        ctx.font = "900 20px system-ui, sans-serif"; ctx.textAlign = "center";
         ctx.strokeStyle = "#FFFFFF"; ctx.lineWidth = 5; ctx.strokeText(fl.text, fl.x, fl.y);
         ctx.fillStyle = fl.col; ctx.fillText(fl.text, fl.x, fl.y);
       }
       ctx.globalAlpha = 1;
 
       if (state === "ready") {
-        ctx.fillStyle = "rgba(255, 255, 255, 0.92)";
-        ctx.beginPath(); ctx.roundRect(W / 2 - 210, H / 2 - 36, 420, 72, 22); ctx.fill();
-        ctx.strokeStyle = "#38BDF8"; ctx.lineWidth = 4; ctx.stroke();
-        ctx.fillStyle = "#0369A1"; ctx.font = "900 17px system-ui, sans-serif"; ctx.textAlign = "center";
-        ctx.fillText(helpers.t("🐍 Chạm nút ⬆️ ⬇️ ⬅️ ➡️ trên màn hình để rắn bắt đầu bò!", "🐍 Tap the On-Screen ⬆️ ⬇️ ⬅️ ➡️ Buttons to Start!"), W / 2, H / 2 + 6);
+        ctx.fillStyle = "rgba(255, 255, 255, 0.94)";
+        ctx.beginPath(); ctx.roundRect(W / 2 - 215, H / 2 - 36, 430, 72, 24); ctx.fill();
+        ctx.strokeStyle = "#16A34A"; ctx.lineWidth = 4; ctx.stroke();
+        ctx.fillStyle = "#14532D"; ctx.font = "900 17.5px system-ui, sans-serif"; ctx.textAlign = "center";
+        ctx.fillText(
+          pointerSteer
+            ? helpers.t("👆 Chạm & di chuột trên sân cỏ để dẫn rắn ăn trái cây!", "👆 Move mouse or finger on grass to guide the snake!")
+            : helpers.t("🐍 Bấm nút mũi tên trên màn hình (hoặc phím) để bắt đầu!", "🐍 Tap the on-screen arrow buttons (or keys) to start!"),
+          W / 2, H / 2 + 6
+        );
       }
     }
+
+    const arrowSvg = (rot) => `<svg viewBox="0 0 32 32" width="30" height="30" style="transform:rotate(${rot}deg)"><path d="M16 5 L27 18 H20 V27 H12 V18 H5 Z" fill="#FFFFFF" stroke="rgba(15,23,42,0.18)" stroke-width="1.6" stroke-linejoin="round"/></svg>`;
 
     function buildUI() {
       const { t, esc } = helpers;
       const spdBtns = SPEEDS.map((sp, i) => `<button class="k34-btn${speedIdx === i ? " is-primary" : ""}" data-sn-spd="${i}">${esc(t(sp.vi, sp.en))}</button>`).join("");
+      const skinBtn = `<button class="k34-btn" data-sn-act="skin">${esc(SKINS[skinIdx].vi)}</button>`;
       container.innerHTML = `<div class="k34-shell">
         <div class="k34-topbar">
           <div class="k34-top-group">
@@ -984,9 +1165,11 @@
             <div class="k34-seg-group">${spdBtns}</div>
           </div>
           <div class="k34-top-group">
+            <button class="k34-btn${pointerSteer ? " is-primary" : ""}" data-sn-act="steer">${pointerSteer ? "👆 " + esc(t("Lái theo tay", "Follow Cursor")) : "🕹️ " + esc(t("Nút 4 hướng", "4-Way Pad"))}</button>
+            ${skinBtn}
             <button class="k34-btn${wrapWalls ? " is-primary" : ""}" data-sn-act="wall">${wrapWalls ? "🌀 " + esc(t("Xuyên tường", "Wrap")) : "🧱 " + esc(t("Tường cứng", "Walls"))}</button>
             ${bgmButtonsHtml("data-sn-act", helpers)}
-            <button class="k34-btn" data-sn-act="restart">🔄 ${esc(t("Chơi lại", "Reset"))}</button>
+            <button class="k34-btn" data-sn-act="restart">🔄 ${esc(t("Lại", "Reset"))}</button>
           </div>
         </div>
         <div class="fm-stage is-snake">
@@ -999,13 +1182,16 @@
               <div class="sn-pad-title">🎮 ${esc(t("Chạm chọn hướng đi", "Tap Direction"))}</div>
               <div class="sn-dpad-big">
                 <span></span>
-                <button class="sn-dir-tab is-up" data-sn-dir="0,-1"><b>⬆️</b><span>${esc(t("Lên", "Up"))}</span></button>
+                <button class="sn-dir-tab is-up" data-sn-dir="0,-1" aria-label="Lên">${arrowSvg(0)}<span>${esc(t("Lên", "Up"))}</span></button>
                 <span></span>
-                <button class="sn-dir-tab is-left" data-sn-dir="-1,0"><b>⬅️</b><span>${esc(t("Trái", "Left"))}</span></button>
-                <button class="sn-dir-tab is-down" data-sn-dir="0,1"><b>⬇️</b><span>${esc(t("Xuống", "Down"))}</span></button>
-                <button class="sn-dir-tab is-right" data-sn-dir="1,0"><b>➡️</b><span>${esc(t("Phải", "Right"))}</span></button>
+                <button class="sn-dir-tab is-left" data-sn-dir="-1,0" aria-label="Trái">${arrowSvg(-90)}<span>${esc(t("Trái", "Left"))}</span></button>
+                <button class="sn-dir-tab is-down" data-sn-dir="0,1" aria-label="Xuống">${arrowSvg(180)}<span>${esc(t("Xuống", "Down"))}</span></button>
+                <button class="sn-dir-tab is-right" data-sn-dir="1,0" aria-label="Phải">${arrowSvg(90)}<span>${esc(t("Phải", "Right"))}</span></button>
               </div>
-              <div class="sn-pad-tip">🍎 ${esc(t("Bấm trực tiếp các nút trên màn hình (hoặc chạm vào khu vực cỏ / dùng phím mũi tên) để điều khiển chú rắn!", "Tap the big direction buttons (or tap the meadow / arrow keys) to guide the cute snake!"))}</div>
+              <button class="k34-btn${pointerSteer ? " is-primary" : ""}" style="width:100%;justify-content:center" data-sn-act="steer">
+                ${pointerSteer ? "✨ " + esc(t("Đang lái theo chuột/ngón tay!", "Following Mouse/Finger!")) : "👆 " + esc(t("Bật lái theo chuột / ngón tay", "Switch to Follow Cursor"))}
+              </button>
+              <div class="sn-pad-tip">🍎 ${esc(t("Chạm nút màu trên màn hình, vuốt trên sân cỏ, hoặc bật \"Lái theo tay\" để dẫn rắn chạy mượt cực đã!", "Tap the colored arrows, swipe on grass, or enable Follow Cursor for effortless gliding!"))}</div>
             </div>
           </div>
         </div>
@@ -1014,37 +1200,42 @@
       const cv = container.querySelector("#sn-canvas");
       ctx = setupHiDpiCanvas(cv, W, H);
 
-      // Nút chọn hướng phản hồi tức thì ngay khi chạm (pointerdown — 0ms trễ!)
       container.querySelectorAll("[data-sn-dir]").forEach((btn) => {
         btn.addEventListener("pointerdown", (e) => {
           e.preventDefault();
           const [dx, dy] = btn.dataset.snDir.split(",").map(Number);
-          queueDir(dx, dy);
+          queueDir(dx, dy, false);
         });
       });
 
-      // Chạm hoặc vuốt trực tiếp trên bãi cỏ cũng rẽ hướng thông minh theo đầu rắn!
+      const updatePointer = (e) => {
+        const rect = cv.getBoundingClientRect();
+        pointerPos = {
+          x: ((e.clientX - rect.left) / Math.max(1, rect.width)) * W,
+          y: ((e.clientY - rect.top) / Math.max(1, rect.height)) * H
+        };
+      };
+      cv.addEventListener("pointermove", (e) => {
+        updatePointer(e);
+        if (pointerSteer && state === "play") steerTowardPointer();
+      });
       cv.addEventListener("pointerdown", (e) => {
+        updatePointer(e);
         touchStart = { x: e.clientX, y: e.clientY };
-        if (state === "ready") { state = "play"; lastStepT = performance.now(); }
+        if (state === "ready") {
+          state = "play";
+          lastStepT = performance.now();
+          if (pointerSteer) steerTowardPointer();
+        }
       });
       cv.addEventListener("pointerup", (e) => {
         if (!touchStart) return;
         const dx = e.clientX - touchStart.x, dy = e.clientY - touchStart.y;
         touchStart = null;
+        if (pointerSteer) return;
         if (Math.hypot(dx, dy) >= 18) {
-          if (Math.abs(dx) > Math.abs(dy)) queueDir(dx > 0 ? 1 : -1, 0);
-          else queueDir(0, dy > 0 ? 1 : -1);
-        } else if (snake.length) {
-          // Chạm điểm trên sân cỏ -> rẽ về phía điểm chạm
-          const rect = cv.getBoundingClientRect();
-          const px = ((e.clientX - rect.left) / Math.max(1, rect.width)) * W;
-          const py = ((e.clientY - rect.top) / Math.max(1, rect.height)) * H;
-          const hx = snake[0].x * CELL + CELL / 2;
-          const hy = snake[0].y * CELL + CELL / 2;
-          const vx = px - hx, vy = py - hy;
-          if (Math.abs(vx) > Math.abs(vy)) queueDir(vx > 0 ? 1 : -1, 0);
-          else queueDir(0, vy > 0 ? 1 : -1);
+          if (Math.abs(dx) > Math.abs(dy)) queueDir(dx > 0 ? 1 : -1, 0, false);
+          else queueDir(0, dy > 0 ? 1 : -1, false);
         }
       });
       updateHud();
@@ -1053,21 +1244,23 @@
 
     const onKey = (ev) => {
       const k = ev.key;
-      if (k === "ArrowUp" || k === "w" || k === "W") { ev.preventDefault(); queueDir(0, -1); }
-      else if (k === "ArrowDown" || k === "s" || k === "S") { ev.preventDefault(); queueDir(0, 1); }
-      else if (k === "ArrowLeft" || k === "a" || k === "A") { ev.preventDefault(); queueDir(-1, 0); }
-      else if (k === "ArrowRight" || k === "d" || k === "D") { ev.preventDefault(); queueDir(1, 0); }
+      if (k === "ArrowUp" || k === "w" || k === "W") { ev.preventDefault(); queueDir(0, -1, true); }
+      else if (k === "ArrowDown" || k === "s" || k === "S") { ev.preventDefault(); queueDir(0, 1, true); }
+      else if (k === "ArrowLeft" || k === "a" || k === "A") { ev.preventDefault(); queueDir(-1, 0, true); }
+      else if (k === "ArrowRight" || k === "d" || k === "D") { ev.preventDefault(); queueDir(1, 0, true); }
     };
     window.addEventListener("keydown", onKey);
 
     container.onclick = (ev) => {
       const spBtn = ev.target.closest("[data-sn-spd]");
-      if (spBtn) { speedIdx = Number(spBtn.dataset.snSpd); buildUI(); return; }
+      if (spBtn) { speedIdx = Number(spBtn.dataset.snSpd); lastStepT = performance.now(); buildUI(); return; }
       const aBtn = ev.target.closest("[data-sn-act]");
       if (!aBtn) return;
       const act = aBtn.dataset.snAct;
       if (act === "restart") resetSnake(true);
       else if (act === "wall") { wrapWalls = !wrapWalls; buildUI(); }
+      else if (act === "skin") { skinIdx = (skinIdx + 1) % SKINS.length; buildUI(); }
+      else if (act === "steer") { pointerSteer = !pointerSteer; buildUI(); }
       else if (act === "bgm-next") { S.nextGameBgm(helpers); buildUI(); }
       else if (act === "bgm-toggle") { S.toggleGameBgm(helpers); buildUI(); }
     };

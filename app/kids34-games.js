@@ -789,12 +789,19 @@
     guideSpeakTimer = setTimeout(() => {
       if (h.soundOn && !h.soundOn()) return;
       if (h.speak) h.speak(msg);
+      if (window.KIDPLUS_VOICE_COACH) {
+        window.KIDPLUS_VOICE_COACH.registerPrompt(() => {
+          if (h.soundOn && !h.soundOn()) return;
+          if (h.speak) h.speak(msg);
+        });
+      }
     }, delayMs);
   }
 
   function cleanup() {
     stopGameBgm();
     clearTimeout(guideSpeakTimer);
+    if (window.KIDPLUS_VOICE_COACH) window.KIDPLUS_VOICE_COACH.clear();
     lastSpokenKey = "";
     activeGuideText = "";
     if (window.speechSynthesis) {
@@ -1117,6 +1124,7 @@
             <div class="tm-levels">${lvlBtns}</div>
           </div>
           <div class="k34-top-group">
+            <button class="k34-btn" data-tm-act="guide">🔊 ${esc(t("Hướng dẫn", "Guide"))}</button>
             <button class="k34-btn" data-tm-act="hint">💡 ${esc(t("Gợi ý", "Hint"))}</button>
             <button class="k34-btn" data-tm-act="undo">↩️ ${esc(t("Quay lại", "Undo"))}</button>
             <button class="k34-btn" data-tm-act="shuffle">🔀 ${esc(t("Xáo trộn", "Shuffle"))}</button>
@@ -1275,6 +1283,7 @@
       if (!actBtn) return;
       const act = actBtn.dataset.tmAct;
       if (act === "hint") onHint();
+      else if (act === "guide") speakGuideNow(helpers, helpers.t("Bé hãy chạm chọn 3 hình giống nhau đưa lên khay trên nhé!", "Tap 3 matching pictures into the top tray!"), "");
       else if (act === "undo") onUndo();
       else if (act === "shuffle") onShuffle();
       else if (act === "bgm-toggle") { toggleGameBgm(helpers); draw(); }
@@ -1283,17 +1292,19 @@
       else if (act === "next-lvl") { tmState = buildTripleLevel(Math.min(TM_LEVELS.length - 1, tmState.lvlIdx + 1)); draw(); }
     };
 
-    // Tự động gợi ý sau 5.5 giây nếu bé đang phân vân chưa biết chọn hình nào!
+    // Tự động gợi ý sau 6 giây nếu bé phân vân — TỐI ĐA 2 LẦN khi đứng yên (lần 3 thì thôi!)
     let tmLastAct = performance.now();
-    const tmTouch = () => { tmLastAct = performance.now(); };
+    let tmIdleHints = 0;
+    const tmTouch = () => { tmLastAct = performance.now(); tmIdleHints = 0; };
     container.addEventListener("pointerdown", tmTouch);
     const tmAutoHintIv = setInterval(() => {
-      if (!tmState || tmState.locked || tmState.status !== "play" || tmState.hintUid) return;
-      if (performance.now() - tmLastAct >= 5500) {
+      if (!tmState || tmState.locked || tmState.status !== "play" || tmState.hintUid || tmIdleHints >= 2) return;
+      if (performance.now() - tmLastAct >= 6000) {
         tmLastAct = performance.now();
+        tmIdleHints += 1;
         onHint();
       }
-    }, 1400);
+    }, 1500);
 
     activeCleanup = () => { clearInterval(tmAutoHintIv); container.removeEventListener("pointerdown", tmTouch); stopGameBgm(); container.onclick = null; tmState = null; };
     startGameBgm(helpers, "chill");
@@ -2895,7 +2906,7 @@
           ctx.fillStyle = "#FFFFFF";
           ctx.font = "900 15px 'Nunito', sans-serif";
           ctx.textAlign = "center"; ctx.textBaseline = "middle";
-          ctx.fillText(`🔥 COMBO x${bsCombo}`, 0, 1);
+          ctx.fillText(`🔥 CHUỖI x${bsCombo}`, 0, 1);
           ctx.restore();
         }
 
@@ -3977,7 +3988,7 @@
         score += 1;
         combo += 1;
         const cheerWords = ["✨ Hay quá!", "🌟 Giỏi quá!", "🎵 Tuyệt vời!", "💖 Xịn sò!"];
-        const floatTxt = combo > 0 && combo % 5 === 0 ? `🔥 Combo x${combo}!` : (cur.word ? `♪ ${cur.word}` : cheerWords[score % cheerWords.length]);
+        const floatTxt = combo > 0 && combo % 5 === 0 ? `🔥 Chuỗi x${combo}!` : (cur.word ? `♪ ${cur.word}` : cheerWords[score % cheerWords.length]);
         burstAtLane(laneIdx, canvas, floatTxt);
         nextIdx += 1;
 
@@ -3990,7 +4001,7 @@
         const banner = container.querySelector("#pr-lyric-banner");
         if (banner && cur.word) banner.textContent = `🎤 ${cur.word} ♪`;
         const comboEl = container.querySelector("#pr-combo-pill");
-        if (comboEl) comboEl.textContent = `🔥 Combo x${combo}`;
+        if (comboEl) comboEl.textContent = `🔥 Chuỗi x${combo}`;
         const scoreBadge = container.querySelector("#pr-score-badge");
         if (scoreBadge) scoreBadge.textContent = `⭐ ${score}/${notesPlan.length}`;
         const progFill = container.querySelector("#pr-prog-fill");
@@ -4309,6 +4320,7 @@
               <button class="k34-btn${pianoDiff === "med" ? " is-primary" : ""}" data-pr-diff="med">⭐ ${esc(t("Vừa", "Medium"))}</button>
               <button class="k34-btn${pianoDiff === "hard" ? " is-primary" : ""}" data-pr-diff="hard">🔥 ${esc(t("Khó", "Hard"))}</button>
             </div>
+            <button class="k34-btn" data-pr-act="guide">🔊 ${esc(t("Hướng dẫn", "Guide"))}</button>
             <button class="k34-btn" data-pr-act="restart">🔄 ${esc(t("Lại", "Reset"))}</button>
           </div>
         </div>
@@ -4375,6 +4387,9 @@
       if (!aBtn) return;
       const act = aBtn.dataset.prAct;
       if (act === "restart") { buildPlan(); renderUI(); }
+      else if (act === "guide") {
+        speakGuideNow(helpers, helpers.t("Bé hãy bấm vào phím đàn có ngôi sao phát sáng để đánh nhạc thật hay nhé!", "Tap the glowing star piano key to play the melody!"), "");
+      }
       else if (act === "next-song") { songIdx = (songIdx + 1) % playlist.length; buildPlan(); renderUI(); }
       else if (act === "prev-song") { songIdx = (songIdx - 1 + playlist.length) % playlist.length; buildPlan(); renderUI(); }
       else if (act === "rand-song") { songIdx = Math.floor(Math.random() * playlist.length); buildPlan(); renderUI(); }
@@ -4550,6 +4565,7 @@
             <div class="tm-levels">${lvlBtns}</div>
           </div>
           <div class="k34-top-group">
+            <button class="k34-btn" data-sm-act="guide">🔊 ${esc(t("Hướng dẫn", "Guide"))}</button>
             <button class="k34-btn" data-sm-act="hint">💡 ${esc(t("Gợi ý", "Hint"))}</button>
             <button class="k34-btn aa-bgm-btn${isGameBgmOn() ? " is-on" : ""}" data-sm-act="bgm-toggle">${isGameBgmOn() ? "🔊" : "🔇"}</button>
             <button class="k34-btn aa-bgm-track" data-sm-act="bgm-next">🎵 ${esc(currentBgmName())}</button>
@@ -4741,7 +4757,9 @@
       const actBtn = ev.target.closest("[data-sm-act]");
       if (!actBtn) return;
       const act = actBtn.dataset.smAct;
-      if (act === "hint") {
+      if (act === "guide") {
+        speakGuideNow(helpers, helpers.t("Bé hãy tìm hai hình giống nhau rồi kéo xếp đè lên nhau nhé!", "Find two matching pictures and drag one onto the other!"), "");
+      } else if (act === "hint") {
         const open = sm.cards.find((c) => !c.matched);
         if (open) {
           sm.hintPairId = open.pairId;
@@ -4764,14 +4782,16 @@
       }
     };
 
-    // Tự động bật gợi ý sáng cặp giống nhau sau 6.5 giây nếu bé đang nhìn tìm!
+    // Tự động bật gợi ý sáng cặp giống nhau sau 6 giây — tối đa 2 lần rồi nghỉ (tránh làm phiền khi bé ngủ quên!)
     let smLastAct = performance.now();
-    const smTouch = () => { smLastAct = performance.now(); };
+    let smIdleHints = 0;
+    const smTouch = () => { smLastAct = performance.now(); smIdleHints = 0; };
     container.addEventListener("pointerdown", smTouch);
     const smAutoHintIv = setInterval(() => {
-      if (!sm || sm.won || sm.hintPairId) return;
-      if (performance.now() - smLastAct >= 5500) {
+      if (!sm || sm.won || sm.hintPairId || smIdleHints >= 2) return;
+      if (performance.now() - smLastAct >= 6000) {
         smLastAct = performance.now();
+        smIdleHints += 1;
         const open = sm.cards.find((c) => !c.matched);
         if (open) {
           sm.hintPairId = open.pairId;
@@ -4780,7 +4800,7 @@
           draw();
         }
       }
-    }, 1400);
+    }, 1500);
 
     activeCleanup = () => { clearInterval(smAutoHintIv); container.removeEventListener("pointerdown", smTouch); stopGameBgm(); container.onclick = null; dragState = null; sm = null; };
     startGameBgm(helpers, "chill");
@@ -4942,6 +4962,55 @@
     item("cook", "Foods", "cheese", "Phô mai", "Cheese")
   ];
 
+  const SKEWER_ITEMS = [
+    item("cook", "Foods", "meat", "Thịt nướng", "BBQ Meat"),
+    item("cook", "Foods", "sausage", "Xúc xích", "Sausage"),
+    item("cook", "Foods", "steak", "Bò bít tết", "Beef"),
+    item("cook", "Foods", "salmon", "Cá hồi", "Salmon"),
+    item("cook", "Vegetables", "corn", "Bắp ngô", "Corn"),
+    item("cook", "Vegetables", "bell pepper", "Ớt chuông", "Bell Pepper"),
+    item("cook", "Vegetables", "mushroom", "Nấm hương", "Mushroom"),
+    item("cook", "Vegetables", "tomato", "Cà chua bi", "Tomato"),
+    item("cook", "Vegetables", "onion", "Hành tây", "Onion"),
+    item("cook", "Vegetables", "broccoli", "Bông cải", "Broccoli")
+  ];
+  const PASTA_ITEMS = [
+    item("cook", "Vegetables", "tomato", "Cà chua", "Tomato"),
+    item("cook", "Foods", "cheese", "Phô mai", "Cheese"),
+    item("cook", "Foods", "meat", "Thịt viên", "Meatballs"),
+    item("cook", "Foods", "sausage", "Xúc xích", "Sausage"),
+    item("cook", "Foods", "salmon", "Cá hồi", "Salmon"),
+    item("cook", "Vegetables", "mushroom", "Nấm tươi", "Mushroom"),
+    item("cook", "Vegetables", "broccoli", "Bông cải", "Broccoli"),
+    item("cook", "Vegetables", "corn", "Ngô ngọt", "Corn"),
+    item("cook", "Vegetables", "olive", "Quả ô-liu", "Olive"),
+    item("cook", "Foods", "fried egg", "Trứng ốp", "Fried Egg")
+  ];
+  const HOTDOG_ITEMS = [
+    item("cook", "Foods", "sausage", "Xúc xích lớn", "Hotdog"),
+    item("cook", "Foods", "cheese", "Phô mai lát", "Cheese"),
+    item("cook", "Vegetables", "tomato", "Cà chua", "Tomato"),
+    item("cook", "Vegetables", "cucumber", "Dưa chuột", "Pickle"),
+    item("cook", "Vegetables", "onion", "Hành tây", "Onion"),
+    item("cook", "Vegetables", "cabbage", "Xà lách", "Lettuce"),
+    item("cook", "Vegetables", "corn", "Ngô ngọt", "Corn"),
+    item("cook", "Foods", "fried egg", "Trứng ốp", "Egg"),
+    item("cook", "Foods", "fries", "Khoai chiên", "Fries"),
+    item("cook", "Foods", "meat", "Thịt băm", "Meat")
+  ];
+  const HOTPOT_ITEMS = [
+    item("cook", "Foods", "salmon", "Cá hồi tươi", "Salmon"),
+    item("cook", "Foods", "meat", "Thịt bò nhúng", "Hotpot Beef"),
+    item("cook", "Foods", "sausage", "Xúc xích", "Sausage"),
+    item("cook", "Foods", "boiled egg", "Trứng luộc", "Boiled Egg"),
+    item("cook", "Vegetables", "corn", "Bắp ngô", "Corn"),
+    item("cook", "Vegetables", "mushroom", "Nấm kim châm", "Mushroom"),
+    item("cook", "Vegetables", "broccoli", "Bông cải xanh", "Broccoli"),
+    item("cook", "Vegetables", "carrot", "Cà rốt", "Carrot"),
+    item("cook", "Vegetables", "cabbage", "Rau cải ngọt", "Cabbage"),
+    item("cook", "Vegetables", "tomato", "Cà chua", "Tomato")
+  ];
+
   const KITCHEN_SAUCES = {
     savory: [
       { id: "ketchup", vi: "Sốt cà chua", en: "Tomato Sauce", img: KIMG("hot sauce"), color: "#EF4444" },
@@ -5018,7 +5087,7 @@
       step3Hint: { vi: "Bước 3: Rưới thêm sốt sô-cô-la, mật ong hoặc rắc cốm cầu vồng lấp lánh!", en: "Step 3: Add chocolate syrup or rainbow sprinkles!" },
       step4Btn:  { vi: "🎂 Thắp & Thổi Nến Chúc Mừng!", en: "🎂 Blow Birthday Candles!" },
       step4Hint: { vi: "Bước 4: Bánh sinh nhật lộng lẫy quá! Bấm \"Thổi Nến\" ước một điều ước nào!", en: "Step 4: Tap \"Blow Birthday Candles\"!" },
-      cookingTxt:{ vi: "🎂 Phù… Happy Birthday! Ngọn nến lung linh tắt rồi!", en: "🎂 Making a sweet birthday wish…" },
+      cookingTxt:{ vi: "🎂 Phù… Chúc Mừng Sinh Nhật! Ngọn nến lung linh tắt rồi!", en: "🎂 Making a sweet birthday wish…" },
       applianceImg: KIMG("electric mixer"), sfx: "wind", list: CAKE_TOPPINGS
     },
     {
@@ -5097,6 +5166,72 @@
       step4Hint: { vi: "Bước 4: Đầy màu sắc vitamin rồi! Bấm \"Trộn Đều Bát Salad\" để hoàn thành nhé!", en: "Step 4: Tap \"Toss Fresh Salad\"!" },
       cookingTxt:{ vi: "🥗 Trộn đều tay… Bát Salad giòn rụm đầy đủ dinh dưỡng!", en: "🥗 Tossing colorful crunchy salad…" },
       applianceImg: KIMG("spoon"), sfx: "star2", list: SALAD_ITEMS
+    },
+    {
+      id: "skewer", vi: "Xiên Nướng", en: "BBQ Skewers", thumb: FIMG("skewer"), sauceType: "savory",
+      toolImg: KIMG("spatula"), toolName: { vi: "Nhóm than & Đặt que xiên", en: "Light Grill & Skewers" },
+      step1Hint: { vi: "Bước 1: Chạm xẻng bếp 3 lần để nhóm bếp than hồng rực rỡ và đặt que xiên tre lên vỉ nhé!", en: "Step 1: Tap the spatula 3 times to heat the BBQ grill!" },
+      step2Hint: { vi: "Bước 2: Chọn ít nhất 3 đồ nướng ngon (thịt, xúc xích, bắp ngô, nấm, ớt chuông...) xiên lên que!", en: "Step 2: Skewer at least 3 BBQ favorites!" },
+      step3Hint: { vi: "Bước 3: Quét thêm sốt nướng cay nhẹ hoặc hạt tiêu cho thơm nức mũi nào!", en: "Step 3: Brush tasty BBQ sauce!" },
+      step4Btn:  { vi: "🔥 Nướng Than Hồng Xèo Xèo!", en: "🔥 Sizzle on the Grill!" },
+      step4Hint: { vi: "Bước 4: Đủ xiên ngon rồi! Bấm \"Nướng Than Hồng\" cho vàng ruộm thơm lừng nhé!", en: "Step 4: Tap \"Sizzle on the Grill\"!" },
+      cookingTxt:{ vi: "🔥 Xèo xèo… khói thơm bay lên, xiên nướng vàng ruộm quá!", en: "🔥 Sizzling smoky golden BBQ skewers…" },
+      applianceImg: KIMG("spatula"), sfx: "flame", list: SKEWER_ITEMS
+    },
+    {
+      id: "pasta", vi: "Mì Ý", en: "Spaghetti", thumb: FIMG("pasta"), sauceType: "savory",
+      toolImg: KIMG("ladle"), toolName: { vi: "Luộc sợi mì Ý vàng óng", en: "Boil Golden Pasta" },
+      step1Hint: { vi: "Bước 1: Chạm chiếc muôi 3 lần để vớt sợi mì Ý vàng óng cuộn tròn thật đẹp lên đĩa nhé!", en: "Step 1: Tap the ladle 3 times to plate golden spaghetti!" },
+      step2Hint: { vi: "Bước 2: Chọn ít nhất 3 nguyên liệu ngon (cà chua, thịt viên, phô mai, nấm...) xếp lên mì Ý!", en: "Step 2: Add at least 3 tasty pasta toppings!" },
+      step3Hint: { vi: "Bước 3: Rưới sốt cà chua đỏ au hoặc rắc phô mai béo ngậy lên đĩa mì nào!", en: "Step 3: Pour red tomato sauce or cheese!" },
+      step4Btn:  { vi: "🍝 Trộn Mì Sốt Nóng Hổi!", en: "🍝 Toss Hot Spaghetti!" },
+      step4Hint: { vi: "Bước 4: Bấm \"Trộn Mì Sốt Nóng Hổi\" cho sợi mì quyện đều sốt thơm ngon nhé!", en: "Step 4: Tap \"Toss Hot Spaghetti\"!" },
+      cookingTxt:{ vi: "🍝 Trộn đều tay… đĩa mì Ý sốt đỏ thơm lừng như nhà hàng!", en: "🍝 Tossing restaurant-style spaghetti…" },
+      applianceImg: KIMG("pan"), sfx: "star1", list: PASTA_ITEMS
+    },
+    {
+      id: "hotdog", vi: "Bánh Xúc Xích", en: "Hot Dog", thumb: FIMG("hotdog"), sauceType: "savory",
+      toolImg: KIMG("knife"), toolName: { vi: "Xẻ bánh mì & Kẹp xúc xích", en: "Slice Bun & Add Hotdog" },
+      step1Hint: { vi: "Bước 1: Chạm con dao 3 lần để xẻ đôi ổ bánh mì mềm vàng và đặt xúc xích thơm vào giữa nhé!", en: "Step 1: Tap the knife 3 times to prep the warm hotdog bun!" },
+      step2Hint: { vi: "Bước 2: Chọn ít nhất 3 topping giòn ngon (phô mai, dưa chuột, cà chua, ngô...) rắc lên bánh!", en: "Step 2: Load at least 3 crunchy hotdog toppings!" },
+      step3Hint: { vi: "Bước 3: Xịt đường tương cà đỏ rực hoặc sốt phô mai vàng óng lên trên nào!", en: "Step 3: Zigzag ketchup or cheese sauce!" },
+      step4Btn:  { vi: "🌭 Nướng Giòn & Hoàn Thành!", en: "🌭 Toast & Serve Hotdog!" },
+      step4Hint: { vi: "Bước 4: Bấm \"Nướng Giòn\" cho chiếc bánh mì xúc xích nóng hổi thơm phức nhé!", en: "Step 4: Tap \"Toast & Serve Hotdog\"!" },
+      cookingTxt:{ vi: "🌭 Vỏ bánh giòn rụm, xúc xích nóng hổi hấp dẫn quá!", en: "🌭 Toasting warm crispy hotdog…" },
+      applianceImg: KIMG("oven"), sfx: "flame", list: HOTDOG_ITEMS
+    },
+    {
+      id: "cupcake", vi: "Cupcake", en: "Cupcake", thumb: FIMG("cupcake"), sauceType: "sweet",
+      toolImg: KIMG("whisk"), toolName: { vi: "Bắt bông kem xoắn ốc", en: "Swirl Cupcake Frosting" },
+      step1Hint: { vi: "Bước 1: Chọn màu kem yêu thích rồi chạm Phới Đánh Kem 3 lần để bắt bông kem xoắn ốc thật xinh!", en: "Step 1: Pick a color & tap the whisk 3 times to swirl frosting!" },
+      step2Hint: { vi: "Bước 2: Chọn ít nhất 3 loại trái cây & kẹo ngọt (dâu tây, anh đào, sô-cô-la...) cắm lên đỉnh kem!", en: "Step 2: Decorate with at least 3 berries & sweets!" },
+      step3Hint: { vi: "Bước 3: Rắc thêm cốm cầu vồng hoặc sốt sô-cô-la cho chiếc bánh Cupcake lấp lánh nào!", en: "Step 3: Add sprinkles or chocolate drizzle!" },
+      step4Btn:  { vi: "🧁 Làm Lạnh & Tỏa Sáng!", en: "🧁 Sparkle & Finish!" },
+      step4Hint: { vi: "Bước 4: Chiếc Cupcake xinh xỉu rồi! Bấm nút xanh để hoàn thiện nhé!", en: "Step 4: Tap to finish your cupcake!" },
+      cookingTxt:{ vi: "🧁 Lấp lánh sao ngọt… chiếc bánh Cupcake công chúa xong rồi!", en: "🧁 Sparkling sweet princess cupcake ready!" },
+      applianceImg: KIMG("electric mixer"), sfx: "star2", list: CAKE_TOPPINGS
+    },
+    {
+      id: "donut", vi: "Bánh Donut", en: "Donut", thumb: FIMG("donut"), sauceType: "sweet",
+      toolImg: KIMG("whisk"), toolName: { vi: "Nhúng lớp kem ngọt bóng", en: "Dip Sweet Glaze" },
+      step1Hint: { vi: "Bước 1: Chọn màu kem phủ rồi chạm Phới 3 lần để nhúng lớp kem bóng bẩy lên chiếc bánh vòng Donut!", en: "Step 1: Pick a glaze color & tap 3 times to dip the donut!" },
+      step2Hint: { vi: "Bước 2: Chọn ít nhất 3 topping (dâu, anh đào, bánh quy, kẹo ngọt...) rắc quanh vòng bánh!", en: "Step 2: Decorate around the donut ring!" },
+      step3Hint: { vi: "Bước 3: Rưới thêm sốt sô-cô-la, mật ong hoặc cốm màu cầu vồng cực bắt mắt!", en: "Step 3: Drizzle sweet glaze or sprinkles!" },
+      step4Btn:  { vi: "🍩 Sấy Khô Lớp Kem Bóng!", en: "🍩 Set Glossy Glaze!" },
+      step4Hint: { vi: "Bước 4: Bấm nút xanh để sấy bóng lớp kem ngọt cho chiếc Donut thơm mềm nhé!", en: "Step 4: Tap to set your shiny donut!" },
+      cookingTxt:{ vi: "🍩 Lớp kem bóng mượt thơm mùi vani dâu ngọt lịm!", en: "🍩 Setting sweet shiny donut glaze!" },
+      applianceImg: KIMG("oven"), sfx: "star2", list: CAKE_TOPPINGS
+    },
+    {
+      id: "hotpot", vi: "Nồi Lẩu", en: "Hot Pot", thumb: FIMG("hot pot"), sauceType: "savory",
+      toolImg: KIMG("pitcher"), toolName: { vi: "Đổ nước lẩu thơm ngọt", en: "Pour Hotpot Broth" },
+      step1Hint: { vi: "Bước 1: Chạm bình nước dùng 3 lần để đổ đầy nước lẩu thơm lừng vào nồi trên bếp nhé!", en: "Step 1: Tap the pitcher 3 times to fill the hotpot!" },
+      step2Hint: { vi: "Bước 2: Chọn ít nhất 3 đồ nhúng lẩu (cá hồi, thịt bò, nấm, ngô, bông cải...) thả vào nồi!", en: "Step 2: Drop at least 3 fresh hotpot ingredients!" },
+      step3Hint: { vi: "Bước 3: Nêm thêm chút nước sốt hoặc tiêu thơm cho nồi lẩu thật tròn vị!", en: "Step 3: Season your bubbling hotpot!" },
+      step4Btn:  { vi: "🍲 Đun Sôi Nồi Lẩu Nóng Hổi!", en: "🍲 Boil Bubbling Hotpot!" },
+      step4Hint: { vi: "Bước 4: Bấm \"Đun Sôi Nồi Lẩu\" cho nồi lẩu sôi sùng sục thơm nức cả nhà nhé!", en: "Step 4: Tap \"Boil Bubbling Hotpot\"!" },
+      cookingTxt:{ vi: "🍲 Ùng ục ùng ục… Nồi lẩu thập cẩm nóng hổi ngon tuyệt!", en: "🍲 Bubbling delicious family hotpot…" },
+      applianceImg: KIMG("ladle"), sfx: "rotnuoc", list: HOTPOT_ITEMS
     }
   ];
 
@@ -5138,7 +5273,7 @@
 
       // Phát đúng file giọng cô giáo tiếng Việt thu âm riêng cho TỪNG MÓN & TỪNG BƯỚC NẤU!
       if (helpers.lang !== "en") {
-        const isColdDish = (recipe === "cake" || recipe === "smoothie" || recipe === "icecream" || recipe === "sushi" || recipe === "salad");
+        const isColdDish = (recipe === "cake" || recipe === "cupcake" || recipe === "donut" || recipe === "smoothie" || recipe === "icecream" || recipe === "sushi" || recipe === "salad");
         let clipName = `cook_s1_${recipe}`;
         if (stage === "eaten") clipName = "cook_s6_eaten";
         else if (stage === "serve") clipName = "cook_s5_serve";
@@ -5151,7 +5286,18 @@
         clearTimeout(guideSpeakTimer);
         guideSpeakTimer = setTimeout(() => {
           if (helpers.soundOn && !helpers.soundOn()) return;
-          helpers.playUrl(`/app/voices/vi/${clipName}.mp3`, false);
+          const url = `/app/voices/vi/${clipName}.mp3`;
+          helpers.playUrl(url, false);
+          if (window.KIDPLUS_VOICE_COACH) {
+            if (stage === "cooking" || stage === "eaten") {
+              window.KIDPLUS_VOICE_COACH.clear();
+            } else {
+              window.KIDPLUS_VOICE_COACH.registerPrompt(() => {
+                if (helpers.soundOn && !helpers.soundOn()) return;
+                helpers.playUrl(url, false);
+              });
+            }
+          }
         }, force ? 60 : 380);
         return;
       }
@@ -5324,7 +5470,7 @@
         core = `<div class="ck-burger-real">
           <img class="ck-board-bg" src="${assetUrl(KIMG("chopping board"))}" alt="">
           <div class="ck-burger-tower">
-            ${showTopBun ? `<div class="ck-flag-pick">🚩 YUM!</div><div class="ck-bun-top"><i></i><i></i><i></i><i></i><i></i></div>` : ""}
+            ${showTopBun ? `<div class="ck-flag-pick">🚩 NGON!</div><div class="ck-bun-top"><i></i><i></i><i></i><i></i><i></i></div>` : ""}
             <div class="ck-b-fillings">${layers}${sauces.length ? `<div class="ck-b-sauce" style="background:${sauces[0].color}"></div>` : ""}</div>
             ${prepHits >= 2 ? `<div class="ck-burger-lettuce"></div>` : ""}
             ${prepHits >= 1 ? `<div class="ck-bun-bot"></div>` : `<div class="ck-prep-msg">🔪 ${esc(t("Chạm Dao thái rau & đặt bánh!", "Tap Knife to prep!"))}</div>`}
@@ -5426,6 +5572,63 @@
           </div>
           <div class="ck-cake-plate"></div>
         </div>`;
+      } else if (recipe === "skewer") {
+        const itemsOnStick = placed.slice(0, 6).map((p, i) => `<img class="ck-placed-top" src="${assetUrl(p.item.img)}" style="left:${18 + i * 13}%;top:48%;width:48px;height:48px" alt="">`).join("");
+        core = `<div class="ck-grill-wrap">
+          <div class="ck-grill-grate${stage === "cooking" ? " is-sizzling" : ""}">
+            <div class="ck-coals${prepHits >= 1 ? " is-glow" : ""}" style="opacity:${(0.3 + prepHits * 0.24).toFixed(2)}"></div>
+            ${prepHits >= 2 ? `<div class="ck-skewer-stick"></div>` : ""}
+            ${itemsOnStick}${sauceSvg}
+            ${stage === "cooking" ? `<div class="ck-sizzle-sparks"><span>🔥</span><span>✨</span><span>🔥</span></div>` : ""}
+          </div>
+        </div>`;
+      } else if (recipe === "pasta") {
+        const tops = placed.map((p) => `<img class="ck-placed-top" src="${assetUrl(p.item.img)}" style="left:${p.x.toFixed(1)}%;top:${p.y.toFixed(1)}%;width:48px;height:48px" alt="">`).join("");
+        core = `<div class="ck-pasta-wrap">
+          <div class="ck-pasta-plate${stage === "cooking" ? " is-simmering" : ""}">
+            ${prepHits >= 1 ? `<div class="ck-pasta-nest" style="transform:scale(${(0.7 + prepHits * 0.1).toFixed(2)})"></div>` : `<div class="ck-prep-msg">🍝 ${esc(t("Vớt sợi mì Ý lên đĩa!", "Plate golden spaghetti!"))}</div>`}
+            ${tops}${sauceSvg}
+          </div>
+        </div>`;
+      } else if (recipe === "hotdog") {
+        const tops = placed.slice(0, 6).map((p, i) => `<img class="ck-placed-top" src="${assetUrl(p.item.img)}" style="left:${20 + i * 12}%;top:42%;width:44px;height:44px" alt="">`).join("");
+        core = `<div class="ck-hotdog-wrap">
+          <div class="ck-hotdog-bun${stage === "cooking" ? " is-sizzling" : ""}">
+            ${prepHits >= 2 ? `<div class="ck-hotdog-sausage"></div>` : (prepHits === 0 ? `<div class="ck-prep-msg">🌭 ${esc(t("Xẻ bánh & đặt xúc xích!", "Prep hotdog bun!"))}</div>` : "")}
+            ${tops}${sauceSvg}
+          </div>
+          <div class="ck-cake-plate"></div>
+        </div>`;
+      } else if (recipe === "cupcake") {
+        const tops = placed.slice(0, 6).map((p, i) => `<img class="ck-placed-top" src="${assetUrl(p.item.img)}" style="left:${24 + (i % 3) * 26}%;top:${28 + Math.floor(i / 3) * 22}%;width:42px;height:42px" alt="">`).join("");
+        const fCol = prepHits >= 1 ? cakeCream : "#FDE68A";
+        core = `<div class="ck-cupcake-wrap">
+          <div class="ck-cupcake-frost" style="--cc-col:${fCol};transform:scale(${(0.72 + prepHits * 0.1).toFixed(2)})">${tops}${sauceSvg}</div>
+          <div class="ck-cupcake-cup"></div>
+          <div class="ck-cake-plate"></div>
+        </div>`;
+      } else if (recipe === "donut") {
+        const tops = placed.slice(0, 8).map((p, i) => {
+          const ang = (i / Math.max(1, Math.min(8, placed.length))) * Math.PI * 2;
+          return `<img class="ck-placed-top" src="${assetUrl(p.item.img)}" style="left:${(50 + Math.cos(ang) * 32).toFixed(1)}%;top:${(50 + Math.sin(ang) * 32).toFixed(1)}%;width:38px;height:38px" alt="">`;
+        }).join("");
+        const dCol = prepHits >= 1 ? cakeCream : "#FDE68A";
+        core = `<div class="ck-donut-wrap">
+          <div class="ck-donut-ring${stage === "cooking" ? " is-simmering" : ""}" style="--dn-col:${dCol}">
+            <div class="ck-donut-hole"></div>
+            ${tops}${sauceSvg}
+          </div>
+        </div>`;
+      } else if (recipe === "hotpot") {
+        const itemsInPot = placed.map((p) => `<img class="ck-placed-top is-bobbing" src="${assetUrl(p.item.img)}" style="left:${p.x.toFixed(1)}%;top:${Math.min(72, Math.max(30, p.y)).toFixed(1)}%;width:46px;height:46px" alt="">`).join("");
+        core = `<div class="ck-soup-wrap">
+          ${(stage === "cooking" || stage === "serve") ? `<div class="ck-steam"><span>♨️</span><span>🔥</span><span>♨️</span></div>` : ""}
+          <div class="ck-hotpot-body${stage === "cooking" ? " is-simmering" : ""}">
+            <div class="ck-hotpot-broth" style="height:${prepHits === 0 ? 0 : Math.min(86, prepHits * 26 + 10)}%"></div>
+            ${itemsInPot}${sauceSvg}
+          </div>
+          <div class="ck-stove-burner${stage === "cooking" ? " is-lit" : ""}">🍲 ${esc(t("NỒI LẨU GIA ĐÌNH", "FAMILY HOTPOT"))}</div>
+        </div>`;
       } else {
         const tops = placed.map((p, i) => `<img class="ck-placed-top" src="${assetUrl(p.item.img)}" style="left:${24 + (i % 4) * 18}%;top:${24 + Math.floor(i / 4) * 20}%;width:42px;height:42px" alt="">`).join("");
         core = `<div class="ck-ice-wrap">
@@ -5525,8 +5728,8 @@
         </button>`;
       }).join("");
 
-      const creamPicker = (recipe === "cake" || recipe === "icecream")
-        ? `<div class="ck-cream-box"><h3>🎨 ${esc(recipe === "cake" ? t("Chọn màu kem phủ bánh", "Frosting Color") : t("Chạm chọn 3 vị kem (mỗi lần 1 viên!)", "Tap 3 Ice Cream Flavors!"))}</h3><div class="ck-cream-row">${CAKE_CREAMS.map((cr) => `<button class="ck-cream-dot${cakeCream === cr.hex ? " is-active" : ""}${prepHits < 3 && recipe === "icecream" ? " ck-guide-pulse" : ""}" style="background:${cr.hex}" data-ck-cream="${cr.hex}" title="${esc(cr.vi)}"></button>`).join("")}</div></div>`
+      const creamPicker = (recipe === "cake" || recipe === "cupcake" || recipe === "donut" || recipe === "icecream")
+        ? `<div class="ck-cream-box"><h3>🎨 ${esc(recipe === "icecream" ? t("Chạm chọn 3 vị kem (mỗi lần 1 viên!)", "Tap 3 Ice Cream Flavors!") : t("Chọn màu kem phủ bánh", "Frosting Color"))}</h3><div class="ck-cream-row">${CAKE_CREAMS.map((cr) => `<button class="ck-cream-dot${cakeCream === cr.hex ? " is-active" : ""}${prepHits < 3 && recipe === "icecream" ? " ck-guide-pulse" : ""}" style="background:${cr.hex}" data-ck-cream="${cr.hex}" title="${esc(cr.vi)}"></button>`).join("")}</div></div>`
         : "";
 
       container.innerHTML = `<div class="k34-shell">

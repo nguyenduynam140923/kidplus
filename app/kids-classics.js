@@ -193,6 +193,7 @@
             <span class="k34-badge is-gold">⭐ ${doneCnt}/${items.length}</span>
           </div>
           <div class="k34-top-group">
+            <button class="k34-btn" data-sh-act="guide">🔊 ${esc(t("Hướng dẫn", "Guide"))}</button>
             <button class="k34-btn" data-sh-act="hint">💡 ${esc(t("Gợi ý", "Hint"))}</button>
             ${bgmHtml("data-sh-act", helpers)}
             <button class="k34-btn" data-sh-act="next">🔄 ${esc(t("Đổi hình", "New"))}</button>
@@ -230,6 +231,9 @@
       if (!aBtn) return;
       const act = aBtn.dataset.shAct;
       if (act === "next") { round++; buildRound(); }
+      else if (act === "guide") {
+        S.speakGuideNow(helpers, helpers.t("Bé hãy nhìn bóng đen và chọn đúng hình giống hệt để ghép vào nhé!", "Match each colorful picture to its identical shadow!"), "");
+      }
       else if (act === "hint") {
         const target = (selectedId && items.find((x) => x.id === selectedId && !x.matched)) || items.find((x) => !x.matched);
         if (target) {
@@ -242,10 +246,14 @@
       else if (act === "bgm-toggle") { S.toggleGameBgm(helpers); draw(); }
     };
 
+    let shIdleHints = 0;
+    const origClickSh = container.onclick;
+    container.onclick = (ev) => { shIdleHints = 0; origClickSh(ev); };
     autoHintIv = setInterval(() => {
-      if (won || hintId) return;
+      if (won || hintId || shIdleHints >= 2) return;
       if (performance.now() - lastAct >= 6500) {
         lastAct = performance.now();
+        shIdleHints += 1;
         const target = (selectedId && items.find((x) => x.id === selectedId && !x.matched)) || items.find((x) => !x.matched);
         if (target) { selectedId = target.id; hintId = target.id; draw(); }
       }
@@ -359,6 +367,7 @@
             ${streak >= 2 ? `<span class="k34-badge" style="background:#ffe4e6;color:#be123c">🔥 x${streak}</span>` : ""}
           </div>
           <div class="k34-top-group">
+            <button class="k34-btn" data-oo-act="guide">🔊 ${esc(t("Hướng dẫn", "Guide"))}</button>
             <button class="k34-btn" data-oo-act="hint">💡 ${esc(t("Gợi ý", "Hint"))}</button>
             ${bgmHtml("data-oo-act", helpers)}
             <button class="k34-btn" data-oo-act="next">🔄 ${esc(t("Câu khác", "Skip"))}</button>
@@ -384,6 +393,9 @@
       if (!aBtn) return;
       const act = aBtn.dataset.ooAct;
       if (act === "next") buildRound();
+      else if (act === "guide") {
+        S.speakGuideNow(helpers, helpers.t("Trong các hình này có một hình khác biệt, bé hãy tìm và chạm vào hình đó nhé!", "Find and tap the 1 different picture!"), "");
+      }
       else if (act === "hint") {
         hintOn = true;
         helpers.playUrl(S.SFX("hint"), true);
@@ -393,9 +405,12 @@
       else if (act === "bgm-toggle") { S.toggleGameBgm(helpers); draw(); }
     };
 
+    let ooIdleHints = 0;
+    const origClickOo = container.onclick;
+    container.onclick = (ev) => { ooIdleHints = 0; origClickOo(ev); };
     autoHintIv = setInterval(() => {
-      if (solved || hintOn) return;
-      if (performance.now() - lastAct >= 6500) { hintOn = true; draw(); }
+      if (solved || hintOn || ooIdleHints >= 2) return;
+      if (performance.now() - lastAct >= 6500) { ooIdleHints += 1; hintOn = true; draw(); }
     }, 1500);
 
     S.setCleanup(() => { clearInterval(autoHintIv); clearTimeout(nextTimer); S.stopGameBgm(); container.onclick = null; });
