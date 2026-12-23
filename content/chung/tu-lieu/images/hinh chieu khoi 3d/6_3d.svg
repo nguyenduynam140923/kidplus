@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Generator: Adobe Illustrator 28.0.0, SVG Export Plug-In . SVG Version: 6.00 Build 0)  -->
+<svg version="1.1" id="Layer_1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" x="0px" y="0px"
+	 width="400px" height="400px" viewBox="0 0 400 400" enable-background="new 0 0 400 400" xml:space="preserve">
+<path id="square" fill="#FFC212" d="M400,132.2v40.3l-92.2,107L0,268.7v-40.3l92.9-108L400,132.2z"/>
+<path opacity="0.5" d="M400,172.5l-92.2,107v-40.3l92.2-107V172.5z"/>
+<path opacity="0.4" d="M307.8,239.3v40.3L0,268.7v-40.3L307.8,239.3z"/>
+<path id="circle" fill="#FF7761" d="M293,161c0-17.7-43.3-32-96.7-32s-96.7,14.3-96.7,32l0,0l0,0v24.2c0,17.7,43.3,32,96.7,32
+	s96.7-14.3,96.7-32V161L293,161L293,161z"/>
+<path opacity="0.4" d="M196.2,193.1c-53.4,0-96.7-14.3-96.7-32l0,0v24.2c0,17.7,43.3,32,96.7,32s96.7-14.3,96.7-32V161l0,0
+	C293,178.7,249.7,193.1,196.2,193.1z"/>
+<path id="triangle" fill="#88D758" d="M240.6,135v12.1L211,177.6l-64.5-23.3v-12.1L240.6,135z"/>
+<path opacity="0.4" d="M211,165.5v12.1l-64.5-23.3v-12.1L211,165.5z"/>
+<path opacity="0.5" d="M240.6,147.1L211,177.6v-12.1l29.6-30.5V147.1z"/>
+</svg>

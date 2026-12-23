@@ -1,0 +1,268 @@
+{
+  "alphabet": [
+    {
+      "letter": "A",
+      "sound_hint": "a ngắn, miệng mở",
+      "objective_vi": "Nhận mặt chữ A và phát âm a ngắn khi miệng mở."
+    },
+    {
+      "letter": "B",
+      "sound_hint": "bờ, môi khép rồi bật",
+      "objective_vi": "Nhận mặt chữ B và bật hai môi thành âm bờ."
+    },
+    {
+      "letter": "C",
+      "sound_hint": "cờ cứng, như âm k",
+      "objective_vi": "Nhận mặt chữ C và đọc âm cờ cứng trước nguyên âm a, o, u."
+    },
+    {
+      "letter": "D",
+      "sound_hint": "dờ, lưỡi chạm lợi rồi bật",
+      "objective_vi": "Nhận mặt chữ D và bật đầu lưỡi thành âm dờ."
+    },
+    {
+      "letter": "E",
+      "sound_hint": "e ngắn, miệng hé",
+      "objective_vi": "Nhận mặt chữ E và phát âm e ngắn với miệng hé vừa."
+    },
+    {
+      "letter": "F",
+      "sound_hint": "phờ, hơi qua răng trên",
+      "objective_vi": "Nhận mặt chữ F và thổi hơi nhẹ qua răng thành âm phờ."
+    },
+    {
+      "letter": "G",
+      "sound_hint": "gờ cứng, họng rung nhẹ",
+      "objective_vi": "Nhận mặt chữ G và đọc âm gờ cứng có rung ở họng."
+    },
+    {
+      "letter": "H",
+      "sound_hint": "hờ, hơi thoát từ họng",
+      "objective_vi": "Nhận mặt chữ H và đẩy một hơi nhẹ thành âm hờ."
+    },
+    {
+      "letter": "I",
+      "sound_hint": "i ngắn, miệng hẹp",
+      "objective_vi": "Nhận mặt chữ I và phát âm i ngắn với miệng hẹp."
+    },
+    {
+      "letter": "J",
+      "sound_hint": "dờ mềm, lưỡi đẩy hơi",
+      "objective_vi": "Nhận mặt chữ J và đọc âm dờ mềm ở đầu từ như jump."
+    },
+    {
+      "letter": "K",
+      "sound_hint": "cờ bật, lưỡi chạm vòm",
+      "objective_vi": "Nhận mặt chữ K và bật âm cờ từ phía sau lưỡi."
+    },
+    {
+      "letter": "L",
+      "sound_hint": "lờ, đầu lưỡi chạm lợi",
+      "objective_vi": "Nhận mặt chữ L và giữ lưỡi ở lợi để ra âm lờ."
+    },
+    {
+      "letter": "M",
+      "sound_hint": "mờ, môi khép, mũi vang",
+      "objective_vi": "Nhận mặt chữ M và khép môi để ngân thành âm mờ."
+    },
+    {
+      "letter": "N",
+      "sound_hint": "nờ, lưỡi chạm lợi, mũi vang",
+      "objective_vi": "Nhận mặt chữ N và đặt lưỡi lên lợi để ra âm nờ."
+    },
+    {
+      "letter": "O",
+      "sound_hint": "o ngắn, miệng tròn",
+      "objective_vi": "Nhận mặt chữ O và phát âm o ngắn với miệng tròn."
+    },
+    {
+      "letter": "P",
+      "sound_hint": "pờ, hai môi bật hơi",
+      "objective_vi": "Nhận mặt chữ P và bật hai môi thành âm pờ."
+    },
+    {
+      "letter": "Q",
+      "sound_hint": "quờ, luôn đi cùng u",
+      "objective_vi": "Nhận mặt chữ Q và đọc âm quờ khi chữ đứng cạnh u."
+    },
+    {
+      "letter": "R",
+      "sound_hint": "rờ, lưỡi hơi cuộn",
+      "objective_vi": "Nhận mặt chữ R và cuộn nhẹ lưỡi để ra âm rờ."
+    },
+    {
+      "letter": "S",
+      "sound_hint": "xờ, hơi rít qua kẽ răng",
+      "objective_vi": "Nhận mặt chữ S và rít hơi nhẹ thành âm xờ."
+    },
+    {
+      "letter": "T",
+      "sound_hint": "tờ, lưỡi bật khỏi lợi",
+      "objective_vi": "Nhận mặt chữ T và bật đầu lưỡi khỏi lợi thành âm tờ."
+    },
+    {
+      "letter": "U",
+      "sound_hint": "u ngắn, môi chu nhỏ",
+      "objective_vi": "Nhận mặt chữ U và phát âm u ngắn với môi chu."
+    },
+    {
+      "letter": "V",
+      "sound_hint": "vờ, răng trên chạm môi dưới",
+      "objective_vi": "Nhận mặt chữ V và chạm răng trên vào môi dưới để ra âm vờ."
+    },
+    {
+      "letter": "W",
+      "sound_hint": "uờ, môi tròn rồi mở",
+      "objective_vi": "Nhận mặt chữ W và chu môi rồi mở nhanh để ra âm uờ."
+    },
+    {
+      "letter": "X",
+      "sound_hint": "ks, hai âm đọc liền",
+      "objective_vi": "Nhận mặt chữ X và đọc liền hai âm k rồi s."
+    },
+    {
+      "letter": "Y",
+      "sound_hint": "yờ khi đứng đầu từ",
+      "objective_vi": "Nhận mặt chữ Y và đọc âm yờ khi chữ đứng đầu từ."
+    },
+    {
+      "letter": "Z",
+      "sound_hint": "dờ rung, lưỡi sau răng",
+      "objective_vi": "Nhận mặt chữ Z và rung lưỡi nhẹ để ra âm dờ dài."
+    }
+  ],
+  "short_vowels": [
+    {
+      "vowel": "a",
+      "words": [
+        "cat",
+        "map"
+      ],
+      "objective_vi": "Đọc nguyên âm a ngắn ở giữa từ CVC như cat và map."
+    },
+    {
+      "vowel": "e",
+      "words": [
+        "bed",
+        "pen"
+      ],
+      "objective_vi": "Đọc nguyên âm e ngắn ở giữa từ CVC như bed và pen."
+    },
+    {
+      "vowel": "i",
+      "words": [
+        "pig",
+        "sit"
+      ],
+      "objective_vi": "Đọc nguyên âm i ngắn ở giữa từ CVC như pig và sit."
+    },
+    {
+      "vowel": "o",
+      "words": [
+        "hot",
+        "dog"
+      ],
+      "objective_vi": "Đọc nguyên âm o ngắn ở giữa từ CVC như hot và dog."
+    },
+    {
+      "vowel": "u",
+      "words": [
+        "cup",
+        "sun"
+      ],
+      "objective_vi": "Đọc nguyên âm u ngắn ở giữa từ CVC như cup và sun."
+    }
+  ],
+  "long_vowels": [
+    {
+      "pattern": "a_e",
+      "words": [
+        "cake",
+        "lake"
+      ],
+      "objective_vi": "Đọc a dài trong mẫu a_e, chữ e cuối không thành một âm riêng."
+    },
+    {
+      "pattern": "i_e",
+      "words": [
+        "bike",
+        "kite"
+      ],
+      "objective_vi": "Đọc i dài trong mẫu i_e, chữ e cuối chỉ kéo dài nguyên âm."
+    },
+    {
+      "pattern": "o_e",
+      "words": [
+        "home",
+        "rope"
+      ],
+      "objective_vi": "Đọc o dài trong mẫu o_e và giữ miệng tròn suốt âm."
+    },
+    {
+      "pattern": "u_e",
+      "words": [
+        "cube",
+        "mule"
+      ],
+      "objective_vi": "Đọc u dài trong mẫu u_e, chữ e cuối không đọc tách riêng."
+    },
+    {
+      "pattern": "ee/ea",
+      "words": [
+        "tree",
+        "leaf"
+      ],
+      "objective_vi": "Đọc âm i dài khi gặp cụm ee hoặc ea trong từ."
+    }
+  ],
+  "blends": [
+    {
+      "blend": "bl",
+      "words": [
+        "blue",
+        "block"
+      ],
+      "objective_vi": "Đọc liền b và l ở đầu từ, không chen nguyên âm vào giữa."
+    },
+    {
+      "blend": "br",
+      "words": [
+        "brush",
+        "bread"
+      ],
+      "objective_vi": "Đọc liền b và r ở đầu từ thành một cụm phụ âm."
+    },
+    {
+      "blend": "sh",
+      "words": [
+        "ship",
+        "shell"
+      ],
+      "objective_vi": "Đọc sh thành một âm xờ dài, không tách thành hai chữ."
+    },
+    {
+      "blend": "ch",
+      "words": [
+        "chin",
+        "chop"
+      ],
+      "objective_vi": "Đọc ch thành một âm chờ, môi hơi tròn khi bật hơi."
+    },
+    {
+      "blend": "th",
+      "words": [
+        "thin",
+        "thumb"
+      ],
+      "objective_vi": "Đọc th thành một âm, đầu lưỡi đặt nhẹ giữa hai hàm."
+    },
+    {
+      "blend": "ng",
+      "words": [
+        "ring",
+        "song"
+      ],
+      "objective_vi": "Đọc ng ở cuối từ thành một âm mũi, không thêm nguyên âm sau."
+    }
+  ]
+}

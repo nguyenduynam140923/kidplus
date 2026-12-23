@@ -1,0 +1,79 @@
+[
+  {
+    "emotion": "angry",
+    "situation": [
+	"khi bé bị giật đồ chơi",
+	"khi bé bị trêu chọc",
+	"khi bé bị lấy đồ mà không xin phép",
+	"khi bé bị đổ lỗi oan",
+	"khi bé bị phá hỏng đồ chơi đang làm"
+	]
+  },
+  {
+    "emotion": "bored",
+    "situation": [
+	"khi bé ngồi chờ quá lâu",
+	"khi trò chơi lặp lại nhiều lần",
+	"khi không có ai chơi cùng",
+	"khi bài học dễ quá",
+	"khi phòng không có đồ chơi",
+	"khi nghe kể chuyện dài quá",
+	"khi phải ngồi yên lâu quá"
+	]
+  },
+  {
+    "emotion": "confused",
+    "situation": [
+	"khi nghe hướng dẫn khó hiểu",
+	"khi bài tập mới chưa biết cách làm",
+	"khi có quá nhiều lựa chọn",
+	"khi không hiểu câu hỏi"
+	]
+  },
+  {
+    "emotion": "happy",
+    "situation": [
+	"khi bé được khen",
+	"khi bé vui chơi cùng bạn",
+	"khi bé được ăn món yêu thích",
+	"khi bé được ra ngoài chơi",
+	"khi bé giúp được người khác",
+	"khi bé được nghe chuyện vui",
+	"khi bé được nhận quà",
+	"khi bé chiến thắng trò chơi",
+	"khi bé được đi chơi xa",
+	"khi bé hoàn thành thử thách khó"
+	]
+  },
+  {
+    "emotion": "scared",
+    "situation": [
+	"khi bé nghe tiếng động lớn",
+	"khi bé ở nơi tối tăm",
+	"khi bé thấy con vật đáng sợ",
+	"khi bé bị dọa bất ngờ",
+	"khi đi một mình"
+	]
+  },
+  {
+    "emotion": "surprised",
+    "situation": [
+	"khi bỗng có ai đó gọi tên bé",
+	"khi thấy điều mới lạ",
+	"khi bé nghe tin bất ngờ",
+	"khi bé bị chạm nhẹ bất ngờ"
+	]
+  },
+  {
+    "emotion": "tearful",
+    "situation": [
+	"khi bé bị mắng",
+	"khi bé nhớ người thân",
+	"khi bé cảm động",
+	"khi bé bị đau",
+	"khi bé không đạt được mong muốn",
+	"khi bé nghe được chuyện rất buồn",
+	"khi bé đau bụng"
+	]
+  }
+]

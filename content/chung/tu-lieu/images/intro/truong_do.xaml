@@ -1,0 +1,88 @@
+<UserControl x:Class="projectname.Paths.truong_do" d:DesignHeight="400" d:DesignWidth="400" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:d="http://schemas.microsoft.com/expression/blend/2008" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" mc:Ignorable="d" FontFamily="{StaticResource PhoneFontFamilyNormal}">
+    <UserControl.Resources>
+        <Storyboard x:Name="sb">
+            <DoubleAnimationUsingKeyFrames Storyboard.TargetName="path3" Storyboard.TargetProperty="(UIElement.RenderTransform).(CompositeTransform.ScaleX)">
+                <EasingDoubleKeyFrame KeyTime="00:00:00" Value="0"/>
+                <EasingDoubleKeyFrame KeyTime="00:00:01" Value="0"/>
+                <EasingDoubleKeyFrame KeyTime="00:00:01.7000000" Value="1"/>
+                <EasingDoubleKeyFrame KeyTime="00:00:01.8000000" Value="1"/>
+                <EasingDoubleKeyFrame KeyTime="00:00:06.1000000" Value="1"/>
+            </DoubleAnimationUsingKeyFrames>
+            <DoubleAnimationUsingKeyFrames Storyboard.TargetName="path" Storyboard.TargetProperty="(UIElement.RenderTransform).(CompositeTransform.ScaleX)">
+                <EasingDoubleKeyFrame KeyTime="00:00:00" Value="0"/>
+                <EasingDoubleKeyFrame KeyTime="00:00:01" Value="0"/>
+                <EasingDoubleKeyFrame KeyTime="00:00:06" Value="1"/>
+            </DoubleAnimationUsingKeyFrames>
+            <DoubleAnimationUsingKeyFrames Storyboard.TargetName="path1" Storyboard.TargetProperty="(UIElement.RenderTransform).(CompositeTransform.ScaleX)">
+                <EasingDoubleKeyFrame KeyTime="00:00:00" Value="0"/>
+                <EasingDoubleKeyFrame KeyTime="00:00:01" Value="0"/>
+                <EasingDoubleKeyFrame KeyTime="00:00:03.5000000" Value="1"/>
+                <EasingDoubleKeyFrame KeyTime="00:00:03.6000000" Value="1"/>
+                <EasingDoubleKeyFrame KeyTime="00:00:06.1000000" Value="1"/>
+            </DoubleAnimationUsingKeyFrames>
+            <DoubleAnimationUsingKeyFrames Storyboard.TargetName="path2" Storyboard.TargetProperty="(UIElement.RenderTransform).(CompositeTransform.ScaleX)">
+                <EasingDoubleKeyFrame KeyTime="00:00:00" Value="0"/>
+                <EasingDoubleKeyFrame KeyTime="00:00:01" Value="0"/>
+                <EasingDoubleKeyFrame KeyTime="00:00:02.3000000" Value="1"/>
+                <EasingDoubleKeyFrame KeyTime="00:00:02.4000000" Value="1"/>
+                <EasingDoubleKeyFrame KeyTime="00:00:06.1000000" Value="1"/>
+            </DoubleAnimationUsingKeyFrames>
+            <DoubleAnimationUsingKeyFrames Storyboard.TargetName="path3" Storyboard.TargetProperty="(UIElement.Opacity)">
+                <EasingDoubleKeyFrame KeyTime="00:00:00" Value="0.5"/>
+                <EasingDoubleKeyFrame KeyTime="00:00:01" Value="0.5"/>
+                <EasingDoubleKeyFrame KeyTime="00:00:01.7000000" Value="0.5"/>
+                <EasingDoubleKeyFrame KeyTime="00:00:01.8000000" Value="1"/>
+                <EasingDoubleKeyFrame KeyTime="00:00:06.1000000" Value="1"/>
+            </DoubleAnimationUsingKeyFrames>
+            <DoubleAnimationUsingKeyFrames Storyboard.TargetName="path2" Storyboard.TargetProperty="(UIElement.Opacity)">
+                <EasingDoubleKeyFrame KeyTime="00:00:00" Value="0.5"/>
+                <EasingDoubleKeyFrame KeyTime="00:00:01" Value="0.5"/>
+                <EasingDoubleKeyFrame KeyTime="00:00:02.3000000" Value="0.5"/>
+                <EasingDoubleKeyFrame KeyTime="00:00:02.4000000" Value="1"/>
+                <EasingDoubleKeyFrame KeyTime="00:00:06.1000000" Value="1"/>
+            </DoubleAnimationUsingKeyFrames>
+            <DoubleAnimationUsingKeyFrames Storyboard.TargetName="path1" Storyboard.TargetProperty="(UIElement.Opacity)">
+                <EasingDoubleKeyFrame KeyTime="00:00:00" Value="0.5"/>
+                <EasingDoubleKeyFrame KeyTime="00:00:01" Value="0.5"/>
+                <EasingDoubleKeyFrame KeyTime="00:00:03.5000000" Value="0.5"/>
+                <EasingDoubleKeyFrame KeyTime="00:00:03.6000000" Value="1"/>
+                <EasingDoubleKeyFrame KeyTime="00:00:06.1000000" Value="1"/>
+            </DoubleAnimationUsingKeyFrames>
+            <DoubleAnimationUsingKeyFrames Storyboard.TargetName="path" Storyboard.TargetProperty="(UIElement.Opacity)">
+                <EasingDoubleKeyFrame KeyTime="00:00:00" Value="0.5"/>
+                <EasingDoubleKeyFrame KeyTime="00:00:01" Value="0.5"/>
+                <EasingDoubleKeyFrame KeyTime="00:00:06" Value="0.5"/>
+                <EasingDoubleKeyFrame KeyTime="00:00:06.1000000" Value="1"/>
+            </DoubleAnimationUsingKeyFrames>
+        </Storyboard>
+    </UserControl.Resources>
+    <Grid Width="400" Height="400">
+        <Path Fill="#74B6FF" Data="M34.4,354.4c-9,0-16.3,5.1-16.3,11.3S25.4,377,34.4,377s16.3-5.1,16.3-11.3S43.3,354.4,34.4,354.4z&#xD;&#xA;	 M42.2,372.3c-2.6,3-8.1,2.4-12.3-1.2s-5.7-9.1-3.1-12c2.6-3,8.1-2.4,12.3,1.2C43.3,364,44.6,369.4,42.2,372.3z"/>
+        <Path Fill="#74B6FF" Data="M47.5,277.7V213c0-1-0.7-1.9-1.8-1.9c-1,0-1.9,0.8-1.9,1.9v59.1c-3.3-2.2-8.6-2.5-13.7-0.6&#xD;&#xA;	c-7.4,2.8-11.6,9.3-9.6,14.6c2,5.3,9.5,7.3,16.9,4.5C44,288,48.2,282.5,47.5,277.7z M35.8,286.1c-5.4,2.1-10.7,1.6-11.8-1.2&#xD;&#xA;	c-1-2.8,2.5-6.7,7.9-8.8c5.4-2.1,10.7-1.6,11.8,1.2C44.8,280,41.2,283.9,35.8,286.1z">
+        </Path>
+        <Path Fill="#74B6FF" Data="M47.5,183.8v-64.7c0-1-0.7-1.8-1.8-1.8c-1,0-1.9,0.8-1.9,1.9v59c-3.3-2.2-8.6-2.5-13.7-0.6&#xD;&#xA;	c-7.4,2.8-11.6,9.3-9.6,14.6c2,5.3,9.5,7.3,16.9,4.5C44,194.1,48.2,188.6,47.5,183.8z">
+        </Path>
+        <Path Fill="#74B6FF" Data="M57.4,43.3C52,37.2,48.2,32,47.5,26.1v-0.7c0-1.1-0.7-1.9-1.8-1.9c-1,0-1.9,0.8-1.9,1.9v59&#xD;&#xA;	c-3.3-2.2-8.6-2.5-13.7-0.6c-7.4,2.8-11.6,9.3-9.6,14.6c2,5.3,9.5,7.3,16.9,4.5c6.5-2.5,10.7-8,10.1-12.9V44.3&#xD;&#xA;	c4.6,2.6,16.2,6.4,16.8,20.4c0.3,8.2-5.6,16.6-4.4,16.4c1.1-0.2,7-8.3,7-17S62.8,49.4,57.4,43.3z">
+        </Path>
+        <Path x:Name="path" Opacity="0.5" Fill="#74B6FF" Data="M391,377H73.3v-22.6H391V377z" RenderTransformOrigin="0.184,0.495">
+            <Path.RenderTransform>
+                <CompositeTransform ScaleX="0"/>
+            </Path.RenderTransform>
+        </Path>
+        <Path x:Name="path1" Opacity="0.5" Fill="#74B6FF" Data="M232.1,292.4H73.3v-22.6h158.8V292.4z" RenderTransformOrigin="0.184,0.49">
+            <Path.RenderTransform>
+                <CompositeTransform ScaleX="0"/>
+            </Path.RenderTransform>
+        </Path>
+        <Path x:Name="path2" Opacity="0.5" Fill="#74B6FF" Data="M152.7,198.2H73.3v-22.6h79.4V198.2z" RenderTransformOrigin="0.184,0.495">
+            <Path.RenderTransform>
+                <CompositeTransform ScaleX="0"/>
+            </Path.RenderTransform>
+        </Path>
+        <Path x:Name="path3" Opacity="0.5" Fill="#74B6FF" Data="M113,104.1H73.3V81.5H113V104.1z" RenderTransformOrigin="0.184,0.494">
+            <Path.RenderTransform>
+                <CompositeTransform ScaleX="0"/>
+            </Path.RenderTransform>
+        </Path>
+    </Grid>
+</UserControl>

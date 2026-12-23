@@ -1,0 +1,83 @@
+[
+	{
+		"id": "nhanbiet",
+		"label": "Khả năng nhận biết",
+		"thumb": "btn_subject_nhan_biet",
+		"A": "Bé có thể nhận ra và chỉ đúng một vài sự vật rất quen thuộc khi được gọi tên",
+		"B": "Bé có thể nhận diện và phân biệt các đặc điểm cơ bản của sự vật (màu sắc, hình dạng cơ bản)",
+		"C": "Bé có thể nhận biết và mô tả được chức năng, công dụng hoặc đặc điểm nổi bật (cái ghế dùng để làm gì?)",
+		"D": "Bé có thể nhận biết và giải thích các mối quan hệ phức tạp hơn (nguyên nhân - kết quả, bộ phận - tổng thể)"
+	},
+	{
+		"id": "ngonngu",
+		"label": "Khả năng ngôn ngữ",
+		"thumb": "btn_subject_ngon_ngu",
+		"A": "Bé chưa bật âm và có phản ứng với giọng nói/âm thanh quen thuộc.",
+		"B": "Bé nói được từ đơn hiểu các mệnh lệnh đơn giản và chỉ vào đồ vật quen thuộc khi được gọi tên.",
+		"C": "Bé nói các câu ngắn hoàn chỉnh (2-4 từ), đặt các câu hỏi đơn giản có thể yêu cầu/diễn đạt nhu cầu cơ bản.",
+		"D": "Bé nói chuyện trôi chảy, diễn đạt ý tưởng và cảm xúc rõ ràng, và bắt đầu nhận diện mặt chữ cái, chữ số."
+	},
+	{
+		"id": "toancoban",
+		"label": "Khả năng toán học",
+		"thumb": "btn_subject_toan_co_ban",
+		"A": "Bé chủ yếu làm quen với các khái niệm tiền toán học như nhận biết hình dạng và màu sắc",
+		"B": "Bé bắt đầu có tư duy về số lượng, có thể đếm và so sánh các nhóm đồ vật nhỏ",
+		"C": "Bé có thể nhận diện các số lớn hơn, thực hiện các phép cộng trừ đơn giản và nhận ra quy luật",
+		"D": "Bé có thể giải các bài toán cộng trừ phức tạp và biết xem giờ đơn giản"
+	},
+	{
+		"id": "phonics",
+		"label": "Khả năng Tiếng Anh",
+		"thumb": "btn_subject_phonics",
+		"A": "Bé chưa tiếp xúc với tiếng Anh",
+		"B": "Bé bắt đầu làm quen với bảng chữ cái và nhận diện được mặt chữ",
+		"C": "Bé hiểu mối liên hệ âm-chữ cơ bản và có thể ghép vần các từ đơn giản",
+		"D": "Bé đang học các quy tắc phát âm nâng cao và có thể đọc trơn các từ phức tạp hơn"
+	},
+	{
+		"id": "vocab",
+		"label": "Từ vựng Tiếng Anh",
+		"thumb": "btn_subject_vocabulary",
+		"A": "Bé chủ yếu nghe tiếng Anh thụ động, có thể phản ứng với vài từ đơn lẻ quen thuộc",
+		"B": "Bé có vốn từ vựng nghe-hiểu khá về các chủ đề gần gũi",
+		"C": "Bé có vốn từ vựng phong phú, bao gồm các chủ đề mở rộng",
+		"D": "Bé không chỉ có vốn từ rộng mà còn có thể hiểu được các câu đơn giản"
+	},
+	{
+		"id": "taptrung",
+		"label": "Khả năng tập trung",
+		"thumb": "btn_subject_tap_trung",
+		"A": "Bé chỉ tập trung được trong thời gian rất ngắn và dễ bị phân tâm",
+		"B": "Bé có thể tập trung được vài phút để hoàn thành một nhiệm vụ đơn giản",
+		"C": "Bé có khả năng tập trung bền bỉ để hoàn thành các nhiệm vụ có nhiều bước",
+		"D": "Bé có thể tập trung sâu để giải quyết các vấn đề phức tạp đòi hỏi ghi nhớ và lên kế hoạch"
+	},
+	{
+		"id": "tuduy",
+		"label": "Khả năng tư duy",
+		"thumb": "btn_subject_tu_duy",
+		"A": "Bé chủ yếu khám phá bằng cách thử-sai và lắp ghép theo mẫu có sẵn",
+		"B": "Bé có thể tự mình hoàn thành các bài xếp hình ít mảnh và tìm đường đi đơn giản",
+		"C": "Bé có thể nhận ra quy luật và sắp xếp các đồ vật theo một trật tự logic",
+		"D": "Bé có khả năng suy luận để giải các câu đố logic đòi hỏi tư duy nhiều bước"
+	},
+	{
+		"id": "amnhac",
+		"label": "Khả năng âm nhạc",
+		"thumb": "btn_subject_am_nhac",
+		"A": "Bé thích thú lắng nghe âm thanh và có phản ứng với giai điệu",
+		"B": "Bé có thể phân biệt được âm thanh của sự vật và vỗ tay theo nhịp điệu",
+		"C": "Bé có thể hát theo đúng giai điệu, tiết tấu và bắt đầu nhận diện nốt nhạc",
+		"D": "Bé có khả năng hiểu và gõ lại các tiết tấu phức tạp hơn, có thể chơi giai điệu đơn giản"
+	},
+	{
+		"id": "mythuat",
+		"label": "Khả năng mỹ thuật",
+		"thumb": "btn_subject_my_thuat",
+		"A": "Bé thích thú với việc khám phá màu sắc và vẽ các nét vẽ nguệch ngoạc tự do",
+		"B": "Bé có thể vẽ các hình có chủ đích, phân biệt và gọi tên các màu sắc cơ bản",
+		"C": "Bé có thể vẽ một bức tranh hoàn chỉnh có bố cục và biết cách phối màu",
+		"D": "Bé có khả năng sáng tạo một tác phẩm theo ý tưởng riêng và thể hiện cảm xúc qua tranh vẽ"
+	}
+]

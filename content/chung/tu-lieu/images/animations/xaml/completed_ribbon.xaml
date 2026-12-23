@@ -1,0 +1,457 @@
+<UserControl x:Class="projectname.Paths.completed_ribbon" d:DesignHeight="400" d:DesignWidth="400" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:d="http://schemas.microsoft.com/expression/blend/2008" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" mc:Ignorable="d" FontFamily="{StaticResource PhoneFontFamilyNormal}">
+    <UserControl.Resources>
+        <Storyboard x:Name="sb_vi" RepeatBehavior="Forever">
+            <DoubleAnimationUsingKeyFrames Storyboard.TargetName="loa_trai" Storyboard.TargetProperty="(UIElement.RenderTransform).(CompositeTransform.ScaleX)">
+                <EasingDoubleKeyFrame KeyTime="00:00:00" Value="1"/>
+                <EasingDoubleKeyFrame KeyTime="00:00:00.5000000" Value="1.15">
+                    <EasingDoubleKeyFrame.EasingFunction>
+                        <BackEase EasingMode="EaseInOut"/>
+                    </EasingDoubleKeyFrame.EasingFunction>
+                </EasingDoubleKeyFrame>
+                <EasingDoubleKeyFrame KeyTime="00:00:01" Value="1">
+                    <EasingDoubleKeyFrame.EasingFunction>
+                        <BackEase EasingMode="EaseInOut"/>
+                    </EasingDoubleKeyFrame.EasingFunction>
+                </EasingDoubleKeyFrame>
+            </DoubleAnimationUsingKeyFrames>
+            <DoubleAnimationUsingKeyFrames Storyboard.TargetName="loa_trai" Storyboard.TargetProperty="(UIElement.RenderTransform).(CompositeTransform.ScaleY)">
+                <EasingDoubleKeyFrame KeyTime="00:00:00" Value="1"/>
+                <EasingDoubleKeyFrame KeyTime="00:00:00.5000000" Value="1.15">
+                    <EasingDoubleKeyFrame.EasingFunction>
+                        <BackEase EasingMode="EaseInOut"/>
+                    </EasingDoubleKeyFrame.EasingFunction>
+                </EasingDoubleKeyFrame>
+                <EasingDoubleKeyFrame KeyTime="00:00:01" Value="1">
+                    <EasingDoubleKeyFrame.EasingFunction>
+                        <BackEase EasingMode="EaseInOut"/>
+                    </EasingDoubleKeyFrame.EasingFunction>
+                </EasingDoubleKeyFrame>
+            </DoubleAnimationUsingKeyFrames>
+            <DoubleAnimationUsingKeyFrames Storyboard.TargetName="loa_phai" Storyboard.TargetProperty="(UIElement.RenderTransform).(CompositeTransform.ScaleX)">
+                <EasingDoubleKeyFrame KeyTime="00:00:00" Value="1"/>
+                <EasingDoubleKeyFrame KeyTime="00:00:00.5000000" Value="1.15">
+                    <EasingDoubleKeyFrame.EasingFunction>
+                        <BackEase EasingMode="EaseInOut"/>
+                    </EasingDoubleKeyFrame.EasingFunction>
+                </EasingDoubleKeyFrame>
+                <EasingDoubleKeyFrame KeyTime="00:00:01" Value="1">
+                    <EasingDoubleKeyFrame.EasingFunction>
+                        <BackEase EasingMode="EaseInOut"/>
+                    </EasingDoubleKeyFrame.EasingFunction>
+                </EasingDoubleKeyFrame>
+            </DoubleAnimationUsingKeyFrames>
+            <DoubleAnimationUsingKeyFrames Storyboard.TargetName="loa_phai" Storyboard.TargetProperty="(UIElement.RenderTransform).(CompositeTransform.ScaleY)">
+                <EasingDoubleKeyFrame KeyTime="00:00:00" Value="1"/>
+                <EasingDoubleKeyFrame KeyTime="00:00:00.5000000" Value="1.15">
+                    <EasingDoubleKeyFrame.EasingFunction>
+                        <BackEase EasingMode="EaseInOut"/>
+                    </EasingDoubleKeyFrame.EasingFunction>
+                </EasingDoubleKeyFrame>
+                <EasingDoubleKeyFrame KeyTime="00:00:01" Value="1">
+                    <EasingDoubleKeyFrame.EasingFunction>
+                        <BackEase EasingMode="EaseInOut"/>
+                    </EasingDoubleKeyFrame.EasingFunction>
+                </EasingDoubleKeyFrame>
+            </DoubleAnimationUsingKeyFrames>
+            <DoubleAnimationUsingKeyFrames Storyboard.TargetName="hoanthanh" Storyboard.TargetProperty="(UIElement.Opacity)">
+                <EasingDoubleKeyFrame KeyTime="00:00:00" Value="1"/>
+                <EasingDoubleKeyFrame KeyTime="00:00:01" Value="1"/>
+            </DoubleAnimationUsingKeyFrames>
+            <DoubleAnimationUsingKeyFrames Storyboard.TargetName="completed" Storyboard.TargetProperty="(UIElement.Opacity)">
+                <EasingDoubleKeyFrame KeyTime="00:00:00" Value="0"/>
+                <EasingDoubleKeyFrame KeyTime="00:00:01" Value="0"/>
+            </DoubleAnimationUsingKeyFrames>
+            <DoubleAnimationUsingKeyFrames Storyboard.TargetName="canh_phai" Storyboard.TargetProperty="(UIElement.RenderTransform).(CompositeTransform.Rotation)">
+                <EasingDoubleKeyFrame KeyTime="00:00:00" Value="0"/>
+                <EasingDoubleKeyFrame KeyTime="00:00:00.3000000" Value="10">
+                    <EasingDoubleKeyFrame.EasingFunction>
+                        <BackEase EasingMode="EaseInOut"/>
+                    </EasingDoubleKeyFrame.EasingFunction>
+                </EasingDoubleKeyFrame>
+                <EasingDoubleKeyFrame KeyTime="00:00:00.6000000" Value="0">
+                    <EasingDoubleKeyFrame.EasingFunction>
+                        <BackEase EasingMode="EaseInOut"/>
+                    </EasingDoubleKeyFrame.EasingFunction>
+                </EasingDoubleKeyFrame>
+                <EasingDoubleKeyFrame KeyTime="00:00:01" Value="0"/>
+            </DoubleAnimationUsingKeyFrames>
+            <DoubleAnimationUsingKeyFrames Storyboard.TargetName="canh_trai" Storyboard.TargetProperty="(UIElement.RenderTransform).(CompositeTransform.Rotation)">
+                <EasingDoubleKeyFrame KeyTime="00:00:00" Value="0"/>
+                <EasingDoubleKeyFrame KeyTime="00:00:00.3000000" Value="-10">
+                    <EasingDoubleKeyFrame.EasingFunction>
+                        <BackEase EasingMode="EaseInOut"/>
+                    </EasingDoubleKeyFrame.EasingFunction>
+                </EasingDoubleKeyFrame>
+                <EasingDoubleKeyFrame KeyTime="00:00:00.6000000" Value="0">
+                    <EasingDoubleKeyFrame.EasingFunction>
+                        <BackEase EasingMode="EaseInOut"/>
+                    </EasingDoubleKeyFrame.EasingFunction>
+                </EasingDoubleKeyFrame>
+                <EasingDoubleKeyFrame KeyTime="00:00:01" Value="0"/>
+            </DoubleAnimationUsingKeyFrames>
+            <DoubleAnimationUsingKeyFrames Storyboard.TargetName="sao" Storyboard.TargetProperty="(UIElement.RenderTransform).(CompositeTransform.ScaleX)">
+                <EasingDoubleKeyFrame KeyTime="00:00:00" Value="1"/>
+                <EasingDoubleKeyFrame KeyTime="00:00:00.3000000" Value="1.1">
+                    <EasingDoubleKeyFrame.EasingFunction>
+                        <BackEase EasingMode="EaseInOut"/>
+                    </EasingDoubleKeyFrame.EasingFunction>
+                </EasingDoubleKeyFrame>
+                <EasingDoubleKeyFrame KeyTime="00:00:00.6000000" Value="1">
+                    <EasingDoubleKeyFrame.EasingFunction>
+                        <BackEase EasingMode="EaseInOut"/>
+                    </EasingDoubleKeyFrame.EasingFunction>
+                </EasingDoubleKeyFrame>
+                <EasingDoubleKeyFrame KeyTime="00:00:01" Value="1"/>
+            </DoubleAnimationUsingKeyFrames>
+            <DoubleAnimationUsingKeyFrames Storyboard.TargetName="sao" Storyboard.TargetProperty="(UIElement.RenderTransform).(CompositeTransform.ScaleY)">
+                <EasingDoubleKeyFrame KeyTime="00:00:00" Value="1"/>
+                <EasingDoubleKeyFrame KeyTime="00:00:00.3000000" Value="1.15">
+                    <EasingDoubleKeyFrame.EasingFunction>
+                        <BackEase EasingMode="EaseInOut"/>
+                    </EasingDoubleKeyFrame.EasingFunction>
+                </EasingDoubleKeyFrame>
+                <EasingDoubleKeyFrame KeyTime="00:00:00.6000000" Value="1">
+                    <EasingDoubleKeyFrame.EasingFunction>
+                        <BackEase EasingMode="EaseInOut"/>
+                    </EasingDoubleKeyFrame.EasingFunction>
+                </EasingDoubleKeyFrame>
+                <EasingDoubleKeyFrame KeyTime="00:00:01" Value="1"/>
+            </DoubleAnimationUsingKeyFrames>
+        </Storyboard>
+        <Storyboard x:Name="sb_en" RepeatBehavior="Forever">
+            <DoubleAnimationUsingKeyFrames Storyboard.TargetName="loa_trai" Storyboard.TargetProperty="(UIElement.RenderTransform).(CompositeTransform.ScaleX)">
+                <EasingDoubleKeyFrame KeyTime="00:00:00" Value="1"/>
+                <EasingDoubleKeyFrame KeyTime="00:00:00.5000000" Value="1.15">
+                    <EasingDoubleKeyFrame.EasingFunction>
+                        <BackEase EasingMode="EaseInOut"/>
+                    </EasingDoubleKeyFrame.EasingFunction>
+                </EasingDoubleKeyFrame>
+                <EasingDoubleKeyFrame KeyTime="00:00:01" Value="1">
+                    <EasingDoubleKeyFrame.EasingFunction>
+                        <BackEase EasingMode="EaseInOut"/>
+                    </EasingDoubleKeyFrame.EasingFunction>
+                </EasingDoubleKeyFrame>
+            </DoubleAnimationUsingKeyFrames>
+            <DoubleAnimationUsingKeyFrames Storyboard.TargetName="loa_trai" Storyboard.TargetProperty="(UIElement.RenderTransform).(CompositeTransform.ScaleY)">
+                <EasingDoubleKeyFrame KeyTime="00:00:00" Value="1"/>
+                <EasingDoubleKeyFrame KeyTime="00:00:00.5000000" Value="1.15">
+                    <EasingDoubleKeyFrame.EasingFunction>
+                        <BackEase EasingMode="EaseInOut"/>
+                    </EasingDoubleKeyFrame.EasingFunction>
+                </EasingDoubleKeyFrame>
+                <EasingDoubleKeyFrame KeyTime="00:00:01" Value="1">
+                    <EasingDoubleKeyFrame.EasingFunction>
+                        <BackEase EasingMode="EaseInOut"/>
+                    </EasingDoubleKeyFrame.EasingFunction>
+                </EasingDoubleKeyFrame>
+            </DoubleAnimationUsingKeyFrames>
+            <DoubleAnimationUsingKeyFrames Storyboard.TargetName="loa_phai" Storyboard.TargetProperty="(UIElement.RenderTransform).(CompositeTransform.ScaleX)">
+                <EasingDoubleKeyFrame KeyTime="00:00:00" Value="1"/>
+                <EasingDoubleKeyFrame KeyTime="00:00:00.5000000" Value="1.15">
+                    <EasingDoubleKeyFrame.EasingFunction>
+                        <BackEase EasingMode="EaseInOut"/>
+                    </EasingDoubleKeyFrame.EasingFunction>
+                </EasingDoubleKeyFrame>
+                <EasingDoubleKeyFrame KeyTime="00:00:01" Value="1">
+                    <EasingDoubleKeyFrame.EasingFunction>
+                        <BackEase EasingMode="EaseInOut"/>
+                    </EasingDoubleKeyFrame.EasingFunction>
+                </EasingDoubleKeyFrame>
+            </DoubleAnimationUsingKeyFrames>
+            <DoubleAnimationUsingKeyFrames Storyboard.TargetName="loa_phai" Storyboard.TargetProperty="(UIElement.RenderTransform).(CompositeTransform.ScaleY)">
+                <EasingDoubleKeyFrame KeyTime="00:00:00" Value="1"/>
+                <EasingDoubleKeyFrame KeyTime="00:00:00.5000000" Value="1.15">
+                    <EasingDoubleKeyFrame.EasingFunction>
+                        <BackEase EasingMode="EaseInOut"/>
+                    </EasingDoubleKeyFrame.EasingFunction>
+                </EasingDoubleKeyFrame>
+                <EasingDoubleKeyFrame KeyTime="00:00:01" Value="1">
+                    <EasingDoubleKeyFrame.EasingFunction>
+                        <BackEase EasingMode="EaseInOut"/>
+                    </EasingDoubleKeyFrame.EasingFunction>
+                </EasingDoubleKeyFrame>
+            </DoubleAnimationUsingKeyFrames>
+            <DoubleAnimationUsingKeyFrames Storyboard.TargetName="hoanthanh" Storyboard.TargetProperty="(UIElement.Opacity)">
+                <EasingDoubleKeyFrame KeyTime="00:00:00" Value="0"/>
+                <EasingDoubleKeyFrame KeyTime="00:00:01" Value="0"/>
+            </DoubleAnimationUsingKeyFrames>
+            <DoubleAnimationUsingKeyFrames Storyboard.TargetName="completed" Storyboard.TargetProperty="(UIElement.Opacity)">
+                <EasingDoubleKeyFrame KeyTime="00:00:00" Value="1"/>
+                <EasingDoubleKeyFrame KeyTime="00:00:01" Value="1"/>
+            </DoubleAnimationUsingKeyFrames>
+            <DoubleAnimationUsingKeyFrames Storyboard.TargetName="canh_phai" Storyboard.TargetProperty="(UIElement.RenderTransform).(CompositeTransform.Rotation)">
+                <EasingDoubleKeyFrame KeyTime="00:00:00" Value="0"/>
+                <EasingDoubleKeyFrame KeyTime="00:00:00.3000000" Value="10">
+                    <EasingDoubleKeyFrame.EasingFunction>
+                        <BackEase EasingMode="EaseInOut"/>
+                    </EasingDoubleKeyFrame.EasingFunction>
+                </EasingDoubleKeyFrame>
+                <EasingDoubleKeyFrame KeyTime="00:00:00.6000000" Value="0">
+                    <EasingDoubleKeyFrame.EasingFunction>
+                        <BackEase EasingMode="EaseInOut"/>
+                    </EasingDoubleKeyFrame.EasingFunction>
+                </EasingDoubleKeyFrame>
+                <EasingDoubleKeyFrame KeyTime="00:00:01" Value="0"/>
+            </DoubleAnimationUsingKeyFrames>
+            <DoubleAnimationUsingKeyFrames Storyboard.TargetName="canh_trai" Storyboard.TargetProperty="(UIElement.RenderTransform).(CompositeTransform.Rotation)">
+                <EasingDoubleKeyFrame KeyTime="00:00:00" Value="0"/>
+                <EasingDoubleKeyFrame KeyTime="00:00:00.3000000" Value="-10">
+                    <EasingDoubleKeyFrame.EasingFunction>
+                        <BackEase EasingMode="EaseInOut"/>
+                    </EasingDoubleKeyFrame.EasingFunction>
+                </EasingDoubleKeyFrame>
+                <EasingDoubleKeyFrame KeyTime="00:00:00.6000000" Value="0">
+                    <EasingDoubleKeyFrame.EasingFunction>
+                        <BackEase EasingMode="EaseInOut"/>
+                    </EasingDoubleKeyFrame.EasingFunction>
+                </EasingDoubleKeyFrame>
+                <EasingDoubleKeyFrame KeyTime="00:00:01" Value="0"/>
+            </DoubleAnimationUsingKeyFrames>
+            <DoubleAnimationUsingKeyFrames Storyboard.TargetName="sao" Storyboard.TargetProperty="(UIElement.RenderTransform).(CompositeTransform.ScaleX)">
+                <EasingDoubleKeyFrame KeyTime="00:00:00" Value="1"/>
+                <EasingDoubleKeyFrame KeyTime="00:00:00.3000000" Value="1.1">
+                    <EasingDoubleKeyFrame.EasingFunction>
+                        <BackEase EasingMode="EaseInOut"/>
+                    </EasingDoubleKeyFrame.EasingFunction>
+                </EasingDoubleKeyFrame>
+                <EasingDoubleKeyFrame KeyTime="00:00:00.6000000" Value="1">
+                    <EasingDoubleKeyFrame.EasingFunction>
+                        <BackEase EasingMode="EaseInOut"/>
+                    </EasingDoubleKeyFrame.EasingFunction>
+                </EasingDoubleKeyFrame>
+                <EasingDoubleKeyFrame KeyTime="00:00:01" Value="1"/>
+            </DoubleAnimationUsingKeyFrames>
+            <DoubleAnimationUsingKeyFrames Storyboard.TargetName="sao" Storyboard.TargetProperty="(UIElement.RenderTransform).(CompositeTransform.ScaleY)">
+                <EasingDoubleKeyFrame KeyTime="00:00:00" Value="1"/>
+                <EasingDoubleKeyFrame KeyTime="00:00:00.3000000" Value="1.15">
+                    <EasingDoubleKeyFrame.EasingFunction>
+                        <BackEase EasingMode="EaseInOut"/>
+                    </EasingDoubleKeyFrame.EasingFunction>
+                </EasingDoubleKeyFrame>
+                <EasingDoubleKeyFrame KeyTime="00:00:00.6000000" Value="1">
+                    <EasingDoubleKeyFrame.EasingFunction>
+                        <BackEase EasingMode="EaseInOut"/>
+                    </EasingDoubleKeyFrame.EasingFunction>
+                </EasingDoubleKeyFrame>
+                <EasingDoubleKeyFrame KeyTime="00:00:01" Value="1"/>
+            </DoubleAnimationUsingKeyFrames>
+        </Storyboard>
+    </UserControl.Resources>
+    <Grid Width="400" Height="400">
+        <Grid>
+            <Path Fill="#A3A3A3" Data="M199.9,235.8c-1.7,4.6-5.3,7.3-8.6,6.1s-4.8-5.8-3.2-10.3c1.7-4.6,5.3-7.2,8.7-6&#xD;&#xA;		C200.1,226.9,201.6,231.3,199.9,235.8z">
+            </Path>
+            <Path Fill="#B0B0B0" Data="M195.7,227.2c0,0-6.2-3.9-10.3,1.9c-4.1,5.8,1.6,11,4.9,12c2.6-0.3,5.9-3.6,6.9-6.3&#xD;&#xA;		C198.8,230.7,196.7,228.3,195.7,227.2z">
+            </Path>
+            <Path Fill="#6B6B6B" Data="M197.2,234.8c1.5-4.2-0.5-6.5-1.5-7.6c0,0-0.3-0.2-0.9-0.5c1.1,1.1,3,3.6,1.5,7.7c-1,2.7-4.3,5.9-6.9,6.1&#xD;&#xA;		c-0.3-0.1-0.6-0.2-1-0.4c0.7,0.5,1.4,0.8,2,1C192.9,240.9,196.2,237.5,197.2,234.8z">
+            </Path>
+            <Path Fill="#FFFFFF" Data="M186.4,230.4c0,0,3-5,9.3-2.1c0,0,1.1,1.3,1,3.6c0,0-2.1-2.3-5.4-2.5C188.8,229.2,187.4,230,186.4,230.4z">
+            </Path>
+            <Path Fill="#FFFFFF" Data="M196.8,228.4c0,0,1.5-0.5,2.7,0c0.6,0.8,1.3,3.2,0.7,5c0,0-0.6-0.6-2.4-1.1&#xD;&#xA;		C197.8,232.4,198.2,230.6,196.8,228.4z">
+            </Path>
+            <Path Fill="#FFC422" Data="M109.1,224.2c0,0-34.5-12.9-42.5-18c-3.3-2.1-7.8-5.8-4.5-12.8c3.3-7,9.8-15.1,22.1-9.4&#xD;&#xA;		c12.3,5.8,101.8,50.9,101.8,50.9s1.6,0,2.7-2.6c0.4-0.9,0.4-1.9-0.6-3.1c-3.2-2.3-85.4-43.4-99.8-49.9c-14.3-6.5-23.9-6.6-32,9.8&#xD;&#xA;		c-5.8,11.9,2,19.5,5.2,21.6c10.3,6.6,44.5,19.2,44.5,19.2S107.6,226.4,109.1,224.2z">
+            </Path>
+            <Path Fill="#ED9F14" Data="M68.5,209.3c6.6,4.2,30.7,13.5,39.4,16.8c0.4-0.7,0.7-1.3,1.1-1.9c0,0-34.5-12.9-42.5-18&#xD;&#xA;		c-1-0.7-2.2-1.5-3.2-2.5C64.3,206.3,66.6,208.1,68.5,209.3z">
+            </Path>
+            <Path Fill="#ED9F14" Data="M58.2,191.3c8-16.4,16.7-12.8,28.7-7.5c10.9,4.8,66.3,35.3,90.3,45.5c5.9,2.5,9.6,5.3,11.7,2.2&#xD;&#xA;		c0.1-0.7-0.1-1.5-0.8-2.4c-3.2-2.3-85.4-43.4-99.8-49.9c-14.3-6.5-23.9-6.6-32,9.8c-4,8.2-1.5,14.4,1.5,18.2&#xD;&#xA;		C56,203.6,55.1,197.6,58.2,191.3z">
+            </Path>
+            <Path Fill="#FFC422" Data="M74.5,139.3c0,0-0.2,8.1,7.3,16c2.9,3.1,17,13.6,33.8,25.3c29,20.4,65.8,45.1,65.8,45.1s6.9,5.4,9,10.9&#xD;&#xA;		c1.6,4.3,3.4,10.6-1.7,16.8c-7,8.4-12.2,8.6-23.5,4.9c-6.3-2.1-29-11-48.2-19c-16.5-6.9-29-12.4-34.5-14.5&#xD;&#xA;		c-5.6-2.2-14.5-8-11.9-15.2c4-11.2,15-5.5,18.8-3.7c3.8,1.8,54.4,24.9,54.4,24.9s3.7,1.5,5.6,3.6c2.5,2.7,1.7,6.1-1.1,10.9&#xD;&#xA;		c-0.9-0.4-3.2-1.2-5-2c0.6-1.2,1.5-2.7,1.9-4.7c0.3-1.6-1.9-2.4-3.4-3.1l-58.4-26.3c0,0-5.4-2.3-7.2,2.2c-1.5,3.9,2.8,5.6,5.8,6.9&#xD;&#xA;		c1.8,0.8,27.7,11.4,51.3,21c15.7,6.4,25.8,11.1,33.4,13.4c5.3,1.6,9.7,3.8,14.5,0c8.7-6.9,3.9-17.5-4.3-22.4&#xD;&#xA;		c-8.2-5-98.4-54-106.4-57.3c-4.2-1.7-13.9-0.8-20.6,2.4C50.1,175.3,66.9,160.4,74.5,139.3z">
+            </Path>
+            <Path Fill="#FFC422" Data="M101,247.1l-1.5-0.9c-1.3-0.8-1.7-2.4-0.9-3.7l33.5-55.6l6.1,3.7l-33.5,55.6&#xD;&#xA;		C103.9,247.5,102.3,247.9,101,247.1z">
+            </Path>
+            <Path Fill="#FFC422" Data="M109,251.3l-1.5-0.9c-1.3-0.8-1.7-2.4-0.9-3.7l33.2-55.1l6.1,3.7l-33.2,55.1&#xD;&#xA;		C111.9,251.7,110.3,252.1,109,251.3z">
+            </Path>
+            <Path Fill="#FFC422" Data="M117.2,255.2l-1.5-0.9c-1.3-0.8-1.7-2.4-1-3.6l32.6-54l6.1,3.7l-32.6,54C120.1,255.6,118.4,256,117.2,255.2&#xD;&#xA;		z">
+            </Path>
+            <Path Fill="#FFFFFF" Data="M83.6,165.4c-0.4-0.3-0.4-0.8-0.2-1.2c0.3-0.4,0.8-0.5,1.2-0.3l42.6,28c0.4,0.3,0.5,0.8,0.3,1.2&#xD;&#xA;		c-0.3,0.4-0.8,0.5-1.2,0.3L83.6,165.4L83.6,165.4z">
+            </Path>
+            <Path Fill="#FFFFFF" Data="M149.6,208.7c-0.4-0.3-0.4-0.8-0.2-1.2c0.3-0.4,0.8-0.5,1.2-0.3c9.1,5.9,26.5,17.2,27.4,17.7&#xD;&#xA;		c0.4,0.2,0.6,0.8,0.3,1.2c-0.2,0.4-0.8,0.6-1.2,0.3C176,225.9,150.7,209.5,149.6,208.7L149.6,208.7z">
+            </Path>
+            <Path Fill="#FFFFFF" Data="M72.6,209.1c-0.2-0.1-0.2-0.4-0.1-0.6c3.8-5.3,8.4-3.9,10.9-3.2h0.1c2.8,0.8,27.2,12,28.3,12.5&#xD;&#xA;		c0.2,0.1,0.3,0.4,0.2,0.6c-0.1,0.2-0.4,0.3-0.6,0.2c-0.3-0.1-25.4-11.7-28.1-12.5h-0.1c-2.6-0.8-6.5-2-9.9,2.8&#xD;&#xA;		C73.1,209.2,72.8,209.3,72.6,209.1L72.6,209.1z">
+            </Path>
+            <Path Fill="#FFFFFF" Data="M152,250.9c-0.1-0.1-0.2-0.3-0.1-0.5c0.1-0.2,0.3-0.4,0.6-0.3c0.2,0.1,18,5.8,22.8,6.4&#xD;&#xA;		c4.7,0.5,8.7-2.8,9.9-8.3c0.1-0.2,0.3-0.4,0.5-0.3c0.2,0.1,0.4,0.3,0.3,0.5c-1.3,5.9-5.7,9.5-10.9,9c-5-0.6-22.3-6.2-23-6.4&#xD;&#xA;		C152.1,250.9,152.1,250.9,152,250.9z">
+            </Path>
+            <Path Fill="#A3A3A3" Data="M200.7,235.8c1.7,4.6,5.3,7.3,8.6,6.1s4.8-5.8,3.2-10.3c-1.7-4.6-5.3-7.2-8.7-6&#xD;&#xA;		C200.5,226.9,199,231.3,200.7,235.8z">
+            </Path>
+            <Path Fill="#B0B0B0" Data="M204.9,227.2c0,0,6.2-3.9,10.3,1.9c4.1,5.8-1.6,11-4.9,12c-2.6-0.3-5.9-3.6-6.9-6.3&#xD;&#xA;		C201.8,230.7,203.9,228.3,204.9,227.2z">
+            </Path>
+            <Path Fill="#6B6B6B" Data="M203.4,234.8c-1.5-4.2,0.5-6.5,1.5-7.6c0,0,0.3-0.2,0.9-0.5c-1.1,1.1-3,3.6-1.5,7.7c1,2.7,4.3,5.9,6.9,6.1&#xD;&#xA;		c0.3-0.1,0.6-0.2,1-0.4c-0.7,0.5-1.4,0.8-2,1C207.7,240.9,204.4,237.5,203.4,234.8z">
+            </Path>
+            <Path Fill="#FFFFFF" Data="M214.2,230.4c0,0-3-5-9.3-2.1c0,0-1.1,1.3-1,3.6c0,0,2.1-2.3,5.4-2.5C211.8,229.2,213.2,230,214.2,230.4z">
+            </Path>
+            <Path Fill="#FFFFFF" Data="M203.8,228.4c0,0-1.5-0.5-2.7,0c-0.6,0.8-1.3,3.2-0.7,5c0,0,0.6-0.6,2.4-1.1&#xD;&#xA;		C202.8,232.4,202.4,230.6,203.8,228.4z">
+            </Path>
+            <Path Fill="#FFC422" Data="M291.5,224.2c0,0,34.5-12.9,42.5-18c3.3-2.1,7.8-5.8,4.5-12.8s-9.8-15.1-22.1-9.4&#xD;&#xA;		c-12.3,5.8-101.8,50.9-101.8,50.9s-1.6,0-2.7-2.6c-0.4-0.9-0.4-1.9,0.6-3.1c3.2-2.3,85.4-43.4,99.8-49.9c14.3-6.5,23.9-6.6,32,9.8&#xD;&#xA;		c5.8,11.9-2,19.5-5.2,21.6c-10.3,6.6-44.5,19.2-44.5,19.2S293,226.4,291.5,224.2z">
+            </Path>
+            <Path Fill="#ED9F14" Data="M332.1,209.3c-6.6,4.2-30.7,13.5-39.4,16.8c-0.4-0.7-0.7-1.3-1.1-1.9c0,0,34.5-12.9,42.5-18&#xD;&#xA;		c1-0.7,2.2-1.5,3.2-2.5C336.3,206.3,334,208.1,332.1,209.3z">
+            </Path>
+            <Path Fill="#ED9F14" Data="M342.4,191.3c-8-16.4-16.7-12.8-28.7-7.5c-10.9,4.8-66.3,35.3-90.3,45.5c-5.9,2.5-9.6,5.3-11.7,2.2&#xD;&#xA;		c-0.1-0.7,0.1-1.5,0.8-2.4c3.2-2.3,85.4-43.4,99.8-49.9c14.3-6.5,23.9-6.6,32,9.8c4,8.2,1.5,14.4-1.5,18.2&#xD;&#xA;		C344.6,203.6,345.5,197.6,342.4,191.3z">
+            </Path>
+            <Path Fill="#FFC422" Data="M326.1,139.3c0,0,0.2,8.1-7.3,16c-2.9,3.1-17,13.6-33.8,25.3c-29,20.4-65.8,45.1-65.8,45.1s-6.9,5.4-9,10.9&#xD;&#xA;		c-1.6,4.3-3.4,10.6,1.7,16.8c7,8.4,12.2,8.6,23.5,4.9c6.3-2.1,29-11,48.2-19c16.5-6.9,29-12.4,34.5-14.5c5.6-2.2,14.5-8,11.9-15.2&#xD;&#xA;		c-4-11.2-15-5.5-18.8-3.7s-54.4,24.9-54.4,24.9s-3.7,1.5-5.6,3.6c-2.5,2.7-1.7,6.1,1.1,10.9c0.9-0.4,3.2-1.2,5-2&#xD;&#xA;		c-0.6-1.2-1.5-2.7-1.9-4.7c-0.3-1.6,1.9-2.4,3.4-3.1l58.4-26.3c0,0,5.4-2.3,7.2,2.2c1.5,3.9-2.8,5.6-5.8,6.9&#xD;&#xA;		c-1.8,0.8-27.7,11.4-51.3,21c-15.7,6.4-25.8,11.1-33.4,13.4c-5.3,1.6-9.7,3.8-14.5,0c-8.7-6.9-3.9-17.5,4.3-22.4&#xD;&#xA;		c8.2-5,98.4-54,106.4-57.3c4.2-1.7,13.9-0.8,20.6,2.4C350.5,175.3,333.7,160.4,326.1,139.3z">
+            </Path>
+            <Path Fill="#FFC422" Data="M299.6,247.1l1.5-0.9c1.3-0.8,1.7-2.4,0.9-3.7l-33.5-55.6l-6.1,3.7l33.5,55.6&#xD;&#xA;		C296.7,247.5,298.3,247.9,299.6,247.1z">
+            </Path>
+            <Path Fill="#FFC422" Data="M291.6,251.3l1.5-0.9c1.3-0.8,1.7-2.4,0.9-3.7l-33.2-55.1l-6.1,3.7l33.2,55.1&#xD;&#xA;		C288.7,251.7,290.3,252.1,291.6,251.3z">
+            </Path>
+            <Path Fill="#FFC422" Data="M283.4,255.2l1.5-0.9c1.3-0.8,1.7-2.4,1-3.6l-32.6-54l-6.1,3.7l32.6,54C280.5,255.6,282.2,256,283.4,255.2z&#xD;&#xA;		">
+            </Path>
+            <Path Fill="#FFFFFF" Data="M317,165.4c0.4-0.3,0.4-0.8,0.2-1.2c-0.3-0.4-0.8-0.5-1.2-0.3l-42.6,28c-0.4,0.3-0.5,0.8-0.3,1.2&#xD;&#xA;		c0.3,0.4,0.8,0.5,1.2,0.3L317,165.4L317,165.4z">
+            </Path>
+            <Path Fill="#FFFFFF" Data="M251,208.7c0.4-0.3,0.4-0.8,0.2-1.2c-0.3-0.4-0.8-0.5-1.2-0.3c-9.1,5.9-26.5,17.2-27.4,17.7&#xD;&#xA;		c-0.4,0.2-0.6,0.8-0.3,1.2c0.2,0.4,0.8,0.6,1.2,0.3C224.6,225.9,249.9,209.5,251,208.7L251,208.7z">
+            </Path>
+            <Grid x:Name="canh_phai" RenderTransformOrigin="0.56,0.489">
+                <Grid.RenderTransform>
+                    <CompositeTransform/>
+                </Grid.RenderTransform>
+                <Path Fill="#947BF9" Data="M225.6,204.7c-6.2-4.8-8.8-21.2,23.5-38.8s37.8-21.9,43.5-28.6s6.6-8.1,8.9-8.8c2.2-0.7,4.7,7.8,1.8,18.9&#xD;&#xA;			c-2.9,11.1-15.3,19.1-26,23.2c0,0,14.9-5.4,16.8-0.9s-4.3,16-27.8,16.1c0,0,11.2,1,10.4,6.9c-0.7,5.9-12.1,6.2-33,6.4&#xD;&#xA;			c0,0,5.9,0.9,6.9,4c1,3-0.1,4.3-3.4,3.5c-3.3-0.8-10.9-0.5-13.7-0.4C230.9,206.3,228.3,206.9,225.6,204.7z">
+                </Path>
+                <Path Fill="#9AC2FC" Data="M224.3,201.5c-4.6-4.9-1.9-19.1,20.8-36s28.2-19.1,33.6-27.3c5.3-8.2,5.9-8.5,7.3-8.8&#xD;&#xA;			c1.5-0.2,4.5,8.9,3.1,16.2c-1.5,7.3-6.7,15.6-16.4,21.1c0,0,9.1-3,10.8-0.3c1.7,2.7-4.2,15.2-20.7,16.3c0,0,7.8,1.3,7.8,4.8&#xD;&#xA;			c0.1,3.6-4.8,7.9-26,8.9c0,0,2.9,1.5,4.3,3.7c1.4,2.2,0,3-2.6,2.9c-2.6,0-4-0.1-8.4,0.5C233.6,204.2,229.1,206.6,224.3,201.5z">
+                </Path>
+                <Path Fill="#FFEE89" Data="M224.7,197.2c-2.5-0.5-5-6.8,3.4-17.4c8.4-10.6,23.8-23,30.3-28.4s8.4-10.5,11.2-11.4&#xD;&#xA;			c2.7-0.9,6.5,10.8-9.9,20.3c0,0,9.5-4.2,11.3-2.1c1.8,2.1-5.9,9.4-14.6,11.7c0,0,6.5,0.2,7,2.8s-4.8,4.9-10.8,6.6&#xD;&#xA;			c0,0,3.1,0.3,3.6,2.2c0.5,1.9-2.7,5-12.2,6.3c0,0,4.4,0.9,4.7,2s-1.9,2.9-7.6,4c-5.7,1.1-8.5,1.6-11.3,2.4&#xD;&#xA;			C226.9,197,226,197.4,224.7,197.2z">
+                </Path>
+                <Path Fill="#F69BFF" Data="M223.7,196.6c-2.6-1-3.3-7,1.7-15.7s13.3-16.7,17.8-22.2c4.6-5.6,5.8-9.5,7.6-10.4c1.7-0.8,6.5,6.2-5.3,17&#xD;&#xA;			c0,0,6.5-5,8.7-3c2.2,2.1-5.6,8.5-9.7,10.5c0,0,5.1-0.4,5.7,1.3s-2,4.8-7.6,6.5c0,0,2.3,0,2.9,1.6s-3.8,4.5-8.6,6.1&#xD;&#xA;			c0,0,3.3-0.2,3.8,0.8s-1.6,3.1-5.6,4.2c-4,1.1-6.1,1.6-7.8,2.5S225.4,197.2,223.7,196.6z">
+                </Path>
+            </Grid>
+            <Grid x:Name="canh_trai" RenderTransformOrigin="0.438,0.485">
+                <Grid.RenderTransform>
+                    <CompositeTransform/>
+                </Grid.RenderTransform>
+                <Path Fill="#947BF9" Data="M167.1,206.3c-2.8-0.1-10.4-0.4-13.7,0.4c-3.3,0.8-4.4-0.5-3.4-3.5s6.9-4,6.9-4c-20.9-0.2-32.3-0.5-33-6.4&#xD;&#xA;			c-0.8-5.9,10.4-6.9,10.4-6.9c-23.4-0.1-29.6-11.6-27.8-16.1c1.9-4.5,16.8,0.9,16.8,0.9c-10.7-4-23.1-12.1-26-23.2&#xD;&#xA;			c-2.9-11.1-0.4-19.6,1.8-18.9c2.2,0.7,3.2,2.1,8.9,8.8s11.2,10.9,43.5,28.6s29.7,34,23.5,38.8&#xD;&#xA;			C172.4,206.9,169.8,206.3,167.1,206.3z">
+                </Path>
+                <Path Fill="#9AC2FC" Data="M162.8,203.6c-4.4-0.6-5.8-0.5-8.4-0.5c-2.5,0.1-4-0.7-2.6-2.9s4.3-3.7,4.3-3.7c-21.2-1-26.1-5.4-26-8.9&#xD;&#xA;			c0.1-3.6,7.8-4.8,7.8-4.8c-16.5-1.1-22.4-13.6-20.7-16.3c1.7-2.7,10.8,0.3,10.8,0.3c-9.7-5.5-14.9-13.8-16.4-21.1&#xD;&#xA;			c-1.4-7.3,1.6-16.4,3.1-16.2s2,0.6,7.3,8.8s10.9,10.5,33.6,27.3s25.4,31.1,20.8,36C171.6,206.6,167.1,204.2,162.8,203.6z">
+                </Path>
+                <Path Fill="#FFEE89" Data="M171,196.2c-2.8-0.9-5.6-1.3-11.3-2.4c-5.7-1.1-7.9-2.9-7.6-4c0.3-1.2,4.7-2,4.7-2&#xD;&#xA;			c-9.5-1.2-12.8-4.4-12.2-6.3c0.5-1.9,3.6-2.2,3.6-2.2c-5.9-1.7-11.3-4-10.8-6.6s7-2.8,7-2.8c-8.7-2.3-16.5-9.6-14.6-11.7&#xD;&#xA;			c1.8-2.1,11.3,2.1,11.3,2.1c-16.4-9.5-12.6-21.2-9.9-20.3c2.8,0.9,4.7,6,11.2,11.4s21.9,17.8,30.3,28.4&#xD;&#xA;			c8.4,10.6,5.9,16.9,3.4,17.4C174.7,197.4,173.9,197,171,196.2z">
+                </Path>
+                <Path Fill="#F69BFF" Data="M173.3,196.1c-1.7-0.8-3.8-1.3-7.8-2.5c-4-1.1-6.1-3.2-5.6-4.2c0.5-1.1,3.8-0.8,3.8-0.8&#xD;&#xA;			c-4.7-1.7-9.1-4.5-8.6-6.1s2.9-1.6,2.9-1.6c-5.6-1.7-8.2-4.9-7.6-6.5s5.7-1.3,5.7-1.3c-4.1-2-11.9-8.4-9.7-10.5c2.2-2,8.7,3,8.7,3&#xD;&#xA;			c-11.8-10.9-7-17.9-5.3-17c1.7,0.8,3,4.8,7.6,10.4c4.6,5.5,12.8,13.5,17.8,22.2s4.3,14.7,1.7,15.7&#xD;&#xA;			C175.3,197.2,175,196.9,173.3,196.1z">
+                </Path>
+            </Grid>
+            <Path Fill="#FFFFFF" Data="M328,209.1c0.2-0.1,0.2-0.4,0.1-0.6c-3.8-5.3-8.4-3.9-10.9-3.2h-0.1c-2.8,0.8-27.2,12-28.3,12.5&#xD;&#xA;		c-0.2,0.1-0.3,0.4-0.2,0.6c0.1,0.2,0.4,0.3,0.6,0.2c0.3-0.1,25.4-11.7,28.1-12.5h0.1c2.6-0.8,6.5-2,9.9,2.8&#xD;&#xA;		C327.5,209.2,327.8,209.3,328,209.1L328,209.1z">
+            </Path>
+            <Path Fill="#FFFFFF" Data="M248.6,250.9c0.1-0.1,0.2-0.3,0.1-0.5c-0.1-0.2-0.3-0.4-0.6-0.3c-0.2,0.1-18,5.8-22.8,6.4&#xD;&#xA;		c-4.7,0.5-8.7-2.8-9.9-8.3c-0.1-0.2-0.3-0.4-0.5-0.3c-0.2,0.1-0.4,0.3-0.3,0.5c1.3,5.9,5.7,9.5,10.9,9c5-0.6,22.3-6.2,23-6.4&#xD;&#xA;		C248.5,250.9,248.5,250.9,248.6,250.9z">
+            </Path>
+            <Path Fill="#DB2E47" Data="M70.3,292.7c-20.1-21.6-50.9-25.1-70.3-19c5.6-7.3,14.2-19,23.7-22.5c-4.3-7.5-16.8-17-23.7-23.3&#xD;&#xA;		c23.8-15,54.6,3.1,57.5,4.8c0.8,14.9,5.7,35.2,7,40.1c0,0,0,0.1,0.1,0.3c0,0.1,0.1,0.3,0.1,0.4C65.2,276.2,67.5,286.1,70.3,292.7z">
+            </Path>
+            <Grid x:Name="sao" RenderTransformOrigin="0.5,0.568">
+                <Grid.RenderTransform>
+                    <CompositeTransform/>
+                </Grid.RenderTransform>
+                <Path Fill="#FDD90B" Data="M244.1,191.6c-0.3-2.3-1.8-3.6-3.7-4.4c-0.1,0-0.1,0-0.2-0.1c-0.2-0.2-0.4-0.4-0.7-0.4&#xD;&#xA;			c-6.9-2.8-14.5-3.5-21.9-3.7c0,0,0,0,0,0c-3.9-6.7-6.2-15-11.9-20.8c0,0-0.1,0-0.1,0c0,0,0,0,0,0c-3.2-3.7-6.3-4-9.4-0.8&#xD;&#xA;			c0,0-0.1,0-0.1,0c-4.5,4.4-7.3,10.3-9.8,16c0,0,0,0,0,0c0,0,0,0,0,0c-1.2,1.7-1.3,4.1-2.7,5.5c0.1,0.1,0.1,0.2,0.2,0.2&#xD;&#xA;			c-0.1,0-0.1,0-0.2,0c-5.7,0-11.3,0.7-16.8,2c-2.2,0.3-4.9,1.2-6.5,2.5c-3.6,1.8-3.8,6.6-1.8,9.4c1.1,1.9,4.4,7.4,7.5,9.9&#xD;&#xA;			c0,0,0,0-0.1,0c1.8,2.2,4.8,4.9,6.9,6.9c0.4,0.3,0.9,0.7,0.7,1.3c0,0,0,0,0,0c0,0,0,0.1,0,0.1c-1.7,6.9-3.2,14.1-2.3,21.2&#xD;&#xA;			c0,0.1,0,0.1,0.1,0.1c0.1,5.3,4.9,7.4,9.8,5.8c0,0,0,0,0,0c2.4-0.7,7.1-1.8,9.8-3.4c0,0,0,0.1,0,0.1c10.6-4.7,6.7-5.9,17.3-1&#xD;&#xA;			c2.5,1,8.9,4.7,12.4,4.1c-0.1,0.1-0.2,0.2-0.3,0.2c4.1,1.1,9.1,0.2,9.4-4.8c0,0,0,0-0.1,0c0,0,0,0,0.1-0.1&#xD;&#xA;			c1.4-7-0.3-14.5-1.9-21.4c-0.1-0.1-0.1-0.2-0.2-0.2c0.1,0.1,0.2,0.1,0.3,0.1c-1-2.4,4.8-5.6,6.4-8.1c3.2-2.4,6.5-8.3,7.8-10&#xD;&#xA;			c0,0,0,0,0,0h0c0.4-0.7,1.8-2.9,1.6-4c0.3-0.5,0.4-1.1,0.4-1.8C244.1,191.9,244.1,191.8,244.1,191.6z M179.2,211.6&#xD;&#xA;			c0,0.1,0,0.2,0,0.3c0,0,0,0.1,0,0.1c-0.1-0.1-0.2-0.1-0.3-0.2C179,211.8,179.1,211.7,179.2,211.6z M211,231.8c0.1,0,0.1,0,0.2,0.1&#xD;&#xA;			c0,0-0.1,0-0.1,0.1C211.1,231.9,211,231.8,211,231.8z">
+                </Path>
+                <Path Fill="#FDE907" Data="M205.2,177.9c-0.7,1.8-2.6-0.1-3.3-1c-0.5-1.3-1.6-2.9-3.1-1.6c-5.5,3.4-6.5,14.9-10.5,15.1&#xD;&#xA;			c-2.5,0.4-5.1,0.1-7.3,1.4c-5.4,1-13.2,2.4-9.4,9.6c0.7,0.9-0.6,2-1.4,1.1c-2-2.8-4.8-6-4.2-9.7c2.2-4.2,7.6-4.7,11.8-5.6&#xD;&#xA;			c2.4-0.9,9,0.1,9.8-1.9c2.4-5.4,4.8-11.2,8.9-15.6c1.7-1.5,3.6-7,0.5-7.6c-0.4,0-0.9-0.1-0.9-0.6c3.2-3.3,6.3-3,9.5,0.7&#xD;&#xA;			c-0.3,0.7-0.8,0.3-1.3,0.2c-1.4-0.4-2.1,0-2.3,1.4c-0.9,3.3,1.7,5.4,3.8,7.5c0.4,0.6,1,1.1,0.6,2c-1.4,0.5-2.2-1.7-3.3-2.3&#xD;&#xA;			c-0.4-0.8-3.7-1.6-2.5-0.2C202.1,172.6,205.2,175.7,205.2,177.9z">
+                </Path>
+                <Path Fill="#FA940D" Data="M171.2,236.4c-0.9-7.1,0.6-14.3,2.3-21.2c0.1-2.1,2.6-2,3.9-3.1c1.3-1,2.6,0,2.1,1.6&#xD;&#xA;			c-0.9,3.8-1.4,7.7-1.6,11.6c-0.1,1.9,0,4,0.7,5.8C180.8,235.7,174.3,242.9,171.2,236.4z">
+                </Path>
+                <Path Fill="#FB9A0F" Data="M227.8,216.1c1.6,6.9,3.3,14.4,1.9,21.4c-2.9,3.7-7-0.5-7.2-4c0.3-4.3,1.3-8.5,0.6-12.8&#xD;&#xA;			c-0.8-2.5-0.3-5.1-1.2-7.6c-0.4-1.2,0-2.2,1.3-1.5c1.3,1,4.1,1.4,4.4,3.1C227.4,215.2,227.4,215.7,227.8,216.1z">
+                </Path>
+                <Path Fill="#FDBB17" Data="M205.9,173.7c-1.6-2.5-3.8-4.7-4.3-7.8c-0.4-2.2,0.3-5,3.1-3.9c0.3,0.2,0.6,0.4,1,0.2&#xD;&#xA;			c5.7,5.8,8,14.1,11.9,20.8c0,0.5-0.2,0.9-0.6,1.2c-1.5,1.7-3.8,3.8-5,0.6c-0.4-1.2-1.2-2.3-1.8-3.5s-1.2-2.4-1.9-3.6&#xD;&#xA;			C207.6,176.3,206.7,175,205.9,173.7z">
+                </Path>
+                <Path Fill="#FCAB13" Data="M186.3,186.8c-5.2,0.7-10.5,0.9-15.5,2.7c-3.6,1-4.1,5-8.2,3.7c-8.4-3.4-0.9-7.4,4.2-8.1&#xD;&#xA;			c5.5-1.3,11.1-2,16.8-2C184.8,183.1,187,185.8,186.3,186.8z">
+                </Path>
+                <Path Fill="#FDC50A" Data="M213.3,186.3c1.1,0.2,3.2-2.2,3.8-3.2c0-0.1,0.3-0.1,0.4-0.1c7.4,0.2,15.1,0.9,22,3.7&#xD;&#xA;			c0.5,0.1,0.8,0.4,0.9,0.9c3.3,3.6-3.7,6.2-6.3,4.4c-0.4-0.3-0.7-0.8-1.1-1.1c-0.6-0.4-1.2-0.8-1.9-1.1c-1.4-0.7-2.6-0.7-4-1&#xD;&#xA;			c-3.4-0.9-6.9-2.1-10.5-2.2C215.6,186.4,214.2,187.4,213.3,186.3z">
+                </Path>
+                <Path Fill="#DD7E0B" Data="M208.2,238c-10.6-4.9-6.7-3.7-17.3,1c-1-1.6,3.8-3.8-0.7-5.2c-5.6-1.2,1.3-2.4,3-3.5&#xD;&#xA;			c2.5-0.8,5.7-4.1,8.2-3.4c2.4,1.2,4.9,2.5,7.4,3.6c0.8,0.4,1.8,0.5,2.3,1.4c0.1,1.4-2.9,1-3.3,3.1&#xD;&#xA;			C207.2,236.4,208.8,237.2,208.2,238z">
+                </Path>
+                <Path Fill="#FA940D" Data="M208.2,238c-1.8-2.7-0.9-4.8,2.3-5.6c0.5-0.2,0.7-1,1.4-0.6c2.9,1.1,6.1,1.1,8.9,2.2&#xD;&#xA;			c2.5,1.7,3.1,4.8,1.5,7.1C220.1,244.5,211.3,239.2,208.2,238z">
+                </Path>
+                <Path Fill="#FDB917" Data="M196.1,161.4c1.3,0.5,2.6-0.2,2.8,1.8c0.4,2.4,0,4.7-1.8,6.5c-2.8,2.8-4.6,6.3-6.4,9.8&#xD;&#xA;			c-1.6,1.2-4.9,0.1-4.4-2.1C188.8,171.7,191.6,165.8,196.1,161.4z">
+                </Path>
+                <Path Fill="#FDA412" Data="M166.8,196.5c1.2,2.1,2.4,4.3,4.2,6.1c0.5,0.8,0.5,1.8,0.5,2.7c-2.6,9-11.1-5-13-8.3&#xD;&#xA;			C159,192.7,165.5,192.4,166.8,196.5z">
+                </Path>
+                <Path Fill="#FDAD14" Data="M230.3,202.6c1.9-2.4,3.7-4.9,4.4-7.9c2.7-1.6,8.1-0.6,7.4,3.2c-1.9,2.6-8.2,13.9-11.9,10.4&#xD;&#xA;			C228.8,207,229.6,204.2,230.3,202.6z">
+                </Path>
+                <Path Fill="#FA8F0C" Data="M188.2,232.6c0.5,0.7,1.3,0.5,2,0.6c2.3,0.6,3.9,1.9,2.3,4.3c-1.6,2.4-8.5,3.9-11.5,4.8&#xD;&#xA;			c-4.7-2-2.9-8.8,1.8-9C184.5,233.5,187.5,231.9,188.2,232.6z">
+                </Path>
+                <Path Fill="#DD7E0B" Data="M230.5,202.6c-0.2,0.6-0.2,1.2-0.2,1.7c0,0.7-0.1,1.5,0.3,2.1c0.7,1.3,2.5,1.4,3.8,1.3&#xD;&#xA;			c-1.3,2.5-7.5,5.8-6.5,8.3c-0.5-0.1-0.5-0.6-0.5-0.9c0.1-1.2-4.4-3-5.6-3.5c-0.2,0-0.1-0.2-0.1-0.2c1.5-1.7,3.2-3.2,4.8-4.9&#xD;&#xA;			c1.5-1.5,2.8-3.5,4.5-4.8C230.7,201.9,230.6,202.3,230.5,202.6z">
+                </Path>
+                <Path Fill="#DD7E0B" Data="M165.9,206.9c2.4,0.4,5.2,0.5,5-2.5c-0.1-0.5-0.3-1,0-1.6c0.9,0.1,1.3,0.8,1.8,1.4&#xD;&#xA;			c1.8,2.3,4.1,4.2,6.2,6.2c1.6,1.4-0.6,1.4-1.5,2.1c-0.9,0.5-3.5,2.2-3.9,2.6c0.2-0.6-0.3-1-0.7-1.3&#xD;&#xA;			C170.7,211.8,167.7,209.1,165.9,206.9z">
+                </Path>
+                <Path Fill="#FCBA06" Data="M188.2,232.6c-3.3,1.3-8.9,0.1-9.3,5c-0.1,1.9,0.4,3.3,2.1,4.3c0.1,0.1,0.1,0.3,0.1,0.4&#xD;&#xA;			c-5.2,1.7-10.3-0.7-9.8-6.7c2.7,7.1,9.4-0.7,6.7-5.1c0.2-0.2,0.5-0.2,0.7-0.1c3.8,4.6,9.2-0.4,10.9,1.5&#xD;&#xA;			C189.2,232.3,188.7,232.3,188.2,232.6z">
+                </Path>
+                <Path Fill="#FBBE04" Data="M220.3,242.4c6.7-6-2.9-8,1.5-10.6c1.7,0,0.3,4.2,4.1,6.4c2.4,1.7,2.9-1.6,3.8-0.6&#xD;&#xA;			C229.4,242.6,224.4,243.5,220.3,242.4z">
+                </Path>
+                <Path Fill="#DD7E0B" Data="M186.3,177.4c0.8,2.2,2.6,2.2,4.5,2.1c-1.1,1.5-2.5,7.9-4.4,7.2c-0.5-1.6-1.8-2.6-2.8-3.8&#xD;&#xA;			C185,181.5,185.1,179.1,186.3,177.4z">
+                </Path>
+                <Path Fill="#FCC60B" Data="M166.8,196.5c-2.3-3.6-6.6-2.9-8.3,0.5c-2-2.9-1.8-7.7,1.9-9.5c-1.4,4,2.8,5.8,6,5.3&#xD;&#xA;			C166.2,194.1,166.5,195.3,166.8,196.5z">
+                </Path>
+                <Path Fill="#FDC50A" Data="M242.1,197.9c-0.2-0.1-0.4-0.2-0.3-0.5c0.2-1.4-0.6-1.8-1.7-2.3c-1.3-0.9-3-1.3-4.4-0.3&#xD;&#xA;			c-1.4,1.1-1.2-1.3,0.3-1c2.2,0,4.4,0,6.6-0.7C245.2,193.1,242.7,196.9,242.1,197.9z">
+                </Path>
+                <Path Fill="#FDCA14" Data="M209.9,200.3c2.4-2.8,5.1-5.7,8.9-6.5c4.1-1.3,12,1.5,9.7,6.8c-2.3,3.4-5.3,6.5-8.3,9.3&#xD;&#xA;			c-0.5,0.5-0.7,0.9-0.5,1.5c0.7,2.8,1.6,2.8,1.1,6.1c-4-2.7-13.2-4.1-17.4-1.3C201.5,213.6,208.1,202.8,209.9,200.3z">
+                </Path>
+                <Path Fill="#FDCD09" Data="M209.8,200.4c-0.5,0.8-0.9,1.6-1.3,2.3c-0.8,1.3-1.5,2.6-2.2,4c-1.3,2.5-1.6,5.3-2.2,8&#xD;&#xA;			c-0.3,1-0.3,2.1-0.5,3.1c-0.1,0.8-0.4,1.6-0.6,2.4c-0.3,2-0.5,4.1-0.4,6.2c0,0.9-0.3,1.1-1.4,0.9c-1.8-0.4-3.9,1.3-5.6,2.1&#xD;&#xA;			c-1.6,0.8-3.2,1.7-4.9,2.3c-2.6,1-4.5,0.7-6.9,0c-1.4-0.4-3.5-1.1-4.4-2.3c-0.9-1.1,0.8-1.5,1.7-1.8c1.3-0.4,2.1-1.2,3.2-2.1&#xD;&#xA;			c2-1.8,3.8-3.8,5.4-6c1.1-1.5,2-3,2.9-4.6c0.8-1.6,1.1-3.2,2-4.8c2.6-4.8,5.4-9.5,7-14.8c0.1-0.4,0.6-2.4,1.3-2.1&#xD;&#xA;			c0.2,0.1-1,5.8-1.1,6.3c-0.2,1.1-0.5,2.1-0.8,3.2c-0.3,0.9-0.8,1.8-0.8,2.7c0.1,1.5,2,1.7,3.2,1.7c1.5-0.1,2.5-1.8,3.3-2.9&#xD;&#xA;			c0.4-0.6,0.9-1.2,1.4-1.9c0.8-1.2,1.7-2.1,2.8-3.1C210.4,199.5,210.1,199.9,209.8,200.4z">
+                </Path>
+                <Path Fill="#FDD717" Data="M202.8,193.2c-0.3,0.4-0.8,0.8-1.3,1c-0.6,0.2-1.2,0.3-1.8,0.3c-4.7,0.3-9.5-0.1-14.1-1.1&#xD;&#xA;			c-0.7-0.1-4.9-1-4.6-2c0.2-0.9,2.9-1,3.6-1c2.4-0.2,5.2,0,6.3-2.6c1.2-3,5.5-13.4,8.6-13.8c1.5-0.2,2.8,1.7,3.3,2.9&#xD;&#xA;			c1.3,2.8,1.6,6.1,1.5,9.2C204.2,188.1,204.2,191.4,202.8,193.2z">
+                </Path>
+                <Path Fill="#F5F5F4" Data="M206.3,173.4c0.4,1.5,9.7,14.5,4.4,12.7c-3.7-4.8-6.6-10.3-10.4-15.1c-0.2-0.5-0.3-0.9,0.1-1.4&#xD;&#xA;			C203.1,169.1,204.5,171.8,206.3,173.4z">
+                </Path>
+                <Path Fill="#F5F5F4" Data="M225.5,188.6c1.4-0.1,9.4,2.8,5.4,4.2c-3,0.1-5.6-1.9-8.6-1.9c-1.1-0.6-6.8,0.2-4.7-2.1&#xD;&#xA;			C219.8,186.9,223,188,225.5,188.6z">
+                </Path>
+                <Path Fill="#F6F5ED" Data="M234.4,194.6c0.3,2-2.2,1.9-1.9,0.1C232.3,192.8,234.6,192.8,234.4,194.6z">
+                </Path>
+                <Path Fill="#FCC813" Data="M181,191.4c6.9-0.5,15.6-2.7,21.5,2.1c0.2,2.2-1.1,4.6-1.6,6.8c-1.6,4.4-3,9.2-5.7,13.1&#xD;&#xA;			c-1.3-1.9,1.9-2.9-2.2-3.5c-3.2-0.7-6.4-1.3-9.7-1.6c-2.7-0.9-5.4-1.7-8.2-1.7c-0.4,0.1-0.7-0.3-0.9-0.6c-1-1.1-2.7-1.8-3.2-3.3&#xD;&#xA;			c0.6-0.2,0.3-0.6,0.2-0.9C166.9,194.3,175.1,192.1,181,191.4z">
+                </Path>
+                <Path Fill="#F5F5F2" Data="M176.1,190c-2.5,1.2-5.2,2.2-7.3,4.2c-0.3,0.2-0.5,0.6-0.9,0.4c-1.6-2.9,2.9-5.2,5.8-5.1&#xD;&#xA;			C174.4,189.4,176.4,188.8,176.1,190z">
+                </Path>
+                <Path Fill="#F6F384" Data="M200.3,169.6c0,0.5,0,0.9-0.1,1.4C199.6,170.5,199.6,170,200.3,169.6z">
+                </Path>
+                <Path Fill="#FBB910" Data="M172.4,204.5c4.3,1,8.7,2.6,13.1,3.2c2.3,0.3,4.4,0.9,6.7,1.4c1.6,0.3,3.4,0.2,3.5,2.3&#xD;&#xA;			c0,1.9-0.8,3.3-2.1,4.7c-3.3,4.9-7,10.7-13.1,12.3c-1.4-0.1-1,2.3-2.4,2.1c-1.8-6.1,0.5-12.5,1.1-18.6c0.2-1-0.7-1.3-1.2-1.8&#xD;&#xA;			C175.9,208.4,174.2,206.3,172.4,204.5z">
+                </Path>
+                <Path Fill="#FBB910" Data="M220.4,215.8c5.3,4.5,2.9,12,2.5,17.9c-0.4-0.5-0.2-1.6-1-1.6c-0.9,0.1-0.6,1.5-1.1,2.1&#xD;&#xA;			c-6.9-1-13.5-3.4-19.5-7c0.5,0,1-0.1,0.9-0.7c-0.2-4.9,0.8-9.9,2.7-14.4c0.6-1.5,4-0.4,5.2-0.2&#xD;&#xA;			C213.6,212.5,217.6,213.4,220.4,215.8z">
+                </Path>
+                <Path Fill="#F6F3EC" Data="M197.5,228.4c-3.3,0.1-0.5-3.2,1.4-2.1C199.6,227.4,198.4,228,197.5,228.4z">
+                </Path>
+                <Path Fill="#F5F5F2" Data="M178.4,230.5c-0.1-0.7,0.1-1.3,1-1.4c3.7,1.1,7.6,1.7,11.3,0.2c0.9-0.3,2.6-1.3,3.2-0.3&#xD;&#xA;			c-0.3,1.4-3.6,1.9-4.8,2.7C185.7,232.7,180.6,234.5,178.4,230.5z">
+                </Path>
+            </Grid>
+            <Path Fill="#F0334E" Data="M335.3,216.5c-16.6,6.3-57.9,18.1-135.3,18.1S81.3,222.8,64.7,216.5c-6.4-2.4-7.9,5.5-7.2,16.2&#xD;&#xA;		c0.8,14.9,5.7,35.2,7,40.1c0,0,0,0.1,0.1,0.3c0.1,0.2,0.1,0.3,0.1,0.4v0.1c0,0,0,0,0.1,0c4.8,1.8,11.6,4.1,20.8,6.4&#xD;&#xA;		c5.1,1.3,10.8,2.6,17.4,3.8c22.7,4.3,54.4,7.9,97.1,7.9c77.4,0,118.7-11.8,135.3-18.1h0.1C336.5,269.2,351.3,210.5,335.3,216.5z">
+            </Path>
+            <Path Fill="#8D2231" Data="M89.6,281.1c-6.3,9.3-19.3,11.6-19.3,11.6c-2.8-6.6-5.1-16.5-5.7-19.2v0.1c0,0,0,0,0.1,0&#xD;&#xA;		C69.5,275.5,80.4,278.7,89.6,281.1z">
+            </Path>
+            <Path Fill="#DB2E47" Data="M329.7,292.7c20.1-21.6,50.9-25.1,70.3-19c-5.6-7.3-14.2-19-23.7-22.5c4.3-7.5,16.8-16.9,23.7-23.2&#xD;&#xA;		c-23.8-15-54.6,3.1-57.5,4.8c-0.8,14.9-5.7,35.2-7,40.1c0,0,0,0.1-0.1,0.3c0,0.1-0.1,0.3-0.1,0.4&#xD;&#xA;		C334.8,276.2,332.5,286.1,329.7,292.7z">
+            </Path>
+            <Path Fill="#8D2231" Data="M310.4,281.1c6.3,9.3,19.3,11.6,19.3,11.6c2.8-6.6,5.1-16.5,5.7-19.2v0.1c0,0,0,0-0.1,0&#xD;&#xA;		C330.5,275.5,319.6,278.7,310.4,281.1z">
+            </Path>
+        </Grid>
+        <Grid x:Name="loa_trai" RenderTransformOrigin="0.146,0.376">
+            <Grid.RenderTransform>
+                <CompositeTransform/>
+            </Grid.RenderTransform>
+            <Path Fill="#FFC422" Data="M19.6,127.8c14-23.2,36.1-35.6,49.3-27.6s12.7,33.3-1.3,56.5s-36.1,35.6-49.3,27.6S5.6,151,19.6,127.8z">
+            </Path>
+            <Path Fill="#ED9F14" Data="M42.2,141.9c7.9-13.2,19.4-20.9,25.6-17.2c6.2,3.7,4.8,17.5-3.2,30.7c-7.9,13.2-19.4,20.9-25.6,17.2&#xD;&#xA;		S34.2,155.1,42.2,141.9z">
+            </Path>
+            <Path Fill="#DD7E0B" Data="M64.6,155.5c4.7-7.8,7.1-15.7,7-21.7c-2.7-2.7-7.9-0.8-10.1,0.8c-4.4,3.1-9.2,7.9-12.5,15.8&#xD;&#xA;		c-3.1,7.3-4.2,16.2,3.9,18.8C56.9,166,61.1,161.3,64.6,155.5z">
+            </Path>
+            <Path Fill="#FFFFFF" Data="M17.4,181.4C17.3,181.4,17.3,181.4,17.4,181.4c-5.5-4.5-8.1-11.8-7.6-21.2c0.4-7,2.4-12.7,2.5-12.9&#xD;&#xA;		c0.2-0.5,0.7-0.7,1.1-0.5c0.5,0.2,0.7,0.7,0.5,1.1c0,0.1-2,5.7-2.4,12.5c-0.5,8.9,1.8,15.6,6.8,19.7c0,0,0,0,0.1,0&#xD;&#xA;		c10.8,8.6,29-6.5,29.2-6.7c0.4-0.3,0.9-0.3,1.3,0.1c0.3,0.4,0.3,0.9-0.1,1.3c-0.2,0.2-4.9,4.1-11.1,6.9&#xD;&#xA;		C29.4,185.5,22.3,185.4,17.4,181.4z">
+            </Path>
+            <Path Fill="#FFED84" Data="M53.4,173.9c4.3-4.8,10.3-12.4,15-21.7c-8.1,14-18.3,23-18.3,23C51.2,174.8,52.3,174.3,53.4,173.9z">
+            </Path>
+        </Grid>
+        <Grid x:Name="loa_phai" RenderTransformOrigin="0.852,0.372">
+            <Grid.RenderTransform>
+                <CompositeTransform/>
+            </Grid.RenderTransform>
+            <Path Fill="#FFC422" Data="M331.7,100.1c13.2-8,35.3,4.4,49.3,27.6s14.6,48.5,1.3,56.5s-35.3-4.4-49.3-27.6S318.4,108.1,331.7,100.1z">
+            </Path>
+            <Path Fill="#ED9F14" Data="M332.8,124.8c6.2-3.7,17.7,3.9,25.6,17.2c7.9,13.2,9.4,26.9,3.2,30.7s-17.7-3.9-25.6-17.2&#xD;&#xA;		C328,142.2,326.6,128.5,332.8,124.8z">
+            </Path>
+            <Path Fill="#DD7E0B" Data="M336,155.5c-4.7-7.8-7.1-15.7-7-21.7c2.7-2.7,7.9-0.8,10.1,0.8c4.4,3.1,9.2,7.9,12.5,15.8&#xD;&#xA;		c3.1,7.3,4.2,16.2-3.9,18.8C343.7,166,339.5,161.3,336,155.5z">
+            </Path>
+            <Path Fill="#FFFFFF" Data="M383.2,181.4C383.3,181.4,383.3,181.4,383.2,181.4c5.5-4.5,8.1-11.8,7.6-21.2c-0.4-7-2.4-12.7-2.5-12.9&#xD;&#xA;		c-0.2-0.5-0.7-0.7-1.1-0.5c-0.5,0.2-0.7,0.7-0.5,1.1c0,0.1,2,5.7,2.4,12.5c0.5,8.9-1.8,15.6-6.8,19.7c0,0,0,0-0.1,0&#xD;&#xA;		c-10.8,8.6-29-6.5-29.2-6.7c-0.4-0.3-0.9-0.3-1.3,0.1c-0.3,0.4-0.3,0.9,0.1,1.3c0.2,0.2,4.9,4.1,11.1,6.9&#xD;&#xA;		C371.2,185.5,378.3,185.4,383.2,181.4z">
+            </Path>
+            <Path Fill="#FFED84" Data="M347.2,173.9c-4.3-4.8-10.3-12.4-15-21.7c8.1,14,18.3,23,18.3,23C349.4,174.8,348.3,174.3,347.2,173.9z">
+            </Path>
+        </Grid>
+        <Grid x:Name="hoanthanh">
+            <Path Fill="#8D2231" Data="M100.1,244.8c2.1,0.3,3.2,1.2,2.8,3.6c-0.1,0.5-0.2,1.2-0.5,2.2s-0.4,1.7-0.5,2.2c-0.3,2,1,3.3,3.8,3.7&#xD;&#xA;		c2.7,0.4,4.3,0,4.7-2.5c0.1-0.6,0.3-2.8,0.4-3.4c0.5-2.9,1.1-4.1,3.9-3.6c2.4,0.4,3.1,1.8,2.7,4.2c-0.2,1.4-0.6,3.4-1.2,6.1&#xD;&#xA;		c-0.6,2.7-1,4.8-1.2,6.2c-0.1,0.6-0.2,1.5-0.3,2.8c-0.1,1.3-0.2,2.2-0.3,2.8c-0.4,2.5-1.3,3.4-3.8,3s-2.9-2-2.5-4.6&#xD;&#xA;		c0.1-0.8,0.6-2.4,0.7-3.2c0.3-2-1.2-2.8-4.1-3.2c-2.6-0.4-4.1,0-4.4,1.9c-0.1,0.9-0.2,3.2-0.4,4.1c-0.3,2.1-1.5,3.1-3.4,2.8&#xD;&#xA;		c-2.8-0.4-3.5-1.7-3-4.7c0.2-1.2,0.5-2.9,1-5.2c0.5-2.3,0.8-4,1-5.2c0.2-1.3,0.4-2.8,0.5-4.4c0.1-1.6,0.2-2.6,0.2-2.9&#xD;&#xA;		C96.6,245.4,97.9,244.5,100.1,244.8z M140.2,263.1c-0.5,3.9-1.8,6.9-4.1,9s-5.2,2.9-8.7,2.5s-6.1-1.8-7.7-4.2&#xD;&#xA;		c-1.7-2.4-2.3-5.5-1.9-9.3c0.5-4,1.8-7,3.9-9.3c2.1-2.2,5.1-3.1,8.7-2.7C138.2,250,141.2,255,140.2,263.1z M132.5,267.6&#xD;&#xA;		c1-1.3,1.6-3,1.9-5.2c0.3-2.4,0.1-4.7-1.4-6.5c-0.7-0.9-1.7-1.5-3-1.6c-3.6-0.4-5.7,1.9-6.2,6.9c-0.5,3.5,0.6,7.5,4.5,8.1&#xD;&#xA;		C130.1,269.5,131.5,268.9,132.5,267.6z M158.5,253.9c0.9,1.9,1.9,5.6,3.1,11c0.1,0.4,0.4,1.4,0.7,2.8c0.4,1.4,0.7,2.7,0.9,3.8&#xD;&#xA;		s0.3,2,0.3,2.7c-0.2,2-1.3,2.9-3.3,2.8c-1.7-0.1-2.4-1.2-3-3.3c-0.5-1.5-1.3-2.3-2.6-2.5c-2.2-0.3-3.3-0.4-3.5-0.5&#xD;&#xA;		c-2.2-0.2-3.2,0.4-3.9,1.4c-0.3,0.5-1.1,1.9-1.5,2.4c-0.4,0.6-1.3,1.2-2.4,1.1c-2.3-0.2-3-1.3-2.8-3.3c0.1-1.5,1.8-5.6,4.2-11.3&#xD;&#xA;		c1.3-2.8,1.9-4.4,1.9-4.5c1.5-3.6,3.4-5.7,6.9-5.4C156.2,251.4,157.7,252.3,158.5,253.9z M154.8,266.9c0.7-0.1,1.2-0.6,1.3-1.4&#xD;&#xA;		c0.1-1.1-0.4-3.3-1.5-6.6c-0.3-0.9-0.8-1.4-1.3-1.5c-0.6,0-0.9,0.1-1.1,0.5c-0.5,0.7-1,1.9-1.7,3.6s-1.1,2.8-1.1,3.2&#xD;&#xA;		c-0.1,1.3,0.7,2,2.5,2.1C153.3,267,154.2,267,154.8,266.9z M152.4,243.4c0.8,0.1,1.4,0.5,1.9,1.4c0.2,0.3,0.8,1.4,1.9,3&#xD;&#xA;		c0.2,0.2,0.2,0.5,0.2,0.8c-0.1,0.9-0.8,1.4-1.7,1.3c-0.9-0.1-1.9-0.7-3-1.8s-1.6-2.1-1.5-3C150.3,244.1,151.2,243.3,152.4,243.4z&#xD;&#xA;		 M171.6,269.3c0.1,2.3,0.2,4.2,0.1,5.5c-0.1,1.8-1.3,3-3.2,2.9c-1.5-0.1-2.4-0.8-2.7-2.1c-0.4-1.3-0.4-2.3-0.3-3.8&#xD;&#xA;		c0-0.9,0.1-2.2,0.3-3.9s0.3-3,0.3-3.8c0-0.7,0-1.8,0.1-3.2c0-1.4,0-2.4,0-3.1c0.1-3.4,1.1-5.5,4.2-5.4c2.2,0.1,3.4,1.5,4.8,4.5&#xD;&#xA;		c0.5,0.9,1.1,2.3,2,4.3s1.5,3.4,1.9,4.1c1.3,2.9,2.1,4.6,2.5,5c0,0,0.1-0.1,0.1-0.3c0-0.3-0.1-2.2-0.2-5.6c-0.2-3.4-0.2-6-0.2-7.8&#xD;&#xA;		c0.1-2.5,0.7-3.9,3-3.8c2.2,0.1,3.3,1.5,3.2,4.2c0,0.6-0.1,1.6-0.3,3c-0.2,1.3-0.3,2.3-0.3,3c0,1-0.1,2.4-0.1,4.5s0,3.8-0.1,5.1&#xD;&#xA;		c-0.1,1.7-0.2,3.4-1.2,4.6c-0.6,0.7-1.6,1.2-3,1.1c-2.5-0.1-4-2.1-5.6-5.5c-1.6-3.6-3.2-6.9-4.7-9.7c-0.2-0.5-0.4-0.7-0.5-0.7&#xD;&#xA;		c-0.2,0-0.2,0.5-0.3,1.6C171.4,265.1,171.4,266.9,171.6,269.3z M207.7,278.5c-2.2,0-3.5-1.2-3.5-3.5c0-1.2,0-3,0.2-5.5&#xD;&#xA;		s0.2-5,0.2-7.5c0-1,0-1.3-0.2-2c-0.2-0.6-0.6-0.8-1.3-0.8c-0.6,0-2.2,0.2-2.8,0.2c-2,0-3.4-1.1-3.5-3.1c0-2.2,1.4-2.9,3.8-3&#xD;&#xA;		c0.7,0,1.8,0,3.3,0.1s2.6,0.1,3.4,0.1c0.7,0,1.9-0.1,3.4-0.2c1.6-0.1,2.7-0.2,3.5-0.2c2.3,0,3.5,0.9,3.5,2.8c0,2.5-1,3.2-3.2,3.2&#xD;&#xA;		c-0.6,0-2.6-0.1-3.2-0.1c-1.4,0.2-1.4,1.3-1.3,2.5c0,2.3,0.2,4.8,0.4,7.4c0.2,2.7,0.4,4.7,0.4,6.1&#xD;&#xA;		C210.9,277.4,209.9,278.5,207.7,278.5z M222.3,252.8c2.1-0.1,3.4,0.5,3.5,3c0,0.5,0,1.2,0,2.2c-0.1,1-0.1,1.8,0,2.2&#xD;&#xA;		c0.1,2.1,1.6,3,4.4,2.9c2.7-0.1,4.2-0.8,4.1-3.4c0-0.6-0.3-2.8-0.3-3.4c-0.1-2.9,0.3-4.2,3.1-4.3c2.5-0.1,3.4,1.1,3.5,3.6&#xD;&#xA;		c0.1,1.4,0.1,3.5,0.1,6.2c0,2.8,0,4.9,0.1,6.3c0,0.6,0.1,1.6,0.2,2.8c0.1,1.3,0.2,2.2,0.2,2.8c0.1,2.5-0.6,3.6-3.1,3.7&#xD;&#xA;		s-3.3-1.3-3.4-4c0-0.8,0.1-2.5,0.1-3.3c-0.1-2-1.8-2.5-4.7-2.3c-2.6,0.1-4,0.8-3.9,2.8c0,0.9,0.4,3.2,0.5,4.1&#xD;&#xA;		c0.1,2.2-0.8,3.3-2.8,3.4c-2.9,0.1-3.8-1-3.9-4c-0.1-1.2-0.1-2.9,0-5.3c0-2.3,0-4.1-0.1-5.3c-0.1-1.3-0.2-2.8-0.4-4.4&#xD;&#xA;		s-0.4-2.6-0.4-2.9C218.9,254.1,220,252.9,222.3,252.8z M258,252.7c1.2,1.7,2.8,5.2,4.9,10.3c0.2,0.4,0.6,1.3,1.2,2.6&#xD;&#xA;		s1.1,2.6,1.5,3.6c0.4,1.1,0.6,1.9,0.7,2.6c0.2,2-0.8,3.1-2.8,3.3c-1.7,0.1-2.6-0.8-3.5-2.7c-0.7-1.4-1.7-2.1-2.9-2&#xD;&#xA;		c-2.2,0.1-3.3,0.1-3.5,0.1c-2.2,0.2-3.1,0.9-3.6,2c-0.3,0.5-0.8,2.1-1.1,2.7s-1.1,1.4-2.2,1.5c-2.3,0.2-3.1-0.8-3.3-2.8&#xD;&#xA;		c-0.1-1.5,0.8-5.8,2.3-11.9c0.8-3,1.2-4.6,1.2-4.7c0.9-3.7,2.4-6.2,5.9-6.5C255.3,250.6,257,251.2,258,252.7z M250.3,243.3&#xD;&#xA;		c0.8-0.1,1.4,0.3,2.1,1.1c0.2,0.3,1,1.2,2.3,2.7c0.2,0.2,0.3,0.5,0.3,0.8c0.1,0.9-0.6,1.5-1.5,1.6s-1.9-0.4-3.2-1.3s-1.9-1.8-2-2.7&#xD;&#xA;		C248.3,244.3,249.1,243.4,250.3,243.3z M256.5,266.1c0.6-0.2,1.1-0.8,1-1.6c-0.1-1.1-0.9-3.2-2.5-6.3c-0.5-0.9-1-1.3-1.5-1.2&#xD;&#xA;		c-0.6,0.1-0.9,0.3-1,0.7c-0.4,0.8-0.7,2.1-1.1,3.9c-0.4,1.8-0.6,2.9-0.6,3.3c0.1,1.3,1,1.8,2.8,1.7&#xD;&#xA;		C255,266.4,255.9,266.2,256.5,266.1z M273.4,265.6c0.5,2.3,0.9,4.1,1,5.4c0.2,1.8-0.8,3.2-2.6,3.4c-1.5,0.2-2.5-0.4-3-1.6&#xD;&#xA;		c-0.6-1.2-0.8-2.2-1-3.7c-0.1-0.9-0.2-2.2-0.4-3.9c-0.1-1.7-0.2-3-0.3-3.8c-0.1-0.7-0.3-1.8-0.5-3.2c-0.3-1.4-0.4-2.4-0.5-3.1&#xD;&#xA;		c-0.4-3.4,0.2-5.6,3.2-6c2.2-0.3,3.6,0.9,5.5,3.6c0.6,0.8,1.5,2.1,2.7,3.9s2.1,3.1,2.6,3.8c1.8,2.7,2.9,4.2,3.3,4.5&#xD;&#xA;		c0,0,0.1-0.1,0-0.3c0-0.3-0.4-2.2-1.2-5.5c-0.7-3.3-1.2-5.9-1.5-7.6c-0.3-2.5,0.1-4,2.3-4.3c2.2-0.3,3.5,0.9,3.8,3.6&#xD;&#xA;		c0.1,0.6,0.2,1.6,0.2,3c0.1,1.3,0.1,2.3,0.2,3c0.1,0.9,0.4,2.4,0.7,4.5c0.3,2.1,0.6,3.7,0.8,5c0.2,1.7,0.3,3.4-0.4,4.7&#xD;&#xA;		c-0.5,0.8-1.4,1.4-2.8,1.6c-2.5,0.3-4.3-1.4-6.5-4.5c-2.2-3.3-4.3-6.2-6.3-8.8c-0.3-0.4-0.5-0.6-0.6-0.6c-0.2,0-0.2,0.6,0,1.6&#xD;&#xA;		C272.5,261.6,272.8,263.4,273.4,265.6z M292.1,246.1c2.1-0.4,3.4,0.1,3.8,2.5c0.1,0.5,0.2,1.2,0.2,2.2c0.1,1,0.2,1.8,0.2,2.2&#xD;&#xA;		c0.4,2,2,2.8,4.8,2.3c2.7-0.5,4.1-1.4,3.6-3.9c-0.1-0.6-0.6-2.7-0.7-3.3c-0.5-2.9-0.2-4.2,2.5-4.7c2.4-0.4,3.5,0.7,3.9,3.1&#xD;&#xA;		c0.2,1.4,0.5,3.4,0.9,6.2c0.3,2.8,0.6,4.8,0.9,6.2c0.1,0.6,0.3,1.5,0.6,2.7c0.3,1.2,0.5,2.1,0.6,2.7c0.4,2.5-0.2,3.7-2.6,4.1&#xD;&#xA;		c-2.5,0.4-3.4-0.9-3.9-3.6c-0.1-0.8-0.2-2.5-0.3-3.3c-0.3-2-2.1-2.2-4.9-1.7c-2.5,0.4-3.9,1.3-3.6,3.3c0.2,0.9,0.8,3.1,1,4&#xD;&#xA;		c0.4,2.1-0.4,3.4-2.3,3.7c-2.8,0.5-3.9-0.5-4.4-3.4c-0.2-1.2-0.4-2.9-0.7-5.2c-0.3-2.3-0.5-4-0.7-5.2c-0.2-1.3-0.6-2.8-1-4.4&#xD;&#xA;		c-0.4-1.6-0.7-2.5-0.7-2.8C288.9,247.7,289.9,246.5,292.1,246.1z">
+            </Path>
+            <Path Fill="#FFD81D" Data="M100.1,242.9c2.1,0.3,3.2,1.2,2.8,3.6c-0.1,0.5-0.2,1.2-0.5,2.2s-0.4,1.7-0.5,2.2c-0.3,2,1,3.3,3.8,3.7&#xD;&#xA;		c2.7,0.4,4.3,0,4.7-2.5c0.1-0.6,0.3-2.8,0.4-3.4c0.5-2.9,1.1-4.1,3.9-3.6c2.4,0.4,3.1,1.8,2.7,4.2c-0.2,1.4-0.6,3.4-1.2,6.1&#xD;&#xA;		s-1,4.8-1.2,6.2c-0.1,0.6-0.2,1.5-0.3,2.8c-0.1,1.3-0.2,2.2-0.3,2.8c-0.4,2.5-1.3,3.4-3.8,3s-2.9-2-2.5-4.6&#xD;&#xA;		c0.1-0.8,0.6-2.4,0.7-3.2c0.3-2-1.2-2.8-4.1-3.2c-2.6-0.4-4.1,0-4.4,1.9c-0.1,0.9-0.2,3.2-0.4,4.1c-0.3,2.1-1.5,3.1-3.4,2.8&#xD;&#xA;		c-2.8-0.4-3.5-1.7-3-4.7c0.2-1.2,0.5-2.9,1-5.2c0.5-2.3,0.8-4,1-5.2c0.2-1.3,0.4-2.8,0.5-4.4s0.2-2.6,0.2-2.9&#xD;&#xA;		C96.6,243.5,97.9,242.6,100.1,242.9z M140.2,261.2c-0.5,3.9-1.8,6.9-4.1,9s-5.2,2.9-8.7,2.5s-6.1-1.8-7.7-4.2&#xD;&#xA;		c-1.7-2.4-2.3-5.5-1.9-9.3c0.5-4,1.8-7,3.9-9.3c2.1-2.2,5.1-3.1,8.7-2.7C138.2,248.1,141.2,253.1,140.2,261.2z M132.5,265.7&#xD;&#xA;		c1-1.3,1.6-3,1.9-5.2c0.3-2.4,0.1-4.7-1.4-6.5c-0.7-0.9-1.7-1.5-3-1.6c-3.6-0.4-5.7,1.9-6.2,6.9c-0.5,3.5,0.6,7.5,4.5,8.1&#xD;&#xA;		C130.1,267.6,131.5,267,132.5,265.7z M158.5,252.1c0.9,1.9,1.9,5.6,3.1,11c0.1,0.4,0.4,1.4,0.7,2.8c0.4,1.4,0.7,2.7,0.9,3.8&#xD;&#xA;		s0.3,2,0.3,2.7c-0.2,2-1.3,2.9-3.3,2.8c-1.7-0.1-2.4-1.2-3-3.3c-0.5-1.5-1.3-2.3-2.6-2.5c-2.2-0.3-3.3-0.4-3.5-0.5&#xD;&#xA;		c-2.2-0.2-3.2,0.4-3.9,1.4c-0.3,0.5-1.1,1.9-1.5,2.4c-0.4,0.6-1.3,1.2-2.4,1.1c-2.3-0.2-3-1.3-2.8-3.3c0.1-1.5,1.8-5.6,4.2-11.3&#xD;&#xA;		c1.3-2.8,1.9-4.4,1.9-4.5c1.5-3.6,3.4-5.7,6.9-5.4C156.2,249.5,157.7,250.4,158.5,252.1z M154.8,265c0.7-0.1,1.2-0.6,1.3-1.4&#xD;&#xA;		c0.1-1.1-0.4-3.3-1.5-6.6c-0.3-0.9-0.8-1.4-1.3-1.5c-0.6,0-0.9,0.1-1.1,0.5c-0.5,0.7-1,1.9-1.7,3.6s-1.1,2.8-1.1,3.2&#xD;&#xA;		c-0.1,1.3,0.7,2,2.5,2.1C153.3,265.1,154.2,265.1,154.8,265z M152.4,241.5c0.8,0.1,1.4,0.5,1.9,1.4c0.2,0.3,0.8,1.4,1.9,3&#xD;&#xA;		c0.2,0.2,0.2,0.5,0.2,0.8c-0.1,0.9-0.8,1.4-1.7,1.3c-0.9-0.1-1.9-0.7-3-1.8s-1.6-2.1-1.5-3C150.3,242.2,151.2,241.5,152.4,241.5z&#xD;&#xA;		 M171.6,267.4c0.1,2.3,0.2,4.2,0.1,5.5c-0.1,1.8-1.3,3-3.2,2.9c-1.5-0.1-2.4-0.8-2.7-2.1c-0.4-1.3-0.4-2.3-0.3-3.8&#xD;&#xA;		c0-0.9,0.1-2.2,0.3-3.9c0.2-1.7,0.3-3,0.3-3.8c0-0.7,0-1.8,0.1-3.2c0-1.4,0-2.4,0-3.1c0.1-3.4,1.1-5.5,4.2-5.4&#xD;&#xA;		c2.2,0.1,3.4,1.5,4.8,4.5c0.5,0.9,1.1,2.3,2,4.3s1.5,3.4,1.9,4.1c1.3,2.9,2.1,4.6,2.5,5c0,0,0.1-0.1,0.1-0.3c0-0.3-0.1-2.2-0.2-5.6&#xD;&#xA;		c-0.2-3.4-0.2-6-0.2-7.8c0.1-2.5,0.7-3.9,3-3.8c2.2,0.1,3.3,1.5,3.2,4.2c0,0.6-0.1,1.6-0.3,3c-0.2,1.3-0.3,2.3-0.3,3&#xD;&#xA;		c0,1-0.1,2.4-0.1,4.5s0,3.8-0.1,5.1c-0.1,1.7-0.2,3.4-1.2,4.6c-0.6,0.7-1.6,1.2-3,1.1c-2.5-0.1-4-2.1-5.6-5.5&#xD;&#xA;		c-1.6-3.6-3.2-6.9-4.7-9.7c-0.2-0.5-0.4-0.7-0.5-0.7c-0.2,0-0.2,0.5-0.3,1.6C171.4,263.2,171.4,265,171.6,267.4z M207.7,276.6&#xD;&#xA;		c-2.2,0-3.5-1.2-3.5-3.5c0-1.2,0-3,0.2-5.5s0.2-5,0.2-7.5c0-1,0-1.3-0.2-2c-0.2-0.6-0.6-0.8-1.3-0.8c-0.6,0-2.2,0.2-2.8,0.2&#xD;&#xA;		c-2,0-3.4-1.1-3.5-3.1c0-2.2,1.4-2.9,3.8-3c0.7,0,1.8,0,3.3,0.1s2.6,0.1,3.4,0.1c0.7,0,1.9-0.1,3.4-0.2c1.6-0.1,2.7-0.2,3.5-0.2&#xD;&#xA;		c2.3,0,3.5,0.9,3.5,2.8c0,2.5-1,3.2-3.2,3.2c-0.6,0-2.6-0.1-3.2-0.1c-1.4,0.2-1.4,1.3-1.3,2.5c0,2.3,0.2,4.8,0.4,7.4&#xD;&#xA;		c0.2,2.7,0.4,4.7,0.4,6.1C210.9,275.5,209.9,276.6,207.7,276.6z M222.3,250.9c2.1-0.1,3.4,0.5,3.5,3c0,0.5,0,1.2,0,2.2&#xD;&#xA;		c-0.1,1-0.1,1.8,0,2.2c0.1,2.1,1.6,3,4.4,2.9c2.7-0.1,4.2-0.8,4.1-3.4c0-0.6-0.3-2.8-0.3-3.4c-0.1-2.9,0.3-4.2,3.1-4.3&#xD;&#xA;		c2.5-0.1,3.4,1.1,3.5,3.6c0.1,1.4,0.1,3.5,0.1,6.2c0,2.8,0,4.9,0.1,6.3c0,0.6,0.1,1.6,0.2,2.8c0.1,1.3,0.2,2.2,0.2,2.8&#xD;&#xA;		c0.1,2.5-0.6,3.6-3.1,3.7s-3.3-1.3-3.4-4c0-0.8,0.1-2.5,0.1-3.3c-0.1-2-1.8-2.5-4.7-2.3c-2.6,0.1-4,0.8-3.9,2.8&#xD;&#xA;		c0,0.9,0.4,3.2,0.5,4.1c0.1,2.2-0.8,3.3-2.8,3.4c-2.9,0.1-3.8-1-3.9-4c-0.1-1.2-0.1-2.9,0-5.3c0-2.3,0-4.1-0.1-5.3&#xD;&#xA;		c-0.1-1.3-0.2-2.8-0.4-4.4s-0.4-2.6-0.4-2.9C218.9,252.2,220,251,222.3,250.9z M258,250.8c1.2,1.7,2.8,5.2,4.9,10.3&#xD;&#xA;		c0.2,0.4,0.6,1.3,1.2,2.6s1.1,2.6,1.5,3.6c0.4,1.1,0.6,1.9,0.7,2.6c0.2,2-0.8,3.1-2.8,3.3c-1.7,0.1-2.6-0.8-3.5-2.7&#xD;&#xA;		c-0.7-1.4-1.7-2.1-2.9-2c-2.2,0.1-3.3,0.1-3.5,0.1c-2.2,0.2-3.1,0.9-3.6,2c-0.3,0.5-0.8,2.1-1.1,2.7s-1.1,1.4-2.2,1.5&#xD;&#xA;		c-2.3,0.2-3.1-0.8-3.3-2.8c-0.1-1.5,0.8-5.8,2.3-11.9c0.8-3,1.2-4.6,1.2-4.7c0.9-3.7,2.4-6.2,5.9-6.5&#xD;&#xA;		C255.3,248.7,257,249.3,258,250.8z M250.3,241.4c0.8-0.1,1.4,0.3,2.1,1.1c0.2,0.3,1,1.2,2.3,2.7c0.2,0.2,0.3,0.5,0.3,0.8&#xD;&#xA;		c0.1,0.9-0.6,1.5-1.5,1.6s-1.9-0.4-3.2-1.3c-1.3-0.9-1.9-1.8-2-2.7C248.3,242.5,249.1,241.5,250.3,241.4z M256.5,264.2&#xD;&#xA;		c0.6-0.2,1.1-0.8,1-1.6c-0.1-1.1-0.9-3.2-2.5-6.3c-0.5-0.9-1-1.3-1.5-1.2c-0.6,0.1-0.9,0.3-1,0.7c-0.4,0.8-0.7,2.1-1.1,3.9&#xD;&#xA;		c-0.4,1.8-0.6,2.9-0.6,3.3c0.1,1.3,1,1.8,2.8,1.7C255,264.5,255.9,264.4,256.5,264.2z M273.4,263.7c0.5,2.3,0.9,4.1,1,5.4&#xD;&#xA;		c0.2,1.8-0.8,3.2-2.6,3.4c-1.5,0.2-2.5-0.4-3-1.6c-0.6-1.2-0.8-2.2-1-3.7c-0.1-0.9-0.2-2.2-0.4-3.9c-0.1-1.7-0.2-3-0.3-3.8&#xD;&#xA;		c-0.1-0.7-0.3-1.8-0.5-3.2c-0.3-1.4-0.4-2.4-0.5-3.1c-0.4-3.4,0.2-5.6,3.2-6c2.2-0.3,3.6,0.9,5.5,3.6c0.6,0.8,1.5,2.1,2.7,3.9&#xD;&#xA;		s2.1,3.1,2.6,3.8c1.8,2.7,2.9,4.2,3.3,4.5c0,0,0.1-0.1,0-0.3c0-0.3-0.4-2.2-1.2-5.5c-0.7-3.3-1.2-5.9-1.5-7.6&#xD;&#xA;		c-0.3-2.5,0.1-4,2.3-4.3c2.2-0.3,3.5,0.9,3.8,3.6c0.1,0.6,0.2,1.6,0.2,3c0.1,1.3,0.1,2.3,0.2,3c0.1,0.9,0.4,2.4,0.7,4.5&#xD;&#xA;		c0.3,2.1,0.6,3.7,0.8,5c0.2,1.7,0.3,3.4-0.4,4.7c-0.5,0.8-1.4,1.4-2.8,1.6c-2.5,0.3-4.3-1.4-6.5-4.5c-2.2-3.3-4.3-6.2-6.3-8.8&#xD;&#xA;		c-0.3-0.4-0.5-0.6-0.6-0.6c-0.2,0-0.2,0.6,0,1.6C272.5,259.7,272.8,261.5,273.4,263.7z M292.1,244.2c2.1-0.4,3.4,0.1,3.8,2.5&#xD;&#xA;		c0.1,0.5,0.2,1.2,0.2,2.2c0.1,1,0.2,1.8,0.2,2.2c0.4,2,2,2.8,4.8,2.3c2.7-0.5,4.1-1.4,3.6-3.9c-0.1-0.6-0.6-2.7-0.7-3.3&#xD;&#xA;		c-0.5-2.9-0.2-4.2,2.5-4.7c2.4-0.4,3.5,0.7,3.9,3.1c0.2,1.4,0.5,3.4,0.9,6.2c0.3,2.8,0.6,4.8,0.9,6.2c0.1,0.6,0.3,1.5,0.6,2.7&#xD;&#xA;		c0.3,1.2,0.5,2.1,0.6,2.7c0.4,2.5-0.2,3.7-2.6,4.1c-2.5,0.4-3.4-0.9-3.9-3.6c-0.1-0.8-0.2-2.5-0.3-3.3c-0.3-2-2.1-2.2-4.9-1.7&#xD;&#xA;		c-2.5,0.4-3.9,1.3-3.6,3.3c0.2,0.9,0.8,3.1,1,4c0.4,2.1-0.4,3.4-2.3,3.7c-2.8,0.5-3.9-0.5-4.4-3.4c-0.2-1.2-0.4-2.9-0.7-5.2&#xD;&#xA;		c-0.3-2.3-0.5-4-0.7-5.2c-0.2-1.3-0.6-2.8-1-4.4c-0.4-1.6-0.7-2.5-0.7-2.8C288.9,245.8,289.9,244.6,292.1,244.2z">
+            </Path>
+        </Grid>
+        <Grid x:Name="completed" Opacity="0">
+            <Path Fill="#8D2231" Data="M120.2,255.2c-2.3-0.4-2-2.3-5.4-2.9s-5.4,2-6.1,6.2c-0.7,4,0.9,7.2,4.4,7.8c1.6,0.3,3-0.1,3.8-0.6&#xD;&#xA;		s1.8-0.9,2.9-0.7c1.6,0.3,2.5,1.4,2.2,2.9c-0.3,1.8-1.4,3-3.3,3.6s-4.2,0.7-6.7,0.3c-7.4-1.3-10.4-6.6-9.1-14&#xD;&#xA;		c0.7-3.9,2.1-6.8,4.3-8.8c2.2-2,5.2-2.7,9-2.1c1.7,0.3,3.3,0.9,5.1,1.8c1.7,0.9,2.8,2.6,2.4,4.4C123.3,254.6,122,255.5,120.2,255.2&#xD;&#xA;		z M145.7,264c-0.5,3.8-1.8,6.8-4.1,8.8s-5.1,2.8-8.6,2.3c-3.4-0.4-6-1.9-7.6-4.3s-2.2-5.5-1.7-9.1c0.5-3.9,1.8-6.9,4-9.1&#xD;&#xA;		c2.1-2.1,5-3,8.6-2.5C143.8,251,146.7,256.1,145.7,264z M138.1,268.3c1-1.3,1.6-3,1.9-5.1c0.3-2.4,0.1-4.6-1.3-6.4&#xD;&#xA;		c-0.7-0.9-1.7-1.5-2.9-1.6c-3.5-0.5-5.6,1.8-6.2,6.8c-0.5,3.4,0.5,7.4,4.3,8C135.7,270.1,137.1,269.6,138.1,268.3z M153.5,252&#xD;&#xA;		c1,0.1,1.8,0.4,2.5,1.1c0.7,0.8,1,1,1.5,2.3c0.2,0.7,0.4,1.1,0.5,1.3s0.2,0.7,0.5,1.5c0.2,0.7,0.4,1.2,0.4,1.3&#xD;&#xA;		c0.6,2,1.4,4.6,2.2,7.8l2.7-6.2c0.1-0.3,0.9-2.2,1.1-2.7c0.3-0.6,0.9-2,1.4-2.6c0.4-0.6,1.2-1.5,1.9-1.9s1.7-0.7,2.8-0.6&#xD;&#xA;		c3.6,0.3,4.6,2.3,4.3,6.4c-0.1,0.9-0.2,2.2-0.4,4.1s-0.4,3.3-0.4,4.2c-0.1,0.8-0.1,1.9,0,3.5c0,1.5,0,2.8-0.1,3.6&#xD;&#xA;		c-0.2,2.2-1.3,3.3-3.4,3.1c-1.8-0.1-2.7-1.5-2.5-4.1c0.1-1.6,0.4-3.7,0.8-6.4c0.4-2.6,0.6-4.7,0.7-6.1c0.1-1,0.1-2.2,0.1-2.3&#xD;&#xA;		c-2.1,4.8-3.8,8.4-5.2,11c-1.1,2.1-2.2,2.8-4.4,2.7c-1.2-0.1-2.1-1-2.6-1.8c-0.2-0.4-0.5-0.9-0.7-1.5c-0.3-0.7-0.9-2.4-1.7-4.9&#xD;&#xA;		c-1-3.1-1.6-5.1-1.8-6c-0.3,4.2-0.4,7.7-0.5,10.8c0,0.4,0,1.1,0.1,2c0,1,0,1.7,0,2.3c-0.2,2.1-1.1,3-3.2,2.9&#xD;&#xA;		c-1.3-0.1-2.2-0.7-2.5-1.7s-0.4-1.8-0.3-3.1c0.1-0.9,0.2-2.1,0.5-3.7s0.4-2.9,0.4-3.8c0.1-0.8,0.1-1.9,0.1-3.5&#xD;&#xA;		c0-1.5,0.1-2.7,0.1-3.5C148.4,254,150.1,251.7,153.5,252z M197.1,263.3c-0.1,2.9-1,5.1-2.8,6.6c-1.8,1.6-4.1,2.3-6.9,2.3&#xD;&#xA;		c-1.8,0-3.1-0.3-3.8-0.6c0,0.9,0.2,2.5,0.2,3.5c-0.1,2.5-1.2,3.8-3.4,3.7s-3.2-1.6-3.1-3.9c0-0.9,0.1-2.3,0.2-4.1&#xD;&#xA;		c0.1-1.8,0.2-3.2,0.2-4.2c0-1.3,0-2.9,0-4.7c-0.1-1.8-0.1-3.1-0.1-3.7c0.1-2.5,1.7-3.5,3.6-4.2c1-0.3,3.2-0.5,4.1-0.5h1.8&#xD;&#xA;		C193.7,253.9,197.3,256.6,197.1,263.3z M191.3,263c0.1-2.8-1.6-4.3-4.5-4.4c-1.3,0-2.2,0.2-2.8,0.8s-0.9,1.8-1,3.4&#xD;&#xA;		c0,1.8,0.2,3,0.8,3.5s1.4,0.8,2.5,0.9C189.3,267.3,191.3,265.8,191.3,263z M205.9,258.4c0,1.2,0,3.1-0.2,5.5&#xD;&#xA;		c-0.1,2.4-0.2,4.3-0.2,5.6c0,2.7,0.5,4.2,2.3,4.1c0.6,0,1.6-0.2,3-0.5c1.3-0.3,2.3-0.5,2.9-0.5c2,0,3.1,1,3.1,3.1s-1.5,3-3.6,3.1&#xD;&#xA;		c-0.7,0-2.9-0.1-3.6-0.1c-0.6,0-1.4,0.1-2.5,0.1s-2,0.1-2.5,0.1c-3.1,0.1-4.6-0.8-4.7-3.8c0-0.6,0-1.8,0-3.7l-0.1-5.6&#xD;&#xA;		c0-1-0.1-2.4-0.2-4c-0.1-1.6-0.2-2.7-0.2-3.3c0-2.8,0.6-4.4,3.3-4.4C205,254.1,205.9,255.3,205.9,258.4z M235.7,255.3&#xD;&#xA;		c0.1,1.6-0.7,2.9-2.3,3c-0.6,0-1.7,0-3.1,0c-1.4,0-2.5,0-3.2,0c-2.1,0.1-3,0.6-2.9,2.7c0.1,1.7,0.7,2.2,2.5,2.1&#xD;&#xA;		c0.5,0,1.2-0.1,2.3-0.4c1-0.2,1.8-0.3,2.3-0.3c2.1-0.1,3.1,0.6,3.2,2.3c0.2,2.5-1,3.1-3.6,3.3c-0.4,0-1.1,0-2.1,0c-0.9,0-1.6,0-2,0&#xD;&#xA;		c-1.5,0.1-2.2,0.9-2.1,2.4c0.1,2.1,1,2.8,3.1,2.7c0.7,0,1.9-0.2,3.5-0.6s2.8-0.5,3.5-0.6c1.5-0.1,2.2,0.8,2.3,2.6&#xD;&#xA;		c0.1,1.4-0.3,2.3-1.3,2.8s-1.8,0.7-3.3,0.8c-0.4,0-1.1,0-2.1,0s-1.5,0-1.7,0c-1.2,0.1-3.3,0.3-4.4,0.4c-3.6,0.2-4.9-1.9-5.1-5.9&#xD;&#xA;		c0-0.6-0.1-1.6,0-2.9c0-1.3,0-2.3,0-2.9c0-0.8-0.2-1.9-0.4-3.4s-0.4-2.6-0.4-3.4c-0.2-3.3,0.6-5.2,2.4-5.9c0.8-0.3,2.5-0.5,5.1-0.7&#xD;&#xA;		c1.1-0.1,2.2-0.2,3.3-0.3s1.8-0.2,2.1-0.2C234.2,252.7,235.6,253.5,235.7,255.3z M249.9,276.5c-2.2,0.2-3.5-0.9-3.8-3.1&#xD;&#xA;		c-0.1-1.2-0.2-3-0.3-5.4s-0.3-4.9-0.5-7.4c-0.1-1-0.1-1.3-0.4-1.9c-0.3-0.6-0.7-0.8-1.3-0.7s-2.1,0.4-2.7,0.5&#xD;&#xA;		c-2,0.2-3.5-0.7-3.7-2.7c-0.2-2.2,1.1-3,3.4-3.3c0.7-0.1,1.8-0.2,3.3-0.2s2.6-0.1,3.3-0.2c0.7-0.1,1.8-0.3,3.3-0.6s2.6-0.4,3.4-0.5&#xD;&#xA;		c2.3-0.2,3.5,0.6,3.7,2.4c0.3,2.4-0.7,3.2-2.8,3.5c-0.6,0.1-2.6,0.2-3.1,0.2c-1.3,0.3-1.2,1.4-1.1,2.6c0.2,2.3,0.6,4.7,1.1,7.2&#xD;&#xA;		c0.5,2.6,0.8,4.6,0.9,6C253,275.1,252,276.3,249.9,276.5z M276.2,250c0.3,1.6-0.4,2.9-2,3.2c-0.6,0.1-1.7,0.2-3.1,0.3&#xD;&#xA;		s-2.5,0.2-3.1,0.3c-2.1,0.3-2.9,0.9-2.6,2.9c0.3,1.7,0.9,2.1,2.7,1.8c0.5-0.1,1.2-0.3,2.3-0.6c1-0.3,1.8-0.5,2.3-0.6&#xD;&#xA;		c2-0.3,3.2,0.3,3.4,2c0.4,2.5-0.7,3.2-3.2,3.6c-0.4,0.1-1.1,0.1-2.1,0.2c-0.9,0.1-1.6,0.2-2,0.2c-1.4,0.2-2.1,1.1-1.8,2.6&#xD;&#xA;		c0.3,2.1,1.3,2.7,3.4,2.4c0.7-0.1,1.9-0.4,3.5-0.9c1.5-0.5,2.7-0.8,3.4-0.9c1.4-0.2,2.3,0.5,2.6,2.3c0.2,1.4-0.1,2.4-1,2.9&#xD;&#xA;		c-1,0.6-1.7,0.8-3.2,1.1c-0.4,0.1-1.1,0.1-2,0.3c-1,0.1-1.5,0.1-1.7,0.2c-1.1,0.2-3.2,0.7-4.3,0.8c-3.5,0.6-5.1-1.4-5.7-5.4&#xD;&#xA;		c-0.1-0.6-0.2-1.6-0.3-2.9c-0.1-1.3-0.2-2.3-0.3-2.9c-0.1-0.8-0.4-1.9-0.8-3.3c-0.4-1.5-0.6-2.6-0.8-3.3c-0.5-3.2,0.1-5.3,1.8-6.1&#xD;&#xA;		c0.8-0.4,2.4-0.8,5-1.2c1.1-0.2,2.2-0.4,3.3-0.6c1.1-0.2,1.8-0.4,2.1-0.4C274.4,247.6,275.9,248.2,276.2,250z M301.5,255&#xD;&#xA;		c1.4,6.3-0.8,13-9.4,14.9c-3.2,0.7-5.6,0.4-7.2-0.8c-1.6-1.2-2.8-3.6-3.6-7c-0.3-1.2-0.3-1.7-0.7-3.3c-0.1-0.4-0.2-1.1-0.5-2.1&#xD;&#xA;		s-0.4-1.7-0.5-2.2c-0.6-2.7-0.4-4.7,0.5-6.1c0.5-0.8,1.3-1.4,2.4-2s2.2-1,3.2-1.2C294.5,243.3,299.7,246.6,301.5,255z M295.7,256.2&#xD;&#xA;		c-0.5-2.1-1.4-3.7-2.7-4.9c-1.3-1.1-3.1-1.5-5.1-1c-2.3,0.5-2.7,2.2-2.2,4.7c0.5,2.5,1,4.5,1.5,6.1c0.8,2.8,1.7,4,4.3,3.5&#xD;&#xA;		C295.5,263.7,296.6,260.3,295.7,256.2z">
+            </Path>
+            <Path Fill="#FFD81D" Data="M120.2,253.3c-2.3-0.4-2-2.3-5.4-2.9c-3.4-0.6-5.4,2-6.1,6.2c-0.7,4,0.9,7.2,4.4,7.8c1.6,0.3,3-0.1,3.8-0.6&#xD;&#xA;		s1.8-0.9,2.9-0.7c1.6,0.3,2.5,1.4,2.2,2.9c-0.3,1.8-1.4,3-3.3,3.6s-4.2,0.7-6.7,0.3c-7.4-1.3-10.4-6.6-9.1-14&#xD;&#xA;		c0.7-3.9,2.1-6.8,4.3-8.8c2.2-2,5.2-2.7,9-2.1c1.7,0.3,3.3,0.9,5.1,1.8c1.7,0.9,2.8,2.6,2.4,4.4C123.3,252.7,122,253.6,120.2,253.3&#xD;&#xA;		z M145.7,262.1c-0.5,3.8-1.8,6.8-4.1,8.8s-5.1,2.8-8.6,2.3c-3.4-0.4-6-1.9-7.6-4.3s-2.2-5.5-1.7-9.1c0.5-3.9,1.8-6.9,4-9.1&#xD;&#xA;		c2.1-2.1,5-3,8.6-2.5C143.8,249.1,146.7,254.2,145.7,262.1z M138.1,266.4c1-1.3,1.6-3,1.9-5.1c0.3-2.4,0.1-4.6-1.3-6.4&#xD;&#xA;		c-0.7-0.9-1.7-1.5-2.9-1.6c-3.5-0.5-5.6,1.8-6.2,6.8c-0.5,3.4,0.5,7.4,4.3,8C135.7,268.2,137.1,267.7,138.1,266.4z M153.5,250.1&#xD;&#xA;		c1,0.1,1.8,0.4,2.5,1.1c0.7,0.8,1,1,1.5,2.3c0.2,0.7,0.4,1.1,0.5,1.3s0.2,0.7,0.5,1.5c0.2,0.7,0.4,1.2,0.4,1.3&#xD;&#xA;		c0.6,2,1.4,4.6,2.2,7.8l2.7-6.2c0.1-0.3,0.9-2.2,1.1-2.7c0.3-0.6,0.9-2,1.4-2.6c0.4-0.6,1.2-1.5,1.9-1.9s1.7-0.7,2.8-0.6&#xD;&#xA;		c3.6,0.3,4.6,2.3,4.3,6.4c-0.1,0.9-0.2,2.2-0.4,4.1s-0.4,3.3-0.4,4.2c-0.1,0.8-0.1,1.9,0,3.5c0,1.5,0,2.8-0.1,3.6&#xD;&#xA;		c-0.2,2.2-1.3,3.3-3.4,3.1c-1.8-0.1-2.7-1.5-2.5-4.1c0.1-1.6,0.4-3.7,0.8-6.4c0.4-2.6,0.6-4.7,0.7-6.1c0.1-1,0.1-2.2,0.1-2.3&#xD;&#xA;		c-2.1,4.8-3.8,8.4-5.2,11c-1.1,2.1-2.2,2.8-4.4,2.7c-1.2-0.1-2.1-1-2.6-1.8c-0.2-0.4-0.5-0.9-0.7-1.5c-0.3-0.7-0.9-2.4-1.7-4.9&#xD;&#xA;		c-1-3.1-1.6-5.1-1.8-6c-0.3,4.2-0.4,7.7-0.5,10.8c0,0.4,0,1.1,0.1,2c0,1,0,1.7,0,2.3c-0.2,2.1-1.1,3-3.2,2.9&#xD;&#xA;		c-1.3-0.1-2.2-0.7-2.5-1.7s-0.4-1.8-0.3-3.1c0.1-0.9,0.2-2.1,0.5-3.7s0.4-2.9,0.4-3.8c0.1-0.8,0.1-1.9,0.1-3.5&#xD;&#xA;		c0-1.5,0.1-2.7,0.1-3.5C148.4,252.1,150.1,249.8,153.5,250.1z M197.1,261.4c-0.1,2.9-1,5.1-2.8,6.6c-1.8,1.6-4.1,2.3-6.9,2.3&#xD;&#xA;		c-1.8,0-3.1-0.3-3.8-0.6c0,0.9,0.2,2.5,0.2,3.5c-0.1,2.5-1.2,3.8-3.4,3.7s-3.2-1.6-3.1-3.9c0-0.9,0.1-2.3,0.2-4.1&#xD;&#xA;		c0.1-1.8,0.2-3.2,0.2-4.2c0-1.3,0-2.9,0-4.7c-0.1-1.8-0.1-3.1-0.1-3.7c0.1-2.5,1.7-3.5,3.6-4.2c1-0.3,3.2-0.5,4.1-0.5h1.8&#xD;&#xA;		C193.7,252,197.3,254.7,197.1,261.4z M191.3,261.1c0.1-2.8-1.6-4.3-4.5-4.4c-1.3,0-2.2,0.2-2.8,0.8s-0.9,1.8-1,3.4&#xD;&#xA;		c0,1.8,0.2,3,0.8,3.5s1.4,0.8,2.5,0.9C189.3,265.4,191.3,264,191.3,261.1z M205.9,256.5c0,1.2,0,3.1-0.2,5.5&#xD;&#xA;		c-0.1,2.4-0.2,4.3-0.2,5.6c0,2.7,0.5,4.2,2.3,4.1c0.6,0,1.6-0.2,3-0.5c1.3-0.3,2.3-0.5,2.9-0.5c2,0,3.1,1,3.1,3.1s-1.5,3-3.6,3.1&#xD;&#xA;		c-0.7,0-2.9-0.1-3.6-0.1c-0.6,0-1.4,0.1-2.5,0.1c-1.1,0.1-2,0.1-2.5,0.1c-3.1,0.1-4.6-0.8-4.7-3.8c0-0.6,0-1.8,0-3.7l-0.1-5.6&#xD;&#xA;		c0-1-0.1-2.4-0.2-4c-0.1-1.6-0.2-2.7-0.2-3.3c0-2.8,0.6-4.4,3.3-4.4C205,252.2,205.9,253.4,205.9,256.5z M235.7,253.4&#xD;&#xA;		c0.1,1.6-0.7,2.9-2.3,3c-0.6,0-1.7,0-3.1,0c-1.4,0-2.5,0-3.2,0c-2.1,0.1-3,0.6-2.9,2.7c0.1,1.7,0.7,2.2,2.5,2.1&#xD;&#xA;		c0.5,0,1.2-0.1,2.3-0.4c1-0.2,1.8-0.3,2.3-0.3c2.1-0.1,3.1,0.6,3.2,2.3c0.2,2.5-1,3.1-3.6,3.3c-0.4,0-1.1,0-2.1,0c-0.9,0-1.6,0-2,0&#xD;&#xA;		c-1.5,0.1-2.2,0.9-2.1,2.4c0.1,2.1,1,2.8,3.1,2.7c0.7,0,1.9-0.2,3.5-0.6s2.8-0.5,3.5-0.6c1.5-0.1,2.2,0.8,2.3,2.6&#xD;&#xA;		c0.1,1.4-0.3,2.3-1.3,2.8s-1.8,0.7-3.3,0.8c-0.4,0-1.1,0-2.1,0s-1.5,0-1.7,0c-1.2,0.1-3.3,0.3-4.4,0.4c-3.6,0.2-4.9-1.9-5.1-5.9&#xD;&#xA;		c0-0.6-0.1-1.6,0-2.9c0-1.3,0-2.3,0-2.9c0-0.8-0.2-1.9-0.4-3.4s-0.4-2.6-0.4-3.4c-0.2-3.3,0.6-5.2,2.4-5.9c0.8-0.3,2.5-0.5,5.1-0.7&#xD;&#xA;		c1.1-0.1,2.2-0.2,3.3-0.3s1.8-0.2,2.1-0.2C234.2,250.8,235.6,251.6,235.7,253.4z M249.9,274.6c-2.2,0.2-3.5-0.9-3.8-3.1&#xD;&#xA;		c-0.1-1.2-0.2-3-0.3-5.4s-0.3-4.9-0.5-7.4c-0.1-1-0.1-1.3-0.4-1.9c-0.3-0.6-0.7-0.8-1.3-0.7c-0.6,0.1-2.1,0.4-2.7,0.5&#xD;&#xA;		c-2,0.2-3.5-0.7-3.7-2.7c-0.2-2.2,1.1-3,3.4-3.3c0.7-0.1,1.8-0.2,3.3-0.2s2.6-0.1,3.3-0.2c0.7-0.1,1.8-0.3,3.3-0.6s2.6-0.4,3.4-0.5&#xD;&#xA;		c2.3-0.2,3.5,0.6,3.7,2.4c0.3,2.4-0.7,3.2-2.8,3.5c-0.6,0.1-2.6,0.2-3.1,0.2c-1.3,0.3-1.2,1.4-1.1,2.6c0.2,2.3,0.6,4.7,1.1,7.2&#xD;&#xA;		c0.5,2.6,0.8,4.6,0.9,6C253,273.2,252,274.4,249.9,274.6z M276.2,248.2c0.3,1.6-0.4,2.9-2,3.2c-0.6,0.1-1.7,0.2-3.1,0.3&#xD;&#xA;		s-2.5,0.2-3.1,0.3c-2.1,0.3-2.9,0.9-2.6,2.9c0.3,1.7,0.9,2.1,2.7,1.8c0.5-0.1,1.2-0.3,2.3-0.6c1-0.3,1.8-0.5,2.3-0.6&#xD;&#xA;		c2-0.3,3.2,0.3,3.4,2c0.4,2.5-0.7,3.2-3.2,3.6c-0.4,0.1-1.1,0.1-2.1,0.2c-0.9,0.1-1.6,0.2-2,0.2c-1.4,0.2-2.1,1.1-1.8,2.6&#xD;&#xA;		c0.3,2.1,1.3,2.7,3.4,2.4c0.7-0.1,1.9-0.4,3.5-0.9c1.5-0.5,2.7-0.8,3.4-0.9c1.4-0.2,2.3,0.5,2.6,2.3c0.2,1.4-0.1,2.4-1,2.9&#xD;&#xA;		c-1,0.6-1.7,0.8-3.2,1.1c-0.4,0.1-1.1,0.1-2,0.3c-1,0.1-1.5,0.1-1.7,0.2c-1.1,0.2-3.2,0.7-4.3,0.8c-3.5,0.6-5.1-1.4-5.7-5.4&#xD;&#xA;		c-0.1-0.6-0.2-1.6-0.3-2.9c-0.1-1.3-0.2-2.3-0.3-2.9c-0.1-0.8-0.4-1.9-0.8-3.3c-0.4-1.5-0.6-2.6-0.8-3.3c-0.5-3.2,0.1-5.3,1.8-6.1&#xD;&#xA;		c0.8-0.4,2.4-0.8,5-1.2c1.1-0.2,2.2-0.4,3.3-0.6c1.1-0.2,1.8-0.4,2.1-0.4C274.4,245.7,275.9,246.3,276.2,248.2z M301.5,253.1&#xD;&#xA;		c1.4,6.3-0.8,13-9.4,14.9c-3.2,0.7-5.6,0.4-7.2-0.8c-1.6-1.2-2.8-3.6-3.6-7c-0.3-1.2-0.3-1.7-0.7-3.3c-0.1-0.4-0.2-1.1-0.5-2.1&#xD;&#xA;		s-0.4-1.7-0.5-2.2c-0.6-2.7-0.4-4.7,0.5-6.1c0.5-0.8,1.3-1.4,2.4-2s2.2-1,3.2-1.2C294.5,241.4,299.7,244.7,301.5,253.1z&#xD;&#xA;		 M295.7,254.3c-0.5-2.1-1.4-3.7-2.7-4.9c-1.3-1.1-3.1-1.5-5.1-1c-2.3,0.5-2.7,2.2-2.2,4.7s1,4.5,1.5,6.1c0.8,2.8,1.7,4,4.3,3.5&#xD;&#xA;		C295.5,261.8,296.6,258.4,295.7,254.3z">
+            </Path>
+        </Grid>
+    </Grid>
+</UserControl>

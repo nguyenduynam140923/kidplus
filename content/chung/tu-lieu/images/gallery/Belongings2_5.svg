@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Generator: Adobe Illustrator 28.0.0, SVG Export Plug-In . SVG Version: 6.00 Build 0)  -->
+<svg version="1.1" id="Layer_1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" x="0px" y="0px"
+	 width="1024px" height="1024px" viewBox="0 0 1024 1024" enable-background="new 0 0 1024 1024" xml:space="preserve">
+<g>
+	<g>
+		<path fill="#B69CCB" d="M1027,1024H1V0l1026,0V1024z"/>
+		<path fill="#FFEEEE" d="M857,695H1V0l856,0V695z"/>
+		<path fill="#F4C9D0" d="M857,695V0l170,0v1024l0,0L857,695z"/>
+	</g>
+	<g>
+		<path fill="#FFC38F" d="M2,906.2h930.7v28.9H2V906.2z"/>
+		<path fill="#FFECB7" d="M2,648.8h812.8l117.9,257.4H2V648.8z"/>
+		
+			<linearGradient id="SVGID_1_" gradientUnits="userSpaceOnUse" x1="4099.29" y1="1024" x2="4099.29" y2="935.1593" gradientTransform="matrix(-1 0 0 1 4897.3813 0)">
+			<stop  offset="0" style="stop-color:#C38754"/>
+			<stop  offset="0.7133" style="stop-color:#C38754"/>
+			<stop  offset="0.8308" style="stop-color:#C38754"/>
+			<stop  offset="0.9173" style="stop-color:#B77A47"/>
+			<stop  offset="1" style="stop-color:#B07340"/>
+		</linearGradient>
+		<path fill="url(#SVGID_1_)" d="M791.4,935.2l13.2,0l0.1,88.8h-13.2L791.4,935.2z"/>
+		<path fill="#F1B582" d="M804.6,935.2l55.5,0l0.1,88.9h-55.5L804.6,935.2z"/>
+		<path fill-rule="evenodd" clip-rule="evenodd" fill="#FFC38F" d="M804.8,1024h55.5h0H804.8L804.8,1024z"/>
+		<path fill="#B07340" d="M713.1,935.2l10.5,0l0.1,88.8h-10.5L713.1,935.2z"/>
+		<path fill="#FDC18C" d="M723.6,935.2l44.1,0l0.1,88.8h-44.1L723.6,935.2z"/>
+		<path fill-rule="evenodd" clip-rule="evenodd" fill="#FFC38F" d="M723.7,1024h44.1h0H723.7L723.7,1024z"/>
+		<path fill="#E0A471" d="M2,935.1h796.1v41H2V935.1z"/>
+	</g>
+	<path fill="#FFFFFF" d="M1027,602.6L921.7,492.8V34.1L1027,0V602.6z"/>
+	<path fill="#F7E4E2" d="M921.7,34.1v432.5l-24.9,0.3V42.1L921.7,34.1z"/>
+	<path fill="#FFEFED" d="M921.7,466.6l105.3,98.7v37.3L896.8,466.9L921.7,466.6z"/>
+	<path fill="#E1DEF3" d="M921.7,370.3h31.6v126l-31.6-29.6V370.3z"/>
+	<path fill="#E1DEF3" d="M982.6,523.6V280.9h44.4v284.4L982.6,523.6z"/>
+	<path fill="#F7EFFA" d="M937.5,481.4v-58.3h60.9v115.4L937.5,481.4z"/>
+</g>
+</svg>

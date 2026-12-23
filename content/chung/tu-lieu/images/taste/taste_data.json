@@ -1,0 +1,243 @@
+[
+  {
+	"taste": "sweet",
+    "items": [
+	{
+		"name": {"en": "apple", "vi": "táo"},
+		"path": "topics/Fruits/apple"
+	},
+	{
+		"name": {"en": "banana", "vi": "chuối"},
+		"path": "topics/Fruits/banana"
+	},
+	{
+		"name": {"en": "orange", "vi": "cam"},
+		"path": "topics/Fruits/orange"
+	},
+	{
+		"name": {"en": "watermelon", "vi": "dưa hấu"},
+		"path": "topics/Fruits/watermelon"
+	},
+	{
+		"name": {"en": "grapes", "vi": "nho"},
+		"path": "topics/Fruits/grapes"
+	},
+	{
+		"name": {"en": "peach", "vi": "đào"},
+		"path": "topics/Fruits/peach"
+	},
+	{
+		"name": {"en": "mango", "vi": "xoài"},
+		"path": "topics/Fruits/mango"
+	},
+	{
+		"name": {"en": "pear", "vi": "lê"},
+		"path": "topics/Fruits/pear"
+	},
+	{
+		"name": {"en": "dragon fruit", "vi": "thanh long"},
+		"path": "topics/Fruits/dragon fruit"
+	},
+	{
+		"name": {"en": "custard apple", "vi": "na"},
+		"path": "topics/Fruits/custard apple"
+	},
+	{
+		"name": {"en": "cantaloupe", "vi": "dưa vàng"},
+		"path": "topics/Fruits/cantaloupe"
+	},
+	{
+		"name": {"en": "guava", "vi": "ổi"},
+		"path": "topics/Fruits/guava"
+	},
+	{
+		"name": {"en": "rambutan", "vi": "chôm chôm"},
+		"path": "topics/Fruits/rambutan"
+	},
+	{
+		"name": {"en": "persimmon", "vi": "hồng"},
+		"path": "topics/Fruits/persimmon"
+	},
+	{
+		"name": {"en": "durian", "vi": "sầu riêng"},
+		"path": "topics/Fruits/durian"
+	},
+	{
+		"name": {"en": "coconut", "vi": "dừa"},
+		"path": "topics/Fruits/coconut"
+	},
+	{
+		"name": {"en": "jackfruit", "vi": "mít"},
+		"path": "topics/Fruits/jackfruit"
+	},
+	{
+		"name": {"en": "papaya", "vi": "đu đủ"},
+		"path": "topics/Fruits/papaya"
+	},
+	{
+		"name": {"en": "pomegranate", "vi": "lựu"},
+		"path": "topics/Fruits/pomegranate"
+	},
+	{
+		"name": {"en": "sweet potato", "vi": "khoai lang"},
+		"path": "topics/Vegetables/sweet potato"
+	},
+	{
+		"name": {"en": "caramel flan", "vi": "kara-men"},
+		"path": "topics/Foods/caramel flan"
+	},
+	{
+		"name": {"en": "candy", "vi": "kẹo"},
+		"path": "topics/Foods/candy"
+	},
+	{
+		"name": {"en": "honey", "vi": "mật ong"},
+		"path": "topics/Foods/honey"
+	}
+    ]
+   },
+  {
+	"taste": "sour",
+    "items": [
+	{
+		"name": {"en": "kiwi", "vi": "ki-wi"},
+		"path": "topics/Fruits/kiwi"
+	},
+	{
+		"name": {"en": "lemon", "vi": "chanh vàng"},
+		"path": "topics/Fruits/lemon"
+	},
+	{
+		"name": {"en": "lime", "vi": "chanh"},
+		"path": "topics/Fruits/lime"
+	},
+	{
+		"name": {"en": "starfruit", "vi": "khế"},
+		"path": "topics/Fruits/starfruit"
+	},
+	{
+		"name": {"en": "pineapple", "vi": "dứa"},
+		"path": "topics/Fruits/pineapple"
+	},
+	{
+		"name": {"en": "strawberry", "vi": "dâu tây"},
+		"path": "topics/Fruits/strawberry"
+	},
+	{
+		"name": {"en": "passion fruit", "vi": "chanh dây"},
+		"path": "topics/Fruits/passion fruit"
+	},
+	{
+		"name": {"en": "tomato", "vi": "cà chua"},
+		"path": "topics/Vegetables/tomato"
+	},
+	{
+		"name": {"en": "yogurt", "vi": "sữa chua"},
+		"path": "topics/Foods/yogurt"
+	}
+	]
+   },
+  {
+	"taste": "spicy",
+    "items": [
+	{
+		"name": {"en": "chili pepper", "vi": "ớt"},
+		"path": "topics/Vegetables/chili pepper"
+	},
+	{
+		"name": {"en": "garlic", "vi": "tỏi"},
+		"path": "topics/Vegetables/garlic"
+	},
+	{
+		"name": {"en": "ginger", "vi": "gừng"},
+		"path": "topics/Vegetables/ginger"
+	},
+	{
+		"name": {"en": "lemongrass", "vi": "sả"},
+		"path": "topics/Vegetables/lemongrass"
+	},
+	{
+		"name": {"en": "onion", "vi": "hành tây"},
+		"path": "topics/Vegetables/onion"
+	},
+	{
+		"name": {"en": "hot sauce", "vi": "tương ớt"},
+		"path": "topics/Kitchen/hot sauce"
+	},
+	{
+		"name": {"en": "cinnamon", "vi": "quế"},
+		"path": "taste/cinnamon"
+	},
+	{
+		"name": {"en": "black pepper", "vi": "hạt tiêu"},
+		"path": "taste/black pepper"
+	}
+	]
+   },
+  {
+	"taste": "salty",
+    "items": [
+	{
+		"name": {"en": "salt", "vi": "muối"},
+		"path": "language/muoi"
+	},
+	{
+		"name": {"en": "fish sauce", "vi": "mắm"},
+		"path": "language/mam"
+	},
+	{
+		"name": {"en": "salted pork", "vi": "thịt lợn muối"},
+		"path": "topics/Foods/salted pork"
+	},
+	{
+		"name": {"en": "cheese", "vi": "phô mai"},
+		"path": "topics/Foods/cheese"
+	},
+	{
+		"name": {"en": "cold cuts", "vi": "thịt nguội"},
+		"path": "topics/Foods/cold cuts"
+	},
+	{
+		"name": {"en": "olive", "vi": "ô liu"},
+		"path": "topics/Vegetables/olive"
+	}
+	]
+   },
+  {
+	"taste": "bitter",
+    "items": [
+	{
+		"name": {"en": "coffee", "vi": "cà phê"},
+		"path": "topics/Foods/coffee"
+	},
+	{
+		"name": {"en": "pill", "vi": "viên thuốc"},
+		"path": "topics/Belongings/pill"
+	},
+	{
+		"name": {"en": "beetroot", "vi": "củ cải đường"},
+		"path": "topics/Vegetables/beetroot"
+	},
+	{
+		"name": {"en": "asparagus", "vi": "măng tây"},
+		"path": "topics/Vegetables/asparagus"
+	},
+	{
+		"name": {"en": "bitter melon", "vi": "mướp đắng"},
+		"path": "taste/bitter melon"
+	},
+	{
+		"name": {"en": "beer", "vi": "bia"},
+		"path": "taste/beer"
+	},
+	{
+		"name": {"en": "green tea", "vi": "trà xanh"},
+		"path": "taste/green tea"
+	},
+	{
+		"name": {"en": "chocolate", "vi": "sô cô la"},
+		"path": "topics/Foods/chocolate"
+	}
+	]
+   }
+]

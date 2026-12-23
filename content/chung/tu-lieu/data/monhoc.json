@@ -1,0 +1,54 @@
+[
+  {
+    "category": "flashcards",
+    "difficulty": "A,B"
+  },
+  {
+    "category": "amnhac",
+    "difficulty": "A,B,C,D"
+  },
+  {
+    "category": "mythuat",
+    "difficulty": "A,B,C,D"
+  },
+  {
+    "category": "ngonngu",
+    "difficulty": "A,B,C,D"
+  },
+  {
+    "category": "taptrung",
+    "difficulty": "A,B,C,D"
+  },
+  {
+    "category": "toancoban",
+    "difficulty": "B,C,D"
+  },
+  {
+    "category": "toannangcao",
+    "difficulty": "D"
+  },
+  {
+    "category": "tuduy",
+    "difficulty": "C,D"
+  },
+  {
+    "category": "phonics",
+    "difficulty": "C,D"
+  },
+  {
+    "category": "nhanbiet",
+    "difficulty": "A,B,C"
+  },
+  {
+    "category": "vocab",
+    "difficulty": "B,C,D"
+  },
+  {
+    "category": "cungchoi",
+    "difficulty": "C,D"
+  },
+  {
+    "category": "xahoi",
+    "difficulty": "C,D"
+  }
+]

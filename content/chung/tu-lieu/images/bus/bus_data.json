@@ -1,0 +1,144 @@
+[
+  {
+    "name": "Phụ nữ mang thai",
+	"sound": "vi/xahoi/nhuong ghe phu nu mang thai",
+    "path": "bus/phu nu mang thai",
+	"nhuong": true
+  },
+  {
+	"name": "Người già",
+	"sound": "vi/xahoi/nhuong ghe nguoi gia",
+    "path": "topics/Family/grandfather",
+	"nhuong": true
+  },
+  {
+	"name": "Người già",
+	"sound": "vi/xahoi/nhuong ghe nguoi gia",
+    "path": "topics/Family/grandmother",
+	"nhuong": true
+  },
+  {
+	"name": "Trẻ nhỏ",
+	"sound": "vi/xahoi/nhuong ghe tre nho",
+    "path": "language/emgai",
+	"nhuong": true
+  },
+  {
+    "name": "Phụ nữ có con nhỏ",
+	"sound": "vi/xahoi/nhuong ghe phu nu co con nho",
+    "path": "bus/phu nu co con nho",
+	"nhuong": true
+  },
+  {
+    "name": "Người khuyết tật",
+	"sound": "vi/xahoi/nhuong ghe nguoi khuyet tat",
+    "path": "bus/nguoi khuyet tat1",
+	"nhuong": true
+  },
+  {
+    "name": "Người khuyết tật",
+	"sound": "vi/xahoi/nhuong ghe nguoi khuyet tat",
+    "path": "bus/nguoi khuyet tat2",
+	"nhuong": true
+  },
+  {
+    "name": "Người khuyết tật",
+	"sound": "vi/xahoi/nhuong ghe nguoi khuyet tat",
+    "path": "bus/nguoi khuyet tat3",
+	"nhuong": true
+  },
+  {
+    "name": "Người bị thương",
+	"sound": "vi/xahoi/nhuong ghe nguoi bi thuong",
+    "path": "bus/nguoi bi thuong1",
+	"nhuong": true
+  },
+  {
+    "name": "Người bị thương",
+	"sound": "vi/xahoi/nhuong ghe nguoi bi thuong",
+    "path": "bus/nguoi bi thuong2",
+	"nhuong": true
+  },
+  {
+    "name": "Người bị thương",
+	"sound": "vi/xahoi/nhuong ghe nguoi bi thuong",
+    "path": "bus/nguoi bi thuong3",
+	"nhuong": true
+  },
+  {
+    "name": "Người bị thương",
+	"sound": "vi/xahoi/nhuong ghe nguoi bi thuong",
+    "path": "bus/nguoi bi thuong4",
+	"nhuong": true
+  },
+  {
+	"name": "Thợ mộc",
+	"sound": "vi/topics/Occupation/carpenter",
+    "path": "topics/Occupation/carpenter"
+  },
+  {
+	"name": "Thợ xây",
+	"sound": "vi/topics/Occupation/builder",
+    "path": "topics/Occupation/builder"
+  },
+  {
+	"name": "Đầu bếp",
+	"sound": "vi/topics/Occupation/chef",
+    "path": "topics/Occupation/chef"
+  },
+  {
+	"name": "Nha sỹ",
+	"sound": "vi/topics/Occupation/dentist",
+    "path": "topics/Occupation/dentist"
+  },
+  {
+	"name": "Bác sỹ",
+	"sound": "vi/topics/Occupation/doctor",
+    "path": "topics/Occupation/doctor"
+  },
+  {
+	"name": "Nông dân",
+	"sound": "vi/topics/Occupation/farmer",
+    "path": "topics/Occupation/farmer"
+  },
+  {
+	"name": "Y tá",
+	"sound": "vi/topics/Occupation/nurse",
+    "path": "topics/Occupation/nurse"
+  },
+  {
+	"name": "Nhân viên văn phòng",
+	"sound": "vi/topics/Occupation/office worker",
+    "path": "topics/Occupation/office worker"
+  },
+  {
+	"name": "Thợ sơn",
+	"sound": "vi/topics/Occupation/painter",
+    "path": "topics/Occupation/painter"
+  },
+  {
+	"name": "Nhiếp ảnh gia",
+	"sound": "vi/topics/Occupation/photographer",
+    "path": "topics/Occupation/photographer"
+  },
+  {
+	"name": "Cảnh sát",
+	"sound": "vi/topics/Occupation/police officer",
+    "path": "topics/Occupation/police officer"
+  },
+  {
+	"name": "Ca sỹ",
+	"sound": "vi/topics/Occupation/singer",
+    "path": "topics/Occupation/singer"
+  },
+  {
+	"name": "Binh sỹ",
+	"sound": "vi/topics/Occupation/soldier",
+    "path": "topics/Occupation/soldier"
+  },
+  {
+	"name": "Giáo viên",
+	"sound": "vi/topics/Occupation/teacher",
+    "path": "topics/Occupation/teacher"
+  } 
+]

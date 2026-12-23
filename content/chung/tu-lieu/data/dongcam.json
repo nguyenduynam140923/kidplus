@@ -1,0 +1,482 @@
+[
+  {
+    "question": "dongcam_01",
+    "answer": [
+	"Giúp bạn lấy lại",
+	"Cười và bỏ đi",
+	"Chơi cùng bạn giật đồ"
+	]
+  },
+  {
+    "question": "dongcam_02",
+    "answer": [
+	"Rủ bạn chơi cùng",
+	"Mặc kệ bạn",
+	"Trêu bạn"
+	]
+  },
+  {
+    "question": "dongcam_03",
+    "answer": [
+	"Không làm phiền bạn",
+	"Giật sách",
+	"Nói to cạnh bạn"
+	]
+  },
+  {
+    "question": "dongcam_04",
+    "answer": [
+	"Hỏi “Mình giúp được không?”",
+	"Chê bạn kém",
+	"Lấy bài của bạn"
+	]
+  },
+  {
+    "question": "dongcam_05",
+    "answer": [
+	"Khen bạn",
+	"Phớt lờ",
+	"Chê không tốt"
+	]
+  },
+  {
+    "question": "dongcam_06",
+    "answer": [
+	"Chúc mừng bạn",
+	"Ganh tị",
+	"Giật quà"
+	]
+  },
+  {
+    "question": "dongcam_07",
+    "answer": [
+	"Đứng cạnh và động viên",
+	"Chen lên trước",
+	"Trêu bạn"
+	]
+  },
+  {
+    "question": "dongcam_08",
+    "answer": [
+	"Ở gần trấn an bạn",
+	"Dọa thêm",
+	"Cười lớn"
+	]
+  },
+  {
+    "question": "dongcam_09",
+    "answer": [
+	"Báo người lớn",
+	"Bắt bạn chơi tiếp",
+	"Mặc kệ"
+	]
+  },
+  {
+    "question": "dongcam_10",
+    "answer": [
+	"Cùng chia sẻ niềm vui",
+	"Đóng hộp lại",
+	"Chê đồ trong hộp"
+	]
+  },
+  {
+    "question": "dongcam_11",
+    "answer": [
+	"Ngồi cạnh và lắng nghe",
+	"Mặc kệ",
+	"Trêu chọc"
+	]
+  },
+  {
+    "question": "dongcam_12",
+    "answer": [
+	"Giúp bạn xây lại",
+	"Cười nhạo",
+	"Đạp đổ nốt"
+	]
+  },
+  {
+    "question": "dongcam_13",
+    "answer": [
+	"Đề nghị đổi hoạt động",
+	"Trêu bạn buồn ngủ",
+	"Bắt bạn nghe tiếp"
+	]
+  },
+  {
+    "question": "dongcam_14",
+    "answer": [
+	"Chờ bạn vẽ xong",
+	"Phá tranh",
+	"Giật bút"
+	]
+  },
+  {
+    "question": "dongcam_15",
+    "answer": [
+	"Gợi ý nhẹ nhàng",
+	"Giành chọn hộ",
+	"Bỏ đi"
+	]
+  },
+  {
+    "question": "dongcam_16",
+    "answer": [
+	"Cười lại với bạn",
+	"Nói “Có gì đâu”",
+	"Quay đi"
+	]
+  },
+  {
+    "question": "dongcam_17",
+    "answer": [
+	"Vỗ tay chúc mừng",
+	"Nói “Không công bằng”",
+	"Bỏ chơi"
+	]
+  },
+  {
+    "question": "dongcam_18",
+    "answer": [
+	"Nói “Bạn làm được mà”",
+	"Dọa bạn sẽ thất bại",
+	"Bỏ đi"
+	]
+  },
+  {
+    "question": "dongcam_19",
+    "answer": [
+	"Ở gần và nắm tay",
+	"Dọa thêm",
+	"Trốn đi"
+	]
+  },
+  {
+    "question": "dongcam_20",
+    "answer": [
+	"Báo người lớn",
+	"Bắt bạn chạy",
+	"Cười đùa"
+	]
+  },
+  {
+    "question": "dongcam_21",
+    "answer": [
+	"Cùng quan sát an toàn",
+	"Đuổi bắt con vật",
+	"La hét"
+	]
+  },
+  {
+    "question": "dongcam_22",
+    "answer": [
+	"Nói chuyện nhẹ nhàng",
+	"Hỏi dồn dập",
+	"Trách bạn khóc"
+	]
+  },
+  {
+    "question": "dongcam_23",
+    "answer": [
+	"Giúp bạn giải thích",
+	"Đổ lỗi thêm",
+	"Bỏ đi"
+	]
+  },
+  {
+    "question": "dongcam_24",
+    "answer": [
+	"Hỏi thăm bạn",
+	"Kéo bạn dậy",
+	"Phớt lờ"
+	]
+  },
+  {
+    "question": "dongcam_25",
+    "answer": [
+	"Không làm phiền",
+	"Gọi to",
+	"Đẩy bạn"
+	]
+  },
+  {
+    "question": "dongcam_26",
+    "answer": [
+	"Cùng tìm câu trả lời",
+	"Nói “Đừng hỏi nữa”",
+	"Cười chê"
+	]
+  },
+  {
+    "question": "dongcam_27",
+    "answer": [
+	"Chơi cùng vui vẻ",
+	"Phá đám",
+	"Giành đồ"
+	]
+  },
+  {
+    "question": "dongcam_28",
+    "answer": [
+	"Chúc mừng bạn",
+	"So sánh với mình",
+	"Chê khoe khoang"
+	]
+  },
+  {
+    "question": "dongcam_29",
+    "answer": [
+	"Cổ vũ bạn",
+	"Dọa bạn",
+	"Cười nhạo"
+	]
+  },
+  {
+    "question": "dongcam_30",
+    "answer": [
+	"Trấn an bạn",
+	"Gây tiếng động thêm",
+	"Bỏ chạy"
+	]
+  },
+  {
+    "question": "dongcam_31",
+    "answer": [
+	"Báo người lớn",
+	"Ép bạn ăn",
+	"Mặc kệ"
+	]
+  },
+  {
+    "question": "dongcam_32",
+    "answer": [
+	"Xin lỗi và nói nhẹ",
+	"Gọi to hơn",
+	"Cười lớn"
+	]
+  },
+  {
+    "question": "dongcam_33",
+    "answer": [
+	"Rủ bạn chơi cùng",
+	"Nói “Kệ đi”",
+	"Trêu bạn"
+	]
+  },
+  {
+    "question": "dongcam_34",
+    "answer": [
+	"Sửa giúp bạn",
+	"Đổ lỗi cho bạn",
+	"Bỏ đi"
+	]
+  },
+  {
+    "question": "dongcam_35",
+    "answer": [
+	"Hỏi bạn đang chờ gì",
+	"Trêu bạn sốt ruột",
+	"Giật đồng hồ"
+	]
+  },
+  {
+    "question": "dongcam_36",
+    "answer": [
+	"Giữ yên lặng",
+	"La hét",
+	"Đẩy bạn"
+	]
+  },
+  {
+    "question": "dongcam_37",
+    "answer": [
+	"Giải thích cho bạn",
+	"Nói “Tự làm đi”",
+	"Cười chê"
+	]
+  },
+  {
+    "question": "dongcam_38",
+    "answer": [
+	"Chơi cùng bạn",
+	"Giành lượt",
+	"Phá đám"
+	]
+  },
+  {
+    "question": "dongcam_39",
+    "answer": [
+	"Cùng vui với bạn",
+	"Bảo bạn im ngay",
+	"Bỏ đi"
+	]
+  },
+  {
+    "question": "dongcam_40",
+    "answer": [
+	"Ở cạnh động viên",
+	"Dọa sẽ thất bại",
+	"Bỏ mặc"
+	]
+  },
+  {
+    "question": "dongcam_41",
+    "answer": [
+	"Che lại và trấn an",
+	"Chỉ cho xem thêm",
+	"Cười nhạo"
+	]
+  },
+  {
+    "question": "dongcam_42",
+    "answer": [
+	"Nhường chỗ và báo người lớn",
+	"Đẩy bạn ra",
+	"Rủ bạn chơi"
+	]
+  },
+  {
+    "question": "dongcam_43",
+    "answer": [
+	"Cùng khám phá",
+	"Gạt đi",
+	"Chê bai"
+	]
+  },
+  {
+    "question": "dongcam_44",
+    "answer": [
+	"An ủi và ở bên",
+	"Bảo ngừng khóc",
+	"Trêu bạn yếu đuối"
+	]
+  },
+  {
+    "question": "dongcam_45",
+    "answer": [
+	"Giúp bạn nói ra lý do",
+	"Lấy tiếp đồ",
+	"Cười lớn"
+	]
+  },
+  {
+    "question": "dongcam_46",
+    "answer": [
+	"Rủ bạn chơi cùng",
+	"Mặc kệ",
+	"Trêu bạn"
+	]
+  },
+  {
+    "question": "dongcam_47",
+    "answer": [
+	"Giúp dọn cùng",
+	"Làm bừa thêm",
+	"Bỏ đi"
+	]
+  },
+  {
+    "question": "dongcam_48",
+    "answer": [
+	"Giúp chọn từng bước",
+	"Thúc ép",
+	"Cười chê"
+	]
+  },
+  {
+    "question": "dongcam_49",
+    "answer": [
+	"Chúc mừng bạn",
+	"Ganh tị",
+	"Phớt lờ"
+	]
+  },
+  {
+    "question": "dongcam_50",
+    "answer": [
+	"Giải thích giúp",
+	"Trách bạn",
+	"Bỏ đi"
+	]
+  },
+  {
+    "question": "dongcam_51",
+    "answer": [
+	"Hỏi thăm và gọi người lớn giúp",
+	"Cười vì bạn ngã",
+	"Bỏ đi chỗ khác"
+	]
+  },
+  {
+    "question": "dongcam_52",
+    "answer": [
+	"Ngồi cạnh và an ủi bạn",
+	"Trêu bạn khóc nhè",
+	"Bảo bạn ngừng khóc ngay"
+	]
+  },
+  {
+    "question": "dongcam_53",
+    "answer": [
+	"Giúp bạn tìm lại",
+	"Mắng bạn hậu đậu",
+	"Lấy đồ của bạn"
+	]
+  },
+  {
+    "question": "dongcam_54",
+    "answer": [
+	"Ở cạnh và lắng nghe bạn",
+	"Nói bạn “Đáng đời”",
+	"Trêu bạn"
+	]
+  },
+  {
+    "question": "dongcam_55",
+    "answer": [
+	"Báo người lớn và đứng cạnh bạn",
+	"Đứng xem cho vui",
+	"Bắt nạt lại"
+	]
+  },
+  {
+    "question": "dongcam_56",
+    "answer": [
+	"Nói “Không sao, mình thử lại nhé”",
+	"Chê bạn kém",
+	"Bỏ chơi với bạn"
+	]
+  },
+  {
+    "question": "dongcam_57",
+    "answer": [
+	"Bênh bạn và báo người lớn",
+	"Trêu theo",
+	"Giả vờ không thấy"
+	]
+  },
+  {
+    "question": "dongcam_58",
+    "answer": [
+	"Lắng nghe và động viên bạn",
+	"Chê cười",
+	"Nhắc lại lỗi của bạn"
+	]
+  },
+  {
+    "question": "dongcam_59",
+    "answer": [
+	"Động viên và chơi lại cùng bạn",
+	"Bỏ bạn một mình",
+	"Chê bạn yếu"
+	]
+  },
+  {
+    "question": "dongcam_60",
+    "answer": [
+	"Rủ bạn tham gia trò khác",
+	"Nói “Tại bạn thôi”",
+	"Bỏ đi chơi chỗ khác"
+	]
+  }
+]

@@ -1,0 +1,254 @@
+[
+  {
+    "id": "badge_thuthach1",
+    "title": "Thử thách",
+    "text": "Hoàn thành bài thử thách đầu tiên, thưởng 50 xu",
+	"xu": 50
+  },
+  {
+    "id": "badge_thuthach30",
+    "title": "Thử thách",
+    "text": "Hoàn thành 30 bài thử thách, thưởng 300 xu",
+	"xu": 300
+  },
+  {
+    "id": "badge_thuthach100",
+    "title": "Thử thách",
+    "text": "Hoàn thành 100 bài thử thách, thưởng 1000 xu",
+	"xu": 1000
+  },
+  {
+    "id": "badge_streak5",
+    "title": "Giữ chuỗi",
+    "text": "Giữ chuỗi Bonus 5 ngày liên tục, thưởng 100 xu",
+	"xu": 100
+  },
+  {
+    "id": "badge_streak30",
+    "title": "Giữ chuỗi",
+    "text": "Giữ chuỗi Bonus 30 ngày liên tục, thưởng 2000 xu",
+	"xu": 2000
+  },
+  {
+    "id": "badge_chucai",
+    "title": "Bảng chữ cái",
+    "text": "Hoàn thành tất cả bài học Bảng chữ cái trong môn Ngôn ngữ, thưởng 2000 xu",
+	"xu": 2000
+  },
+  {
+    "id": "badge_danhvan1",
+    "title": "Đánh vần",
+    "text": "Hoàn thành 50 bài học Đánh vần trong môn Ngôn ngữ, thưởng 1000 xu",
+	"xu": 1000
+  },
+  {
+    "id": "badge_danhvan2",
+    "title": "Đánh vần",
+    "text": "Hoàn thành 100 bài học Đánh vần trong môn Ngôn ngữ, thưởng 1000 xu",
+	"xu": 1000
+  },
+  {
+    "id": "badge_danhvan3",
+    "title": "Đánh vần",
+    "text": "Hoàn thành 400 bài học Đánh vần trong môn Ngôn ngữ, thưởng 2000 xu",
+	"xu": 2000
+  },
+  {
+    "id": "badge_tapviet_chuthuong",
+    "title": "Tập viết chữ thường",
+    "text": "Hoàn thành tất cả bài học Tập viết chữ thường trong môn Ngôn ngữ, thưởng 500 xu",
+	"xu": 500
+  },
+  {
+    "id": "badge_tapviet_so",
+    "title": "Tập viết số",
+    "text": "Hoàn thành tất cả bài học Tập viết số trong môn Ngôn ngữ, thưởng 500 xu",
+	"xu": 500
+  },
+  {
+    "id": "badge_tapviet_chuhoa",
+    "title": "Tập viết chữ hoa",
+    "text": "Hoàn thành tất cả bài học Tập viết chữ hoa trong môn Ngôn ngữ, thưởng 500 xu",
+	"xu": 500
+  },
+  {
+    "id": "badge_phonics_1lvl",
+    "title": "Phonics The Alphabet",
+    "text": "Hoàn thành tất cả bài học chương 1 trong môn Phonics, thưởng 1000 xu",
+	"xu": 1000
+  },
+  {
+    "id": "badge_phonics_2lvl",
+    "title": "Phonics Short Vowels",
+    "text": "Hoàn thành tất cả bài học chương 2 trong môn Phonics, thưởng 1000 xu",
+	"xu": 1000
+  },
+  {
+    "id": "badge_phonics_3lvl",
+    "title": "Phonics Long Vowels",
+    "text": "Hoàn thành tất cả bài học chương 3 trong môn Phonics, thưởng 1000 xu",
+	"xu": 1000
+  },
+  {
+    "id": "badge_phonics_4lvl",
+    "title": "Phonics Double Letter Sounds",
+    "text": "Hoàn thành tất cả bài học chương 4 trong môn Phonics, thưởng 1000 xu",
+	"xu": 1000
+  },
+  {
+    "id": "badge_puzzle1",
+    "title": "Ghép hình đồ chơi",
+    "text": "Mở khóa và hoàn thành 15 hình, thưởng 300 xu",
+	"xu": 300
+  },
+  {
+    "id": "badge_puzzle2",
+    "title": "Ghép hình đồ chơi",
+    "text": "Mở khóa và hoàn thành 30 hình, thưởng 300 xu",
+	"xu": 300
+  },
+  {
+    "id": "badge_mask1",
+    "title": "Ghép mặt nạ",
+    "text": "Mở khóa và hoàn thành 30 hình, thưởng 600 xu",
+	"xu": 600
+  },
+  {
+    "id": "badge_mask2",
+    "title": "Ghép mặt nạ",
+    "text": "Mở khóa và hoàn thành 60 hình, thưởng 600 xu",
+	"xu": 600
+  },
+  {
+    "id": "badge_tangram1",
+    "title": "Tangram",
+    "text": "Mở khóa và hoàn thành 150 hình, thưởng 1000 xu",
+	"xu": 1000
+  },
+  {
+    "id": "badge_tangram2",
+    "title": "Tangram",
+    "text": "Mở khóa và hoàn thành 350 hình, thưởng 1000 xu",
+	"xu": 1000
+  },
+  {
+    "id": "badge_coloring1",
+    "title": "Tranh tô màu",
+    "text": "Mở khóa 100 hình, thưởng 200 xu",
+	"xu": 200
+  },
+  {
+    "id": "badge_coloring2",
+    "title": "Tranh tô màu",
+    "text": "Mở khóa 200 hình, thưởng 200 xu",
+	"xu": 200
+  },
+  {
+    "id": "badge_reflex1",
+    "title": "Vẽ đối xứng",
+    "text": "Mở khóa và hoàn thành 30 hình, thưởng 300 xu",
+	"xu": 300
+  },
+  {
+    "id": "badge_reflex2",
+    "title": "Vẽ đối xứng",
+    "text": "Mở khóa và hoàn thành 60 hình, thưởng 300 xu",
+	"xu": 300
+  },
+  {
+    "id": "badge_number1",
+    "title": "Tô màu theo số",
+    "text": "Mở khóa và hoàn thành 30 hình, thưởng 300 xu",
+	"xu": 300
+  },
+  {
+    "id": "badge_number2",
+    "title": "Tô màu theo số",
+    "text": "Mở khóa và hoàn thành 60 hình, thưởng 300 xu",
+	"xu": 300
+  },
+  {
+    "id": "badge_draw1",
+    "title": "Vẽ từng nét",
+    "text": "Mở khóa và hoàn thành 50 hình, thưởng 500 xu",
+	"xu": 500
+  },
+  {
+    "id": "badge_draw2",
+    "title": "Vẽ từng nét",
+    "text": "Mở khóa và hoàn thành 100 hình, thưởng 500 xu",
+	"xu": 500
+  },
+  {
+    "id": "badge_1line1",
+    "title": "Vẽ 1 nét",
+    "text": "Mở khóa và hoàn thành 24 hình, thưởng 300 xu",
+	"xu": 300
+  },
+  {
+    "id": "badge_1line2",
+    "title": "Vẽ 1 nét",
+    "text": "Mở khóa và hoàn thành 48 hình, thưởng 300 xu",
+	"xu": 300
+  },
+  {
+    "id": "badge_song1",
+    "title": "Bài hát yêu thích",
+    "text": "Mở khóa 30 bài hát, thưởng 100 xu",
+	"xu": 100
+  },
+  {
+    "id": "badge_song2",
+    "title": "Bài hát yêu thích",
+    "text": "Mở khóa 60 bài hát, thưởng 100 xu",
+	"xu": 100
+  },
+  {
+    "id": "badge_sticker1",
+    "title": "Sưu tập sticker",
+    "text": "Mở khóa 100 sticker, thưởng 200 xu",
+	"xu": 200
+  },
+  {
+    "id": "badge_sticker2",
+    "title": "Sưu tập sticker",
+    "text": "Mở khóa 200 sticker, thưởng 200 xu",
+	"xu": 200
+  },
+  {
+    "id": "badge_sticker3",
+    "title": "Sưu tập sticker",
+    "text": "Mở khóa 600 sticker, thưởng 300 xu",
+	"xu": 300
+  },
+  {
+    "id": "badge_sticker4",
+    "title": "Sưu tập sticker",
+    "text": "Mở khóa 1000 sticker, thưởng 500 xu",
+	"xu": 500
+  },
+  {
+    "id": "badge_mautron1",
+    "title": "Trộn màu",
+    "text": "Tô đúng 15 bức tranh màu trộn, thưởng 300 xu",
+    "xu": 300
+  },
+  {
+    "id": "badge_mautron2",
+    "title": "Trộn màu",
+    "text": "Tô đúng 30 bức tranh màu trộn, thưởng 500 xu",
+    "xu": 500
+  },
+  {
+    "id": "badge_mauluoi1",
+    "title": "Tô lưới",
+    "text": "Hoàn thành 40 bức tô màu lưới, thưởng 300 xu",
+    "xu": 300
+  },
+  {
+    "id": "badge_mauluoi2",
+    "title": "Tô lưới",
+    "text": "Hoàn thành 100 bức tô màu lưới, thưởng 500 xu",
+    "xu": 500
+  }
+]

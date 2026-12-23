@@ -1,0 +1,683 @@
+[
+  {
+    "id": "phonics_list_balloon",
+    "subject": "phonics",
+    "title": {
+      "vi": "Bóng bay",
+      "en": "Balloon"
+    },
+    "difficulty": "B",
+    "free": false,
+    "screen": "BalloonGameFragment",
+    "mechanic": "match",
+    "objective_vi": "Chọn quả bóng ghi đúng chữ cái với âm vừa nghe.",
+    "practice": [
+      {
+        "prompt_vi": "Quả bóng nào ghi chữ B?",
+        "answer": "B"
+      },
+      {
+        "prompt_vi": "Quả bóng nào ghi chữ M?",
+        "answer": "M"
+      }
+    ]
+  },
+  {
+    "id": "phonics_list_basketball",
+    "subject": "phonics",
+    "title": {
+      "vi": "Bóng rổ",
+      "en": "Basketball"
+    },
+    "difficulty": "B",
+    "free": false,
+    "screen": "BasketBallGameFragment",
+    "mechanic": "match",
+    "objective_vi": "Ném trúng quả bóng mang từ có âm đầu đúng yêu cầu.",
+    "practice": [
+      {
+        "prompt_vi": "Quả bóng nào có từ bắt đầu bằng âm sờ?",
+        "answer": "sun"
+      },
+      {
+        "prompt_vi": "Quả bóng nào có từ bắt đầu bằng âm pờ?",
+        "answer": "pen"
+      }
+    ]
+  },
+  {
+    "id": "phonics_list_bee",
+    "subject": "phonics",
+    "title": {
+      "vi": "Ong mật",
+      "en": "Bee"
+    },
+    "difficulty": "B",
+    "free": false,
+    "screen": "BeeGameFragment",
+    "mechanic": "match",
+    "objective_vi": "Đưa ong đến bông hoa ghi từ đúng âm đầu.",
+    "practice": [
+      {
+        "prompt_vi": "Bông nào bắt đầu bằng âm bờ?",
+        "answer": "bus"
+      },
+      {
+        "prompt_vi": "Bông nào bắt đầu bằng âm lờ?",
+        "answer": "leg"
+      }
+    ]
+  },
+  {
+    "id": "phonics_list_beginningsound",
+    "subject": "phonics",
+    "title": {
+      "vi": "Âm đầu",
+      "en": "Beginning sound"
+    },
+    "difficulty": "B",
+    "free": false,
+    "screen": "BeginningSoundGameFragment",
+    "mechanic": "listen",
+    "objective_vi": "Nghe một từ rồi chọn phụ âm đứng ở đầu từ.",
+    "practice": [
+      {
+        "prompt_vi": "Từ dog bắt đầu bằng âm nào?",
+        "answer": "d"
+      },
+      {
+        "prompt_vi": "Từ fish bắt đầu bằng âm nào?",
+        "answer": "f"
+      }
+    ]
+  },
+  {
+    "id": "phonics_list_crab",
+    "subject": "phonics",
+    "title": {
+      "vi": "Cua",
+      "en": "Crab"
+    },
+    "difficulty": "B",
+    "free": false,
+    "screen": "CrabGameFragment",
+    "mechanic": "match",
+    "objective_vi": "Chọn chữ cái để ghép đúng từ mà con cua đang giữ.",
+    "practice": [
+      {
+        "prompt_vi": "Chữ đầu của từ crab là chữ nào?",
+        "answer": "c"
+      },
+      {
+        "prompt_vi": "Chữ cuối của từ crab là chữ nào?",
+        "answer": "b"
+      }
+    ]
+  },
+  {
+    "id": "phonics_list_canyouhear",
+    "subject": "phonics",
+    "title": {
+      "vi": "Bé có nghe",
+      "en": "Can you hear"
+    },
+    "difficulty": "D",
+    "free": false,
+    "screen": "CanYouHearGameFragment",
+    "mechanic": "listen",
+    "objective_vi": "Nghe từng âm tách rời rồi chọn từ được ghép lại.",
+    "practice": [
+      {
+        "prompt_vi": "Nghe âm cờ, a ngắn, tờ. Từ nào vừa ghép?",
+        "answer": "cat"
+      },
+      {
+        "prompt_vi": "Nghe âm bờ, e ngắn, dờ. Từ nào vừa ghép?",
+        "answer": "bed"
+      }
+    ]
+  },
+  {
+    "id": "phonics_list_chant",
+    "subject": "phonics",
+    "title": {
+      "vi": "Vè luyện từ",
+      "en": "Chant word"
+    },
+    "difficulty": "C",
+    "free": false,
+    "screen": "ChantGameFragment",
+    "mechanic": "speak",
+    "objective_vi": "Đọc một vè ngắn và tìm từ cùng vần với từ mẫu.",
+    "practice": [
+      {
+        "prompt_vi": "Từ nào cùng vần với hat?",
+        "answer": "cat"
+      },
+      {
+        "prompt_vi": "Từ nào cùng vần với log?",
+        "answer": "dog"
+      }
+    ]
+  },
+  {
+    "id": "phonics_list_chantbeat1",
+    "subject": "phonics",
+    "title": {
+      "vi": "Vè luyện âm",
+      "en": "Chant sound"
+    },
+    "difficulty": "B",
+    "free": false,
+    "screen": "ChantBeat1GameFragment",
+    "mechanic": "rhythm",
+    "objective_vi": "Đọc vè theo nhịp đều và nhận ra âm đang được luyện.",
+    "practice": [
+      {
+        "prompt_vi": "Trong vè về map, âm đầu cần gõ theo nhịp là âm nào?",
+        "answer": "m"
+      },
+      {
+        "prompt_vi": "Trong vè về pen, âm đầu cần gõ theo nhịp là âm nào?",
+        "answer": "p"
+      }
+    ]
+  },
+  {
+    "id": "phonics_list_letterandsound",
+    "subject": "phonics",
+    "title": {
+      "vi": "Chữ và âm",
+      "en": "Letter and sound"
+    },
+    "difficulty": "B",
+    "free": false,
+    "screen": "LetterAndSoundGameFragment",
+    "mechanic": "match",
+    "objective_vi": "Nối mỗi chữ cái với âm mà chữ đó phát ra.",
+    "practice": [
+      {
+        "prompt_vi": "Chữ S phát ra âm nào?",
+        "answer": "s"
+      },
+      {
+        "prompt_vi": "Chữ P phát ra âm nào?",
+        "answer": "p"
+      }
+    ]
+  },
+  {
+    "id": "phonics_list_listenandcheck",
+    "subject": "phonics",
+    "title": {
+      "vi": "Lắng nghe và chọn",
+      "en": "Listen and check"
+    },
+    "difficulty": "C",
+    "free": false,
+    "screen": "ListenAndCheckGameFragment",
+    "mechanic": "listen",
+    "objective_vi": "Nghe một từ rồi chọn thẻ viết đúng từ đó.",
+    "practice": [
+      {
+        "prompt_vi": "Nghe từ pig. Thẻ nào đúng?",
+        "answer": "pig"
+      },
+      {
+        "prompt_vi": "Nghe từ cup. Thẻ nào đúng?",
+        "answer": "cup"
+      }
+    ]
+  },
+  {
+    "id": "phonics_list_listenfor1",
+    "subject": "phonics",
+    "title": {
+      "vi": "Lắng nghe và chọn âm",
+      "en": "Listen and check (1)"
+    },
+    "difficulty": "C",
+    "free": false,
+    "screen": "ListenFor1GameFragment",
+    "mechanic": "listen",
+    "objective_vi": "Nghe từ và chỉ đúng nguyên âm nằm giữa từ.",
+    "practice": [
+      {
+        "prompt_vi": "Trong từ sun, âm giữa là âm nào?",
+        "answer": "u"
+      },
+      {
+        "prompt_vi": "Trong từ bed, âm giữa là âm nào?",
+        "answer": "e"
+      }
+    ]
+  },
+  {
+    "id": "phonics_list_listenfor2",
+    "subject": "phonics",
+    "title": {
+      "vi": "Lắng nghe và chọn từ",
+      "en": "Listen and check (2)"
+    },
+    "difficulty": "D",
+    "free": false,
+    "screen": "ListenFor2GameFragment",
+    "mechanic": "listen",
+    "objective_vi": "Nghe một câu ngắn rồi chọn từ chứa âm cần tìm.",
+    "practice": [
+      {
+        "prompt_vi": "Câu 'A red cup' có từ nào mang âm e ngắn?",
+        "answer": "red"
+      },
+      {
+        "prompt_vi": "Câu 'The big dog' có từ nào mang âm i ngắn?",
+        "answer": "big"
+      }
+    ]
+  },
+  {
+    "id": "phonics_list_listening",
+    "subject": "phonics",
+    "title": {
+      "vi": "Lắng nghe câu",
+      "en": "Sentence Listening"
+    },
+    "difficulty": "D",
+    "free": false,
+    "screen": "ListeningGameFragment",
+    "mechanic": "listen",
+    "objective_vi": "Nghe câu và chọn từ chỉ sự vật vừa được nhắc.",
+    "practice": [
+      {
+        "prompt_vi": "Câu 'I see a dog' nhắc đến con gì?",
+        "answer": "dog"
+      },
+      {
+        "prompt_vi": "Câu 'The cup is full' nhắc đến vật gì?",
+        "answer": "cup"
+      }
+    ]
+  },
+  {
+    "id": "phonics_list_memory",
+    "subject": "phonics",
+    "title": {
+      "vi": "Ghi nhớ thẻ",
+      "en": "Memory cards"
+    },
+    "difficulty": "B",
+    "free": false,
+    "screen": "MemoryGameFragment",
+    "mechanic": "memory",
+    "objective_vi": "Lật thẻ và ghép cặp chữ hoặc từ giống nhau.",
+    "practice": [
+      {
+        "prompt_vi": "Cặp thẻ cùng ghi chữ M thì tên cặp là gì?",
+        "answer": "M"
+      },
+      {
+        "prompt_vi": "Cặp thẻ cùng ghi từ bus thì tên cặp là gì?",
+        "answer": "bus"
+      }
+    ]
+  },
+  {
+    "id": "phonics_list_missingletter",
+    "subject": "phonics",
+    "title": {
+      "vi": "Chữ bị thiếu",
+      "en": "Missing letter"
+    },
+    "difficulty": "D",
+    "free": false,
+    "screen": "MissingLetterGameFragment",
+    "mechanic": "match",
+    "objective_vi": "Điền chữ còn thiếu để hoàn thành từ có nghĩa.",
+    "practice": [
+      {
+        "prompt_vi": "c_t thiếu chữ nào để thành cat?",
+        "answer": "a"
+      },
+      {
+        "prompt_vi": "b_d thiếu chữ nào để thành bed?",
+        "answer": "e"
+      }
+    ]
+  },
+  {
+    "id": "phonics_list_read",
+    "subject": "phonics",
+    "title": {
+      "vi": "Đọc từ",
+      "en": "Reading"
+    },
+    "difficulty": "D",
+    "free": false,
+    "screen": "ReadGameFragment",
+    "mechanic": "speak",
+    "objective_vi": "Nhìn hình và đọc đúng từ tiếng Anh đi với hình đó.",
+    "practice": [
+      {
+        "prompt_vi": "Hình con mèo đọc là từ nào?",
+        "answer": "cat"
+      },
+      {
+        "prompt_vi": "Hình cái giường đọc là từ nào?",
+        "answer": "bed"
+      }
+    ]
+  },
+  {
+    "id": "phonics_list_readtheword",
+    "subject": "phonics",
+    "title": {
+      "vi": "Tập đọc từ",
+      "en": "Read the word"
+    },
+    "difficulty": "D",
+    "free": false,
+    "screen": "ReadTheWordGameFragment",
+    "mechanic": "speak",
+    "objective_vi": "Nhìn từ viết sẵn và đọc to đúng các âm trong từ.",
+    "practice": [
+      {
+        "prompt_vi": "Đọc to từ pig. Từ vừa đọc là gì?",
+        "answer": "pig"
+      },
+      {
+        "prompt_vi": "Đọc to từ sun. Từ vừa đọc là gì?",
+        "answer": "sun"
+      }
+    ]
+  },
+  {
+    "id": "phonics_list_reading2",
+    "subject": "phonics",
+    "title": {
+      "vi": "Tập đọc từ",
+      "en": "Read the word"
+    },
+    "difficulty": "D",
+    "free": false,
+    "screen": "DanhVan4GameFragment",
+    "mechanic": "sequence",
+    "objective_vi": "Nối các âm theo thứ tự để thành một từ hoàn chỉnh.",
+    "practice": [
+      {
+        "prompt_vi": "Ghép âm mờ, a ngắn, pờ thành từ nào?",
+        "answer": "map"
+      },
+      {
+        "prompt_vi": "Ghép âm hờ, o ngắn, tờ thành từ nào?",
+        "answer": "hot"
+      }
+    ]
+  },
+  {
+    "id": "phonics_list_rhyme",
+    "subject": "phonics",
+    "title": {
+      "vi": "từ cùng vần",
+      "en": "Rhyme"
+    },
+    "difficulty": "D",
+    "free": false,
+    "screen": "RhymeGameFragment",
+    "mechanic": "match",
+    "objective_vi": "Chọn từ có phần vần cuối giống từ được đưa ra.",
+    "practice": [
+      {
+        "prompt_vi": "Từ nào cùng vần với sit?",
+        "answer": "hit"
+      },
+      {
+        "prompt_vi": "Từ nào cùng vần với cup?",
+        "answer": "pup"
+      }
+    ]
+  },
+  {
+    "id": "phonics_list_samerhyme",
+    "subject": "phonics",
+    "title": {
+      "vi": "từ cùng vần",
+      "en": "Same Rhyme"
+    },
+    "difficulty": "D",
+    "free": false,
+    "screen": "SameRhymeGameFragment",
+    "mechanic": "match",
+    "objective_vi": "Tìm cặp từ kết thúc bằng cùng một vần.",
+    "practice": [
+      {
+        "prompt_vi": "Cặp nào cùng vần: cat-hat hay cat-sun?",
+        "answer": "cat-hat"
+      },
+      {
+        "prompt_vi": "Cặp nào cùng vần: bed-red hay bed-pig?",
+        "answer": "bed-red"
+      }
+    ]
+  },
+  {
+    "id": "phonics_list_spelltheword",
+    "subject": "phonics",
+    "title": {
+      "vi": "Đánh vần từ",
+      "en": "Spell the word"
+    },
+    "difficulty": "D",
+    "free": false,
+    "screen": "SpellTheWordGameFragment",
+    "mechanic": "sequence",
+    "objective_vi": "Xếp các chữ cái đúng thứ tự để đánh vần từ.",
+    "practice": [
+      {
+        "prompt_vi": "Đánh vần từ map theo thứ tự chữ.",
+        "answer": "m-a-p"
+      },
+      {
+        "prompt_vi": "Đánh vần từ pen theo thứ tự chữ.",
+        "answer": "p-e-n"
+      }
+    ]
+  },
+  {
+    "id": "phonics_list_samebeginningsound",
+    "subject": "phonics",
+    "title": {
+      "vi": "Từ có cùng âm đầu",
+      "en": "Same beginning sound"
+    },
+    "difficulty": "C",
+    "free": false,
+    "screen": "SameBeginningSoundGameFragment",
+    "mechanic": "listen",
+    "objective_vi": "Chọn từ mở đầu bằng cùng một âm với từ mẫu.",
+    "practice": [
+      {
+        "prompt_vi": "Từ nào cùng âm đầu với sun?",
+        "answer": "sit"
+      },
+      {
+        "prompt_vi": "Từ nào cùng âm đầu với dog?",
+        "answer": "dig"
+      }
+    ]
+  },
+  {
+    "id": "phonics_list_readandcheck",
+    "subject": "phonics",
+    "title": {
+      "vi": "Đọc và chọn từ",
+      "en": "Read and check"
+    },
+    "difficulty": "C",
+    "free": false,
+    "screen": "ReadAndCheckGameFragment",
+    "mechanic": "match",
+    "objective_vi": "Đọc từ dưới hình và chọn cách viết đúng.",
+    "practice": [
+      {
+        "prompt_vi": "Hình quả bóng. Từ đúng là gì?",
+        "answer": "ball"
+      },
+      {
+        "prompt_vi": "Hình con cá. Từ đúng là gì?",
+        "answer": "fish"
+      }
+    ]
+  },
+  {
+    "id": "phonics_list_stickers",
+    "subject": "phonics",
+    "title": {
+      "vi": "Dán nhãn sticker",
+      "en": "Stickers"
+    },
+    "difficulty": "C",
+    "free": false,
+    "screen": "StickersGameFragment",
+    "mechanic": "drag",
+    "objective_vi": "Kéo nhãn từ dán đúng vào hình tương ứng.",
+    "practice": [
+      {
+        "prompt_vi": "Nhãn nào dán cho hình con mèo?",
+        "answer": "cat"
+      },
+      {
+        "prompt_vi": "Nhãn nào dán cho hình cái cốc?",
+        "answer": "cup"
+      }
+    ]
+  },
+  {
+    "id": "phonics_list_unscramble",
+    "subject": "phonics",
+    "title": {
+      "vi": "Giải mã từ",
+      "en": "Unscramble"
+    },
+    "difficulty": "C",
+    "free": false,
+    "screen": "UnscrambleGameFragment",
+    "mechanic": "puzzle",
+    "objective_vi": "Sắp các chữ bị đảo vị trí thành một từ có nghĩa.",
+    "practice": [
+      {
+        "prompt_vi": "Xếp t-a-c thành từ gì?",
+        "answer": "cat"
+      },
+      {
+        "prompt_vi": "Xếp n-u-s thành từ gì?",
+        "answer": "sun"
+      }
+    ]
+  },
+  {
+    "id": "phonics_list_whatletteristhis",
+    "subject": "phonics",
+    "title": {
+      "vi": "Nối chữ hoa chữ thường",
+      "en": "Connect Uppercase Lowercase"
+    },
+    "difficulty": "B",
+    "free": false,
+    "screen": "WhatLetterIsThisGameFragment",
+    "mechanic": "match",
+    "objective_vi": "Nối chữ hoa với chữ thường của cùng một chữ cái.",
+    "practice": [
+      {
+        "prompt_vi": "Chữ thường cùng cặp với A là chữ nào?",
+        "answer": "a"
+      },
+      {
+        "prompt_vi": "Chữ hoa cùng cặp với m là chữ nào?",
+        "answer": "M"
+      }
+    ]
+  },
+  {
+    "id": "phonics_list_whatsoundisthis",
+    "subject": "phonics",
+    "title": {
+      "vi": "Chọn chữ hoa chữ thường",
+      "en": "Uppercase Lowercase"
+    },
+    "difficulty": "B",
+    "free": false,
+    "screen": "WhatSoundIsThisGameFragment",
+    "mechanic": "listen",
+    "objective_vi": "Nghe một âm rồi chọn chữ hoa hoặc chữ thường đúng.",
+    "practice": [
+      {
+        "prompt_vi": "Nghe âm bờ. Chữ hoa đúng là chữ nào?",
+        "answer": "B"
+      },
+      {
+        "prompt_vi": "Nghe âm xờ. Chữ thường đúng là chữ nào?",
+        "answer": "s"
+      }
+    ]
+  },
+  {
+    "id": "phonics_list_wordpuzzle",
+    "subject": "phonics",
+    "title": {
+      "vi": "Sắp xếp chữ",
+      "en": "Word puzzle"
+    },
+    "difficulty": "B",
+    "free": false,
+    "screen": "WordPuzzleGameFragment",
+    "mechanic": "sequence",
+    "objective_vi": "Xếp các chữ rời đúng thứ tự để thành từ.",
+    "practice": [
+      {
+        "prompt_vi": "Xếp c, a, t thành từ nào?",
+        "answer": "cat"
+      },
+      {
+        "prompt_vi": "Xếp d, o, g thành từ nào?",
+        "answer": "dog"
+      }
+    ]
+  },
+  {
+    "id": "phonics_list_writing",
+    "subject": "phonics",
+    "title": {
+      "vi": "Tập viết chữ hoa chữ thường",
+      "en": "Writing Uppercase Lowercase"
+    },
+    "difficulty": "B",
+    "free": false,
+    "screen": "WritingGameFragment",
+    "mechanic": "draw",
+    "objective_vi": "Tô và viết nét chữ hoa rồi chữ thường của cùng một chữ.",
+    "practice": [
+      {
+        "prompt_vi": "Viết chữ hoa của a.",
+        "answer": "A"
+      },
+      {
+        "prompt_vi": "Viết chữ thường của B.",
+        "answer": "b"
+      }
+    ]
+  },
+  {
+    "id": "phonics_list_main",
+    "subject": "phonics",
+    "title": {
+      "vi": "Đánh vần tiếng Anh",
+      "en": "English Phonics"
+    },
+    "difficulty": "B",
+    "free": false,
+    "screen": "hub",
+    "mechanic": "hub",
+    "objective_vi": "Mở giáo trình đánh vần từ chữ cái đến nguyên âm và âm ghép.",
+    "practice": []
+  }
+]

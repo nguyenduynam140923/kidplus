@@ -1,0 +1,534 @@
+<UserControl x:Class="projectname.Paths.divesinh" d:DesignHeight="400" d:DesignWidth="400" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:d="http://schemas.microsoft.com/expression/blend/2008" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" mc:Ignorable="d" FontFamily="{StaticResource PhoneFontFamilyNormal}">
+    <UserControl.Resources>
+        <Storyboard x:Name="sb">
+            <DoubleAnimationUsingKeyFrames Storyboard.TargetName="dau1" Storyboard.TargetProperty="(UIElement.Opacity)">
+                <EasingDoubleKeyFrame KeyTime="00:00:00" Value="1"/>
+                <EasingDoubleKeyFrame KeyTime="00:00:04.9250000" Value="1"/>
+                <EasingDoubleKeyFrame KeyTime="00:00:04.9500000" Value="0"/>
+                <EasingDoubleKeyFrame KeyTime="00:00:10.2000000" Value="0"/>
+            </DoubleAnimationUsingKeyFrames>
+            <DoubleAnimationUsingKeyFrames Storyboard.TargetName="dau2" Storyboard.TargetProperty="(UIElement.Opacity)">
+                <EasingDoubleKeyFrame KeyTime="00:00:00" Value="0"/>
+                <EasingDoubleKeyFrame KeyTime="00:00:04.9000000" Value="0"/>
+                <EasingDoubleKeyFrame KeyTime="00:00:04.9250000" Value="1"/>
+                <EasingDoubleKeyFrame KeyTime="00:00:06.5250000" Value="1"/>
+                <EasingDoubleKeyFrame KeyTime="00:00:06.5500000" Value="0"/>
+                <EasingDoubleKeyFrame KeyTime="00:00:10.2000000" Value="0"/>
+            </DoubleAnimationUsingKeyFrames>
+            <DoubleAnimationUsingKeyFrames Storyboard.TargetName="dautrai" Storyboard.TargetProperty="(UIElement.Opacity)">
+                <EasingDoubleKeyFrame KeyTime="00:00:00" Value="0"/>
+                <EasingDoubleKeyFrame KeyTime="00:00:06.5000000" Value="0"/>
+                <EasingDoubleKeyFrame KeyTime="00:00:06.5250000" Value="1"/>
+                <EasingDoubleKeyFrame KeyTime="00:00:07.3000000" Value="1"/>
+                <EasingDoubleKeyFrame KeyTime="00:00:09.6250000" Value="1"/>
+                <EasingDoubleKeyFrame KeyTime="00:00:09.6500000" Value="0"/>
+                <EasingDoubleKeyFrame KeyTime="00:00:10.2000000" Value="0"/>
+            </DoubleAnimationUsingKeyFrames>
+            <DoubleAnimationUsingKeyFrames Storyboard.TargetName="dautrai" Storyboard.TargetProperty="(UIElement.RenderTransform).(CompositeTransform.Rotation)">
+                <EasingDoubleKeyFrame KeyTime="00:00:00" Value="0"/>
+                <EasingDoubleKeyFrame KeyTime="00:00:06.5000000" Value="0"/>
+                <EasingDoubleKeyFrame KeyTime="00:00:06.5250000" Value="0"/>
+                <EasingDoubleKeyFrame KeyTime="00:00:07.3000000" Value="-7"/>
+                <EasingDoubleKeyFrame KeyTime="00:00:09.6250000" Value="-7"/>
+                <EasingDoubleKeyFrame KeyTime="00:00:09.6500000" Value="-7"/>
+                <EasingDoubleKeyFrame KeyTime="00:00:10.2000000" Value="-7"/>
+            </DoubleAnimationUsingKeyFrames>
+            <DoubleAnimationUsingKeyFrames Storyboard.TargetName="taytrai1" Storyboard.TargetProperty="(UIElement.RenderTransform).(CompositeTransform.Rotation)">
+                <EasingDoubleKeyFrame KeyTime="00:00:00" Value="0"/>
+                <EasingDoubleKeyFrame KeyTime="00:00:07" Value="0"/>
+                <EasingDoubleKeyFrame KeyTime="00:00:07.2000000" Value="20"/>
+                <EasingDoubleKeyFrame KeyTime="00:00:09.6000000" Value="20"/>
+                <EasingDoubleKeyFrame KeyTime="00:00:09.8000000" Value="0"/>
+                <EasingDoubleKeyFrame KeyTime="00:00:10.2000000" Value="0"/>
+            </DoubleAnimationUsingKeyFrames>
+            <DoubleAnimationUsingKeyFrames Storyboard.TargetName="taytrai1" Storyboard.TargetProperty="(UIElement.Opacity)">
+                <EasingDoubleKeyFrame KeyTime="00:00:00" Value="1"/>
+                <EasingDoubleKeyFrame KeyTime="00:00:07" Value="1"/>
+                <EasingDoubleKeyFrame KeyTime="00:00:07.2000000" Value="0"/>
+                <EasingDoubleKeyFrame KeyTime="00:00:09.6000000" Value="0"/>
+                <EasingDoubleKeyFrame KeyTime="00:00:09.8000000" Value="1"/>
+                <EasingDoubleKeyFrame KeyTime="00:00:10.2000000" Value="1"/>
+            </DoubleAnimationUsingKeyFrames>
+            <DoubleAnimationUsingKeyFrames Storyboard.TargetName="taytrai" Storyboard.TargetProperty="(UIElement.RenderTransform).(CompositeTransform.Rotation)">
+                <EasingDoubleKeyFrame KeyTime="00:00:00" Value="-97"/>
+                <EasingDoubleKeyFrame KeyTime="00:00:07" Value="-97"/>
+                <EasingDoubleKeyFrame KeyTime="00:00:07.6000000" Value="0"/>
+                <EasingDoubleKeyFrame KeyTime="00:00:08.3000000" Value="-100"/>
+                <EasingDoubleKeyFrame KeyTime="00:00:10.2000000" Value="-100"/>
+            </DoubleAnimationUsingKeyFrames>
+            <DoubleAnimationUsingKeyFrames Storyboard.TargetName="aotrai" Storyboard.TargetProperty="(UIElement.RenderTransform).(CompositeTransform.Rotation)">
+                <EasingDoubleKeyFrame KeyTime="00:00:00" Value="-18"/>
+                <EasingDoubleKeyFrame KeyTime="00:00:07" Value="-18"/>
+                <EasingDoubleKeyFrame KeyTime="00:00:07.6000000" Value="-9"/>
+                <EasingDoubleKeyFrame KeyTime="00:00:08.3000000" Value="-34"/>
+                <EasingDoubleKeyFrame KeyTime="00:00:10.2000000" Value="-34"/>
+            </DoubleAnimationUsingKeyFrames>
+            <DoubleAnimationUsingKeyFrames Storyboard.TargetName="aotrai" Storyboard.TargetProperty="(UIElement.RenderTransform).(CompositeTransform.TranslateY)">
+                <EasingDoubleKeyFrame KeyTime="00:00:00" Value="3"/>
+                <EasingDoubleKeyFrame KeyTime="00:00:07" Value="3"/>
+                <EasingDoubleKeyFrame KeyTime="00:00:07.6000000" Value="4"/>
+                <EasingDoubleKeyFrame KeyTime="00:00:08.3000000" Value="4"/>
+                <EasingDoubleKeyFrame KeyTime="00:00:10.2000000" Value="4"/>
+            </DoubleAnimationUsingKeyFrames>
+            <DoubleAnimationUsingKeyFrames Storyboard.TargetName="giay" Storyboard.TargetProperty="(UIElement.RenderTransform).(CompositeTransform.Rotation)">
+                <EasingDoubleKeyFrame KeyTime="00:00:00" Value="0"/>
+                <EasingDoubleKeyFrame KeyTime="00:00:07.6000000" Value="0"/>
+                <EasingDoubleKeyFrame KeyTime="00:00:07.7000000" Value="4"/>
+                <EasingDoubleKeyFrame KeyTime="00:00:07.8000000" Value="-10"/>
+                <EasingDoubleKeyFrame KeyTime="00:00:07.9000000" Value="-26"/>
+                <EasingDoubleKeyFrame KeyTime="00:00:08" Value="-42"/>
+                <EasingDoubleKeyFrame KeyTime="00:00:08.1000000" Value="-39"/>
+                <EasingDoubleKeyFrame KeyTime="00:00:08.2000000" Value="-31"/>
+                <EasingDoubleKeyFrame KeyTime="00:00:08.3000000" Value="-9"/>
+                <EasingDoubleKeyFrame KeyTime="00:00:10.2000000" Value="-9"/>
+            </DoubleAnimationUsingKeyFrames>
+            <DoubleAnimationUsingKeyFrames Storyboard.TargetName="giay" Storyboard.TargetProperty="(UIElement.RenderTransform).(CompositeTransform.TranslateX)">
+                <EasingDoubleKeyFrame KeyTime="00:00:00" Value="0"/>
+                <EasingDoubleKeyFrame KeyTime="00:00:07.6000000" Value="0"/>
+                <EasingDoubleKeyFrame KeyTime="00:00:07.7000000" Value="12"/>
+                <EasingDoubleKeyFrame KeyTime="00:00:07.8000000" Value="24"/>
+                <EasingDoubleKeyFrame KeyTime="00:00:07.9000000" Value="41"/>
+                <EasingDoubleKeyFrame KeyTime="00:00:08" Value="57"/>
+                <EasingDoubleKeyFrame KeyTime="00:00:08.1000000" Value="78"/>
+                <EasingDoubleKeyFrame KeyTime="00:00:08.2000000" Value="110"/>
+                <EasingDoubleKeyFrame KeyTime="00:00:08.3000000" Value="138"/>
+                <EasingDoubleKeyFrame KeyTime="00:00:10.2000000" Value="138"/>
+            </DoubleAnimationUsingKeyFrames>
+            <DoubleAnimationUsingKeyFrames Storyboard.TargetName="giay" Storyboard.TargetProperty="(UIElement.RenderTransform).(CompositeTransform.TranslateY)">
+                <EasingDoubleKeyFrame KeyTime="00:00:00" Value="0"/>
+                <EasingDoubleKeyFrame KeyTime="00:00:07.6000000" Value="0"/>
+                <EasingDoubleKeyFrame KeyTime="00:00:07.7000000" Value="14"/>
+                <EasingDoubleKeyFrame KeyTime="00:00:07.8000000" Value="25"/>
+                <EasingDoubleKeyFrame KeyTime="00:00:07.9000000" Value="35"/>
+                <EasingDoubleKeyFrame KeyTime="00:00:08" Value="39"/>
+                <EasingDoubleKeyFrame KeyTime="00:00:08.1000000" Value="37"/>
+                <EasingDoubleKeyFrame KeyTime="00:00:08.2000000" Value="33"/>
+                <EasingDoubleKeyFrame KeyTime="00:00:08.3000000" Value="30"/>
+                <EasingDoubleKeyFrame KeyTime="00:00:10.2000000" Value="30"/>
+            </DoubleAnimationUsingKeyFrames>
+            <DoubleAnimationUsingKeyFrames Storyboard.TargetName="dauphai" Storyboard.TargetProperty="(UIElement.Opacity)">
+                <EasingDoubleKeyFrame KeyTime="00:00:00" Value="0"/>
+                <EasingDoubleKeyFrame KeyTime="00:00:09.6000000" Value="0"/>
+                <EasingDoubleKeyFrame KeyTime="00:00:09.6250000" Value="1"/>
+                <EasingDoubleKeyFrame KeyTime="00:00:10.2000000" Value="1"/>
+            </DoubleAnimationUsingKeyFrames>
+            <DoubleAnimationUsingKeyFrames Storyboard.TargetName="tayphai" Storyboard.TargetProperty="(UIElement.RenderTransform).(CompositeTransform.Rotation)">
+                <EasingDoubleKeyFrame KeyTime="00:00:00" Value="100"/>
+                <EasingDoubleKeyFrame KeyTime="00:00:09.4000000" Value="101"/>
+                <EasingDoubleKeyFrame KeyTime="00:00:09.9000000" Value="0"/>
+                <EasingDoubleKeyFrame KeyTime="00:00:10.2000000" Value="0"/>
+            </DoubleAnimationUsingKeyFrames>
+            <DoubleAnimationUsingKeyFrames Storyboard.TargetName="tayphai1" Storyboard.TargetProperty="(UIElement.RenderTransform).(CompositeTransform.Rotation)">
+                <EasingDoubleKeyFrame KeyTime="00:00:00" Value="0"/>
+                <EasingDoubleKeyFrame KeyTime="00:00:09.4000000" Value="0"/>
+                <EasingDoubleKeyFrame KeyTime="00:00:09.6000000" Value="-16"/>
+                <EasingDoubleKeyFrame KeyTime="00:00:10.2000000" Value="-16"/>
+            </DoubleAnimationUsingKeyFrames>
+            <DoubleAnimationUsingKeyFrames Storyboard.TargetName="tayphai1" Storyboard.TargetProperty="(UIElement.Opacity)">
+                <EasingDoubleKeyFrame KeyTime="00:00:00" Value="1"/>
+                <EasingDoubleKeyFrame KeyTime="00:00:09.4000000" Value="1"/>
+                <EasingDoubleKeyFrame KeyTime="00:00:09.6000000" Value="0"/>
+                <EasingDoubleKeyFrame KeyTime="00:00:10.2000000" Value="0"/>
+            </DoubleAnimationUsingKeyFrames>
+            <DoubleAnimationUsingKeyFrames Storyboard.TargetName="aophai" Storyboard.TargetProperty="(UIElement.RenderTransform).(CompositeTransform.Rotation)">
+                <EasingDoubleKeyFrame KeyTime="00:00:00" Value="22"/>
+                <EasingDoubleKeyFrame KeyTime="00:00:09.4000000" Value="22"/>
+                <EasingDoubleKeyFrame KeyTime="00:00:09.9000000" Value="0"/>
+                <EasingDoubleKeyFrame KeyTime="00:00:10.2000000" Value="0"/>
+            </DoubleAnimationUsingKeyFrames>
+            <DoubleAnimationUsingKeyFrames Storyboard.TargetName="aophai" Storyboard.TargetProperty="(UIElement.RenderTransform).(CompositeTransform.TranslateX)">
+                <EasingDoubleKeyFrame KeyTime="00:00:00" Value="5.369"/>
+                <EasingDoubleKeyFrame KeyTime="00:00:09.4000000" Value="5.369"/>
+                <EasingDoubleKeyFrame KeyTime="00:00:09.9000000" Value="-1"/>
+                <EasingDoubleKeyFrame KeyTime="00:00:10.2000000" Value="-1"/>
+            </DoubleAnimationUsingKeyFrames>
+            <DoubleAnimationUsingKeyFrames Storyboard.TargetName="aophai" Storyboard.TargetProperty="(UIElement.RenderTransform).(CompositeTransform.TranslateY)">
+                <EasingDoubleKeyFrame KeyTime="00:00:00" Value="5.023"/>
+                <EasingDoubleKeyFrame KeyTime="00:00:09.4000000" Value="5.023"/>
+                <EasingDoubleKeyFrame KeyTime="00:00:09.9000000" Value="-1"/>
+                <EasingDoubleKeyFrame KeyTime="00:00:10.2000000" Value="-1"/>
+            </DoubleAnimationUsingKeyFrames>
+            <DoubleAnimationUsingKeyFrames Storyboard.TargetName="path" Storyboard.TargetProperty="(UIElement.RenderTransform).(CompositeTransform.Rotation)">
+                <EasingDoubleKeyFrame KeyTime="00:00:00" Value="0"/>
+                <EasingDoubleKeyFrame KeyTime="00:00:09.4000000" Value="0"/>
+                <EasingDoubleKeyFrame KeyTime="00:00:09.9000000" Value="-13"/>
+                <EasingDoubleKeyFrame KeyTime="00:00:10.2000000" Value="-13"/>
+            </DoubleAnimationUsingKeyFrames>
+            <DoubleAnimationUsingKeyFrames Storyboard.TargetName="grid" Storyboard.TargetProperty="(UIElement.RenderTransform).(CompositeTransform.ScaleX)">
+                <EasingDoubleKeyFrame KeyTime="00:00:00" Value="1"/>
+                <EasingDoubleKeyFrame KeyTime="00:00:09.9000000" Value="1"/>
+                <EasingDoubleKeyFrame KeyTime="00:00:10.2000000" Value="0.6"/>
+            </DoubleAnimationUsingKeyFrames>
+            <DoubleAnimationUsingKeyFrames Storyboard.TargetName="grid" Storyboard.TargetProperty="(UIElement.RenderTransform).(CompositeTransform.ScaleY)">
+                <EasingDoubleKeyFrame KeyTime="00:00:00" Value="1"/>
+                <EasingDoubleKeyFrame KeyTime="00:00:09.9000000" Value="1"/>
+                <EasingDoubleKeyFrame KeyTime="00:00:10.2000000" Value="0.65"/>
+            </DoubleAnimationUsingKeyFrames>
+            <DoubleAnimationUsingKeyFrames Storyboard.TargetName="grid" Storyboard.TargetProperty="(UIElement.Opacity)">
+                <EasingDoubleKeyFrame KeyTime="00:00:00" Value="1"/>
+                <EasingDoubleKeyFrame KeyTime="00:00:09.9000000" Value="1"/>
+                <EasingDoubleKeyFrame KeyTime="00:00:10.2000000" Value="0"/>
+            </DoubleAnimationUsingKeyFrames>
+            <DoubleAnimationUsingKeyFrames Storyboard.TargetName="grid" Storyboard.TargetProperty="(UIElement.RenderTransform).(CompositeTransform.TranslateX)">
+                <EasingDoubleKeyFrame KeyTime="00:00:00" Value="0"/>
+                <EasingDoubleKeyFrame KeyTime="00:00:09.9000000" Value="0"/>
+                <EasingDoubleKeyFrame KeyTime="00:00:10.2000000" Value="13"/>
+            </DoubleAnimationUsingKeyFrames>
+            <DoubleAnimationUsingKeyFrames Storyboard.TargetName="grid" Storyboard.TargetProperty="(UIElement.RenderTransform).(CompositeTransform.TranslateY)">
+                <EasingDoubleKeyFrame KeyTime="00:00:00" Value="0"/>
+                <EasingDoubleKeyFrame KeyTime="00:00:09.9000000" Value="0"/>
+                <EasingDoubleKeyFrame KeyTime="00:00:10.2000000" Value="10"/>
+            </DoubleAnimationUsingKeyFrames>
+            <DoubleAnimationUsingKeyFrames Storyboard.TargetName="dauphai" Storyboard.TargetProperty="(UIElement.RenderTransform).(CompositeTransform.Rotation)">
+                <EasingDoubleKeyFrame KeyTime="00:00:00" Value="-6"/>
+                <EasingDoubleKeyFrame KeyTime="00:00:09.6000000" Value="-6"/>
+                <EasingDoubleKeyFrame KeyTime="00:00:09.6250000" Value="-6"/>
+                <EasingDoubleKeyFrame KeyTime="00:00:09.8500000" Value="0"/>
+                <EasingDoubleKeyFrame KeyTime="00:00:10.2000000" Value="0"/>
+            </DoubleAnimationUsingKeyFrames>
+        </Storyboard>
+    </UserControl.Resources>
+    <Grid Width="400" Height="400">
+        <Grid x:Name="boncau">
+            <Grid>
+                <Path Fill="#B5C2DA" Data="M98.9,174.4l16.7,66.9c1.8,7.4,8.5,12.6,16.1,12.6h138c7.6,0,14.3-5.2,16.1-12.6l16.3-66.8L98.9,174.4&#xD;&#xA;			L98.9,174.4z">
+                </Path>
+                <Path Fill="#97A6BE" Data="M98.9,174.4h203.2l-2.7,11H101.6L98.9,174.4z">
+                </Path>
+                <Path Fill="#FAFCFE" Data="M88.5,154.2l9.6-14.1c1.9-2.7,5-4.4,8.3-4.4H294c3,0,5.9,1.3,7.8,3.7c4.2,5.1,11.5,14,12.2,15.6&#xD;&#xA;			c0.9,2.1-197,7.2-223.9,2.5C88.4,157.3,87.6,155.5,88.5,154.2z">
+                </Path>
+                <Path Fill="#E1F0F4" Data="M92.4,152.8h218.1c2.6,0,4.4,2.5,3.6,4.9l-5.3,16.7c-0.9,2.8-3.5,4.7-6.4,4.7H99.5c-3.5,0-6.6-2.2-7.8-5.6&#xD;&#xA;			L87.2,160C86,156.4,88.7,152.8,92.4,152.8z">
+                </Path>
+            </Grid>
+            <Grid>
+                <Path Fill="#FAFDFF" Data="M204.6,251.1h63.3c5.8,0,10.6-4.3,11.4-10l9.5-73.5c6-46.6-30.2-87.9-77.2-87.9H190&#xD;&#xA;			c-47.1,0-83.4,41.5-77.2,88.2l9.8,73.2c0.8,5.7,5.6,10,11.4,10L204.6,251.1L204.6,251.1z">
+                </Path>
+                <Path Fill="#DFE7E4" Data="M133.9,245c-1.7,0-3.2-1.3-3.4-3l-9.8-73.2c-2.7-20,3.4-40.1,16.7-55.3c13.3-15.2,32.4-23.8,52.6-23.8&#xD;&#xA;			h21.6c20.1,0,39.2,8.7,52.5,23.8c13.3,15.1,19.4,35.2,16.8,55.1l-9.5,73.5c-0.2,1.7-1.7,3-3.4,3H133.9V245z">
+                </Path>
+            </Grid>
+            <Grid>
+                <Path Fill="#B6C9E5" Data="M103.3,292.2c0,0,5.4,25.8,20.3,52.6s40.2,38.1,80.7,38.1s56.5-9.3,76-36.9s20.9-57.8,18.1-60.1&#xD;&#xA;			S118.3,250.1,103.3,292.2z">
+                </Path>
+                <Path Fill="#FBFDFC" Data="M302.1,287.5c-0.5-3.1-8.6-19.1-11-23.3c-5.6-9.7-14.7-15.3-26.6-15.3s-32,0-58.2,0&#xD;&#xA;			c-61.6,0-80.1-2.8-90.5,13.2c-4.4,6.8-6.5,9.7-9.2,15.2s-6.4,11.7-5.4,15.9c2.5,10.1,36.6,30.4,106.7,30.4&#xD;&#xA;			S303.6,297.8,302.1,287.5z">
+                </Path>
+                <Path Fill="#D7E2E8" Data="M202.4,253.6c18.4,0,47.9-0.3,59.5,7.1c11.6,7.4,25.6,22.6,16.7,31.7c-8.9,9-25.8,20.7-77.1,20.7&#xD;&#xA;			s-78.7-12.7-82.1-24.1s14.6-27.4,21.7-30.6S159.3,253.6,202.4,253.6z">
+                </Path>
+                <Path Fill="#71DCEA" Data="M154.7,308.7c12.4,2.7,28,4.4,46.8,4.4c23.2,0,39.4-2.4,51-5.9c-5.7-6.8-18.3-14.1-47.6-14.1&#xD;&#xA;			C173.4,293.2,159.3,301.5,154.7,308.7z">
+                </Path>
+                <Path Fill="#62CFDA" Data="M178.3,312.2c7.1,0.6,14.8,1,23.2,1c12,0,22.1-0.6,30.7-1.7c-3.1-4.1-10.5-8.1-27-8.2&#xD;&#xA;			C187.5,303,180.8,308.2,178.3,312.2z">
+                </Path>
+            </Grid>
+            <Grid>
+                <Path Fill="#B4C5CF" Data="M257.7,260.8c-10.8-5.8-38.4-5.5-55.5-5.5c-40.1,0-50.5,1.3-57.1,3.8s-23.4,14.8-20.2,23.7&#xD;&#xA;			c0.7,1.9,2.3,3.8,5,5.6c-1.1-3.6-0.8-8.4,4.4-13.6c8.8-8.7,18.8-13.9,35.2-14.2c16.4-0.3,48.4-1.3,68.6,1s30.3,13,31.6,20.6&#xD;&#xA;			c0.4,2.1-0.4,4.6-1.6,7c2-1.3,3.7-2.6,5.2-3.8C281.6,278.4,268.5,266.6,257.7,260.8z">
+                </Path>
+                <Path Fill="#DFE7E4" Data="M290,271.1c-0.6-0.4-9.3-1.8-22.4-3.6c6.9,5.8,11.4,13,5.7,17.8c-8.3,7-24,16.1-71.9,16.1&#xD;&#xA;			s-73.3-9.8-76.5-18.6c-2.7-7.6,9.4-17.9,17-22.1c-13.5,1.1-23.9,3.5-28.8,7.7c0,0-15.4,15.9-7.8,25.2c7.7,9.3,43,24.7,100.5,24.7&#xD;&#xA;			s91-16.8,94.3-28.4C303.3,278.2,292.8,272.8,290,271.1z">
+                </Path>
+                <Path Fill="#FBFDFC" Data="M291,263.3c-5.6-9.1-14.7-14.4-26.6-14.4s-32,0-58.2,0c-61.6,0-80.1-2.6-90.5,12.4s-13.9,18.6-6,28.4&#xD;&#xA;			s40.7,23.4,90.9,23.4s81.3-11.6,92.7-20.8C304.8,283.3,296.6,272.5,291,263.3z M273.3,285.3c-8.3,7-24,16.1-71.9,16.1&#xD;&#xA;			s-73.3-9.8-76.5-18.6c-3.2-8.8,13.6-21.2,20.2-23.7c6.6-2.5,17-3.8,57.1-3.8c17.1,0,44.7-0.2,55.5,5.5&#xD;&#xA;			C268.5,266.6,281.6,278.4,273.3,285.3z">
+                </Path>
+            </Grid>
+        </Grid>
+        <Grid x:Name="thungrac">
+            <Path Fill="#B6C9E5" Data="M380.2,262l-5,47c-0.5,5-3.8,9.3-8.5,11c-4.5,1.7-11.2,3.2-20.6,3.2c-8.4,0-14.3-1.3-18.3-2.8&#xD;&#xA;		c-4.7-1.8-8-6-8.5-11l-5.1-49.7C314.1,259.6,347,282.6,380.2,262z">
+            </Path>
+            <Path Fill="#E1F0F4" Data="M347.1,238.1c20.6,0,37.2,7.9,37.2,17.7s-16.7,17.7-37.2,17.7c-20.6,0-37.2-7.9-37.2-17.7&#xD;&#xA;		C309.9,246.1,326.6,238.1,347.1,238.1z">
+            </Path>
+            <Path Fill="#FFFFFF" Data="M379.3,256c-6.5,5.4-18.4,9.1-32.1,9.1s-25.7-3.7-32.1-9.1c-1.7-1.1-1.1-11,3.6-18.2s19.3-16.6,37.2-12.8&#xD;&#xA;		s24.9,17.8,24.7,28.3C380.5,255.1,379.3,256,379.3,256z">
+            </Path>
+            <Path Fill="#97A6BE" Data="M338.6,237.3c13.7,6,7,27.3,6.8,27.9c-12.6-0.3-23.5-3.6-29.8-8.6C314.5,238.2,326,231.7,338.6,237.3z">
+            </Path>
+            <Path Fill="#D7E2E8" Data="M337.4,236.7c-9.4-0.2-13.5,1.6-16.2,6.3s-2.7,11.3-2.4,15.6c-1.1-0.7-2.2-1.3-3.1-2.1&#xD;&#xA;		C314.6,238.9,325.3,232.2,337.4,236.7z">
+            </Path>
+        </Grid>
+        <Grid x:Name="tayphai" RenderTransformOrigin="0.634,0.556">
+            <Grid.RenderTransform>
+                <CompositeTransform Rotation="100"/>
+            </Grid.RenderTransform>
+            <Grid x:Name="grid" RenderTransformOrigin="0.828,0.629">
+                <Grid.RenderTransform>
+                    <CompositeTransform/>
+                </Grid.RenderTransform>
+                <Path Fill="#FCFAFA" Data="M338.6,241.7c0.3,0.1,0.7,0.2,1,0.3c1.4,0.5,2.7,1.8,2.4,3.2c-0.3,1.2-1.6,2-1.4,3.2&#xA;   c1.3,0.2,2.9,0.5,3.4,1.8c0.9,2.3-2.4,3.9-1.8,6.2c0.4,1.6,3.2,3.2,2.6,5.2c-0.1,0.3-0.3,0.5-0.6,0.7c-1,0.5-1.7,1.5-2.8,1.8&#xA;   c-1,0.3-2.4,0-3.4,0c-0.3,0-0.6,0-0.9-0.1c-1.2-0.4-1.2-2.1-2-3.1c-0.7-0.9-2.1-1.1-3.1-0.5c-0.4,0.3-0.7,0.6-1,0.9&#xA;   c-2.6,2.3-4.9,0.3-6.6-1.7c-0.6-0.8-1.7-1-2.6-1.5c-0.9-0.4-1.8-1.3-1.6-2.3c0.1-0.5,0.5-0.8,0.6-1.3c0.4-1.2-0.8-2.3-1-3.4&#xA;   c-0.2-1.1,0.2-2-0.4-3.1c-0.4-0.7-1-1.3-1.1-2.1c0-0.8,0.5-1.4,1.2-1.9c1-0.7,2.2-1.1,3.5-1.1c0.5,0,1,0.1,1.5,0&#xA;   c1.5-0.3,3-3.4,4.6-4.4c1-0.6,2.3-1.1,3.4-0.7c1.3,0.4,2,1.8,3,2.6C336.4,241.2,337.5,241.4,338.6,241.7z"/>
+                <Path Fill="#FFD96C" Data="M336.6,247.6c0.1,0.3,0.3,0.6,0.4,0.9c0,0.3,0,0.5,0,0.8c-0.1,0.5-0.2,1-0.5,1.5c-0.5,1.1-1.3,2-1.9,3.1&#xA;   s-1,2.4-0.5,3.5c0.2,0.5,0.6,0.9,0.9,1.3c0.5,0.8,0.8,1.8,1.4,2.5c1.4,1.7,4.2,1,3.9-1.4c-0.1-0.8-0.6-1.7-0.3-2.5&#xA;   c0.6-1.5,0.9-2.1,1-3.8c0-0.4,0-0.8-0.1-1.2c-0.3-0.7-1.1-1-1.4-1.7c-0.9-1.6,1-3.8-0.6-5.2C337.2,244.1,335.8,245.7,336.6,247.6z&#xA;   "/>
+            </Grid>
+            <Grid>
+                <Path Fill="#FFC19F" Data="M300.7,254.6c1.3,0.4,9.2-14.7,7.9-15.3c-11.9-4.7-21-11.3-32.1-17.2c-4.2-2.2-7.7-6.4-12.5-7.4&#xA;   c-5.8-1.3-14.6,2-15.5,8.5c-0.7,5.7,2.9,11.9,8.1,14.3C265.2,243.2,283.9,249.6,300.7,254.6z"/>
+                <Path Fill="#FFC19F" Data="M335.3,236.4c-3.2,0.7-9.7-1.3-13-0.1c0,0-0.2,0.1-0.3,0.2c6.8,0.8,12.2,3.8,17.4,5.7c2.6,1,0,4.7-4.5,3.7&#xA;   c-3.5-0.8-8.5-2.5-13.9-3.6c5.9,2.2,9.6,4.3,13.7,5.7c3.4,1.1,1.5,5.4-2.8,4.6c-3.3-0.7-8.8-2.9-14.7-4.2&#xA;   c-0.5,0.1,11.9,6.2,12.9,9.1c-0.4,1.5-3.2,2.2-6.9,0.4c-2.1-1.1-4.1-2.5-8.9-4.2c-4.1,0.2-7.9,2.3-9.6,2.9&#xA;   c-6.3,1.2-8.9-7.4-8.8-9.2c0.1-4.6,9-13.2,14.1-14.6c8.7-2.5,13.1-3.9,26.8,0.2C339,234.4,336.8,236,335.3,236.4z"/>
+            </Grid>
+        </Grid>
+        <Path x:Name="aophai" Fill="#AA190E" Data="M241.7,236.1c8.6-0.9,25.6-15.3,31.6-17.8c-6.9-8-14.2-15.5-21.6-23c-3.9-3.9-3.7-5.3-8.8-6.9&#xA;  c-5.7-0.8-8.3,7.6-7,11.1C238.7,214.1,240.5,221.8,241.7,236.1z" RenderTransformOrigin="0.596,0.467">
+            <Path.RenderTransform>
+                <CompositeTransform Rotation="22" TranslateX="5.369" TranslateY="5.023"/>
+            </Path.RenderTransform>
+        </Path>
+        <Grid x:Name="taytrai" RenderTransformOrigin="0.332,0.567">
+            <Grid.RenderTransform>
+                <CompositeTransform Rotation="-97" TranslateX="3" TranslateY="5"/>
+            </Grid.RenderTransform>
+            <Path Fill="#FFC19F" Data="M86.4,260.8c-1.2,0.4-5.3-14.2-4.1-14.6c11-4,20.9-10.5,31.2-15.8c6.4-3.3,13.1-7.7,20.7-7.6&#xA;  c6.6,0.1,12.1,3.3,9.4,11.1c-3.2,9-14,12.8-22,15.8C110.1,254.1,98.3,257.8,86.4,260.8z"/>
+            <Path Fill="#E0956C" Data="M78.2,245.3c-1.1,0.6-2.9,1.1-9.4,6c-2,1.6-2.8,10.1-2.9,14.6c4.6,0.7,4.8-4.5,6.6-10.1l13.2-7.3&#xA;  C86.2,246.3,79.4,244.6,78.2,245.3z"/>
+            <Path Fill="#E0956C" Data="M72.7,245.1c-1.1,0.5-3,0.8-9.6,5.4c-2,1.4-3.4,9.9-3.7,14.4c4.5,1.1,5.1-4.2,7.2-9.8l13.7-6.5&#xA;  C80.6,246.6,73.9,244.6,72.7,245.1z"/>
+            <Path Fill="#FFC19F" Data="M55.1,255c2.2-4,6.6-11.3,9.2-11.8c3-0.6,6.9-2,10.4-2.5c2.4-0.2,9.5,2,20.3,5.8c1.3,0.5,2.8,9.4,1.1,10.7&#xA;  c-6.6,5.1-14.4,6.5-20.7,7.1c-0.4,0-6.6,0.4-9.9-0.4c0-4.9,5.4-3.7,8.2-5.3c1.1-0.6,2.8-2.6,3.1-3.9c0.8-3.1-2.6-5.1-4.8-5.2&#xA;  c-2.4-0.1-6.7,0.1-7.3,0.7C60.4,254.4,58.9,257.8,55.1,255z"/>
+        </Grid>
+        <Path x:Name="giay" Fill="#FCFAFA" Data="M19.8,228.7h52.9c0,0-0.5,36.3-0.6,38.7s-1.3,3.4-2.8,3.4c-1.6,0-2.4-1.6-2.5-2.2c-1.3,2.4-5.1,2.5-6.5-0.1&#xA; c-2.4,2.9-5,2-5.8,0.9s-1.8-1.2-2.6-0.1s-3.5,2.1-4.6,0.4c-1.1-1.8-2.2-1.6-3.1-0.6c-0.9,1-3.5,2.4-4.7,0.9c-1.1-1.5-1.5-2-2.2-0.9&#xA; s-2.5,2.7-4.4,1.7c-1.9-1.1-1.4-2.2-2-2.2s-1.8,2.3-3.7,1.8c-2-0.6-2.1-1.7-2.6-1.6c-0.4,0.1-5,3.7-5-1.1&#xA; C19.6,263,19.8,228.7,19.8,228.7z" RenderTransformOrigin="0.172,0.649">
+            <Path.RenderTransform>
+                <CompositeTransform/>
+            </Path.RenderTransform>
+        </Path>
+        <Path x:Name="aotrai" Fill="#AA190E" Data="M157.2,201.2c1.3-4.1-1.3-13.7-6.9-12.8c-5,1.8-4.8,3.4-8.7,8c-7.3,8.7-14.5,17.3-21.4,26.6&#xA;  c5.9,2.9,17.5,19.5,26,20.6C159.5,232.8,154.4,218,157.2,201.2z" RenderTransformOrigin="0.371,0.479">
+            <Path.RenderTransform>
+                <CompositeTransform Rotation="-18" TranslateX="-1" TranslateY="3"/>
+            </Path.RenderTransform>
+        </Path>
+        <Grid x:Name="than">
+            <Path Fill="#FFC19F" Data="M242.6,270.9c-10.8,0-77.4,0-89.3,0c-1.1,6.9-2.8,15.7-1,20.3c2.2,5.5,9.9,8.9,28.3,12&#xD;&#xA;		c6.4,1.1,27.9,1.1,34.6,0c18.4-3.1,26.1-6.5,28.3-12C245.4,286.6,243.7,277.8,242.6,270.9z">
+            </Path>
+            <Path Fill="#F72828" Data="M147.9,280.3c29.5,10.2,73.8,11.6,98.8-1.2c0,0-7.5-72.8-11.2-91.2c-17.6-2.3-59.7-4.1-78-1&#xD;&#xA;		C155,210.4,153.3,246.9,147.9,280.3z">
+            </Path>
+            <Path Fill="#AA190E" Data="M219,188.1c0-1.2-0.1-2.3-0.5-3.5c-12.2-0.8-30.6-1.1-43.6,0c-0.1,0.5-0.4,1-0.4,1.6&#xD;&#xA;		c-0.4,9.2,9.2,17.1,21.4,17.7C208.3,204.3,218.5,197.3,219,188.1z">
+            </Path>
+            <Path Fill="#FFC19F" Data="M212.5,162.5l-0.2,26c-0.1,5.5-7.2,10-16,10c-8.8-0.1-15.8-4.7-15.8-10.2l0.2-26L212.5,162.5z">
+            </Path>
+            <Path Opacity="0.19" Fill="#601805" Data="M180.7,164l-0.2,17.7c3.7,3.6,8.7,6.4,14.7,7.8&#xD;&#xA;		c6.1,1.4,12,1,17-0.7v-0.1l0.2-19C202.3,167.4,190.7,165.3,180.7,164z">
+            </Path>
+            <Path Fill="#5F1313" Data="M237.8,313.2c0.6,4.5-17.5,6.9-40.1,7.7c-22.8,0.8-42-2.2-42.1-4.8c-0.1-2.6,18.3-5.4,40.9-6.1&#xD;&#xA;		C219.3,309.1,237.6,310.5,237.8,313.2z">
+            </Path>
+            <Path Fill="#FFC19F" Data="M184.6,279c8.4,0.8,13.8,6.4,13,13.2c-1.8,14.8-7.1,37.7-12.3,61.8c-1.6,0.5-17.3-1.1-23.1-2.6&#xD;&#xA;		c1.7-22.8,4-53.9,5.5-61.4C169.3,283.3,174.8,278,184.6,279z">
+            </Path>
+            <Path Fill="#FFC19F" Data="M186,350c1.8-1.3-22-4.7-23.1-7.7c-0.2,1.1-0.8,3.7-1.6,4.7c-2.4,2.9-5.3,7.6-5.3,11.3&#xD;&#xA;		c0,4.8,2.2,6.1,4.2,11.7c2,5.5,1.9,12.9,4.3,18.3c1.7,3.7,3.3,6.3,5.9,8.3c1.1,0.8,2.6,0.8,3.4-0.1c0.5,1.3,0.8,1.6,1.6,2.2&#xD;&#xA;		c1.3,1.1,3.6,0.5,3.7,0c0.1-0.2,1.4,1.6,3.3,1.3c0.7-0.1,1.2-0.7,1.2-1.2c0.5,0.5,1.8,1.2,3.3,0.8c0.8-0.2,1-1,0.8-1.8&#xD;&#xA;		c0-0.1,2.8,2.4,5.3,1s-1.7-12.4-3.5-18.8C187.2,371.2,186.4,361.3,186,350z">
+            </Path>
+            <Path Fill="#F29D77" Data="M186.9,397.7L186.9,397.7c-0.6-1.2-1.4-4.3-1.8-6.6c0-0.1,0.1-0.4,0.4-0.4s0.4,0.1,0.5,0.2&#xD;&#xA;		c0.4,2.2,1.2,5.3,1.7,6.4c0.1,0.1,0,0.4-0.2,0.4C187.1,397.8,187,397.8,186.9,397.7z">
+            </Path>
+            <Path Fill="#F29D77" Data="M178.3,398.4L178.3,398.4c-0.6-1.2-1.7-4.9-2-7.2c0-0.1,0.1-0.4,0.4-0.4s0.4,0.1,0.5,0.2&#xD;&#xA;		c0.4,2.3,1.4,6,1.9,7c0.1,0.1,0,0.4-0.2,0.4C178.7,398.5,178.5,398.5,178.3,398.4z">
+            </Path>
+            <Path Fill="#F29D77" Data="M182.8,398.9l-0.1-0.1c-0.4-1.1-1.3-4.8-1.7-7.1c0-0.1,0.1-0.4,0.4-0.4s0.4,0.1,0.5,0.2&#xD;&#xA;		c0.4,2.2,1.3,5.9,1.7,7c0,0.1,0,0.4-0.2,0.4C183,399,182.9,398.9,182.8,398.9z">
+            </Path>
+            <Path Fill="#F29D77" Data="M173,396.4l-0.1-0.1c-0.4-1.1-1.2-4.5-1.6-6.7c0-0.1,0.1-0.4,0.4-0.4s0.4,0.1,0.5,0.2&#xD;&#xA;		c0.4,2.3,1.2,5.5,1.6,6.6c0,0.1-0.1,0.4-0.2,0.4C173.3,396.5,173.2,396.5,173,396.4z">
+            </Path>
+            <Path Fill="#FFC19F" Data="M210.8,279c-8.4,0.8-13.8,6.4-13,13.2c1.8,14.8,7.1,37.7,12.3,61.8c1.6,0.5,17.3-1.1,23.1-2.6&#xD;&#xA;		c-1.7-22.8-4-53.9-5.5-61.4C226.1,283.3,220.7,278,210.8,279z">
+            </Path>
+            <Path Fill="#FFC19F" Data="M209.4,350c-1.8-1.3,22-4.7,23.1-7.7c0.2,1.1,0.8,3.7,1.6,4.7c2.4,2.9,5.3,7.6,5.3,11.3&#xD;&#xA;		c0,4.8-2.2,6.1-4.2,11.7c-2,5.5-1.9,12.9-4.3,18.3c-1.7,3.7-3.3,6.3-5.9,8.3c-1.1,0.8-2.6,0.8-3.4-0.1c-0.5,1.3-0.8,1.6-1.6,2.2&#xD;&#xA;		c-1.3,1.1-3.6,0.5-3.7,0c-0.1-0.2-1.4,1.6-3.3,1.3c-0.7-0.1-1.2-0.7-1.2-1.2c-0.5,0.5-1.8,1.2-3.3,0.8c-0.8-0.2-1-1-0.8-1.8&#xD;&#xA;		c0-0.1-2.8,2.4-5.3,1s1.7-12.4,3.5-18.8C208.3,371.2,209.2,361.3,209.4,350z">
+            </Path>
+            <Path Fill="#F29D77" Data="M208.6,397.7L208.6,397.7c0.6-1.2,1.4-4.3,1.8-6.6c0-0.1-0.1-0.4-0.4-0.4c-0.2,0-0.4,0.1-0.5,0.2&#xD;&#xA;		c-0.4,2.2-1.2,5.3-1.7,6.4c-0.1,0.1,0,0.4,0.2,0.4C208.3,397.8,208.6,397.8,208.6,397.7z">
+            </Path>
+            <Path Fill="#F29D77" Data="M217.1,398.4L217.1,398.4c0.6-1.2,1.7-4.9,2-7.2c0-0.1-0.1-0.4-0.4-0.4s-0.4,0.1-0.5,0.2&#xD;&#xA;		c-0.4,2.3-1.4,6-1.9,7c-0.1,0.1,0,0.4,0.2,0.4C216.9,398.5,217,398.5,217.1,398.4z">
+            </Path>
+            <Path Fill="#F29D77" Data="M212.6,398.9l0.1-0.1c0.4-1.1,1.3-4.8,1.7-7.1c0-0.1-0.1-0.4-0.4-0.4s-0.4,0.1-0.5,0.2&#xD;&#xA;		c-0.4,2.2-1.3,5.9-1.7,7c0,0.1,0,0.4,0.2,0.4C212.4,399,212.6,398.9,212.6,398.9z">
+            </Path>
+            <Path Fill="#F29D77" Data="M222.4,396.4l0.1-0.1c0.4-1.1,1.2-4.5,1.6-6.7c0-0.1-0.1-0.4-0.4-0.4s-0.4,0.1-0.5,0.2&#xD;&#xA;		c-0.4,2.3-1.2,5.5-1.6,6.6c0,0.1,0.1,0.4,0.2,0.4C222.2,396.5,222.3,396.5,222.4,396.4z">
+            </Path>
+            <Path Fill="#771818" Data="M238.2,319.9c0.4,2.2,0.4,6.3-0.4,7.5c-1.7,2.8,3.1,1.6,2.4,3.5c-1.3,3.5,2.5,3.5,1,7.2&#xD;&#xA;		c-0.7,1.6-4.3,2,0,4.8c1.9,1.3,0.7,4.5-3.9,5.3c-7.5,1.3-16.9,3.7-32.5,3.1c-2.8-2.4,0.8-3.6,0.5-3.7c-2-1-2.5-3-3.5-4&#xD;&#xA;		c-1.3-1.2-3.1-1.3-4.1,0.4c-0.8,1.6,0.2,3.6-1.8,4.5c-3.4,1.3,2.4,2.3-2,4.2c-15.5,0.4-35.4-1.8-38.5-2.3c-3.3-0.5-3-3.6-1.2-5.4&#xD;&#xA;		c0.6-0.6,0.6-1-0.7-1.9c-3.5-2.6,3.1-4.9,0.6-7.8c-3.3-3.7,2.9-1.8,0.5-3.3c-4.3-2.8,1.3-3.9,0.5-6.9c-0.4-1.1-0.2-3.5-0.1-3.9&#xD;&#xA;		c2.2,1.8,23,4.3,42.5,3.9C220.6,324.5,237.5,322.1,238.2,319.9z">
+            </Path>
+            <Path Fill="#5F1313" Data="M216.4,345.1c-0.8,0.2,7,0.4,20.5-2.4c3.4-0.7,2.8-2.5-0.5-1.8C229.3,342.7,218.3,344.7,216.4,345.1z">
+            </Path>
+            <Path Fill="#5F1313" Data="M221.2,335.6c-0.6,0.1,5.5,1.7,15.7-0.4c2.5-0.5,1.9-3.5-0.5-2.8C231.1,334,222.6,335.2,221.2,335.6z">
+            </Path>
+            <Path Fill="#5F1313" Data="M165.9,338.7c-0.2,0.2-4.2,1.2-9.3,0.4c-1.4-0.2-1.2-2.8,0.2-2.4C160.4,337.2,166.2,338.5,165.9,338.7z">
+            </Path>
+            <Path Fill="#5F1313" Data="M238.4,321.7c-0.7,2.2-17.8,2.8-40.8,3.4c-19.5,0.5-40.5-1.2-42.6-3c-0.1,0.5,0,2,0.1,3&#xD;&#xA;		c0.1,0.7,0,1.6-0.1,1.4c3,0.8,8.1,1.1,14.6,1.3c10.2,0.5,59.1,0.4,68.7-5.7C238.4,322.1,238.4,322,238.4,321.7z">
+            </Path>
+            <Path Fill="#771818" Data="M170.4,325.7c-7.8-0.7-13.5-1.6-15.7-3.4c0,0,0-5.3,1-6c2.2-1.7,2.9,2.8,32.7,2.5l15.2-0.1&#xD;&#xA;		c14.4-0.5,27.7-1.9,30.3-3c2.8-1.1,2.9-2.8,3.6-3c1.1-0.4,1,9.2,1,9.2C237.3,327.3,181.2,326.8,170.4,325.7z">
+            </Path>
+            <Path Fill="#5F1313" Data="M187.8,345.8c1.1,0.1-9,0.8-27-0.6c-4.6-0.4-4-2,0.4-1.6C170.7,344.6,185.4,345.6,187.8,345.8z">
+            </Path>
+            <Path Fill="#5F1313" Data="M184.2,348.4c-0.4,0,3,0.5,9,0.7c1.6,0.1,1.4-1,0-1C190,348.3,185.1,348.4,184.2,348.4z">
+            </Path>
+        </Grid>
+        <Grid x:Name="tayphai1" RenderTransformOrigin="0.613,0.579">
+            <Grid.RenderTransform>
+                <CompositeTransform/>
+            </Grid.RenderTransform>
+            <Path Fill="#FFC19F" Data="M231.7,281.4c-0.8,1.1-16-6.7-15.3-7.9c7-10.7,10.7-21.3,16.4-32.5c3-6,18.8-30.8,20.7-22.3&#xD;&#xA;		c4.2,19.7,2.9,21.2,2.8,23.5C255.5,249.8,242.5,267.7,231.7,281.4z">
+            </Path>
+            <Path Fill="#E0956C" Data="M193.5,288.2c1.4,0.1-0.1,2.3-1.2,5.7c-0.1,3.9,5.7,3,7.2,1.9c-1.9,3.3,2.4,4.8,5.9,2.3&#xD;&#xA;		c2.9-2.2,2.9,2.3,4.1,2.9c5.4,2.6,11.1-10.4,12.9-10.8c5.9-2.6,10.1-3.1,10.4-8.4c0.2-4.7-16.7-14.2-21.9-12.4&#xD;&#xA;		c-8.5,3-12.3,3-21.3,14.8C188.5,286.8,190.2,288,193.5,288.2z"/>
+            <Path Fill="#FFC19F" Data="M192.9,286.3c3-1.2,7.2-6.6,10.6-7.6c0,0,0.2,0,0.4,0c-5.1,4.6-7.8,10.1-11,14.7c-1.6,2.3,2.8,3.9,5.8,0.5&#xD;&#xA;		c2.4-2.6,5.5-7,9.3-11c-3.6,5.2-5.4,9-7.9,12.5c-2.2,2.9,1.9,5.3,4.9,2.2c2.3-2.4,5.5-7.5,9.6-11.9c0.5-0.2-6.1,11.9-5.3,14.8&#xD;&#xA;		c1.2,1,3.9,0,5.9-3.6c1.1-2,1.9-4.5,4.8-8.5c3.5-2.2,7.8-2.6,9.5-3.1c5.9-2.6,3-11.2,1.9-12.6c-2.8-3.7-14.9-5.7-20-3.9&#xD;&#xA;		c-8.5,3-13,4.3-21.8,15.5C188.7,286.9,191.5,286.9,192.9,286.3z"/>
+        </Grid>
+        <Path x:Name="path" Fill="#AA190E" Data="M232.4,239.4c8.6-0.9,25-2.5,31-4.9c-5.1-17.1-12.5-39.6-18.2-45.6c-0.6-0.6-2.1-0.8-2.9-1.1&#xA;  c-1.5-0.4-3-0.7-4.5-1c-4.1-0.7-8.2-1.3-12.3-1.7c-3.1-0.3-6.2-0.5-9.3-0.5c0,0.4,0.2,0.8,0.5,1.2c0.7,1.2-0.4,3.9,0.9,4.5&#xA;  c7.8,3.3,11.3,5.3,18.2,9.2C235,213.9,234,225,232.4,239.4z" UseLayoutRounding="False" RenderTransformOrigin="0.5,0.5">
+            <Path.RenderTransform>
+                <CompositeTransform/>
+            </Path.RenderTransform>
+        </Path>
+        <Grid x:Name="taytrai1" RenderTransformOrigin="0.368,0.582">
+            <Grid.RenderTransform>
+                <CompositeTransform/>
+            </Grid.RenderTransform>
+            <Path Fill="#FFC19F" Data="M161.9,281.4c0.8,1.1,16-6.7,15.3-7.9c-7-10.7-10.7-21.3-16.4-32.5c-3-6-18.8-30.8-20.7-22.3&#xD;&#xA;		c-4.2,19.7-2.9,21.2-2.8,23.5C138.1,249.8,151.1,267.7,161.9,281.4z"/>
+            <Path Fill="#E0956C" Data="M200.1,288.2c-1.4,0.1,0.1,2.3,1.2,5.7c0.1,3.9-5.7,3-7.2,1.9c1.9,3.3-2.4,4.8-5.9,2.3&#xD;&#xA;		c-2.9-2.2-2.9,2.3-4.1,2.9c-5.4,2.6-11.1-10.4-12.9-10.8c-5.9-2.6-10.1-3.1-10.4-8.4c-0.2-4.7,16.7-14.2,21.9-12.4&#xD;&#xA;		c8.5,3,12.3,3,21.3,14.8C205.2,286.8,203.5,288,200.1,288.2z"/>
+            <Path Fill="#FFC19F" Data="M200.7,286.3c-3-1.2-7.2-6.6-10.6-7.6c0,0-0.2,0-0.4,0c5.1,4.6,7.8,10.1,11,14.7c1.6,2.3-2.8,3.9-5.8,0.5&#xD;&#xA;		c-2.4-2.6-5.5-7-9.3-11c3.6,5.2,5.4,9,7.9,12.5c2.2,2.9-1.9,5.3-4.9,2.2c-2.3-2.4-5.5-7.5-9.6-11.9c-0.5-0.2,6.1,11.9,5.3,14.8&#xD;&#xA;		c-1.2,1-3.9,0-5.9-3.6c-1.1-2-1.9-4.5-4.8-8.5c-3.5-2.2-7.8-2.6-9.5-3.1c-5.9-2.6-3-11.2-1.9-12.6c2.8-3.7,14.9-5.7,20-3.9&#xD;&#xA;		c8.5,3,13,4.3,21.8,15.5C204.9,286.9,202.2,286.9,200.7,286.3z"/>
+        </Grid>
+        <Path Fill="#AA190E" Data="M161.2,239.4c-8.6-0.9-25-2.5-31-4.9c5.1-17.1,12.5-39.6,18.2-45.6c0.6-0.6,2.1-0.8,2.9-1.1&#xA;  c1.5-0.4,3-0.7,4.5-1c4.1-0.7,8.2-1.3,12.3-1.7c3.1-0.3,6.2-0.5,9.3-0.5c0,0.4-0.2,0.8-0.5,1.2c-0.7,1.2,0.4,3.9-0.9,4.5&#xA;  c-7.8,3.3-11.3,5.3-18.2,9.2C158.6,213.9,159.6,225,161.2,239.4z" UseLayoutRounding="False"/>
+        <Grid x:Name="dau1">
+            <Path Fill="#FFC19F" Data="M116.6,144.3c4.8,11.3,17.4,16.8,25.7,14.5c8.2-2.3,8.5-12.2,5.3-23.4c-3.1-11.1-11.9-16.8-20.6-15.9&#xD;&#xA;		C115.3,120.6,112.2,133.6,116.6,144.3z">
+            </Path>
+            <Path Fill="#E0956C" Data="M128,145.7c2.8,4.7,8.1,6.4,11.9,3.9c3.8-2.5,4.6-8.3,1.8-13s-8.1-6.4-11.9-3.9&#xD;&#xA;		C125.9,135.1,125.2,141,128,145.7z">
+            </Path>
+            <Path Fill="#FFC19F" Data="M281.3,144.3c-4.8,11.3-17.4,16.8-25.7,14.5c-8.2-2.3-8.5-12.2-5.3-23.4c3.1-11.1,11.9-16.8,20.6-15.9&#xD;&#xA;		C282.7,120.6,285.8,133.6,281.3,144.3z">
+            </Path>
+            <Path Fill="#E0956C" Data="M270.1,145.7c-2.8,4.7-8.1,6.4-11.9,3.9c-3.8-2.5-4.6-8.3-1.8-13c2.8-4.7,8.1-6.4,11.9-3.9&#xD;&#xA;		C272.1,135.1,272.9,141,270.1,145.7z">
+            </Path>
+            <Path Fill="#232323" Data="M123.8,81.8c-6,53,31.4,88.1,75.2,88c43.7,0,77.9-28.5,74.2-90.3c-1.7-28.7-32.8-54.9-74.2-53.9&#xD;&#xA;		C155.2,26.9,127.6,48.3,123.8,81.8z">
+            </Path>
+            <Path Fill="#F9BAAF" Data="M136.6,74.5c9.5-26.4,32.4-27.3,62.3-26.8c29.9-0.6,52.9,0.4,62.4,26.8c2.8,8,0.4,73.6-7.8,88.4&#xD;&#xA;		c-6.9,12.4-39.7,24.7-54.4,24.7c-0.8,0,0.2,0-0.6,0c-14.4,0-47.3-12.2-54.3-24.7C136.2,148.1,133.8,82.5,136.6,74.5z">
+            </Path>
+            <Path Opacity="0.26" Fill="#FF5640" Data="M263.4,135.3c-14.9-19.7-112.2-12.6-128.9,4.9&#xD;&#xA;		c0-41.3,7.8-86.3,57.1-93C252.3,39,263.4,94,263.4,135.3z">
+            </Path>
+            <Path Fill="#1E1E1E" Data="M159.3,122.3c-0.9,0-1.7-0.7-1.8-1.6c-0.1-1,0.6-1.9,1.6-2c5.6-0.9,11.9-2.2,15.9-3.3&#xD;&#xA;		c0.7-0.2,0.7-1.2,0-1.4c-3.3-0.9-8-2-12.2-2.7c-0.9-0.2-1.6-1-1.6-1.9c0.1-1.1,1.1-1.9,2.2-1.7c0.2,0,4.2,0.7,8.4,1.7&#xD;&#xA;		c8.5,2,9.9,3.2,10.5,4.2c0.4,0.7,0.4,1.4,0.1,2.1c-0.6,1.2-1.9,2.4-12.4,4.7c-5.2,1.1-10.3,1.9-10.4,1.9&#xD;&#xA;		C159.5,122.3,159.4,122.3,159.3,122.3z M179.2,115.6L179.2,115.6L179.2,115.6z">
+            </Path>
+            <Path Fill="#1E1E1E" Data="M238,122.3c-0.1,0-5.2-0.8-10.4-1.9c-10.5-2.2-11.8-3.5-12.4-4.7c-0.3-0.7-0.3-1.5,0.1-2.1&#xD;&#xA;		c0.6-1,2-2.3,10.5-4.2c4.2-1,8.2-1.7,8.4-1.7c1.1-0.2,2.1,0.6,2.2,1.7c0,0.9-0.7,1.8-1.6,1.9c-4.2,0.7-8.9,1.8-12.2,2.7&#xD;&#xA;		c-0.7,0.2-0.7,1.2,0,1.4c4.1,1.1,10.3,2.4,15.9,3.3c1,0.2,1.7,1,1.6,2c-0.1,1-0.9,1.6-1.8,1.6C238.2,122.3,238.1,122.3,238,122.3z&#xD;&#xA;		 M218.4,115.6L218.4,115.6L218.4,115.6z">
+            </Path>
+            <Path Fill="#C4735B" Data="M193.3,129c0.3,0,0.7-0.2,0.7-0.6c0.4-2.4,2.3-4,4.9-4s4.6,1.7,4.9,4c0.1,0.4,0.4,0.7,0.8,0.6&#xD;&#xA;		c0.4-0.1,0.7-0.4,0.6-0.8c-0.5-3-3-5.3-6.4-5.3c-3.3,0-5.8,2.1-6.3,5.3c-0.1,0.4,0.2,0.7,0.6,0.8H193.3z">
+            </Path>
+            <Path Fill="#232323" Data="M276,94.5c1.7-28.5-14.1-40.8-14.1-40.8s10.9-1.3,13.5-10.4c-10.5,3.1-24.6-7.8-42-9.9&#xD;&#xA;		c5.4-2.2,12.7-9,9.9-16.8c-2.7-7.8-9.8-2.7-9.8-2.7s6.3-0.9,4,5c-2.2,6.3-23.5,2.5-40.2,2.7c2.8-2.2,7.9-9.4,5.8-13.8&#xD;&#xA;		c0,0-3.4,9-23.8,12.2c-20.1,3.5-35.3,11.4-42.2,28c-5.9-12.7,4.2-13.3,4.2-13.3s-0.4-3.9-5.6-4.2c-5.1-0.3-10.1,8.1-0.1,19.3&#xD;&#xA;		c-14.8-8.9-15.3,7.9-9.8,7.8c-2-4.4,2.5-4.4,9.8-6.9c-2.5,6.4-6.3,8.3-11.1,16c-10.7,13.8-2.2,43.3-2.2,43.3l1.1-8.2&#xD;&#xA;		c0,0,0.7,5.1,0.9,12.6c0.1,7.3-0.9,9-3.8,12.2c3.2-0.7,4.4-0.7,6.9-5c0.7,9.4,7,13.8,5.4,20.6c-1.7,6.9-6.3,2.8-6.3,2.8&#xD;&#xA;		s0.3,5.2,5.8,5c8.6-1.1,7-7.9,5.2-26.1c-0.7-7.5-0.4-16.4,0-24.3c4.4-0.7,9.5-2.8,10.4-10.1c1.6-12.6,3.4-7.6,7.8-19.1&#xD;&#xA;		c-1.3,8.3,8.1,22,20.2,21.2c-5.2-4.2-6.9-14.9-4-21.8c2.1,16.4,21.5,17.9,21.5,17.9s-11-6.4-11.3-18c8.3,12.1,23.8,12.7,23.8,12.7&#xD;&#xA;		s2.8,6.6,9.4,4.2c-3-1.1-5.1-7.6-6.3-18c29.3,5.4,37.6,35.3,47.4,29.7c-4.4-2.7-3-13.2-3-13.2s2.7,2.7,4.2,8.6&#xD;&#xA;		c1.7,6-3.9,21.5,2.1,23.8c0,0-1.9-3.4,0.7-8.1c1.7,5.1-2.5,27.9,0.4,33.5c3.1,5.6,9.1,0,9.1,0s-7.1-0.4-4.4-9.9&#xD;&#xA;		c2.8-9.5,10.9-19.9,10.2-27.3c3.4,0.4,5.6-5.2,5.6-5.2S275.4,104.9,276,94.5z">
+            </Path>
+            <Path Fill="#1E1E1E" Data="M234.4,92.9c-5.8-1-13.9-6.3-14.4-7.9c-0.7-1.7,1.8-5.1,2.9-5.1c1.2,0.3,6.8,6.1,14,8.8&#xD;&#xA;		c7.1,2.7,14.8,2,14.3,2.9C250.7,92.8,240.1,94,234.4,92.9z">
+            </Path>
+            <Path Fill="#1E1E1E" Data="M147.7,90.3c-0.4-0.7,7.3,0.1,14.5-2.5c7.4-2.4,13-8.1,14.3-8.5c1.3,0.2,3.6,3.7,3,5.1&#xD;&#xA;		c-0.6,1.5-8.6,6.6-14.7,7.5C158.9,92.8,148.3,91.3,147.7,90.3z">
+            </Path>
+            <Path Fill="#B77069" Data="M209.8,150.7c-0.5,0-1-0.3-1.2-0.8c-1-2.7-4.6-9.7-8.7-9.7c-4.3,0-10.2,7.2-12.1,9.9&#xD;&#xA;		c-0.4,0.6-1.2,0.7-1.7,0.3c-0.6-0.4-0.7-1.2-0.3-1.7c0.8-1.1,7.8-11,14.1-11c6.7,0,10.8,10.8,11,11.2c0.2,0.6-0.1,1.3-0.7,1.6&#xD;&#xA;		C210.1,150.7,209.9,150.7,209.8,150.7z">
+            </Path>
+            <Path Fill="#C0FFFC" Data="M137.5,138.1c-7,0-10.5-7-8.5-14.5c1.5-5.6,5.6-13.6,8.5-24.5c3.3,9.9,7.3,19.5,8.8,23.7&#xD;&#xA;		C149.1,130.9,144.6,138.1,137.5,138.1z">
+            </Path>
+            <Path Fill="#52EFE7" Data="M137.8,136.6c3.5,0,6.1-1.7,7.2-5.1c-1.4,0.9-3,1.5-4.9,1.5c-6.2,0-10.1-4.5-8.3-13.3&#xD;&#xA;		C127.5,130.7,131.5,136.6,137.8,136.6z">
+            </Path>
+            <Path Fill="#FFFFFF" Data="M140.7,111.3c0.6,2.5,0.2,4.8-0.6,4.9c-0.9,0.2-2-1.7-2.7-4.3c-0.6-2.5-0.2-4.8,0.6-4.9&#xD;&#xA;		C138.9,106.9,140.1,108.7,140.7,111.3z">
+            </Path>
+        </Grid>
+        <Grid x:Name="dau2" Opacity="0">
+            <Path Fill="#FFC19F" Data="M116.6,144.3c4.8,11.3,17.4,16.8,25.7,14.5c8.2-2.3,8.5-12.2,5.3-23.4c-3.1-11.1-11.9-16.8-20.6-15.9&#xD;&#xA;		C115.2,120.6,112.2,133.6,116.6,144.3z">
+            </Path>
+            <Path Fill="#E0956C" Data="M128,145.7c2.8,4.7,8.1,6.4,11.9,3.9c3.8-2.5,4.6-8.3,1.8-13s-8.1-6.4-11.9-3.9&#xD;&#xA;		C125.9,135.1,125.1,141,128,145.7z">
+            </Path>
+            <Path Fill="#FFC19F" Data="M281.3,144.3c-4.8,11.3-17.4,16.8-25.7,14.5c-8.2-2.3-8.5-12.2-5.3-23.4c3.1-11.1,11.9-16.8,20.6-15.9&#xD;&#xA;		C282.7,120.6,285.8,133.6,281.3,144.3z">
+            </Path>
+            <Path Fill="#E0956C" Data="M270,145.7c-2.8,4.7-8.1,6.4-11.9,3.9c-3.8-2.5-4.6-8.3-1.8-13c2.8-4.7,8.1-6.4,11.9-3.9&#xD;&#xA;		C272.1,135.1,272.9,141,270,145.7z">
+            </Path>
+            <Path Fill="#232323" Data="M123.7,81.8c-6,53,31.4,88.1,75.2,88c43.7,0,77.9-28.5,74.2-90.3c-1.7-28.7-32.8-54.9-74.2-53.9&#xD;&#xA;		C155.1,26.8,127.6,48.3,123.7,81.8z">
+            </Path>
+            <Path Fill="#FFC19F" Data="M136.6,74.5c9.5-26.4,32.4-27.3,62.3-26.8c29.9-0.6,52.9,0.4,62.4,26.8c2.8,8,0.4,73.6-7.8,88.4&#xD;&#xA;		c-6.9,12.4-39.7,24.7-54.4,24.7c-0.8,0,0.2,0-0.6,0c-14.4,0-47.3-12.2-54.3-24.7C136.2,148.1,133.7,82.5,136.6,74.5z">
+            </Path>
+            <Path Fill="#C4735B" Data="M193.3,129c0.3,0,0.7-0.2,0.7-0.6c0.4-2.4,2.3-4,4.9-4s4.6,1.7,4.9,4c0.1,0.4,0.4,0.7,0.8,0.6&#xD;&#xA;		c0.4-0.1,0.7-0.4,0.6-0.8c-0.5-3-3-5.3-6.4-5.3s-5.8,2.1-6.3,5.3c-0.1,0.4,0.2,0.7,0.6,0.8H193.3z">
+            </Path>
+            <Path Fill="#232323" Data="M276,94.5c1.7-28.5-14.1-40.8-14.1-40.8s10.9-1.3,13.5-10.4c-10.5,3.1-24.6-7.8-42-9.9&#xD;&#xA;		c5.4-2.2,12.7-9,9.9-16.8c-2.7-7.8-9.8-2.7-9.8-2.7s6.3-0.9,4,5c-2.2,6.3-23.5,2.5-40.2,2.7c2.8-2.2,7.9-9.4,5.8-13.8&#xD;&#xA;		c0,0-3.4,9-23.8,12.2C159.1,23.5,144,31.4,137,48c-5.9-12.7,4.2-13.3,4.2-13.3s-0.4-3.9-5.6-4.2c-5.1-0.3-10.1,8.1-0.1,19.3&#xD;&#xA;		c-14.8-8.9-15.3,7.9-9.8,7.8c-2-4.4,2.5-4.4,9.8-6.9c-2.5,6.4-6.3,8.3-11.1,16c-10.7,13.8-2.2,43.3-2.2,43.3l1.1-8.2&#xD;&#xA;		c0,0,0.7,5.1,0.9,12.6c0.1,7.3-0.9,9-3.8,12.2c3.2-0.7,4.4-0.7,6.9-5c0.7,9.4,7,13.8,5.4,20.6c-1.7,6.9-6.3,2.8-6.3,2.8&#xD;&#xA;		s0.3,5.2,5.8,5c8.6-1.1,7-7.9,5.2-26.1c-0.7-7.5-0.4-16.4,0-24.3c4.4-0.7,9.5-2.8,10.4-10.1c1.6-12.6,3.4-7.6,7.8-19.1&#xD;&#xA;		c-1.3,8.3,8.1,22,20.2,21.2c-5.2-4.2-6.9-14.9-4-21.8c2.1,16.4,21.5,17.9,21.5,17.9s-11-6.4-11.3-18c8.3,12.1,23.8,12.7,23.8,12.7&#xD;&#xA;		s2.8,6.6,9.4,4.2c-3-1.1-5.1-7.6-6.3-18c29.3,5.4,37.6,35.3,47.4,29.7c-4.4-2.7-3-13.2-3-13.2s2.7,2.7,4.2,8.6&#xD;&#xA;		c1.7,6-3.9,21.5,2.1,23.8c0,0-1.9-3.4,0.7-8.1c1.7,5.1-2.5,27.9,0.4,33.5c3.1,5.6,9.1,0,9.1,0s-7.1-0.4-4.4-9.9&#xD;&#xA;		c2.8-9.5,10.9-19.9,10.2-27.3c3.4,0.4,5.6-5.2,5.6-5.2S275.3,104.9,276,94.5z">
+            </Path>
+            <Path Fill="#1E1E1E" Data="M232.4,94.9c-5.8-1-13.9-6.3-14.4-7.9c-0.7-1.7,1.8-5.1,2.9-5.1c1.2,0.3,6.8,6.1,14,8.8&#xD;&#xA;		c7.1,2.7,14.8,2,14.3,2.9C248.7,94.9,238.1,96,232.4,94.9z">
+            </Path>
+            <Path Fill="#1E1E1E" Data="M147.6,90.3c-0.4-0.7,7.3,0.1,14.5-2.5c7.4-2.4,13-8.1,14.3-8.5c1.3,0.2,3.6,3.7,3,5.1&#xD;&#xA;		c-0.6,1.5-8.6,6.6-14.7,7.5C158.8,92.8,148.3,91.3,147.6,90.3z">
+            </Path>
+            <Path Fill="#1E1E1E" Data="M239.6,124.5c-0.2,0-0.3,0-0.5-0.1l-25.3-5.9c-1-0.2-1.7-1.3-1.5-2.3c0.2-0.8,0.8-1.5,1.6-1.6v-0.1&#xD;&#xA;		c0.1-1,1-1.8,2-1.8h7.9l-8.4-2c-1.1-0.3-1.7-1.3-1.5-2.4c0.3-1.1,1.3-1.7,2.4-1.5l25,6c1,0.2,1.6,1.2,1.5,2.2s-1,1.8-2,1.8h-6.1&#xD;&#xA;		l6.6,1.4c1.1,0.2,1.7,1.2,1.6,2.3c-0.1,0.8-0.7,1.3-1.3,1.6c0.1,0.3,0.1,0.6,0,1C241.3,123.8,240.5,124.5,239.6,124.5z">
+            </Path>
+            <Path Fill="#1E1E1E" Data="M155.4,124.5c0.2,0,0.3,0,0.5-0.1l25.3-5.9c1-0.2,1.7-1.3,1.5-2.3c-0.2-0.8-0.8-1.5-1.6-1.6v-0.1&#xD;&#xA;		c-0.1-1-1-1.8-2-1.8h-7.9l8.4-2c1.1-0.3,1.7-1.3,1.5-2.4c-0.3-1.1-1.3-1.7-2.4-1.5l-25,6c-1,0.2-1.6,1.2-1.5,2.2s1,1.8,2,1.8h6.1&#xD;&#xA;		l-6.6,1.4c-1.1,0.2-1.7,1.2-1.6,2.3c0.1,0.8,0.7,1.3,1.3,1.6c-0.1,0.3-0.1,0.6,0,1C153.6,123.8,154.5,124.5,155.4,124.5z">
+            </Path>
+            <Path Fill="#701608" Data="M219.5,150c-0.6-4-8-3.7-20-4.8c-0.7-0.1-3.1-0.3-3.7-0.4c-12-1-19.3-2.7-20.6,1.1&#xD;&#xA;		c-2.5,7.4,8.4,16.7,20.6,17.8c0.1,0,0.1,0,0.2,0C208.2,164.8,220.6,157.7,219.5,150z">
+            </Path>
+            <Path Fill="#DD6B5B" Data="M196.1,163.9h-0.2c-4-0.4-8-1.7-11.7-3.7l-0.2-0.1l0.2-0.1c3.4-2.1,7.8-2.9,12.3-2.5&#xD;&#xA;		c4.6,0.4,8.7,2.1,11.7,4.7l0.1,0.1l-0.2,0.1C204.2,163.7,200,164.2,196.1,163.9z">
+            </Path>
+            <Path Fill="#FFFFFF" Data="M197.2,150c-8.4-0.8-15.2-3.5-15.8-6.5v-0.1c0,0,12.2,1.1,14.5,1.2l18.1,1.8l-0.1,0.1&#xD;&#xA;		C212.8,149.2,205.6,150.7,197.2,150z">
+            </Path>
+        </Grid>
+        <Grid x:Name="dautrai" RenderTransformOrigin="0.501,0.4" Opacity="0">
+            <Grid.RenderTransform>
+                <CompositeTransform TranslateY="5"/>
+            </Grid.RenderTransform>
+            <Path Fill="#E0956C" Data="M127.4,133.5c3.3,10.4,11.3,15.5,16.6,13.1c5.3-2.3,5.2-11.5,3-21.7s-8.4-16.6-13.6-14.3&#xD;&#xA;		C126.1,113.9,124.3,123.7,127.4,133.5z">
+            </Path>
+            <Path Fill="#232323" Data="M125.1,86.5c0.4,48.4,32.5,69.9,77.3,69.5s77.5-22.4,77.1-70.7c-0.4-48.4-33.3-59.3-78.1-59&#xD;&#xA;		C156.6,26.6,124.7,38.1,125.1,86.5z">
+            </Path>
+            <Path Fill="#FFC19F" Data="M139.3,148.3c4.2,20.6,34.4,35.9,48.3,35.4c33,0.4,82.4-24.9,82-81.6c-0.5-56.7-29.6-57.9-69.4-57.6&#xD;&#xA;		c-26.6,0.2-48.7,0.9-59.5,18.6C133.9,73.9,136.7,135.6,139.3,148.3z">
+            </Path>
+            <Path Fill="#F9FEFF" Data="M171.3,112.4c4.1,7.1,3.4,14.8-0.4,17.6c-5.6,4.3-18.8,5.3-23.6-1.2c-4.6-6.3-2.1-17.5,5.7-22.2&#xD;&#xA;		C160,102.5,167.4,105.5,171.3,112.4z">
+            </Path>
+            <Path Fill="#1E1E1E" Data="M146.9,109.9c6.3-10.7,20.7-6.7,24.6,2.7c-4.1-7.1-11.8-9.4-18.2-5.6c-3.9,2.3-6.8,6.6-7.6,11.4&#xD;&#xA;		c-0.7,3.8,0,8.1,1.9,10.7C145.4,127.4,142.3,117.8,146.9,109.9z">
+            </Path>
+            <Path Fill="#1E1E1E" Data="M164.1,119.9c1.6,4.9-0.5,10.4-4.8,12.2c-4.3,1.9-9.1-0.6-10.7-5.5c-1.6-4.9,0.5-10.4,4.8-12.2&#xD;&#xA;		C157.7,112.6,162.5,115,164.1,119.9z">
+            </Path>
+            <Path Fill="#FEFFFE" Data="M163.5,119.1c0.5,1.4-0.1,2.9-1.3,3.4s-2.5-0.2-3-1.5c-0.5-1.4,0.1-2.9,1.3-3.4&#xD;&#xA;		C161.7,117,163,117.7,163.5,119.1z">
+            </Path>
+            <Path Fill="#F9FEFF" Data="M204.9,110.9c-4.9,7-4.3,14.7-0.1,17.6c6.3,4.5,21.3,5.9,26.9-0.5c5.5-6.1,2.9-17.4-5.9-22.3&#xD;&#xA;		C218.1,101.4,209.6,104.2,204.9,110.9z">
+            </Path>
+            <Path Fill="#1E1E1E" Data="M232.8,109.2c-6.8-10.9-23.4-7.4-28.1,2c4.8-7,13.7-9,20.9-5c4.4,2.5,7.5,6.8,8.3,11.6&#xD;&#xA;		c0.6,3.8-0.3,8.1-2.5,10.7C234,126.7,237.8,117.2,232.8,109.2z">
+            </Path>
+            <Path Fill="#1E1E1E" Data="M204.2,118c2.1-4.8,7.8-6.9,12.6-4.8c4.8,2.1,6.9,7.8,4.8,12.6c-2.1,4.8-7.8,6.9-12.6,4.8&#xD;&#xA;		C204.2,128.4,202,122.8,204.2,118z">
+            </Path>
+            <Path Fill="#FEFFFE" Data="M221,117.7c0.5,1.4-0.2,2.9-1.5,3.4c-1.4,0.5-2.9-0.2-3.4-1.5c-0.5-1.4,0.2-2.9,1.5-3.4&#xD;&#xA;		C219,115.7,220.5,116.4,221,117.7z">
+            </Path>
+            <Path Fill="#C4735B" Data="M179.9,133.1c0.3,0,0.6-0.2,0.6-0.6c0.3-2.3,2.1-3.9,4.6-3.9s4.4,1.4,4.7,3.7c0.1,0.4,0.4,0.6,0.8,0.5&#xD;&#xA;		c0.4-0.1,0.6-0.4,0.6-0.8c-0.5-2.9-3-4.9-6.1-4.8s-5.5,2.1-5.9,5.1C179.1,132.7,179.4,133,179.9,133.1L179.9,133.1z">
+            </Path>
+            <Path Fill="#232323" Data="M252.9,89.8c0.8,23.7,3.6,39.6,13.7,39.5c10.1-0.1,17.3-28.7,17-52.4c-0.3-27.2-16.5-45.2-26.7-43.8&#xD;&#xA;		C236.7,35.8,252,62.8,252.9,89.8z">
+            </Path>
+            <Path Fill="#FFC19F" Data="M282.9,134.6c-4.3,12.4-17.1,18.8-25.6,17.1c-6.6-1.3-7.1-12.5-4.9-23.2c2.4-11.5,8.9-18,17.7-18&#xD;&#xA;		C281.9,110.6,286.7,123.5,282.9,134.6z">
+            </Path>
+            <Path Fill="#E0956C" Data="M271.5,133.5c-0.9,5.6-7.8,10.3-12.7,8.3c-1.7-0.7,2.6-18.8,5.1-18.9C269.9,122.8,272.4,128,271.5,133.5z">
+            </Path>
+            <Path Fill="#1E1E1E" Data="M150.7,83.1c5.2-2.3,14.3-2.3,15.6-1.1c1.5,1,1.2,5.4,0.3,6c-1.2,0.4-8.6-1.4-15.8,0.2&#xD;&#xA;		c-7.1,1.6-12.9,6.5-12.9,5.3C137.6,92.3,145.4,85.4,150.7,83.1z">
+            </Path>
+            <Path Fill="#1E1E1E" Data="M241.5,93.2c0.1,0.9-7.1-3.2-15.2-3.8c-8.3-0.7-16.2,2.7-17.6,2.5c-1.2-0.7-2-5.4-0.7-6.7&#xD;&#xA;		c1.3-1.4,11.2-3.1,17.4-1.3C231.6,85.5,241.2,91.8,241.5,93.2z">
+            </Path>
+            <Path Fill="#232323" Data="M124.6,94.6C120.3,65.8,135,51.9,135,51.9s-11.1-0.3-14.6-9.2c11,2.2,24.2-10.3,41.6-14&#xD;&#xA;		c-5.7-1.8-13.8-7.9-11.6-16.1c2-8.2,9.6-3.7,9.6-3.7s-6.5-0.3-3.6,5.4c2.9,6,24.1,0.4,41-1.1c-3.1-2-8.9-8.7-7.1-13.4&#xD;&#xA;		c0,0,4.4,8.8,25.2,10.1c20.9,1.6,36.9,8.2,45.5,24.2c4.7-13.5-5.6-13.1-5.6-13.1s0.1-4,5.2-4.8c5.1-0.8,11,7.3,2,19.5&#xD;&#xA;		c14.1-10.4,16.2,6.6,10.6,7c1.6-4.7-3.1-4.1-10.6-6.1c3.2,6.2,7.1,7.9,12.7,15.2c12.1,12.9,11.8,41.6,11.8,41.6l-7.2-6.2&#xD;&#xA;		c0,0,2.8,4.5,3.3,12.1c0.6,7.5-1.2,9.8,2.1,12.8c-3.4-0.5-12.8-0.7-15.8-4.9c0.2,9.5-8.1,19-5.8,25.8c2.3,6.9,7.3,1.6,7.3,1.6&#xD;&#xA;		s-1.2,9.2-6.7,9.5c-4,0.4-11.4-6.7-11.3-25.3c-0.1-7.6,1.4-9.4,0.3-14.9c-3.1-0.7-4.6-3.2-6.1-10.5c-2.7-12.6-9.2-23.4-9.6-20.3&#xD;&#xA;		c-0.6,3.9,0.7,7.7,1.2,12c-8.7-7-38.8-9.5-39.5-21.3c-4.8,12.7,1.7,18,5.8,20.4c-3.3,0.8-6.5-0.1-9.9-1.8&#xD;&#xA;		c-6.7,3.1-24.4-3-26.4-11.3c-6.6,5-8.8,12.4-4.5,17c-9.8,1.9-15.4-15-15.4-15s-5.6,7.2-6.6,13.4c-1.1,6.2-1.4,12.1-7.2,14.9&#xD;&#xA;		c0,0,2.5-1-0.5-5.5c-1.2,5.3,4.5,32.6,2,38.8c-2.7,5.9-5.2-1.8-5.2-1.8s4.8,2.5,1-6.8s-6.2-12.8-6.3-20.3c-3.5,0.8-6.1-4.7-6.1-4.7&#xD;&#xA;		S126.4,104.9,124.6,94.6z">
+            </Path>
+            <Path Fill="#934341" Data="M187,159.6h0.1c4.4-0.4,8.1-2,9.8-4.3c0.2-0.3,0.2-0.7-0.1-1c-0.3-0.2-0.7-0.2-1,0.1&#xD;&#xA;		c-1.5,2-4.8,3.5-8.8,3.8h-0.1c-4,0.3-7.5-0.5-9.3-2.2c-0.3-0.2-0.7-0.2-1,0s-0.2,0.7,0,1C178.7,159,182.6,159.9,187,159.6z">
+            </Path>
+        </Grid>
+        <Grid x:Name="dauphai" RenderTransformOrigin="0.496,0.447" Opacity="0">
+            <Grid.RenderTransform>
+                <CompositeTransform Rotation="-6"/>
+            </Grid.RenderTransform>
+            <Path Fill="#E0956C" Data="M274,140.5c-3.6,10.3-11.5,15.1-16.9,12.7c-5.4-2.4-4.8-11.5-2.4-21.7c2.4-10.3,9.1-16.3,13.9-13.3&#xD;&#xA;		C276.4,121.2,277.6,131.4,274,140.5z">
+            </Path>
+            <Path Fill="#232323" Data="M278.2,94.6c-1.8,47.7-34.4,67.6-79.1,65.8c-44.1-1.8-76.1-24.8-73.7-73c1.8-47.7,35-57.4,79.7-55.5&#xD;&#xA;		C249.2,33.7,280,46.3,278.2,94.6z">
+            </Path>
+            <Path Fill="#FFC19F" Data="M261.9,155c-4.8,19.9-35,34.4-48.9,33.2c-32.6-0.6-80.9-27.8-78.5-83.9s31.4-56.1,70.6-54.3&#xD;&#xA;		c26,1.2,48.3,2.4,58.6,20.5C269.8,81.3,264.9,142.3,261.9,155z">
+            </Path>
+            <Path Fill="#F9FEFF" Data="M237.2,120.6c-4.2,6.6-3.6,14.5,0,17.5c5.4,4.2,18.1,6,23.5,0c4.8-6,2.4-17.5-4.8-22.3&#xD;&#xA;		C248.6,111.5,241.4,114.5,237.2,120.6z">
+            </Path>
+            <Path Fill="#1E1E1E" Data="M261.3,119.4c-6-10.9-19.9-7.2-24.1,1.8c4.2-6.6,12.1-9.1,18.1-4.8c3.6,2.4,6.6,6.6,7.2,11.5&#xD;&#xA;		c0.6,3.6,0,7.8-2.4,10.9C261.9,136.9,265.5,127.2,261.3,119.4z">
+            </Path>
+            <Path Fill="#1E1E1E" Data="M244.4,129c-1.8,4.8,0,10.3,4.2,12.1s9.1,0,10.9-4.8c1.8-4.8,0-10.3-4.2-12.1&#xD;&#xA;		C251.1,122.4,246.2,124.2,244.4,129z">
+            </Path>
+            <Path Fill="#FEFFFE" Data="M245,128.4c-0.6,1.2,0,3,1.2,3.6s2.4,0,3-1.2s0-3-1.2-3.6C246.8,126.6,245.6,127.2,245,128.4z">
+            </Path>
+            <Path Fill="#F9FEFF" Data="M204,118.2c4.2,7.2,3.6,14.5-0.6,17.5c-6,4.2-21.1,4.8-26.6-1.2c-5.4-6-2.4-17.5,6.6-21.7&#xD;&#xA;		C191.3,108.5,199.7,111.5,204,118.2z">
+            </Path>
+            <Path Fill="#1E1E1E" Data="M176.2,115.2c7.2-10.3,23.5-6.6,27.8,3c-4.2-7.2-13.3-9.7-20.5-5.4c-4.2,2.4-7.8,6.6-8.5,10.9&#xD;&#xA;		c-0.6,3.6,0,7.8,1.8,10.9C174.4,132.7,170.8,123.6,176.2,115.2z">
+            </Path>
+            <Path Fill="#1E1E1E" Data="M193.7,120c4.8-1.8,10.3,0.6,12.1,5.4c1.8,4.8-0.6,10.3-5.4,12.1c-4.8,1.8-10.3-0.6-12.1-5.4&#xD;&#xA;		C186.5,127.2,188.9,121.8,193.7,120z">
+            </Path>
+            <Path Fill="#FEFFFE" Data="M188.9,124.2c-0.6,1.2,0,3,1.2,3.6s3,0,3.6-1.2s0-3-1.2-3.6S189.5,123,188.9,124.2z">
+            </Path>
+            <Path Fill="#C4735B" Data="M228.1,141.1c-0.6,0-0.6,0-0.6-0.6c0-2.4-1.8-3.6-4.2-4.2c-2.4,0-4.2,1.2-4.8,3.6c0,0.6-0.6,0.6-0.6,0.6&#xD;&#xA;		c-0.6,0-0.6-0.6-0.6-0.6c0.6-3,3-4.8,6-4.2s5.4,2.4,5.4,5.4C228.7,140.5,228.1,141.1,228.1,141.1L228.1,141.1z">
+            </Path>
+            <Path Fill="#232323" Data="M151.4,92.8c-1.8,23.5-4.8,39.2-15.1,38.6c-9.7-0.6-16.3-29-15.1-52.5c1.2-27.2,18.1-44.1,27.8-42.3&#xD;&#xA;		C169.6,40.3,153.3,66.2,151.4,92.8z">
+            </Path>
+            <Path Fill="#FFC19F" Data="M120.1,136.3c3.6,12.7,16.3,19.3,24.8,18.1c6.6-1.2,7.2-12.1,5.4-22.9c-1.8-11.5-7.8-18.1-16.9-18.7&#xD;&#xA;		C121.9,112.7,117,125.4,120.1,136.3z">
+            </Path>
+            <Path Fill="#E0956C" Data="M131.5,135.7c0.6,5.4,7.2,10.3,12.1,8.5c1.8-0.6-1.8-18.7-4.2-18.7C133.9,125.4,130.9,130.2,131.5,135.7z">
+            </Path>
+            <Path Fill="#1E1E1E" Data="M258.3,94.6c-4.8-2.4-13.9-3-15.1-1.8c-1.2,1.2-1.2,5.4-0.6,6c1.2,0.6,8.5-1.2,15.7,0.6s12.7,6.6,12.7,5.4&#xD;&#xA;		C271,104.3,263.1,97,258.3,94.6z">
+            </Path>
+            <Path Fill="#1E1E1E" Data="M168.3,99.5c0,0.6,7.2-3,15.1-3c8.5-0.6,15.7,3,17.5,3c1.2-0.6,2.4-5.4,0.6-6.6c-1.2-1.2-10.9-3.6-16.9-1.8&#xD;&#xA;		C178,92.2,168.3,98.2,168.3,99.5z">
+            </Path>
+            <Path Fill="#232323" Data="M279.4,101.9c5.4-28.4-9.1-42.9-9.1-42.9s10.9,0,14.5-8.5c-10.9,1.8-23.5-10.9-40.4-15.1&#xD;&#xA;		c5.4-1.8,13.9-7.2,12.1-15.7c-1.8-7.8-9.7-4.2-9.7-4.2s6.6,0,3.6,5.4c-3,6-23.5-0.6-40.4-2.4c3-1.8,9.1-8.5,7.8-12.7&#xD;&#xA;		c0,0-4.8,8.5-25.4,9.1c-20.5,0.6-36.8,6.6-45.9,22.3c-4.2-13.3,6-12.7,6-12.7s0-4.2-4.8-4.8c-4.8-0.6-10.9,6.6-2.4,19.3&#xD;&#xA;		c-13.3-10.9-16.3,6-10.9,6.6c-1.2-4.8,3-4.2,10.9-5.4c-3.6,6-7.2,7.2-13.3,14.5c-12.7,12.1-13.3,41.1-13.3,41.1l7.2-6&#xD;&#xA;		c0,0-3,4.2-3.6,11.5c-0.6,7.2,0.6,9.7-2.4,12.7c3.6-0.6,12.7,0,15.7-4.2c-0.6,9.7,7.2,19.3,4.8,26s-7.2,1.2-7.2,1.2s0.6,9.1,6,9.7&#xD;&#xA;		c4.2,0.6,11.5-6,12.1-24.8c0.6-7.8-1.2-9.1,0-14.5c3-0.6,4.8-3,6.6-10.3c3-12.7-1.8-23.5,4.2-34.4c-2.4,7.8,5.4,22.9,17.5,24.1&#xD;&#xA;		c-4.8-4.8-4.8-15.7-1.2-22.3c0,16.9,23.5,22.3,23.5,22.3s-9.1-8.5-7.8-19.9c6.6,13.3,19.9,16.9,19.9,16.9s10.3,4.2,16.9,2.4&#xD;&#xA;		c-3-1.2-8.5-6-7.8-16.3c19.3,7.2,29,29.6,39.8,25.4c-4.2-3.6-3-7.2-3-7.2s3,2.4,4.2,9.1c0.6,6-0.6,9.1,4.8,12.1&#xD;&#xA;		c0,0-2.4-1.2,0.6-5.4c1.2,5.4-5.4,32-3.6,38c2.4,6,5.4-1.8,5.4-1.8s-4.8,2.4-0.6-6.6c4.2-9.1,6.6-12.7,7.2-19.9&#xD;&#xA;		c3.6,0.6,6-4.2,6-4.2S277.6,112.1,279.4,101.9z">
+            </Path>
+            <Path Fill="#934341" Data="M220.6,163.8h-0.1c-4.4-0.4-8.1-2-9.8-4.3c-0.2-0.3-0.2-0.7,0.1-1c0.3-0.2,0.7-0.2,1,0.1&#xD;&#xA;		c1.5,2,4.8,3.5,8.8,3.8h0.1c4,0.3,7.5-0.5,9.3-2.2c0.3-0.2,0.7-0.2,1,0s0.2,0.7,0,1C228.9,163.3,225,164.2,220.6,163.8z">
+            </Path>
+        </Grid>
+        <Grid x:Name="giayvesinh">
+            <Path Fill="#FCFAFA" Data="M19.8,216.7h52.9c0,0-0.5,36.3-0.6,38.7s-1.3,3.4-2.8,3.4c-1.6,0-2.4-1.6-2.5-2.2c-1.3,2.4-5.1,2.5-6.5-0.1&#xD;&#xA;		c-2.4,2.9-5,2-5.8,0.9s-1.8-1.2-2.6-0.1s-3.5,2.1-4.6,0.4c-1.1-1.8-2.2-1.6-3.1-0.6c-0.9,1-3.5,2.4-4.7,0.9c-1.1-1.5-1.5-2-2.2-0.9&#xD;&#xA;		s-2.5,2.7-4.4,1.7c-1.9-1.1-1.4-2.2-2-2.2s-1.8,2.3-3.7,1.8c-2-0.6-2.1-1.7-2.6-1.6c-0.4,0.1-5,3.7-5-1.1&#xD;&#xA;		C19.6,251,19.8,216.7,19.8,216.7z">
+            </Path>
+            <Path Fill="#F6F1F2" Data="M19.8,228.7h52.9v12.8H19.8C19.8,235.3,19.8,228.7,19.8,228.7z">
+            </Path>
+            <Path Fill="#636263" Data="M77.3,195.3L4,198.6l-0.5-8.7l73.3-3.3L77.3,195.3z">
+            </Path>
+            <Path Fill="#A5A4A5" Data="M77,187l-73.2,3.3v-0.5l73.2-3.3V187z">
+            </Path>
+            <Path Fill="#FFFFFF" Data="M80.3,202.8c0,14.3-3.5,25.9-7.8,25.9H20.7V177h51.7C76.8,177,80.3,188.6,80.3,202.8z">
+            </Path>
+            <Path Fill="#D1C8C9" Data="M20.6,228.7c-4.3,0-7.8-11.6-7.8-25.9s3.5-25.9,7.8-25.9s7.8,11.6,7.8,25.9S24.9,228.7,20.6,228.7z">
+            </Path>
+            <Path Fill="#8C8B8C" Data="M20.2,211.6c-1.5,0-2.7-3.9-2.7-8.8s1.2-8.8,2.7-8.8s2.7,3.9,2.7,8.8S21.7,211.6,20.2,211.6z">
+            </Path>
+            <Path Fill="#A5A4A5" Data="M4.7,189.7l15.9,9.7h-1.1l-15.7-9.5L4.7,189.7z">
+            </Path>
+            <Path Fill="#8C8B8C" Data="M3.8,189.9l15.7,9.5l0.5,8.9l-15.9-9.5L3.8,189.9z">
+            </Path>
+        </Grid>
+    </Grid>
+</UserControl>

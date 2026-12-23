@@ -1,0 +1,54 @@
+<UserControl x:Class="projectname.Paths.recording load" d:DesignHeight="400" d:DesignWidth="400" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:d="http://schemas.microsoft.com/expression/blend/2008" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" mc:Ignorable="d" FontFamily="{StaticResource PhoneFontFamilyNormal}">
+    <UserControl.Resources>
+        <Storyboard x:Name="sb" RepeatBehavior="Forever">
+            <DoubleAnimationUsingKeyFrames Storyboard.TargetName="path" Storyboard.TargetProperty="(UIElement.RenderTransform).(CompositeTransform.Rotation)">
+                <EasingDoubleKeyFrame KeyTime="00:00:00" Value="0"/>
+                <EasingDoubleKeyFrame KeyTime="00:00:00.3000000" Value="0"/>
+                <EasingDoubleKeyFrame KeyTime="00:00:01.1000000" Value="360">
+                    <EasingDoubleKeyFrame.EasingFunction>
+                        <CubicEase EasingMode="EaseOut"/>
+                    </EasingDoubleKeyFrame.EasingFunction>
+                </EasingDoubleKeyFrame>
+            </DoubleAnimationUsingKeyFrames>
+            <DoubleAnimationUsingKeyFrames Storyboard.TargetName="path1" Storyboard.TargetProperty="(UIElement.RenderTransform).(CompositeTransform.Rotation)">
+                <EasingDoubleKeyFrame KeyTime="00:00:00" Value="0"/>
+                <EasingDoubleKeyFrame KeyTime="00:00:00.2000000" Value="0"/>
+                <EasingDoubleKeyFrame KeyTime="00:00:01" Value="360">
+                    <EasingDoubleKeyFrame.EasingFunction>
+                        <CubicEase EasingMode="EaseOut"/>
+                    </EasingDoubleKeyFrame.EasingFunction>
+                </EasingDoubleKeyFrame>
+                <EasingDoubleKeyFrame KeyTime="00:00:01.1000000" Value="360"/>
+            </DoubleAnimationUsingKeyFrames>
+            <DoubleAnimationUsingKeyFrames Storyboard.TargetName="path2" Storyboard.TargetProperty="(UIElement.RenderTransform).(CompositeTransform.Rotation)">
+                <EasingDoubleKeyFrame KeyTime="00:00:00" Value="0"/>
+                <EasingDoubleKeyFrame KeyTime="00:00:00.1000000" Value="0"/>
+                <EasingDoubleKeyFrame KeyTime="00:00:00.9000000" Value="360">
+                    <EasingDoubleKeyFrame.EasingFunction>
+                        <CubicEase EasingMode="EaseOut"/>
+                    </EasingDoubleKeyFrame.EasingFunction>
+                </EasingDoubleKeyFrame>
+                <EasingDoubleKeyFrame KeyTime="00:00:01.1000000" Value="360"/>
+            </DoubleAnimationUsingKeyFrames>
+        </Storyboard>
+    </UserControl.Resources>
+    <Grid Width="400" Height="400">
+        <Path Opacity="0.2" Fill="#4C9743" Data="M200,278.4c-43.2,0-78.4-35.2-78.4-78.4s35.2-78.4,78.4-78.4s78.4,35.2,78.4,78.4&#xD;&#xA;	S243.2,278.4,200,278.4z M200,135.6c-35.5,0-64.4,28.9-64.4,64.4s28.9,64.4,64.4,64.4s64.4-28.9,64.4-64.4S235.5,135.6,200,135.6z&#xD;&#xA;	 M200,250.6c-27.9,0-50.6-22.7-50.6-50.6s22.7-50.6,50.6-50.6s50.6,22.7,50.6,50.6S227.9,250.6,200,250.6z M200,163.4&#xD;&#xA;	c-20.2,0-36.6,16.4-36.6,36.6s16.4,36.6,36.6,36.6s36.6-16.4,36.6-36.6S220.2,163.4,200,163.4z M200,222.7&#xD;&#xA;	c-12.5,0-22.7-10.2-22.7-22.7s10.2-22.7,22.7-22.7s22.7,10.2,22.7,22.7S212.5,222.7,200,222.7z M200,191.3c-4.8,0-8.7,3.9-8.7,8.7&#xD;&#xA;	s3.9,8.7,8.7,8.7s8.7-3.9,8.7-8.7S204.8,191.3,200,191.3z">
+        </Path>
+        <Path x:Name="path" Fill="#4C9743" Data="M271.4,207c-3.9,0-7-3.1-7-7c0-35.5-28.9-64.4-64.4-64.4c-3.9,0-7-3.1-7-7s3.1-7,7-7&#xD;&#xA;	c43.2,0,78.4,35.2,78.4,78.4C278.4,203.9,275.3,207,271.4,207z" RenderTransformOrigin="0.5,0.5">
+            <Path.RenderTransform>
+                <CompositeTransform/>
+            </Path.RenderTransform>
+        </Path>
+        <Path x:Name="path1" Fill="#4C9743" Data="M243.6,207c-3.9,0-7-3.1-7-7c0-20.2-16.4-36.6-36.6-36.6c-3.9,0-7-3.1-7-7s3.1-7,7-7&#xD;&#xA;	c27.9,0,50.6,22.7,50.6,50.6C250.6,203.9,247.4,207,243.6,207z" RenderTransformOrigin="0.5,0.5">
+            <Path.RenderTransform>
+                <CompositeTransform/>
+            </Path.RenderTransform>
+        </Path>
+        <Path x:Name="path2" Fill="#4C9743" Data="M215.7,207c-3.9,0-7-3.1-7-7c0-4.8-3.9-8.7-8.7-8.7c-3.9,0-7-3.1-7-7s3.1-7,7-7c12.5,0,22.7,10.2,22.7,22.7&#xD;&#xA;	C222.7,203.9,219.5,207,215.7,207z" RenderTransformOrigin="0.5,0.5">
+            <Path.RenderTransform>
+                <CompositeTransform/>
+            </Path.RenderTransform>
+        </Path>
+    </Grid>
+</UserControl>

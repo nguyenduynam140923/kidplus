@@ -1,0 +1,107 @@
+<UserControl x:Class="projectname.Paths.chayvuotrao" d:DesignHeight="400" d:DesignWidth="400" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:d="http://schemas.microsoft.com/expression/blend/2008" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" mc:Ignorable="d" FontFamily="{StaticResource PhoneFontFamilyNormal}">
+    <UserControl.Resources>
+        <Storyboard x:Name="sb">
+            <DoubleAnimationUsingKeyFrames Storyboard.TargetName="grid" Storyboard.TargetProperty="(UIElement.RenderTransform).(CompositeTransform.TranslateY)">
+                <EasingDoubleKeyFrame KeyTime="00:00:00" Value="0"/>
+                <EasingDoubleKeyFrame KeyTime="00:00:00.1000000" Value="-26">
+                    <EasingDoubleKeyFrame.EasingFunction>
+                        <BackEase EasingMode="EaseInOut"/>
+                    </EasingDoubleKeyFrame.EasingFunction>
+                </EasingDoubleKeyFrame>
+                <EasingDoubleKeyFrame KeyTime="00:00:00.3000000" Value="82"/>
+            </DoubleAnimationUsingKeyFrames>
+            <DoubleAnimationUsingKeyFrames Storyboard.TargetName="grid" Storyboard.TargetProperty="(UIElement.RenderTransform).(CompositeTransform.Rotation)">
+                <EasingDoubleKeyFrame KeyTime="00:00:00.1000000" Value="0">
+                    <EasingDoubleKeyFrame.EasingFunction>
+                        <BackEase EasingMode="EaseInOut"/>
+                    </EasingDoubleKeyFrame.EasingFunction>
+                </EasingDoubleKeyFrame>
+                <EasingDoubleKeyFrame KeyTime="00:00:00.3000000" Value="-26"/>
+            </DoubleAnimationUsingKeyFrames>
+            <DoubleAnimationUsingKeyFrames Storyboard.TargetName="grid" Storyboard.TargetProperty="(UIElement.RenderTransform).(CompositeTransform.TranslateX)">
+                <EasingDoubleKeyFrame KeyTime="00:00:00.1000000" Value="0">
+                    <EasingDoubleKeyFrame.EasingFunction>
+                        <BackEase EasingMode="EaseInOut"/>
+                    </EasingDoubleKeyFrame.EasingFunction>
+                </EasingDoubleKeyFrame>
+                <EasingDoubleKeyFrame KeyTime="00:00:00.3000000" Value="74"/>
+                <EasingDoubleKeyFrame KeyTime="00:00:00.7500000" Value="150">
+                    <EasingDoubleKeyFrame.EasingFunction>
+                        <CircleEase EasingMode="EaseOut"/>
+                    </EasingDoubleKeyFrame.EasingFunction>
+                </EasingDoubleKeyFrame>
+            </DoubleAnimationUsingKeyFrames>
+            <DoubleAnimationUsingKeyFrames Storyboard.TargetName="grid2" Storyboard.TargetProperty="(UIElement.RenderTransform).(CompositeTransform.Rotation)">
+                <EasingDoubleKeyFrame KeyTime="00:00:00" Value="0"/>
+                <EasingDoubleKeyFrame KeyTime="00:00:00.1000000" Value="-2">
+                    <EasingDoubleKeyFrame.EasingFunction>
+                        <CircleEase EasingMode="EaseInOut"/>
+                    </EasingDoubleKeyFrame.EasingFunction>
+                </EasingDoubleKeyFrame>
+                <EasingDoubleKeyFrame KeyTime="00:00:00.2000000" Value="0">
+                    <EasingDoubleKeyFrame.EasingFunction>
+                        <CircleEase EasingMode="EaseInOut"/>
+                    </EasingDoubleKeyFrame.EasingFunction>
+                </EasingDoubleKeyFrame>
+                <EasingDoubleKeyFrame KeyTime="00:00:00.7500000" Value="0"/>
+            </DoubleAnimationUsingKeyFrames>
+            <DoubleAnimationUsingKeyFrames Storyboard.TargetName="grid1" Storyboard.TargetProperty="(UIElement.RenderTransform).(CompositeTransform.Rotation)">
+                <EasingDoubleKeyFrame KeyTime="00:00:00" Value="0"/>
+                <EasingDoubleKeyFrame KeyTime="00:00:00.1000000" Value="-3">
+                    <EasingDoubleKeyFrame.EasingFunction>
+                        <CircleEase EasingMode="EaseInOut"/>
+                    </EasingDoubleKeyFrame.EasingFunction>
+                </EasingDoubleKeyFrame>
+                <EasingDoubleKeyFrame KeyTime="00:00:00.2000000" Value="0">
+                    <EasingDoubleKeyFrame.EasingFunction>
+                        <CircleEase EasingMode="EaseInOut"/>
+                    </EasingDoubleKeyFrame.EasingFunction>
+                </EasingDoubleKeyFrame>
+                <EasingDoubleKeyFrame KeyTime="00:00:00.7500000" Value="0"/>
+            </DoubleAnimationUsingKeyFrames>
+        </Storyboard>
+    </UserControl.Resources>
+    <Grid Width="400" Height="400">
+        <Grid x:Name="grid1" RenderTransformOrigin="0.678,0.417">
+            <Grid.RenderTransform>
+                <CompositeTransform/>
+            </Grid.RenderTransform>
+            <Path Fill="#F63F2C" Data="M335.5,176.3c0,16.5-29.6,29.8-66.2,29.8s-66.2-13.4-66.2-29.8s29.6-29.8,66.2-29.8&#xD;&#xA;		S335.5,159.8,335.5,176.3z">
+            </Path>
+            <Path Fill="#FF7B6D" Data="M328.7,165.9c0,14.8-26.6,26.7-59.3,26.7s-59.3-12-59.3-26.7c0-14.8,26.6-26.7,59.3-26.7&#xD;&#xA;		S328.7,151.2,328.7,165.9z">
+            </Path>
+            <Path Fill="#FFBC27" Data="M321.5,156.3c0,13-23.4,23.5-52.2,23.5c-28.8,0-52.2-10.5-52.2-23.5c0-0.9,0.1-1.7,0.3-2.5h0l0.1-0.3&#xD;&#xA;		c0.1-0.3,0.1-0.5,0.2-0.8l42-145.5c2.8-9.5,16.3-9.5,19,0l42,145.5c0.1,0.2,0.1,0.4,0.2,0.6l0.2,0.5h0&#xD;&#xA;		C321.4,154.6,321.5,155.5,321.5,156.3z">
+            </Path>
+            <Path Fill="#FFD731" Data="M235.8,174.3c-11.4-4.3-18.6-10.8-18.6-18c0-0.9,0.1-1.7,0.3-2.5h0l0.1-0.3c0.1-0.3,0.1-0.5,0.2-0.8&#xD;&#xA;		l42-145.5c1.3-4.4,4.8-6.7,8.5-7.1C261,20.3,240.3,146.3,235.8,174.3z">
+            </Path>
+            <Path Fill="#E89B00" Data="M285.6,82.8c0,6.4-5.2,11.6-11.6,11.6c-6.4,0-11.6-5.2-11.6-11.6s5.2-11.6,11.6-11.6&#xD;&#xA;		C280.3,71.2,285.6,76.4,285.6,82.8z">
+            </Path>
+        </Grid>
+        <Grid x:Name="grid" RenderTransformOrigin="0.77,0.467">
+            <Grid.RenderTransform>
+                <CompositeTransform/>
+            </Grid.RenderTransform>
+            <Grid>
+                <Path Fill="#FF5C34" Data="M338.4,286.3c-2.4,0-4.8-0.9-6.7-2.7L267.2,89.7c-3.8-3.7-3.9-9.8-0.2-13.6c3.7-3.8,9.8-3.9,13.6-0.2&#xD;&#xA;			l64.5,193.9c3.8,3.7,3.9,9.8,0.2,13.6C343.4,285.4,340.9,286.3,338.4,286.3z">
+                </Path>
+            </Grid>
+            <Path Fill="#FF7E64" Data="M345.1,269.8L280.6,75.9c-3.8-3.7-9.9-3.6-13.6,0.2c-0.2,0.2-0.4,0.5-0.6,0.7c2.5-0.1,5,0.8,7,2.7&#xD;&#xA;		l64.5,193.9c3.6,3.5,3.8,9.1,0.8,12.9c2.4-0.1,4.8-1,6.6-2.9C349,279.6,348.9,273.5,345.1,269.8z">
+            </Path>
+        </Grid>
+        <Grid x:Name="grid2" RenderTransformOrigin="0.831,0.923">
+            <Grid.RenderTransform>
+                <CompositeTransform/>
+            </Grid.RenderTransform>
+            <Path Fill="#F63F2C" Data="M400,370.2c0,16.5-29.6,29.8-66.2,29.8s-66.2-13.4-66.2-29.8s29.6-29.8,66.2-29.8S400,353.7,400,370.2z">
+            </Path>
+            <Path Fill="#FF7B6D" Data="M393.1,359.8c0,14.8-26.6,26.7-59.3,26.7s-59.3-12-59.3-26.7c0-14.8,26.6-26.7,59.3-26.7&#xD;&#xA;		S393.1,345.1,393.1,359.8z">
+            </Path>
+            <Path Fill="#FFBC27" Data="M386,350.2c0,13-23.4,23.5-52.2,23.5c-28.8,0-52.2-10.5-52.2-23.5c0-0.9,0.1-1.7,0.3-2.5h0l0.1-0.3&#xD;&#xA;		c0.1-0.3,0.1-0.5,0.2-0.8l42-145.5c2.8-9.5,16.3-9.5,19,0l42,145.5c0.1,0.2,0.1,0.4,0.2,0.6l0.2,0.5h0&#xD;&#xA;		C385.9,348.5,386,349.4,386,350.2z">
+            </Path>
+            <Path Fill="#FFD731" Data="M300.3,368.2c-11.4-4.3-18.6-10.8-18.6-18c0-0.9,0.1-1.7,0.3-2.5h0l0.1-0.3c0.1-0.3,0.1-0.5,0.2-0.8&#xD;&#xA;		l42-145.5c1.3-4.4,4.8-6.7,8.5-7.1C325.5,214.2,304.7,340.2,300.3,368.2z">
+            </Path>
+            <Path Fill="#E89B00" Data="M350,276.7c0,6.4-5.2,11.6-11.6,11.6s-11.6-5.2-11.6-11.6s5.2-11.6,11.6-11.6S350,270.3,350,276.7z">
+            </Path>
+        </Grid>
+    </Grid>
+</UserControl>

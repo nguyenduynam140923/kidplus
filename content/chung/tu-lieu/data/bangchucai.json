@@ -1,0 +1,176 @@
+[
+{
+    "lower": "a",
+    "upper": "A",
+    "letter": "a",
+    "sound": "a"
+  },
+  {
+    "lower": "ă",
+    "upper": "Ă",
+    "letter": "á",
+    "sound": "á"
+  },
+  {
+    "lower": "â",
+    "upper": "Â",
+    "letter": "ớ",
+    "sound": "ớ"
+  },
+  {
+    "lower": "b",
+    "upper": "B",
+    "letter": "bê",
+    "sound": "bờ"
+  },
+  {
+    "lower": "c",
+    "upper": "C",
+    "letter": "xê",
+    "sound": "cờ"
+  },
+  {
+    "lower": "d",
+    "upper": "D",
+    "letter": "dê",
+    "sound": "dờ"
+  },
+  {
+    "lower": "đ",
+    "upper": "Đ",
+    "letter": "đê",
+    "sound": "đờ"
+  },
+  {
+    "lower": "e",
+    "upper": "E",
+    "letter": "e",
+    "sound": "e"
+  },
+  {
+    "lower": "ê",
+    "upper": "Ê",
+    "letter": "ê",
+    "sound": "ê"
+  },
+  {
+    "lower": "g",
+    "upper": "G",
+    "letter": "giê",
+    "sound": "gờ"
+  },
+  {
+    "lower": "h",
+    "upper": "H",
+    "letter": "hát",
+    "sound": "hờ"
+  },
+  {
+    "lower": "i",
+    "upper": "I",
+    "letter": "i ngắn",
+    "sound": "i"
+  },
+  {
+    "lower": "k",
+    "upper": "K",
+    "letter": "ca",
+    "sound": "ca"
+  },
+  {
+    "lower": "l",
+    "upper": "L",
+    "letter": "e-lờ",
+    "sound": "lờ"
+  },
+  {
+    "lower": "m",
+    "upper": "M",
+    "letter": "em-mờ",
+    "sound": "mờ"
+  },
+  {
+    "lower": "n",
+    "upper": "N",
+    "letter": "en-nờ",
+    "sound": "nờ"
+  },
+  {
+    "lower": "o",
+    "upper": "O",
+    "letter": "o",
+    "sound": "o"
+  },
+  {
+    "lower": "ô",
+    "upper": "Ô",
+    "letter": "ô",
+    "sound": "ô"
+  },
+  {
+    "lower": "ơ",
+    "upper": "Ơ",
+    "letter": "ơ",
+    "sound": "ơ"
+  },
+  {
+    "lower": "p",
+    "upper": "P",
+    "letter": "pê",
+    "sound": "pờ"
+  },
+  {
+    "lower": "q",
+    "upper": "Q",
+    "letter": "quy",
+    "sound": "quy"
+  },
+  {
+    "lower": "r",
+    "upper": "R",
+    "letter": "e-rờ",
+    "sound": "rờ"
+  },
+  {
+    "lower": "s",
+    "upper": "S",
+    "letter": "ét-sì",
+    "sound": "sờ"
+  },
+  {
+    "lower": "t",
+    "upper": "T",
+    "letter": "tê",
+    "sound": "tờ"
+  },
+  {
+    "lower": "u",
+    "upper": "U",
+    "letter": "u",
+    "sound": "u"
+  },
+  {
+    "lower": "ư",
+    "upper": "Ư",
+    "letter": "ư",
+    "sound": "ư"
+  },
+  {
+    "lower": "v",
+    "upper": "V",
+    "letter": "vê",
+    "sound": "vờ"
+  },
+  {
+    "lower": "x",
+    "upper": "X",
+    "letter": "ích-xì",
+    "sound": "xờ"
+  },
+  {
+    "lower": "y",
+    "upper": "Y",
+    "letter": "i dài",
+    "sound": "i"
+  }
+]

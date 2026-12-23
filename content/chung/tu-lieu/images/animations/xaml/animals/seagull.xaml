@@ -1,0 +1,93 @@
+<UserControl x:Class="projectname.Paths.seagull" d:DesignHeight="400" d:DesignWidth="400" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:d="http://schemas.microsoft.com/expression/blend/2008" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" mc:Ignorable="d" FontFamily="{StaticResource PhoneFontFamilyNormal}">
+    <UserControl.Resources>
+        <Storyboard x:Name="sb">
+            <DoubleAnimationUsingKeyFrames Storyboard.TargetName="grid" Storyboard.TargetProperty="(UIElement.RenderTransform).(CompositeTransform.Rotation)">
+                <EasingDoubleKeyFrame KeyTime="00:00:00" Value="0"/>
+                <EasingDoubleKeyFrame KeyTime="00:00:00.4000000" Value="-15"/>
+                <EasingDoubleKeyFrame KeyTime="00:00:06.2000000" Value="-15"/>
+                <EasingDoubleKeyFrame KeyTime="00:00:06.6000000" Value="0"/>
+            </DoubleAnimationUsingKeyFrames>
+            <DoubleAnimationUsingKeyFrames Storyboard.TargetName="path" Storyboard.TargetProperty="(UIElement.RenderTransform).(CompositeTransform.Rotation)">
+                <EasingDoubleKeyFrame KeyTime="00:00:00" Value="0"/>
+                <EasingDoubleKeyFrame KeyTime="00:00:00.4000000" Value="30"/>
+                <EasingDoubleKeyFrame KeyTime="00:00:00.8000000" Value="30"/>
+                <EasingDoubleKeyFrame KeyTime="00:00:01" Value="0"/>
+                <EasingDoubleKeyFrame KeyTime="00:00:01.3000000" Value="30"/>
+                <EasingDoubleKeyFrame KeyTime="00:00:01.6000000" Value="30"/>
+                <EasingDoubleKeyFrame KeyTime="00:00:01.8000000" Value="0"/>
+                <EasingDoubleKeyFrame KeyTime="00:00:02" Value="30"/>
+                <EasingDoubleKeyFrame KeyTime="00:00:02.2000000" Value="30"/>
+                <EasingDoubleKeyFrame KeyTime="00:00:02.3000000" Value="0"/>
+                <EasingDoubleKeyFrame KeyTime="00:00:02.5000000" Value="20"/>
+                <EasingDoubleKeyFrame KeyTime="00:00:02.6000000" Value="0"/>
+                <EasingDoubleKeyFrame KeyTime="00:00:02.8000000" Value="20"/>
+                <EasingDoubleKeyFrame KeyTime="00:00:02.9000000" Value="0"/>
+                <EasingDoubleKeyFrame KeyTime="00:00:03.1000000" Value="20"/>
+                <EasingDoubleKeyFrame KeyTime="00:00:03.2000000" Value="0"/>
+                <EasingDoubleKeyFrame KeyTime="00:00:03.4000000" Value="20"/>
+                <EasingDoubleKeyFrame KeyTime="00:00:03.5000000" Value="0"/>
+                <EasingDoubleKeyFrame KeyTime="00:00:03.7000000" Value="20"/>
+                <EasingDoubleKeyFrame KeyTime="00:00:03.8000000" Value="0"/>
+                <EasingDoubleKeyFrame KeyTime="00:00:04" Value="20"/>
+                <EasingDoubleKeyFrame KeyTime="00:00:04.1000000" Value="0"/>
+                <EasingDoubleKeyFrame KeyTime="00:00:04.3000000" Value="20"/>
+                <EasingDoubleKeyFrame KeyTime="00:00:04.4000000" Value="0"/>
+                <EasingDoubleKeyFrame KeyTime="00:00:04.6000000" Value="20"/>
+                <EasingDoubleKeyFrame KeyTime="00:00:04.7000000" Value="0"/>
+                <EasingDoubleKeyFrame KeyTime="00:00:04.9000000" Value="20"/>
+                <EasingDoubleKeyFrame KeyTime="00:00:05" Value="0"/>
+                <EasingDoubleKeyFrame KeyTime="00:00:05.2000000" Value="20"/>
+                <EasingDoubleKeyFrame KeyTime="00:00:05.3000000" Value="0"/>
+                <EasingDoubleKeyFrame KeyTime="00:00:05.5000000" Value="20"/>
+                <EasingDoubleKeyFrame KeyTime="00:00:05.6000000" Value="0"/>
+                <EasingDoubleKeyFrame KeyTime="00:00:05.8000000" Value="20"/>
+                <EasingDoubleKeyFrame KeyTime="00:00:05.9000000" Value="0"/>
+                <EasingDoubleKeyFrame KeyTime="00:00:06.1000000" Value="20"/>
+                <EasingDoubleKeyFrame KeyTime="00:00:06.2000000" Value="0"/>
+                <EasingDoubleKeyFrame KeyTime="00:00:06.6000000" Value="0"/>
+            </DoubleAnimationUsingKeyFrames>
+        </Storyboard>
+    </UserControl.Resources>
+    <Grid Width="400" Height="400">
+        <Path Fill="#020202" Data="M53.1,255.8l105-27l5.1,7.2c-33.8,23.1-84,25.2-109.5,24.6C50.8,260.5,50.4,256.5,53.1,255.8z">
+        </Path>
+        <Path Fill="#393C3D" Data="M44,248.1l106.7-19.4l4.5,7.5c-35.3,20.6-85.6,19.1-111,16.7C41.4,252.7,41.2,248.7,44,248.1z">
+        </Path>
+        <Path Fill="#F39200" Data="M221.3,309.4l27.5,2.7c-0.5-3.5,2-6.3,10.2-7.6c-10.9-0.9-26.5-1.2-34.8,0l0.3-29.2l0.5-17.7h-4.6l-0.8,18.1&#xD;&#xA;	c0,0,0.2,28.8-1.1,29.7l-9.1,3.8l10.5,0.2C220.3,309.3,220.8,309.3,221.3,309.4z">
+        </Path>
+        <Path Fill="#F39200" Data="M218.5,275.8c0,3.3,1.8,5.9,4,5.9s4-2.7,4-5.9c0-3.3-1.8-5.9-4-5.9S218.5,272.6,218.5,275.8z">
+        </Path>
+        <Path Fill="#EDEDED" Data="M216.7,181.2c0,0,34.1-46.8,34.1-46.8c3.4-6.7,6.8-13.4,10.2-20.1c1.1-2.2,2.3-4.4,3.3-6.6&#xD;&#xA;	c0.8-1.6,1-3.1,2-4.6c1.1-1.6,2.9-3,4.4-4.2c3.4-2.5,7.3-4.2,11.5-4.6c5.8-0.5,12,1.8,15.8,6.3c4.2,5.1,4,13.9,2.5,20&#xD;&#xA;	c-1.3,5.3-5.1,9.5-5.9,14.9l-5.8,52.6L216.7,181.2z">
+        </Path>
+        <Path Fill="#EDEDED" Data="M71.3,233.5c0,0,212.8,74.2,217.6-37.8V174l-53.3-16.2c-1.3,0.8-2.6,1.6-3.9,2.4&#xD;&#xA;	c-53.9,32.5-107.3,59.1-159.8,73.2C71.7,233.4,71.5,233.4,71.3,233.5z">
+        </Path>
+        <Path Fill="#DADADA" Data="M71.9,233.3c63.4,13.4,156.7,20.3,159.8-53.4v-19.8C177.8,192.7,124.4,219.3,71.9,233.3z">
+        </Path>
+        <Path Fill="#545F65" Data="M98.6,221.1c0,0,154.3,42.6,157.3-26.1c0-4.5-0.4-8.7-1.3-12.6c-2.8-12.4-10.1-21.2-22.3-22.6&#xD;&#xA;	c-0.2,0.1-0.4,0.2-0.6,0.3c-16.7,7.8-36,17.7-55.4,27.4c-7.8,3.9-15.5,7.8-23.1,11.4C132.5,208.8,113.1,217.3,98.6,221.1z">
+        </Path>
+        <Path Fill="#718189" Data="M153.2,198.8c24.4,4.2,50.8,5,81.5-12c2.6-1.4,5.1-2.9,7.5-4.5c-0.6-9.5-3.9-17.4-10.6-22.2&#xD;&#xA;	c-16.7,7.8-36,17.7-55.4,27.4C168.6,191.3,160.8,195.2,153.2,198.8z">
+        </Path>
+        <Path Fill="#434A4E" Data="M148.1,212.3c30.9,1.5,64.1,4,99.8-24.2c2.3-1.8,4.6-3.7,6.7-5.7c-2.8-12.4-10.1-21.2-22.3-22.6&#xD;&#xA;	C215.5,186.8,151.9,211.2,148.1,212.3z">
+        </Path>
+        <Grid x:Name="grid" RenderTransformOrigin="0.704,0.276">
+            <Grid.RenderTransform>
+                <CompositeTransform/>
+            </Grid.RenderTransform>
+            <Path Fill="#EDEDED" Data="M273.2,122.8c-0.1-0.1-0.2-0.2-0.3-0.3c-5.1-5.1-7-15.6-4.9-22.2c2.6-7.9,13-13.8,25.4-13.8&#xD;&#xA;		c14.4,0,26.1,7.9,26.1,17.7c0,6.2-4.7,11.6-11.8,14.8c-6,2.7-11.3,6.5-17.9,7.7C284,127.8,277.4,126.8,273.2,122.8z"/>
+            <Path Fill="#DADADA" Data="M302.2,104.2c-2.7,0.9-5.3,1.9-8,2.8c-0.6,0.2-1.2,0.4-1.8,0.1c-0.4-0.2-0.7-0.6-0.9-1&#xD;&#xA;		c-2.1-3.2-4.6-6.1-7.5-8.5c4.1-4.1,20-3,23.8-1.6c0.5,0.2,1.1,0.5,1.5,0.9c0.7,0.8,0.7,2.1,0.2,3s-1.4,1.6-2.3,2.1&#xD;&#xA;		C305.6,103,303.9,103.6,302.2,104.2z"/>
+            <Path Fill="#F39200" Data="M315.5,113.7c4.7-3.7,27.8-2.4,42.8-2.5v-0.1c0-5.2-4.2-9.4-9.4-9.4c-11.3,0.1-26.9,0-30.5-2.5&#xD;&#xA;		c-0.8,3-6.3,5.1-11.4,6.3c-2.5,0.6-2.7,4.1-0.3,4.9L315.5,113.7z"/>
+            <Path Fill="#F39200" Data="M305.2,108.1c0-1.1,0.7-2.2,2-2.5c5.1-1.3,10.5-3.3,11.4-6.3c3.6,2.4,19.2,2.6,30.5,2.5&#xD;&#xA;		c5.2,0,9.4,4.2,9.4,9.4v0.1c-0.6,0-1.3,0-2,0C339.3,101.6,322.2,107.3,305.2,108.1z"/>
+            <Path Fill="#CC6D05" Data="M356.3,111.2c-15,0-36.3-1.1-40.8,2.5l-8.6-3.1c-1.2-0.4-1.7-1.4-1.7-2.4&#xD;&#xA;		C322.2,107.3,339.3,101.6,356.3,111.2z"/>
+            <Path x:Name="path" Fill="#DE7A00" Data="M356.3,111.2c-15,0-36.3-1.1-40.8,2.5l-8.6-3.1c-1.2-0.4-1.7-1.4-1.7-2.4&#xD;&#xA;		C322.2,107.3,339.3,101.6,356.3,111.2z" RenderTransformOrigin="0.77,0.271">
+                <Path.RenderTransform>
+                    <CompositeTransform/>
+                </Path.RenderTransform>
+            </Path>
+            <Path Fill="#BA6600" Data="M321,103.5c0,0.3,1.1,0.6,2.5,0.6s2.5-0.3,2.5-0.6c0-0.3-1.1-0.6-2.5-0.6S321,103.1,321,103.5z"/>
+            <Path Fill="#F6F6F6" Data="M301.4,96c1.8,0,3.2,1.4,3.2,3.2s-1.4,3.2-3.2,3.2s-3.2-1.4-3.2-3.2S299.6,96,301.4,96z"/>
+            <Path Fill="#3C3C3B" Data="M301.4,96.9c1.3,0,2.3,1,2.3,2.3s-1,2.3-2.3,2.3s-2.3-1-2.3-2.3S300.1,96.9,301.4,96.9z"/>
+            <Path Fill="#FFFFFF" Data="M302,98.2c0,0.6,0.5,1,1,1c0.6,0,1-0.5,1-1c0-0.6-0.5-1-1-1S302,97.7,302,98.2z"/>
+        </Grid>
+        <Path Fill="#EDEDED" Data="M213.7,254.3c0,6.3,3.9,11.4,8.7,11.4s8.7-5.1,8.7-11.4c0-6.3-3.9-11.4-8.7-11.4&#xD;&#xA;	C217.6,243,213.7,248,213.7,254.3z"/>
+    </Grid>
+</UserControl>

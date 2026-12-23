@@ -1,0 +1,2036 @@
+[
+  {
+    "level": "Level 1",
+    "name": "The Alphabet",
+    "cup": "images/cup1.svg",
+    "lessons": [
+     {
+                                "name": "letter and sound",
+                                "thumb": "letter and sound",
+                                "intro": [
+                               {
+                                           "animations": [
+                                             {
+                                               "name": "game",
+                                               "game": "letter and sound",
+                                               "values": [
+                                                 "a",
+                                                 "b",
+                                                 "c"
+                                               ],
+                                               "text": "which of these letter said#@"
+                                             }
+                                           ]
+                                         }
+                                ]
+                              },
+
+
+     {
+                            "name": "word puzzle",
+                            "thumb": "word puzzle",
+                            "intro": [
+                           {
+                                       "animations": [
+                                         {
+                                           "name": "game",
+                                           "game": "word puzzle",
+                                           "values": [
+                                             "ant",
+                                             "apple",
+                                             "alligator"
+                                           ],
+                                           "text": "put the word#@#back together"
+                                         }
+                                       ]
+                                     }
+                            ]
+                          },
+        {
+                        "name": "chant",
+                        "thumb": "chant",
+                        "intro": [
+                       {
+                                                   "animations": [
+                                                     {
+                                                       "name": "game",
+                                                       "game": "chant",
+                                                       "values": [
+                                                         "bee",
+                                                         "box",
+                                                         "bed"
+                                                       ],
+                                                       "text": "listen and chant"
+                                                     }
+                                                   ]
+                                                 }
+                        ]
+                      },
+    {
+                    "name": "chant beat1",
+                    "thumb": "chant beat1",
+                    "intro": [
+                   {
+                                               "animations": [
+                                                 {
+                                                   "name": "game",
+                                                   "game": "chant beat1",
+                                                   "values": [
+                                                     "bee",
+                                                     "box",
+                                                     "bed",
+                                                     "bear",
+                                                     "bird",
+                                                     "banana"
+                                                   ],
+                                                   "text": "listen and chant"
+                                                 }
+                                               ]
+                                             }
+                    ]
+                  },
+    {
+                "name": "drag the letter",
+                "thumb": "drag the letter",
+                "intro": [
+                {
+                            "animations": [
+                              {
+                                "name": "game",
+                                "game": "drag the letter",
+                                "values": [
+                                  "ant",
+                                  "ax",
+                                  "apple",
+                                  "alligator"
+                                ],
+                                "text": "drag the letter#a1#on to the#@"
+                              }
+                            ]
+                          }
+                ]
+              },
+    {
+            "name": "basketball",
+            "thumb": "basketball",
+            "intro": [
+             {
+                         "animations": [
+                           {
+                             "name": "game",
+                             "game": "basketball",
+                             "values": [
+                               "a",
+                               "b",
+                               "c"
+                             ],
+                             "text": "listen then match"
+                           }
+                         ]
+                       }
+            ]
+          },
+{
+        "name": "spell the word",
+        "thumb": "spell the word",
+        "intro": [
+          {
+                      "animations": [
+                        {
+                          "name": "game",
+                          "game": "spell the word",
+                          "values": [
+                            "ant",
+                            "apple"
+                          ],
+                          "text": "spell the word#@"
+                        }
+                      ]
+                    }
+        ]
+      },
+      {
+        "name": "sound",
+        "thumb": "sound",
+        "intro": [
+          {
+            "animations": [
+              {
+                "name": "game",
+                "game": "sound",
+                "value1": "a\nA",
+                "text": "second#a#second#a#second#this is the2#a#sound#second#second#a#second#a#second#second#let say the sound together#second#a#second#a"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "bee",
+        "thumb": "bee",
+        "intro": [
+          {
+            "animations": [
+              {
+                "name": "game",
+                "game": "bee",
+                "value": "a1,b1,c1",
+                "text": "tap on the#a1#sound"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "flashcards",
+        "thumb": "flashcards",
+        "intro": [
+          {
+            "animations": [
+              {
+                "name": "game",
+                "game": "flashcards",
+                "sound": "a",
+                "values": [
+                  "ant",
+                  "ax",
+                  "apple",
+                  "alligator"
+                ],
+                "text": "listen and repeat"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "stickers",
+        "thumb": "stickers",
+        "intro": [
+          {
+            "animations": [
+              {
+                "name": "game",
+                "game": "stickers",
+                "values": [
+                  "ant",
+                  "ax",
+                  "apple",
+                  "alligator"
+                ],
+                "text": "place the correct stickers in the circles"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "listen and check",
+        "thumb": "listen and check",
+        "intro": [
+          {
+            "animations": [
+              {
+                "name": "game",
+                "game": "listen and check",
+                "title": "listen and find",
+                "values": [
+                  "ant",
+                  "ax",
+                  "apple",
+                  "alligator"
+                ],
+                "text": "listen and find"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "read the word",
+        "thumb": "read the word",
+        "intro": [
+          {
+            "animations": [
+              {
+                "name": "game",
+                "game": "read the word",
+                "values": [
+                  "ant",
+                  "ax",
+                  "apple",
+                  "alligator"
+                ],
+                "text": "read the word and tap on the picture that matched it"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "read and check",
+        "thumb": "read and check",
+        "intro": [
+          {
+            "animations": [
+              {
+                "name": "game",
+                "game": "read and check",
+                "values": [
+                  "ant",
+                  "ax",
+                  "apple",
+                  "alligator"
+                ],
+                "text": "read and check"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "read",
+        "thumb": "read",
+        "intro": [
+          {
+            "animations": [
+              {
+                "name": "game",
+                "game": "read",
+                "values": [
+                  "ant",
+                  "ax",
+                  "apple",
+                  "alligator"
+                ],
+                "text": "listen and repeat"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "writing",
+        "thumb": "writing",
+        "intro": [
+          {
+            "animations": [
+              {
+                "name": "game",
+                "game": "writing",
+                "values": [
+                  "a1",
+                  "a2"
+                ],
+                "text": "this is the letter#a1"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "flashcards2",
+        "thumb": "flashcards2",
+        "intro": [
+          {
+            "animations": [
+              {
+                "name": "game",
+                "game": "flashcards2",
+                "values": [
+                  "ant",
+                  "ax",
+                  "apple",
+                  "alligator"
+                ],
+                "text": "listen and repeat"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "unscramble",
+        "thumb": "unscramble",
+        "intro": [
+          {
+            "animations": [
+              {
+                "name": "game",
+                "game": "unscramble",
+                "values": [
+                  "ant",
+                  "ax",
+                  "apple",
+                  "alligator"
+                ],
+                "text": "listen and unscramble"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "memory",
+        "thumb": "memory",
+        "intro": [
+          {
+            "animations": [
+              {
+                "name": "game",
+                "game": "memory",
+                "type": "picture",
+                "values": [
+                  "ant",
+                  "ax",
+                  "apple",
+                  "alligator"
+                ],
+                "text": "memory"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "crab",
+        "thumb": "crab",
+        "intro": [
+          {
+            "animations": [
+              {
+                "name": "game",
+                "game": "crab",
+                "value": "b1,a1",
+                "text": "tap on the#b1#sound"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "balloon",
+        "thumb": "balloon",
+        "intro": [
+          {
+            "animations": [
+              {
+                "name": "game",
+                "game": "balloon",
+                "value": "c1,b1,a1",
+                "text": "tap on the#c1#sound"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "what letter is this",
+        "thumb": "what letter is this",
+        "intro": [
+          {
+            "animations": [
+              {
+                "name": "game",
+                "game": "what letter is this",
+                "values": [
+                  "a1",
+                  "b1",
+                  "c1"
+                ],
+                "text": "what letter is this"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "beginning sound",
+        "thumb": "beginning sound",
+        "intro": [
+          {
+                      "animations": [
+                        {
+                          "name": "game",
+                          "game": "beginning sound",
+                          "values1": [
+                            "a",
+                            "b",
+                            "c"
+                          ],
+                          "values": [
+                            "a_nt",
+                            "a_x",
+                            "a_pple",
+                            "a_lligator",
+                            "b_ee",
+                            "b_ox",
+                            "b_ed",
+                            "b_ear",
+                            "b_ird",
+                            "b_anana",
+                            "c_ar",
+                            "c_at",
+                            "c_ot",
+                            "c_up",
+                            "c_omputer"
+                          ],
+                          "questions": 3,
+                          "text": "whats the beginning sound of"
+                        }
+                      ]
+                    }
+        ]
+      },
+      {
+        "name": "what sound is this",
+        "thumb": "what sound is this",
+        "intro": [
+          {
+            "animations": [
+              {
+                "name": "game",
+                "game": "what sound is this",
+                "values": [
+                  "a",
+                  "b",
+                  "c"
+                ],
+                "text": "what sound is this"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "memory",
+        "thumb": "memory",
+        "intro": [
+          {
+            "animations": [
+              {
+                "name": "game",
+                "game": "memory",
+                "type": "letter",
+                "values": [
+                  "a1",
+                  "b1",
+                  "c1"
+                ],
+                "text": "memory"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "same beginning sound",
+        "thumb": "same beginning sound",
+        "intro": [
+          {
+            "animations": [
+              {
+                "name": "game",
+                "game": "same beginning sound",
+                "values": [
+                  "ant",
+                  "ax",
+                  "apple",
+                  "alligator",
+                  "bee",
+                  "box",
+                  "bed",
+                  "bear",
+                  "bird",
+                  "banana",
+                  "car",
+                  "cat",
+                  "cot",
+                  "cup",
+                  "computer"
+                ],
+                "text": "listen and check the pictures that have the same beginning sound"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "can you hear",
+        "thumb": "can you hear",
+        "intro": [
+          {
+            "animations": [
+              {
+                "name": "game",
+                "game": "can you hear",
+                "values1": [
+                  "a",
+                  "b",
+                  "c"
+                ],
+                "values": [
+                  "ant",
+                  "ax",
+                  "apple",
+                  "alligator",
+                  "bee",
+                  "box",
+                  "bed",
+                  "bird",
+                  "cot",
+                  "cup",
+                  "computer"
+                ],
+                "questions": 3,
+                "text": "can you hear#@1#in#@2"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "listen for1",
+        "thumb": "listen for1",
+        "intro": [
+          {
+                      "animations": [
+                        {
+                          "name": "game",
+                          "game": "listen for1",
+                          "title": "listen for",
+                          "values1": [
+                            "a",
+                            "b",
+                            "c"
+                          ],
+                          "values": [
+                            "_a_nt",
+                            "_a_x",
+                            "_a_pple",
+                            "_a_lligator",
+                            "_b_ee",
+                            "_b_ox",
+                            "_b_ed",
+                            "_b_ear",
+                            "_b_ird",
+                            "_c_ot",
+                            "_c_up",
+                            "_c_omputer"
+                          ],
+                          "text": "listen for#@#in these words"
+                        }
+                      ]
+                    }
+        ]
+      },
+      {
+        "name": "listen for2",
+        "thumb": "listen for2",
+        "intro": [
+          {
+            "animations": [
+              {
+                              "name": "game",
+                              "game": "listen for2",
+                              "title": "listen for",
+                              "values1": [
+                                "a",
+                                "b",
+                                "c"
+                              ],
+                              "values": [
+                                "_a_nt",
+                                "_a_x",
+                                "_a_pple",
+                                "_a_lligator",
+                                "_b_ee",
+                                "_b_ox",
+                                "_b_ed",
+                                "_b_ear",
+                                "_b_ird",
+                                "_c_ot",
+                                "_c_up",
+                                "_c_omputer"
+                              ],
+                              "text": "listen for#@#in these words"
+                            }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "missing letter",
+        "thumb": "missing letter",
+        "intro": [
+          {
+            "animations": [
+              {
+                "name": "game",
+                "game": "missing letter",
+                "values1": [
+                  "a1",
+                  "b1",
+                  "c1"
+                ],
+                "values": [
+                  "bee",
+                  "box",
+                  "bed",
+                  "bear",
+                  "bird",
+                  "banana"
+                ],
+                "text": "listen and write the missing letter"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "writing",
+        "thumb": "writing",
+        "intro": [
+          {
+            "animations": [
+              {
+                "name": "game",
+                "game": "writing",
+                "values": [
+                  "b1"
+                ],
+                "text": "this is the letter#b1"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "listening",
+        "thumb": "listening",
+        "intro": [
+          {
+            "animations": [
+              {
+                "name": "game",
+                "game": "listening",
+                "values": [
+                  "look at the ant",
+                  "look at the apple",
+                  "look at the bear",
+                  "look at the box",
+                  "look at the cat",
+                  "look at the cot"
+                ],
+                "text": "listen and check"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "reading",
+        "thumb": "reading",
+        "intro": [
+          {
+            "animations": [
+              {
+                "name": "game",
+                "game": "reading",
+                "values": [
+                  "look at the ant",
+                  "look at the apple",
+                  "look at the bear",
+                  "look at the box",
+                  "look at the cat",
+                  "look at the cot"
+                ],
+                "text": "read then match"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "level": "Level 2",
+    "name": "Short Vowels",
+    "cup": "images/cup2.svg",
+    "lessons": [
+      {
+        "name": "merged sounds",
+        "thumb": "merged sounds",
+        "intro": [
+          {
+            "animations": [
+              {
+                "name": "game",
+                "game": "merged sounds",
+                "xaml": "buttons merged",
+                "box1": "a",
+                "box2": "n",
+                "box3": "an",
+                "text": "short vowel a"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "bee",
+        "thumb": "bee",
+        "intro": [
+              {
+                "animations": [
+                  {
+                    "name": "game",
+                    "game": "bee",
+                    "value": "an,a,n",
+                    "text": "tap on the#an#sound"
+                  }
+                ]
+              }
+        ]
+      },
+      {
+        "name": "merged sounds",
+        "thumb": "merged sounds",
+        "intro": [
+          {
+            "animations": [
+              {
+                "name": "game",
+                "game": "merged sounds",
+                "xaml": "buttons merged",
+                "box1": "c",
+                "box2": "an",
+                "box3": "can",
+                "text": "listen and learn"
+              }
+            ]
+          },
+          {
+            "animations": [
+              {
+                "name": "game",
+                "game": "merged sounds",
+                "xaml": "buttons merged",
+                "box1": "m",
+                "box2": "an",
+                "box3": "man",
+                "text": "listen and learn"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "flashcards2",
+        "thumb": "flashcards2",
+        "intro": [
+          {
+            "animations": [
+              {
+                "name": "game",
+                "game": "flashcards2",
+                "values": [
+                  "can",
+                  "man",
+                  "fan",
+                  "pan"
+                ],
+                "text": "listen and repeat"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "stickers",
+        "thumb": "stickers",
+        "intro": [
+          {
+            "animations": [
+              {
+                "name": "game",
+                "game": "stickers",
+                "values": [
+                  "can",
+                  "man",
+                  "fan",
+                  "pan"
+                ],
+                "text": "place the correct stickers in the circles"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "listen and check",
+        "thumb": "listen and check",
+        "intro": [
+          {
+            "animations": [
+              {
+                "name": "game",
+                "game": "listen and check",
+                "title": "listen and find",
+                "values": [
+                  "can",
+                  "man",
+                  "fan",
+                  "pan"
+                ],
+                "text": "listen and find"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "read the word",
+        "thumb": "read the word",
+        "intro": [
+          {
+            "animations": [
+              {
+                "name": "game",
+                "game": "read the word",
+                "values": [
+                  "can",
+                  "man",
+                  "fan",
+                  "pan"
+                ],
+                "text": "read the word and tap on the picture that matched it"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "read and check",
+        "thumb": "read and check",
+        "intro": [
+          {
+            "animations": [
+              {
+                "name": "game",
+                "game": "read and check",
+                "values": [
+                  "can",
+                  "man",
+                  "fan",
+                  "pan"
+                ],
+                "text": "read and check"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "read",
+        "thumb": "read",
+        "intro": [
+          {
+            "animations": [
+              {
+                "name": "game",
+                "game": "read",
+                "values": [
+                  "can",
+                  "man",
+                  "fan",
+                  "pan"
+                ],
+                "text": "listen and repeat"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "unscramble",
+        "thumb": "unscramble",
+        "intro": [
+          {
+            "animations": [
+              {
+                "name": "game",
+                "game": "unscramble",
+                "values": [
+                  "can",
+                  "man",
+                  "fan",
+                  "pan"
+                ],
+                "text": "listen and unscramble"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "rhyme",
+        "thumb": "rhyme",
+        "intro": [
+          {
+            "animations": [
+              {
+                "name": "game",
+                "game": "rhyme",
+                "values": [
+                  "1.c_an_",
+                  "1.m_an_",
+                  "1.f_an_",
+                  "1.p_an_",
+                  "2.c_at_",
+                  "2.r_at_",
+                  "2.b_at_",
+                  "2.h_at_"
+                ],
+                "text": "listen and check the ones that rhyme"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "beginning sound",
+        "thumb": "beginning sound",
+        "intro": [
+          {
+            "animations": [
+              {
+                "name": "game",
+                "game": "beginning sound",
+                "values1": [
+                  "c",
+                  "m",
+                  "f",
+                  "p",
+                  "r",
+                  "b",
+                  "h"
+                ],
+                "values": [
+                  "can",
+                  "man",
+                  "fan",
+                  "pan",
+                  "cat",
+                  "rat",
+                  "bat",
+                  "hat"
+                ],
+                "questions": 3,
+                "text": "whats the beginning sound of"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "same rhyme",
+        "thumb": "same rhyme",
+        "intro": [
+          {
+            "animations": [
+              {
+                "name": "game",
+                "game": "same rhyme",
+                "values": [
+                  "1.c_an_",
+                  "1.m_an_",
+                  "1.f_an_",
+                  "1.p_an_",
+                  "2.c_at_",
+                  "2.r_at_",
+                  "2.b_at_",
+                  "2.h_at_"
+                ],
+                "text": "listen and check the ones that rhyme"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "can you hear",
+        "thumb": "can you hear",
+        "intro": [
+          {
+            "animations": [
+              {
+                "name": "game",
+                "game": "can you hear",
+                "values1": [
+                  "an",
+                  "at"
+                ],
+                "values": [
+                  "can",
+                  "man",
+                  "fan",
+                  "pan",
+                  "cat",
+                  "rat",
+                  "bat",
+                  "hat"
+                ],
+                "questions": 3,
+                "text": "can you hear#@1#in#@2"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "listen for1",
+        "thumb": "listen for1",
+        "intro": [
+          {
+            "animations": [
+              {
+                "name": "game",
+                "game": "listen for1",
+                "title": "listen for",
+                "values1": [
+                  "an",
+                  "at"
+                ],
+                "values": [
+                  "can",
+                  "man",
+                  "fan",
+                  "pan",
+                  "cat",
+                  "rat",
+                  "bat",
+                  "hat"
+                ],
+                "questions": 3,
+                "text": "listen for#@#in these words"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "listen for2",
+        "thumb": "listen for2",
+        "intro": [
+          {
+            "animations": [
+              {
+                "name": "game",
+                "game": "listen for2",
+                "title": "listen for",
+                "values1": [
+                  "an",
+                  "at"
+                ],
+                "values": [
+                  "can",
+                  "man",
+                  "fan",
+                  "pan",
+                  "cat",
+                  "rat",
+                  "bat",
+                  "hat"
+                ],
+                "questions": 3,
+                "text": "listen for#@#in these words"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "missing letter",
+        "thumb": "missing letter",
+        "intro": [
+          {
+            "animations": [
+              {
+                "name": "game",
+                "game": "missing letter",
+                "values1": [
+                  "am",
+                  "an",
+                  "at"
+                ],
+                "values": [
+                  "can",
+                  "man",
+                  "fan",
+                  "pan"
+                ],
+                "text": "listen and write the missing letter"
+              }
+            ]
+          },
+          {
+            "animations": [
+              {
+                "name": "game",
+                "game": "writing word",
+                "values": [
+                  "an"
+                ],
+                "text": "an"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "listening",
+        "thumb": "listening",
+        "intro": [
+          {
+            "animations": [
+              {
+                "name": "game",
+                "game": "listening",
+                "values": [
+                  "a cat has a can",
+                  "a cat has a hat",
+                  "a cat has a pan"
+                ],
+                "text": "listen and check"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "reading",
+        "thumb": "reading",
+        "intro": [
+          {
+            "animations": [
+              {
+                "name": "game",
+                "game": "reading",
+                "values": [
+                  "a cat has a can",
+                  "a cat has a hat",
+                  "a cat has a pan"
+                ],
+                "text": "read then match"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "level": "Level 3",
+    "name": "Long Vowels",
+    "cup": "images/cup3.svg",
+    "lessons": [
+      {
+        "name": "sound",
+        "thumb": "sound",
+        "intro": [
+          {
+            "animations": [
+              {
+                "name": "game",
+                "game": "sound",
+                "value1": "a",
+                "value2": "a_e",
+                "text": "listen and compare a#second#a#second#a#second#this is the2#a#sound#second#a#second#a",
+                "text2": "a_e#second#a_e#second#this is the long vowel a sound#second#second#let say the sound together#second#a_e#second#a_e"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "balloon",
+        "thumb": "balloon",
+        "intro": [
+          {
+            "animations": [
+              {
+                "name": "game",
+                "game": "balloon",
+                "value": "a_e,a,e",
+                "text": "tap on the#a_e#sound"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "merged sounds",
+        "thumb": "merged sounds",
+        "intro": [
+          {
+            "animations": [
+              {
+                "name": "game",
+                "game": "merged sounds",
+                "xaml": "buttons merged 2",
+                "box1": "a",
+                "box2": "p",
+				"box3": "e",
+                "box4": "ape",
+				"values": ["a_e","p","ape"],
+                "text": "listen and learn"
+              }
+            ]
+          },
+          {
+            "animations": [
+              {
+                "name": "game",
+                "game": "merged sounds",
+                "xaml": "buttons merged",
+                "box1": "c",
+                "box2": "ape",
+                "box3": "cape",
+                "text": "listen and learn"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "flashcards2",
+        "thumb": "flashcards2",
+        "intro": [
+          {
+            "animations": [
+              {
+                "name": "game",
+                "game": "flashcards2",
+                "values": [
+                  "cape",
+                  "tape",
+                  "cake",
+                  "bake"
+                ],
+                "text": "listen and repeat"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "stickers",
+        "thumb": "stickers",
+        "intro": [
+          {
+            "animations": [
+              {
+                "name": "game",
+                "game": "stickers",
+                "values": [
+                  "cape",
+                  "tape",
+                  "cake",
+                  "bake"
+                ],
+                "text": "place the correct stickers in the circles"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "listen and find",
+        "thumb": "listen and find",
+        "intro": [
+          {
+            "animations": [
+              {
+                "name": "game",
+                "game": "listen and check",
+                "title": "listen and find",
+                "values": [
+                  "cape",
+                  "tape",
+                  "cake",
+                  "bake"
+                ],
+                "text": "listen and find"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "read the word",
+        "thumb": "read the word",
+        "intro": [
+          {
+            "animations": [
+              {
+                "name": "game",
+                "game": "read the word",
+                "values": [
+                  "cape",
+                  "tape",
+                  "cake",
+                  "bake"
+                ],
+                "text": "read the word and tap on the picture that matched it"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "read and check",
+        "thumb": "read and check",
+        "intro": [
+          {
+            "animations": [
+              {
+                "name": "game",
+                "game": "read and check",
+                "values": [
+                  "cape",
+                  "tape",
+                  "cake",
+                  "bake"
+                ],
+                "text": "read and check"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "read",
+        "thumb": "read",
+        "intro": [
+          {
+            "animations": [
+              {
+                "name": "game",
+                "game": "read",
+                "values": [
+                  "cape",
+                  "tape",
+                  "cake",
+                  "bake"
+                ],
+                "text": "listen and repeat"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "unscramble",
+        "thumb": "unscramble",
+        "intro": [
+          {
+            "animations": [
+              {
+                "name": "game",
+                "game": "unscramble",
+                "values": [
+                  "cape",
+                  "tape",
+                  "cake",
+                  "bake"
+                ],
+                "text": "listen and unscramble"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "rhyme",
+        "thumb": "rhyme",
+        "intro": [
+          {
+            "animations": [
+              {
+                "name": "game",
+                "game": "rhyme",
+                "values": [
+                  "1.c_ape_",
+                  "1.t_ape_",
+                  "2.c_ake_",
+                  "2.b_ake_",
+                  "3.v_ase_",
+                  "3.c_ase_",
+                  "4.n_ame_",
+                  "4.g_ame_"
+                ],
+                "text": "listen and check the ones that rhyme"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "beginning sound",
+        "thumb": "beginning sound",
+        "intro": [
+          {
+            "animations": [
+              {
+                "name": "game",
+                "game": "beginning sound",
+                "values1": [
+                  "c",
+                  "t",
+                  "b",
+                  "v",
+                  "n",
+                  "g"
+                ],
+                "values": [
+                  "cape",
+                  "tape",
+                  "cake",
+                  "bake",
+                  "vase",
+                  "case",
+                  "name",
+                  "game"
+                ],
+                "questions": 3,
+                "text": "whats the beginning sound of"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "same rhyme",
+        "thumb": "same rhyme",
+        "intro": [
+          {
+            "animations": [
+              {
+                "name": "game",
+                "game": "same rhyme",
+                "values": [
+                  "1.c_ape_",
+                  "1.t_ape_",
+                  "2.c_ake_",
+                  "2.b_ake_",
+                  "3.v_ase_",
+                  "3.c_ase_",
+                  "4.n_ame_",
+                  "4.g_ame_"
+                ],
+                "text": "listen and check the ones that rhyme"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "can you hear",
+        "thumb": "can you hear",
+        "intro": [
+          {
+            "animations": [
+              {
+                "name": "game",
+                "game": "can you hear",
+                "values1": [
+                  "ape",
+                  "ake",
+                  "ase",
+                  "ame"
+                ],
+                "values": [
+                  "cape",
+                  "tape",
+                  "cake",
+                  "bake",
+                  "vase",
+                  "case",
+                  "name",
+                  "game"
+                ],
+                "questions": 3,
+                "text": "can you hear#@1#in#@2"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "listen for1",
+        "thumb": "listen for1",
+        "intro": [
+          {
+            "animations": [
+              {
+                "name": "game",
+                "game": "listen for1",
+                "title": "listen for",
+                "values1": [
+                  "ape",
+                  "ake",
+                  "ase",
+                  "ame"
+                ],
+                "values": [
+                  "cape",
+                  "tape",
+                  "cake",
+                  "bake",
+                  "vase",
+                  "case",
+                  "name",
+                  "game"
+                ],
+                "questions": 3,
+                "text": "listen for#@#in these words"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "listen for2",
+        "thumb": "listen for2",
+        "intro": [
+          {
+            "animations": [
+              {
+                "name": "game",
+                "game": "listen for2",
+                "title": "listen for",
+                "values1": [
+                  "ape",
+                  "ake",
+                  "ase",
+                  "ame"
+                ],
+                "values": [
+                  "cape",
+                  "tape",
+                  "cake",
+                  "bake",
+                  "vase",
+                  "case",
+                  "name",
+                  "game"
+                ],
+                "questions": 3,
+                "text": "listen for#@#in these words"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "sound",
+        "thumb": "sound",
+        "intro": [
+          {
+            "animations": [
+              {
+                "name": "game",
+                "game": "missing letter",
+                "values1": [
+                  "ape",
+                  "ake",
+                  "ase",
+                  "ame"
+                ],
+                "values": [
+                  "cape",
+                  "tape"
+                ],
+                "text": "listen and write the missing letter"
+              }
+            ]
+          },
+          {
+            "animations": [
+              {
+                "name": "game",
+                "game": "writing word",
+                "values": [
+                  "ape"
+                ],
+                "text": "ape"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "listening",
+        "thumb": "listening",
+        "intro": [
+          {
+            "animations": [
+              {
+                "name": "game",
+                "game": "listening",
+                "values": [
+                  "the cape is on a case",
+                  "the tape is on a case",
+                  "the cake is on a case"
+                ],
+                "text": "listen and check"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "reading",
+        "thumb": "reading",
+        "intro": [
+          {
+            "animations": [
+              {
+                "name": "game",
+                "game": "reading",
+                "values": [
+                  "the cape is on a case",
+                  "the tape is on a case",
+                  "the cake is on a case"
+                ],
+                "text": "read then match"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "level": "Level 4",
+    "name": "Double Letter Sounds",
+    "cup": "images/cup4.svg",
+    "lessons": [
+      {
+        "name": "sound",
+        "thumb": "sound",
+        "intro": [
+          {
+            "animations": [
+              {
+                "name": "game",
+                "game": "sound",
+                "value1": "cl  fl",
+                "text": "l blend intro#second#second#let say the sound together#second#cl#second#cl#second#fl#second#fl"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "merged sounds",
+        "thumb": "merged sounds",
+        "intro": [
+          {
+            "animations": [
+              {
+                "name": "game",
+                "game": "merged sounds",
+                "xaml": "buttons merged",
+                "box1": "c1",
+                "box2": "l1",
+                "box3": "cl",
+                "text": "l blends"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "crab",
+        "thumb": "crab",
+        "intro": [
+          {
+            "animations": [
+              {
+                "name": "game",
+                "game": "crab",
+                "value": "cl,fl,gl",
+                "text": "tap on the#cl#sound"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "flashcards2",
+        "thumb": "flashcards2",
+        "intro": [
+          {
+            "animations": [
+              {
+                "name": "game",
+                "game": "flashcards2",
+                "values": [
+                  "clap",
+                  "clock",
+                  "flag",
+                  "flute"
+                ],
+                "text": "listen and repeat"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "stickers",
+        "thumb": "stickers",
+        "intro": [
+          {
+            "animations": [
+              {
+                "name": "game",
+                "game": "stickers",
+                "values": [
+                  "clap",
+                  "clock",
+                  "flag",
+                  "flute"
+                ],
+                "text": "place the correct stickers in the circles"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "listen and check",
+        "thumb": "listen and check",
+        "intro": [
+          {
+            "animations": [
+              {
+                "name": "game",
+                "game": "listen and check",
+                "title": "listen and find",
+                "values": [
+                  "clap",
+                  "clock",
+                  "flag",
+                  "flute"
+                ],
+                "text": "listen and find"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "read the word",
+        "thumb": "read the word",
+        "intro": [
+          {
+            "animations": [
+              {
+                "name": "game",
+                "game": "read the word",
+                "values": [
+                  "clap",
+                  "clock",
+                  "flag",
+                  "flute"
+                ],
+                "text": "read the word and tap on the picture that matched it"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "read and check",
+        "thumb": "read and check",
+        "intro": [
+          {
+            "animations": [
+              {
+                "name": "game",
+                "game": "read and check",
+                "values": [
+                  "clap",
+                  "clock",
+                  "flag",
+                  "flute"
+                ],
+                "text": "read and check"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "read",
+        "thumb": "read",
+        "intro": [
+          {
+            "animations": [
+              {
+                "name": "game",
+                "game": "read",
+                "values": [
+                  "clap",
+                  "clock",
+                  "flag",
+                  "flute"
+                ],
+                "text": "listen and repeat"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "unscramble",
+        "thumb": "unscramble",
+        "intro": [
+          {
+            "animations": [
+              {
+                "name": "game",
+                "game": "unscramble",
+                "values": [
+                  "clap",
+                  "clock",
+                  "flag",
+                  "flute"
+                ],
+                "text": "listen and unscramble"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "beginning sound",
+        "thumb": "beginning sound",
+        "intro": [
+          {
+            "animations": [
+              {
+                "name": "game",
+                "game": "beginning sound",
+                "values1": [
+                  "cl",
+                  "fl",
+                  "gl",
+                  "pl"
+                ],
+                "values": [
+                  "clap",
+                  "clock",
+                  "flag",
+                  "flute",
+                  "glass",
+                  "glove",
+                  "plane",
+                  "plum"
+                ],
+                "questions": 3,
+                "text": "whats the beginning sound of"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "missing letter",
+        "thumb": "missing letter",
+        "intro": [
+          {
+            "animations": [
+              {
+                "name": "game",
+                "game": "missing letter",
+                "values1": [
+                  "cl",
+                  "fl",
+                  "gl",
+                  "pl"
+                ],
+                "values": [
+                  "flag",
+                  "flute"
+                ],
+                "text": "listen and write the missing letter"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "writing word",
+        "thumb": "writing word",
+        "intro": [
+          {
+            "animations": [
+              {
+                "name": "game",
+                "game": "writing word",
+                "values": [
+                  "fl"
+                ],
+                "text": "fl"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "listening",
+        "thumb": "listening",
+        "intro": [
+          {
+            "animations": [
+              {
+                "name": "game",
+                "game": "listening",
+                "values": [
+                  "it is fun clapping",
+                  "it is fun playing the flute",
+                  "it is fun flying the plane"
+                ],
+                "text": "listen and check"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "reading",
+        "thumb": "reading",
+        "intro": [
+          {
+            "animations": [
+              {
+                "name": "game",
+                "game": "reading",
+                "values": [
+                  "it is fun clapping",
+                  "it is fun playing the flute",
+                  "it is fun flying the plane"
+                ],
+                "text": "read then match"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+]

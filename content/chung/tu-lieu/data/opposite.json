@@ -1,0 +1,312 @@
+[
+  {
+    "en": "old",
+    "vi": "già",
+    "group": 1
+  },
+  {
+    "en": "young",
+    "vi": "trẻ",
+    "group": 1
+  },
+  {
+    "en": "back",
+    "vi": "sau",
+    "group": 2
+  },
+  {
+    "en": "front",
+    "vi": "trước",
+    "group": 2
+  },
+  {
+    "en": "sit",
+    "vi": "ngồi",
+    "group": 3
+  },
+  {
+    "en": "stand",
+    "vi": "đứng",
+    "group": 3
+  },
+  {
+    "en": "fat",
+    "vi": "béo",
+    "group": 4
+  },
+  {
+    "en": "thin",
+    "vi": "gầy",
+    "group": 4
+  },
+  {
+    "en": "beside",
+    "vi": "bên cạnh",
+    "group": 5
+  },
+  {
+    "en": "between",
+    "vi": "giữa",
+    "group": 5
+  },
+  {
+    "en": "inside",
+    "vi": "bên trong",
+    "group": 6
+  },
+  {
+    "en": "outside",
+    "vi": "bên ngoài",
+    "group": 6
+  },
+  {
+    "en": "left",
+    "vi": "trái",
+    "group": 7
+  },
+  {
+    "en": "right",
+    "vi": "phải",
+    "group": 7
+  },
+  {
+    "en": "above",
+    "vi": "trên",
+    "group": 8
+  },
+  {
+    "en": "below",
+    "vi": "dưới",
+    "group": 8
+  },
+  {
+    "en": "bottom",
+    "vi": "đáy",
+    "group": 9
+  },
+  {
+    "en": "top",
+    "vi": "đỉnh",
+    "group": 9
+  },
+  {
+    "en": "dry",
+    "vi": "khô",
+    "group": 10
+  },
+  {
+    "en": "wet",
+    "vi": "ướt",
+    "group": 10
+  },
+  {
+    "en": "close",
+    "vi": "đóng",
+    "group": 11
+  },
+  {
+    "en": "open",
+    "vi": "mở",
+    "group": 11
+  },
+  {
+    "en": "cheap",
+    "vi": "rẻ",
+    "group": 12
+  },
+  {
+    "en": "expensive",
+    "vi": "đắt",
+    "group": 12
+  },
+  {
+    "en": "heavy",
+    "vi": "nặng",
+    "group": 13
+  },
+  {
+    "en": "light",
+    "vi": "nhẹ",
+    "group": 13
+  },
+  {
+    "en": "fast",
+    "vi": "nhanh",
+    "group": 14
+  },
+  {
+    "en": "slow",
+    "vi": "chậm",
+    "group": 14
+  },
+  {
+    "en": "cry",
+    "vi": "khóc",
+    "group": 15
+  },
+  {
+    "en": "laugh",
+    "vi": "cười",
+    "group": 15
+  },
+  {
+    "en": "full",
+    "vi": "no",
+    "group": 16
+  },
+  {
+    "en": "hungry",
+    "vi": "đói",
+    "group": 16
+  },
+  {
+    "en": "big",
+    "vi": "lớn",
+    "group": 17
+  },
+  {
+    "en": "small",
+    "vi": "nhỏ",
+    "group": 17
+  },
+  {
+    "en": "cold",
+    "vi": "lạnh",
+    "group": 18
+  },
+  {
+    "en": "hot",
+    "vi": "nóng",
+    "group": 18
+  },
+  {
+    "en": "break",
+    "vi": "làm vỡ",
+    "group": 19
+  },
+  {
+    "en": "fix",
+    "vi": "sửa chữa",
+    "group": 19
+  },
+  {
+    "en": "down",
+    "vi": "xuống",
+    "group": 20
+  },
+  {
+    "en": "up",
+    "vi": "lên",
+    "group": 20
+  },
+  {
+    "en": "answer",
+    "vi": "trả lời",
+    "group": 21
+  },
+  {
+    "en": "ask",
+    "vi": "hỏi",
+    "group": 21
+  },
+  {
+    "en": "pull",
+    "vi": "kéo",
+    "group": 22
+  },
+  {
+    "en": "push",
+    "vi": "đẩy",
+    "group": 22
+  },
+  {
+    "en": "poor",
+    "vi": "nghèo",
+    "group": 23
+  },
+  {
+    "en": "rich",
+    "vi": "giàu",
+    "group": 23
+  },
+  {
+    "en": "off",
+    "vi": "tắt",
+    "group": 24
+  },
+  {
+    "en": "on",
+    "vi": "bật",
+    "group": 24
+  },
+  {
+    "en": "loud",
+    "vi": "to",
+    "group": 25
+  },
+  {
+    "en": "quiet",
+    "vi": "yên lặng",
+    "group": 25
+  },
+  {
+    "en": "different",
+    "vi": "khác",
+    "group": 26
+  },
+  {
+    "en": "same",
+    "vi": "giống",
+    "group": 26
+  },
+  {
+    "en": "give",
+    "vi": "cho",
+    "group": 27
+  },
+  {
+    "en": "take",
+    "vi": "nhận",
+    "group": 27
+  },
+  {
+    "en": "entrace",
+    "vi": "lối vào",
+    "group": 28
+  },
+  {
+    "en": "exit",
+    "vi": "lối ra",
+    "group": 28
+  },
+  {
+    "en": "happy",
+    "vi": "vui",
+    "group": 29
+  },
+  {
+    "en": "sad",
+    "vi": "buồn",
+    "group": 29
+  },
+  {
+    "en": "long",
+    "vi": "dài",
+    "group": 30
+  },
+  {
+    "en": "short",
+    "vi": "ngắn",
+    "group": 30
+  },
+  {
+    "en": "day",
+    "vi": "ngày",
+    "group": 31
+  },
+  {
+    "en": "night",
+    "vi": "đêm",
+    "group": 31
+  }
+]

@@ -1,0 +1,352 @@
+[
+  {
+    "path": "1.svg",
+    "tamgiac": 13,
+    "tugiac": 8,
+    "vuong": 0,
+    "chunhat": 0
+  },
+  {
+    "path": "2.svg",
+    "tamgiac": 3,
+    "tugiac": 4,
+    "vuong": 0,
+    "chunhat": 0
+  },
+  {
+    "path": "3.svg",
+    "tamgiac": 4,
+    "tugiac": 4,
+    "vuong": 0,
+    "chunhat": 0
+  },
+  {
+    "path": "4.svg",
+    "tamgiac": 7,
+    "tugiac": 3,
+    "vuong": 0,
+    "chunhat": 0
+  },
+  {
+    "path": "5.svg",
+    "tamgiac": 12,
+    "tugiac": 8,
+    "vuong": 0,
+    "chunhat": 0
+  },
+  {
+    "path": "6.svg",
+    "tamgiac": 15,
+    "tugiac": 45,
+    "vuong": 4,
+    "chunhat": 18
+  },
+  {
+    "path": "7.svg",
+    "tamgiac": 9,
+    "tugiac": 7,
+    "vuong": 0,
+    "chunhat": 0
+  },
+  {
+    "path": "8.svg",
+    "tamgiac": 16,
+    "tugiac": 17,
+    "vuong": 0,
+    "chunhat": 9
+  },
+  {
+    "path": "9.svg",
+    "tamgiac": 18,
+    "tugiac": 18,
+    "vuong": 0,
+    "chunhat": 0
+  },
+  {
+    "path": "10.svg",
+    "tamgiac": 8,
+    "tugiac": 0,
+    "vuong": 0,
+    "chunhat": 0
+  },
+  {
+    "path": "11.svg",
+    "tamgiac": 4,
+    "tugiac": 6,
+    "vuong": 0,
+    "chunhat": 0
+  },
+  {
+    "path": "12.svg",
+    "tamgiac": 16,
+    "tugiac": 18,
+    "vuong": 3,
+    "chunhat": 6
+  },
+  {
+    "path": "13.svg",
+    "tamgiac": 12,
+    "tugiac": 6,
+    "vuong": 0,
+    "chunhat": 0
+  },
+  {
+    "path": "14.svg",
+    "tamgiac": 6,
+    "tugiac": 7,
+    "vuong": 0,
+    "chunhat": 0
+  },
+  {
+    "path": "15.svg",
+    "tamgiac": 24,
+    "tugiac": 8,
+    "vuong": 0,
+    "chunhat": 0
+  },
+  {
+    "path": "16.svg",
+    "tamgiac": 6,
+    "tugiac": 12,
+    "vuong": 0,
+    "chunhat": 6
+  },
+  {
+    "path": "17.svg",
+    "tamgiac": 12,
+    "tugiac": 8,
+    "vuong": 0,
+    "chunhat": 0
+  },
+  {
+    "path": "18.svg",
+    "tamgiac": 25,
+    "tugiac": 12,
+    "vuong": 0,
+    "chunhat": 0
+  },
+  {
+    "path": "19.svg",
+    "tamgiac": 6,
+    "tugiac": 3,
+    "vuong": 0,
+    "chunhat": 0
+  },
+  {
+    "path": "20.svg",
+    "tamgiac": 8,
+    "tugiac": 0,
+    "vuong": 0,
+    "chunhat": 0
+  },
+  {
+    "path": "21.svg",
+    "tamgiac": 0,
+    "tugiac": 0,
+    "vuong": 11,
+    "chunhat": 27
+  },
+  {
+    "path": "22.svg",
+    "tamgiac": 0,
+    "tugiac": 0,
+    "vuong": 10,
+    "chunhat": 18
+  },
+  {
+    "path": "23.svg",
+    "tamgiac": 4,
+    "tugiac": 2,
+    "vuong": 2,
+    "chunhat": 2
+  },
+  {
+    "path": "24.svg",
+    "tamgiac": 0,
+    "tugiac": 0,
+    "vuong": 8,
+    "chunhat": 18
+  },
+  {
+    "path": "25.svg",
+    "tamgiac": 6,
+    "tugiac": 0,
+    "vuong": 0,
+    "chunhat": 0
+  },
+  {
+    "path": "26.svg",
+    "tamgiac": 8,
+    "tugiac": 0,
+    "vuong": 4,
+    "chunhat": 6
+  },
+  {
+    "path": "27.svg",
+    "tamgiac": 4,
+    "tugiac": 0,
+    "vuong": 2,
+    "chunhat": 2
+  },
+  {
+    "path": "28.svg",
+    "tamgiac": 3,
+    "tugiac": 0,
+    "vuong": 0,
+    "chunhat": 0
+  },
+  {
+    "path": "29.svg",
+    "tamgiac": 5,
+    "tugiac": 0,
+    "vuong": 2,
+    "chunhat": 3
+  },
+  {
+    "path": "30.svg",
+    "tamgiac": 17,
+    "tugiac": 0,
+    "vuong": 3,
+    "chunhat": 4
+  },
+  {
+    "path": "31.svg",
+    "tamgiac": 5,
+    "tugiac": 0,
+    "vuong": 0,
+    "chunhat": 0
+  },
+  {
+    "path": "32.svg",
+    "tamgiac": 35,
+    "tugiac": 15,
+    "vuong": 0,
+    "chunhat": 0
+  },
+  {
+    "path": "33.svg",
+    "tamgiac": 8,
+    "tugiac": 0,
+    "vuong": 0,
+    "chunhat": 0
+  },
+  {
+    "path": "34.svg",
+    "tamgiac": 3,
+    "tugiac": 0,
+    "vuong": 0,
+    "chunhat": 6
+  },
+  {
+    "path": "35.svg",
+    "tamgiac": 13,
+    "tugiac": 33,
+    "vuong": 0,
+    "chunhat": 0
+  },
+  {
+    "path": "36.svg",
+    "tamgiac": 12,
+    "tugiac": 15,
+    "vuong": 0,
+    "chunhat": 0
+  },
+  {
+    "path": "37.svg",
+    "tamgiac": 8,
+    "tugiac": 17,
+    "vuong": 0,
+    "chunhat": 0
+  },
+  {
+    "path": "38.svg",
+    "tamgiac": 0,
+    "tugiac": 0,
+    "vuong": 11,
+    "chunhat": 27
+  },
+  {
+    "path": "39.svg",
+    "tamgiac": 0,
+    "tugiac": 0,
+    "vuong": 12,
+    "chunhat": 33
+  },
+  {
+    "path": "40.svg",
+    "tamgiac": 0,
+    "tugiac": 0,
+    "vuong": 10,
+    "chunhat": 25
+  },
+  {
+    "path": "41.svg",
+    "tamgiac": 0,
+    "tugiac": 0,
+    "vuong": 17,
+    "chunhat": 51
+  },
+  {
+    "path": "42.svg",
+    "tamgiac": 0,
+    "tugiac": 0,
+    "vuong": 6,
+    "chunhat": 12
+  },
+  {
+    "path": "43.svg",
+    "tamgiac": 0,
+    "tugiac": 0,
+    "vuong": 5,
+    "chunhat": 11
+  },
+  {
+    "path": "44.svg",
+    "tamgiac": 0,
+    "tugiac": 0,
+    "vuong": 14,
+    "chunhat": 36
+  },
+  {
+    "path": "45.svg",
+    "tamgiac": 0,
+    "tugiac": 0,
+    "vuong": 18,
+    "chunhat": 54
+  },
+  {
+    "path": "46.svg",
+    "tamgiac": 0,
+    "tugiac": 0,
+    "vuong": 9,
+    "chunhat": 19
+  },
+  {
+    "path": "47.svg",
+    "tamgiac": 0,
+    "tugiac": 0,
+    "vuong": 13,
+    "chunhat": 35
+  },
+  {
+    "path": "48.svg",
+    "tamgiac": 0,
+    "tugiac": 0,
+    "vuong": 13,
+    "chunhat": 31
+  },
+  {
+    "path": "49.svg",
+    "tamgiac": 0,
+    "tugiac": 0,
+    "vuong": 13,
+    "chunhat": 27
+  },
+  {
+    "path": "50.svg",
+    "tamgiac": 0,
+    "tugiac": 0,
+    "vuong": 15,
+    "chunhat": 35
+  }
+]

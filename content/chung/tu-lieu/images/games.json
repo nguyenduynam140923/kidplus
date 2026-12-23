@@ -1,0 +1,4351 @@
+[
+  {
+    "id": "amnhac_list_choidantudo",
+    "category": "amnhac",
+    "name": {
+      "en": "Play piano",
+      "vi": "Chơi đàn tự do"
+    },
+    "difficulty": "C",
+    "search_text": "âm nhạc music đánh đàn thổi sáo tiếng đàn não phải right brain"
+  },
+  {
+    "id": "amnhac_list_connguoi",
+    "category": "amnhac",
+    "name": {
+      "en": "Human sound",
+      "vi": "Con người"
+    },
+    "difficulty": "A",
+    "search_text": "âm nhạc music 1 tuổi, 1 years, Âm sắc tiếng người Chậm nói Chậm nói - Chưa có ngôn ngữ Chậm nói - Chưa nói được từ đơn Tự kỷ/ tự kỉ Tự kỷ - Phát triển kĩ năng tiền đề Tự kỷ - Phát triển giao tiếp cơ bản Giáo dục sớm từ 1-3 tuổi não phải right brain"
+  },
+  {
+    "id": "amnhac_list_dongvat",
+    "category": "amnhac",
+    "name": {
+      "en": "Animal sound",
+      "vi": "Động vật"
+    },
+    "difficulty": "A",
+    "freetoplay": true,
+    "search_text": "âm nhạc music 1 tuổi, 1 years, âm sắc tiếng động vật Chậm nói Chậm nói - Chưa có ngôn ngữ Tự kỷ/ tự kỉ Tự kỷ - Phát triển kĩ năng tiền đề Giáo dục sớm từ 1-3 tuổi não phải right brain"
+  },
+  {
+    "id": "amnhac_list_giaidieu",
+    "category": "amnhac",
+    "name": {
+      "en": "Melody",
+      "vi": "Giai điệu"
+    },
+    "difficulty": "A",
+    "search_text": "bài hát âm nhạc music Chậm nói Chậm nói - Chưa có ngôn ngữ Chậm nói - Chưa nói được từ đơn Chậm nói - Chưa nói được từ ghép Chậm nói - Chưa nói được câu dài Tự kỷ/ tự kỉ Tự kỷ - Phát triển kĩ năng tiền đề Tự kỷ - Phát triển giao tiếp cơ bản Tự kỷ - Phát triển giao tiếp nâng cao Tự kỷ - Phát triển kĩ năng xã hội và hành vi Tự kỷ - Phát triển kĩ năng học tập cơ bản Tiền lớp 1/tiền tiểu học Tiền lớp 1 giai đoạn làm quen (4 tuổi) Tiền lớp 1 giai đoạn phát triển (5-6 tuổi) Giáo dục sớm từ 1-3 tuổi Giáo dục sớm từ 4-5 tuổi não phải right brain"
+  },
+  {
+    "id": "amnhac_list_gophachdannhip24",
+    "category": "amnhac",
+    "name": {
+      "en": "Beat rhythm 24",
+      "vi": "Gõ phách đàn nhịp 24"
+    },
+    "difficulty": "D",
+    "search_text": "âm nhạc music 7 tuổi, 8 tuổi, 7 years, 8 years, nhạc lý, music theory não phải right brain"
+  },
+  {
+    "id": "amnhac_list_gophachdannhip34",
+    "category": "amnhac",
+    "name": {
+      "en": "Beat rhythm 34",
+      "vi": "Gõ phách đàn nhịp 34"
+    },
+    "difficulty": "D",
+    "search_text": "âm nhạc music 7 tuổi, 8 tuổi, 7 years, 8 years, nhạc lý, music theory não phải right brain"
+  },
+  {
+    "id": "amnhac_list_gophachdannhip44",
+    "category": "amnhac",
+    "name": {
+      "en": "Beat rhythm 44",
+      "vi": "Gõ phách đàn nhịp 44"
+    },
+    "difficulty": "D",
+    "search_text": "âm nhạc music 7 tuổi, 8 tuổi, 7 years, 8 years, nhạc lý, music theory não phải right brain"
+  },
+  {
+    "id": "amnhac_list_gophachnhip24",
+    "category": "amnhac",
+    "name": {
+      "en": "Beat 24",
+      "vi": "Gõ phách nhịp 24"
+    },
+    "difficulty": "D",
+    "search_text": "âm nhạc music 7 tuổi, 8 tuổi, 7 years, 8 years, nhạc lý, music theory não phải right brain"
+  },
+  {
+    "id": "amnhac_list_gophachnhip34",
+    "category": "amnhac",
+    "name": {
+      "en": "Beat 34",
+      "vi": "Gõ phách nhịp 34"
+    },
+    "difficulty": "D",
+    "search_text": "âm nhạc music 7 tuổi, 8 tuổi, 7 years, 8 years, nhạc lý, music theory não phải right brain"
+  },
+  {
+    "id": "amnhac_list_gophachnhip44",
+    "category": "amnhac",
+    "name": {
+      "en": "Beat 44",
+      "vi": "Gõ phách nhịp 44"
+    },
+    "difficulty": "D",
+    "search_text": "âm nhạc music 7 tuổi, 8 tuổi, 7 years, 8 years, nhạc lý, music theory não phải right brain"
+  },
+  {
+    "id": "amnhac_list_keonotnhacvaokhuong",
+    "category": "amnhac",
+    "timeout": 120,
+    "name": {
+      "en": "Drag notes into staff",
+      "vi": "Kéo nốt nhạc vào khuông"
+    },
+    "difficulty": "C",
+    "search_text": "âm nhạc music 4 tuổi, 5 tuổi, 6 tuổi, 4 years, 5 years, 6 years, nhạc lý, music theory não phải right brain"
+  },
+  {
+    "id": "amnhac_list_kyhieutrenphimdan",
+    "category": "amnhac",
+    "timeout": 90,
+    "name": {
+      "en": "Symbols on fretboard",
+      "vi": "Ký hiệu trên phím đàn"
+    },
+    "difficulty": "C",
+    "search_text": "âm nhạc music 4 tuổi, 5 tuổi, 6 tuổi, 4 years, 5 years, 6 years, nhạc lý, music theory não phải right brain"
+  },
+  {
+    "id": "amnhac_list_nhaccu",
+    "category": "amnhac",
+    "name": {
+      "en": "Musical instrument",
+      "vi": "Nhạc cụ"
+    },
+    "difficulty": "B",
+    "search_text": "âm nhạc music 2 tuổi, 3 tuổi, 2 years, 3 years, âm sắc, tiếng nhạc cụ Chậm nói Chậm nói - Chưa nói được từ ghép Tự kỷ/ tự kỉ Tự kỷ - Phát triển giao tiếp nâng cao Tự kỷ - Phát triển kĩ năng xã hội và hành vi Tự kỷ - Phát triển kĩ năng học tập cơ bản Tiền lớp 1/tiền tiểu học Tiền lớp 1 giai đoạn làm quen (4 tuổi) Giáo dục sớm từ 1-3 tuổi Giáo dục sớm từ 4-5 tuổi não phải right brain"
+  },
+  {
+    "id": "amnhac_list_nhantao",
+    "category": "amnhac",
+    "name": {
+      "en": "Artificial",
+      "vi": "Nhân tạo"
+    },
+    "difficulty": "B",
+    "search_text": "âm nhạc music 2 tuổi, 3 tuổi, 2 years, 3 years, tiếng đồ vật, tiếng xe Chậm nói Chậm nói - Chưa nói được từ đơn Tự kỷ/ tự kỉ Tự kỷ - Phát triển giao tiếp cơ bản Giáo dục sớm từ 1-3 tuổi não phải right brain"
+  },
+  {
+    "id": "amnhac_list_nhipdieu24",
+    "category": "amnhac",
+    "name": {
+      "en": "Rhythm 24",
+      "vi": "Nhịp điệu 24"
+    },
+    "difficulty": "D",
+    "search_text": "âm nhạc music 7 tuổi, 8 tuổi, 7 years, 8 years, nhạc lý, music theory não phải right brain"
+  },
+  {
+    "id": "amnhac_list_nhipdieu34",
+    "category": "amnhac",
+    "name": {
+      "en": "Rhythm 34",
+      "vi": "Nhịp điệu 34"
+    },
+    "difficulty": "D",
+    "search_text": "âm nhạc music 7 tuổi, 8 tuổi, 7 years, 8 years, nhạc lý, music theory não phải right brain"
+  },
+  {
+    "id": "amnhac_list_nhipdieu44",
+    "category": "amnhac",
+    "name": {
+      "en": "Rhythm 44",
+      "vi": "Nhịp điệu 44"
+    },
+    "difficulty": "D",
+    "search_text": "âm nhạc music 7 tuổi, 8 tuổi, 7 years, 8 years, nhạc lý, music theory não phải right brain"
+  },
+  {
+    "id": "amnhac_list_noinotnhac",
+    "category": "amnhac",
+    "timeout": 200,
+    "name": {
+      "en": "Connect music notes",
+      "vi": "Nối nốt nhạc"
+    },
+    "difficulty": "C",
+    "search_text": "âm nhạc music 4 tuổi, 5 tuổi, 6 tuổi, 4 years, 5 years, 6 years, nhạc lý, music theory Giáo dục sớm từ 4-5 tuổi 4 tuổi 5 tuổi 4 years 5 years não phải right brain"
+  },
+  {
+    "id": "amnhac_list_notnhactrenkhuong",
+    "category": "amnhac",
+    "timeout": 90,
+    "name": {
+      "en": "Notes on staff",
+      "vi": "Nốt nhạc trên khuông"
+    },
+    "difficulty": "C",
+    "freetoplay": true,
+    "search_text": "âm nhạc music 4 tuổi, 5 tuổi, 6 tuổi, 4 years, 5 years, 6 years, nhạc lý, music theory Giáo dục sớm từ 4-5 tuổi 4 tuổi 5 tuổi 4 years 5 years não phải right brain"
+  },
+  {
+    "id": "amnhac_list_notnhactrenphimdan",
+    "category": "amnhac",
+    "timeout": 90,
+    "name": {
+      "en": "Notes on fretboard",
+      "vi": "Nốt nhạc trên phím đàn"
+    },
+    "difficulty": "C",
+    "search_text": "âm nhạc music 4 tuổi, 5 tuổi, 6 tuổi, 4 years, 5 years, 6 years, nhạc lý, music theory Giáo dục sớm từ 4-5 tuổi 4 tuổi 5 tuổi 4 years 5 years não phải right brain"
+  },
+  {
+    "id": "amnhac_list_phachdaulang",
+    "category": "amnhac",
+    "timeout": 90,
+    "name": {
+      "en": "Beat rest",
+      "vi": "Phách dấu lặng"
+    },
+    "difficulty": "D",
+    "search_text": "âm nhạc music 7 tuổi, 8 tuổi, 7 years, 8 years, nhạc lý, music theory Giáo dục sớm từ 4-5 tuổi 4 tuổi 5 tuổi 4 years 5 years não phải right brain"
+  },
+  {
+    "id": "amnhac_list_phachnotnhac",
+    "category": "amnhac",
+    "timeout": 90,
+    "name": {
+      "en": "Beat note",
+      "vi": "Phách nốt nhạc"
+    },
+    "difficulty": "D",
+    "search_text": "âm nhạc music 7 tuổi, 8 tuổi, 7 years, 8 years, nhạc lý, music theory Giáo dục sớm từ 4-5 tuổi 4 tuổi 5 tuổi 4 years 5 years não phải right brain"
+  },
+  {
+    "id": "amnhac_list_sapxepnottangdan",
+    "category": "amnhac",
+    "timeout": 120,
+    "name": {
+      "en": "Arrange notes in ascending order",
+      "vi": "Sắp xếp nốt tăng dần"
+    },
+    "difficulty": "D",
+    "search_text": "âm nhạc music 7 tuổi, 8 tuổi, 7 years, 8 years, nhạc lý, music theory Giáo dục sớm từ 4-5 tuổi 4 tuổi 5 tuổi 4 years 5 years não phải right brain"
+  },
+  {
+    "id": "amnhac_list_sochinhip",
+    "category": "amnhac",
+    "name": {
+      "en": "Beat number",
+      "vi": "Số chỉ nhịp"
+    },
+    "difficulty": "D",
+    "search_text": "âm nhạc music 7 tuổi, 8 tuổi, 7 years, 8 years, nhạc lý, music theory Giáo dục sớm từ 4-5 tuổi 4 tuổi 5 tuổi 4 years 5 years não trái left brain"
+  },
+  {
+    "id": "amnhac_list_thiennhien",
+    "category": "amnhac",
+    "name": {
+      "en": "Nature",
+      "vi": "Thiên nhiên"
+    },
+    "difficulty": "B",
+    "search_text": "âm nhạc music 2 tuổi, 3 tuổi, 2 years, 3 years, âm thanh tiếng tự nhiên, âm sắc Chậm nói Chậm nói - Chưa có ngôn ngữ Chậm nói - Chưa nói được từ đơn Chậm nói - Chưa nói được từ ghép Tự kỷ/ tự kỉ Tự kỷ - Phát triển kĩ năng tiền đề Tự kỷ - Phát triển giao tiếp cơ bản Tự kỷ - Phát triển giao tiếp nâng cao Giáo dục sớm từ 1-3 tuổi não phải right brain"
+  },
+  {
+    "id": "amnhac_list_timgiaidieu",
+    "category": "amnhac",
+    "name": {
+      "en": "Find melody",
+      "vi": "Tìm giai điệu"
+    },
+    "difficulty": "D",
+    "search_text": "âm nhạc music 7 tuổi, 8 tuổi, 7 years, 8 years, nhạc lý, music theory Giáo dục sớm từ 4-5 tuổi 4 tuổi 5 tuổi 4 years 5 years não phải right brain"
+  },
+  {
+    "id": "amnhac_list_timnotnhac",
+    "category": "amnhac",
+    "name": {
+      "en": "Find note",
+      "vi": "Tìm nốt nhạc"
+    },
+    "difficulty": "C",
+    "search_text": "âm nhạc music 4 tuổi, 5 tuổi, 6 tuổi, 4 years, 5 years, 6 years, nhạc lý, music theory Giáo dục sớm từ 4-5 tuổi 4 tuổi 5 tuổi 4 years 5 years não phải right brain"
+  },
+  {
+    "id": "amnhac_list_truongdonotnhac",
+    "category": "amnhac",
+    "name": {
+      "en": "Duration of note",
+      "vi": "Trường độ nốt nhạc"
+    },
+    "difficulty": "D",
+    "search_text": "âm nhạc music nhạc lý, music theory 7 tuổi, 8 tuổi, 7 years, 8 years Giáo dục sớm từ 4-5 tuổi 4 tuổi 5 tuổi 4 years 5 years não phải right brain"
+  },
+  {
+    "id": "amnhac_list_xuongamtrenphimdan",
+    "category": "amnhac",
+    "name": {
+      "en": "Improvise on fretboard",
+      "vi": "Xướng âm trên phím đàn"
+    },
+    "difficulty": "C",
+    "search_text": "âm nhạc music 4 tuổi, 5 tuổi, 6 tuổi, 4 years, 5 years, 6 years, piano, nhạc lý, music theory Giáo dục sớm từ 4-5 tuổi 4 tuổi 5 tuổi 4 years 5 years não phải right brain"
+  },
+  {
+    "id": "mythuat_list_7saccauvong",
+    "category": "mythuat",
+    "timeout": 200,
+    "name": {
+      "en": "7 colors of the rainbow",
+      "vi": "7 sắc cầu vồng"
+    },
+    "difficulty": "B",
+    "search_text": "mỹ thuật art 2 tuổi, 3 tuổi, 2 years, 3 years, art color ghép hình puzzle, màu sắc não phải right brain"
+  },
+  {
+    "id": "mythuat_list_maubongbay",
+    "category": "mythuat",
+    "name": {
+      "en": "Balloon colors",
+      "vi": "Màu bóng bay"
+    },
+    "difficulty": "B",
+    "freetoplay": true,
+    "search_text": "mỹ thuật art 2 tuổi, 3 tuổi, 2 years, 3 years, màu sắc Chậm nói Chậm nói - Chưa có ngôn ngữ Chậm nói - Chưa nói được từ đơn Tự kỷ/ tự kỉ Tự kỷ - Phát triển kĩ năng tiền đề Tự kỷ - Phát triển giao tiếp cơ bản Tự kỷ - Phát triển giao tiếp nâng cao Giáo dục sớm từ 1-3 tuổi não phải right brain"
+  },
+  {
+    "id": "mythuat_list_ghepmatna",
+    "category": "mythuat",
+    "timeout": 200,
+    "name": {
+      "en": "Mask matching",
+      "vi": "Ghép mặt nạ"
+    },
+    "difficulty": "B",
+    "search_text": "mỹ thuật art 2 tuổi, 3 tuổi, 2 years, 3 years, face disguise khuôn mặt hóa trang ghép hình dạng Chậm nói Chậm nói - Chưa có ngôn ngữ Chậm nói - Chưa nói được từ đơn Chậm nói - Chưa nói được từ ghép Tự kỷ/ tự kỉ Tự kỷ - Phát triển kĩ năng tiền đề Tự kỷ - Phát triển giao tiếp cơ bản Giáo dục sớm từ 1-3 tuổi não phải right brain"
+  },
+  {
+    "id": "mythuat_list_hoatronmaucoban",
+    "category": "mythuat",
+    "name": {
+      "en": "Mix basic color",
+      "vi": "Hòa trộn màu cơ bản"
+    },
+    "difficulty": "C",
+    "search_text": "mỹ thuật art 4 tuổi, 5 tuổi, 6 tuổi, 4 years, 5 years, 6 years, art mixing primary color màu sắc não phải right brain"
+  },
+  {
+    "id": "mythuat_list_hoatronmaunangcao",
+    "category": "mythuat",
+    "name": {
+      "en": "Mix Advanced color",
+      "vi": "Hòa trộn màu nâng cao"
+    },
+    "difficulty": "D",
+    "search_text": "mỹ thuật art 7 tuổi, 8 tuổi, 7 years, 8 years, art mixing secondary tertiary color màu sắc Giáo dục sớm từ 6-7 tuổi não phải right brain"
+  },
+  {
+    "id": "mythuat_list_hopmau",
+    "category": "mythuat",
+    "name": {
+      "en": "Color pencil box",
+      "vi": "Hộp màu"
+    },
+    "difficulty": "A",
+    "search_text": "Bộ sưu tập, collect collection palette box bảng bút màu não phải right brain"
+  },
+  {
+    "id": "mythuat_list_lat2thehinh",
+    "category": "mythuat",
+    "timeout": 200,
+    "name": {
+      "en": "Shape card flipping",
+      "vi": "Lật thẻ hình"
+    },
+    "difficulty": "C",
+    "search_text": "mỹ thuật art 4 tuổi, 5 tuổi, 6 tuổi, 4 years, 5 years, 6 years, hình dạng não phải right brain"
+  },
+  {
+    "id": "mythuat_list_lat3thehinh",
+    "category": "mythuat",
+    "timeout": 200,
+    "name": {
+      "en": "Shape card flipping",
+      "vi": "Lật thẻ hình"
+    },
+    "difficulty": "C",
+    "search_text": "mỹ thuật art 4 tuổi, 5 tuổi, 6 tuổi, 4 years, 5 years, 6 years, hình dạng não phải right brain"
+  },
+  {
+    "id": "mythuat_list_lat2themau",
+    "category": "mythuat",
+    "timeout": 200,
+    "name": {
+      "en": "Color card flipping",
+      "vi": "Lật thẻ màu"
+    },
+    "difficulty": "B",
+    "search_text": "mỹ thuật art 2 tuổi, 3 tuổi, 2 years, 3 years, màu sắc Chậm nói Chậm nói - Chưa nói được từ đơn Tự kỷ/ tự kỉ Tự kỷ - Phát triển giao tiếp cơ bản Tự kỷ - Phát triển giao tiếp nâng cao Giáo dục sớm từ 1-3 tuổi não phải right brain"
+  },
+  {
+    "id": "mythuat_list_lat3themau",
+    "category": "mythuat",
+    "timeout": 200,
+    "name": {
+      "en": "Color card flipping",
+      "vi": "Lật thẻ màu"
+    },
+    "difficulty": "B",
+    "search_text": "mỹ thuật art 2 tuổi, 3 tuổi, 2 years, 3 years, màu sắc não phải right brain"
+  },
+  {
+    "id": "mythuat_list_mauoto",
+    "category": "mythuat",
+    "timeout": 200,
+    "name": {
+      "en": "Car color",
+      "vi": "Màu ô tô"
+    },
+    "difficulty": "B",
+    "search_text": "mỹ thuật art 2 tuổi, 3 tuổi, 2 years, 3 years, màu sắc Chậm nói Chậm nói - Chưa nói được từ đơn Tự kỷ/ tự kỉ Tự kỷ - Phát triển giao tiếp cơ bản Tự kỷ - Phát triển giao tiếp nâng cao Giáo dục sớm từ 1-3 tuổi não phải right brain"
+  },
+  {
+    "id": "mythuat_list_hinhbanhquy",
+    "category": "mythuat",
+    "name": {
+      "en": "Cookie shape",
+      "vi": "Hình bánh quy"
+    },
+    "difficulty": "B",
+    "search_text": "mỹ thuật art 2 tuổi, 3 tuổi, 2 years, 3 years, hình dạng Chậm nói Chậm nói - Chưa nói được từ đơn Giáo dục sớm từ 1-3 tuổi não phải right brain"
+  },
+  {
+    "id": "mythuat_list_noihinhvoimau",
+    "category": "mythuat",
+    "name": {
+      "en": "Match picture with color",
+      "vi": "Nối hình với màu"
+    },
+    "difficulty": "B",
+    "search_text": "mỹ thuật art 2 tuổi, 3 tuổi, 2 years, 3 years, màu sắc Chậm nói Chậm nói - Chưa nói được từ đơn Chậm nói - Chưa nói được từ ghép Tự kỷ/ tự kỉ Tự kỷ - Phát triển kĩ năng tiền đề Tự kỷ - Phát triển giao tiếp cơ bản Tự kỷ - Phát triển giao tiếp nâng cao Giáo dục sớm từ 1-3 tuổi não phải right brain"
+  },
+  {
+    "id": "mythuat_list_phanbiethinhcoban",
+    "category": "mythuat",
+    "name": {
+      "en": "Distinguish basic shapes",
+      "vi": "Phân biệt hình cơ bản"
+    },
+    "difficulty": "B",
+    "search_text": "mỹ thuật art 2 tuổi, 3 tuổi, 2 years, 3 years, hình dạng Chậm nói Chậm nói - Chưa nói được từ ghép Chậm nói - Chưa nói được câu dài Tự kỷ/ tự kỉ Tự kỷ - Phát triển giao tiếp nâng cao não phải right brain"
+  },
+  {
+    "id": "mythuat_list_phanbiethinhnangcao",
+    "category": "mythuat",
+    "name": {
+      "en": "Distinguish advanced shapes",
+      "vi": "Phân biệt hình nâng cao"
+    },
+    "difficulty": "C",
+    "search_text": "mỹ thuật art 4 tuổi, 5 tuổi, 6 tuổi, 4 years, 5 years, 6 years, hình dạng Tự kỷ/ tự kỉ Tự kỷ - Phát triển giao tiếp cơ bản Tự kỷ - Phát triển giao tiếp nâng cao não phải right brain"
+  },
+  {
+    "id": "mythuat_list_phanbietmaucoban",
+    "category": "mythuat",
+    "name": {
+      "en": "Distinguish basic colors",
+      "vi": "Phân biệt màu cơ bản"
+    },
+    "difficulty": "B",
+    "search_text": "mỹ thuật art 2 tuổi, 3 tuổi, 2 years, 3 years, art color basic colors primary colors recognize colors identify colors màu sắc mỹ thuật Chậm nói Chậm nói - Chưa có ngôn ngữ Chậm nói - Chưa nói được từ đơn Tự kỷ/ tự kỉ Tự kỷ - Phát triển kĩ năng tiền đề Tự kỷ - Phát triển giao tiếp cơ bản Giáo dục sớm từ 1-3 tuổi não phải right brain"
+  },
+  {
+    "id": "mythuat_list_phanbietmaunangcao",
+    "category": "mythuat",
+    "name": {
+      "en": "Distinguish advanced colors",
+      "vi": "Phân biệt màu nâng cao"
+    },
+    "difficulty": "C",
+    "search_text": "mỹ thuật art 4 tuổi, 5 tuổi, 6 tuổi, 4 years, 5 years, 6 years, art color advanced colors secondary tertiary colors recognize colors identify colors màu sắc mỹ thuật Chậm nói Chậm nói - Chưa nói được từ ghép Tự kỷ/ tự kỉ Tự kỷ - Phát triển giao tiếp cơ bản Tự kỷ - Phát triển giao tiếp nâng cao Tiền lớp 1/tiền tiểu học Tiền lớp 1 giai đoạn làm quen (4 tuổi) Tiền lớp 1 giai đoạn phát triển (5-6 tuổi) Giáo dục sớm từ 4-5 tuổi não phải right brain"
+  },
+  {
+    "id": "mythuat_list_timcaphinhgiongnhau",
+    "category": "mythuat",
+    "name": {
+      "en": "Find matching shapes",
+      "vi": "Tìm cặp hình giống nhau"
+    },
+    "difficulty": "B",
+    "search_text": "mỹ thuật art 2 tuổi, 3 tuổi, 2 years, 3 years, hình dạng Chậm nói Chậm nói - Chưa nói được câu dài Tự kỷ/ tự kỉ Tự kỷ - Phát triển giao tiếp nâng cao Tự kỷ - Phát triển kĩ năng xã hội và hành vi Tự kỷ - Phát triển kĩ năng học tập cơ bản Tiền lớp 1/tiền tiểu học Tiền lớp 1 giai đoạn làm quen (4 tuổi) Tiền lớp 1 giai đoạn phát triển (5-6 tuổi) Giáo dục sớm từ 4-5 tuổi Chậm nói Chậm nói - Chưa nói được câu dài Tự kỷ/ tự kỉ Tự kỷ - Phát triển giao tiếp cơ bản Tự kỷ - Phát triển giao tiếp nâng cao não phải right brain"
+  },
+  {
+    "id": "mythuat_list_tranhtomau",
+    "category": "mythuat",
+    "name": {
+      "en": "Coloring picture",
+      "vi": "Tranh tô màu"
+    },
+    "difficulty": "A",
+    "search_text": "mỹ thuật art art drawing painting color tranh tô màu tô vẽ màu sắc mỹ thuật bộ sưu tập collection Chậm nói Chậm nói - Chưa có ngôn ngữ Chậm nói - Chưa nói được từ đơn Chậm nói - Chưa nói được từ ghép Chậm nói - Chưa nói được câu dài Tự kỷ/ tự kỉ Tự kỷ - Phát triển kĩ năng tiền đề Tự kỷ - Phát triển giao tiếp cơ bản Tự kỷ - Phát triển giao tiếp nâng cao Tự kỷ - Phát triển kĩ năng xã hội và hành vi Tự kỷ - Phát triển kĩ năng học tập cơ bản Tiền lớp 1/tiền tiểu học Tiền lớp 1 giai đoạn làm quen (4 tuổi) Tiền lớp 1 giai đoạn phát triển (5-6 tuổi) Tiền lớp 1 giai đoạn hoàn thiện (6-7 tuổi) Giáo dục sớm Giáo dục sớm từ 1-3 tuổi Giáo dục sớm từ 4-5 tuổi Giáo dục sớm từ 6-7 tuổi não phải right brain"
+  },
+  {
+    "id": "mythuat_list_vedoixung",
+    "category": "mythuat",
+    "name": {
+      "en": "Symmetry drawing",
+      "vi": "Vẽ đối xứng"
+    },
+    "difficulty": "D",
+    "search_text": "mỹ thuật art 7 tuổi, 8 tuổi, 7 years, 8 years, art draw reflection mirror image vẽ đối xứng hình ảnh phản chiếu hình dạng Tự kỷ/ tự kỉ Tự kỷ - Phát triển kĩ năng xã hội và hành vi Tự kỷ - Phát triển kĩ năng học tập cơ bản Tiền lớp 1/tiền tiểu học Tiền lớp 1 giai đoạn hoàn thiện (6-7 tuổi) Giáo dục sớm từ 6-7 tuổi não phải right brain"
+  },
+  {
+    "id": "mythuat_list_veduongvien",
+    "category": "mythuat",
+    "timeout": 200,
+    "name": {
+      "en": "Draw shape outlines",
+      "vi": "Vẽ đường viền"
+    },
+    "difficulty": "C",
+    "search_text": "mỹ thuật art 4 tuổi, 5 tuổi, 6 tuổi, 4 years, 5 years, 6 years, art drawing shape outline contour draw lines vẽ đường viền hình dạng đường nét hình dạng Chậm nói Chậm nói - Chưa có ngôn ngữ Chậm nói - Chưa nói được từ đơn Chậm nói - Chưa nói được từ ghép Tự kỷ/ tự kỉ Tự kỷ - Phát triển kĩ năng tiền đề Tự kỷ - Phát triển giao tiếp cơ bản Tự kỷ - Phát triển giao tiếp nâng cao Tự kỷ - Phát triển kĩ năng xã hội và hành vi Giáo dục sớm từ 1-3 tuổi não phải right brain"
+  },
+  {
+    "id": "mythuat_list_vehaitay",
+    "category": "mythuat",
+    "name": {
+      "en": "Draw with both hands",
+      "vi": "Vẽ hai tay"
+    },
+    "difficulty": "D",
+    "search_text": "mỹ thuật art 7 tuổi, 8 tuổi, 7 years, 8 years, art draw two hands 2 tay bilateral drawing ambidextrous hình dạng Chậm nói Chậm nói - Chưa nói được từ đơn Chậm nói - Chưa nói được từ ghép Tự kỷ/ tự kỉ Tự kỷ - Phát triển kĩ năng xã hội và hành vi Giáo dục sớm từ 1-3 tuổi Tự kỷ/ tự kỉ Tự kỷ - Phát triển kĩ năng xã hội và hành vi Tiền lớp 1/tiền tiểu học Tiền lớp 1 giai đoạn hoàn thiện (6-7 tuổi) Giáo dục sớm từ 4-5 tuổi Giáo dục sớm từ 6-7 tuổi não phải right brain"
+  },
+  {
+    "id": "mythuat_list_vehinhcoban",
+    "category": "mythuat",
+    "timeout": 120,
+    "name": {
+      "en": "Draw basic shapes",
+      "vi": "Vẽ hình cơ bản"
+    },
+    "difficulty": "B",
+    "freetoplay": true,
+    "search_text": "mỹ thuật art 2 tuổi, 3 tuổi, 2 years, 3 years, art drawing shape circle square triangle rectangle vẽ hình cơ bản hình dạng tròn vuông tam giác chữ nhật Chậm nói Chậm nói - Chưa nói được từ đơn Chậm nói - Chưa nói được từ ghép Tự kỷ/ tự kỉ Tự kỷ - Phát triển kĩ năng tiền đề Tự kỷ - Phát triển giao tiếp cơ bản Giáo dục sớm từ 1-3 tuổi não phải right brain"
+  },
+  {
+    "id": "mythuat_list_vetudo",
+    "category": "mythuat",
+    "name": {
+      "en": "Free drawing",
+      "vi": "Vẽ tự do"
+    },
+    "difficulty": "A",
+    "search_text": "mỹ thuật art draw freestyle creative bộ sưu tập collection Chậm nói Chậm nói - Chưa nói được từ đơn Chậm nói - Chưa nói được từ ghép Chậm nói - Chưa nói được câu dài Tự kỷ/ tự kỉ Tự kỷ - Phát triển giao tiếp nâng cao Tự kỷ - Phát triển kĩ năng xã hội và hành vi Tự kỷ - Phát triển kĩ năng học tập cơ bản Tiền lớp 1/tiền tiểu học Tiền lớp 1 giai đoạn làm quen (4 tuổi) Tiền lớp 1 giai đoạn phát triển (5-6 tuổi) Tiền lớp 1 giai đoạn hoàn thiện (6-7 tuổi) Giáo dục sớm Giáo dục sớm từ 1-3 tuổi Giáo dục sớm từ 4-5 tuổi Giáo dục sớm từ 6-7 tuổi não phải right brain"
+  },
+  {
+    "id": "mythuat_list_vetungnet",
+    "category": "mythuat",
+    "timeout": 200,
+    "name": {
+      "en": "Draw stroke by stroke",
+      "vi": "Vẽ từng nét"
+    },
+    "difficulty": "C",
+    "search_text": "mỹ thuật art 4 tuổi, 5 tuổi, 6 tuổi, 4 years, 5 years, 6 years, art drawing stroke by stroke line drawing step by step vẽ theo bước vẽ từng bước hình dạng dạy vẽ Tự kỷ/ tự kỉ Tự kỷ - Phát triển giao tiếp nâng cao Tự kỷ - Phát triển kĩ năng xã hội và hành vi não phải right brain"
+  },
+  {
+    "id": "ngonngu_list_caudo",
+    "category": "ngonngu",
+    "name": {
+      "en": "Question",
+      "vi": "Câu đố"
+    },
+    "difficulty": "B",
+    "search_text": "ngôn ngữ language tiếng việt 2 tuổi, 3 tuổi, 2 years, 3 years, chậm nói luyện nói kích thích ngôn ngữ rối loạn tự kỷ asd pecs tiềm thức đố vui hỏi đáp Chậm nói Chậm nói - Chưa nói được từ ghép Chậm nói - Chưa nói được câu dài Tự kỷ/ tự kỉ Tự kỷ - Phát triển kĩ năng xã hội và hành vi Tự kỷ - Phát triển kĩ năng học tập cơ bản Tiền lớp 1/tiền tiểu học Tiền lớp 1 giai đoạn phát triển (5-6 tuổi) Tiền lớp 1 giai đoạn hoàn thiện (6-7 tuổi) Giáo dục sớm Giáo dục sớm từ 4-5 tuổi Giáo dục sớm từ 6-7 tuổi não trái left brain"
+  },
+  {
+    "id": "ngonngu_list_chonchu",
+    "category": "ngonngu",
+    "name": {
+      "en": "Choose word",
+      "vi": "Chọn chữ"
+    },
+    "difficulty": "D",
+    "search_text": "ngôn ngữ language tiếng việt 7 tuổi, 8 tuổi, 7 years, 8 years, chậm nói luyện nói kích thích ngôn ngữ rối loạn tự kỷ asd pecs chữ cái alphabet Tự kỷ/ tự kỉ Tự kỷ - Phát triển kĩ năng học tập cơ bản Tiền lớp 1/tiền tiểu học Tiền lớp 1 giai đoạn hoàn thiện (6-7 tuổi) Giáo dục sớm Giáo dục sớm từ 6-7 tuổi não trái left brain"
+  },
+  {
+    "id": "ngonngu_list_daiduong",
+    "category": "ngonngu",
+    "name": {
+      "en": "Ocean",
+      "vi": "Đại dương"
+    },
+    "difficulty": "A",
+    "freetoplay": true,
+    "search_text": "ngôn ngữ language tiếng việt 1 tuổi, 1 years, chậm nói luyện nói kích thích ngôn ngữ rối loạn tự kỷ asd pecs ai ở đâu Chậm nói Chậm nói - Chưa nói được từ đơn Chậm nói - Chưa nói được từ ghép Chậm nói - Chưa nói được câu dài Tự kỷ/ tự kỉ Tự kỷ - Phát triển giao tiếp cơ bản Tiền lớp 1/tiền tiểu học Tiền lớp 1 giai đoạn làm quen (4 tuổi) Giáo dục sớm Giáo dục sớm từ 1-3 tuổi 1 tuổi 2 tuổi 3 tuổi 1 year 2 years 3 years 4 tuổi 5 tuổi 4 years 5 years 6 tuổi 7 tuổi 6 years 7 years não trái left brain"
+  },
+  {
+    "id": "ngonngu_list_dongdao",
+    "category": "ngonngu",
+    "name": {
+      "en": "Folk songs",
+      "vi": "Đồng dao"
+    },
+    "difficulty": "A",
+    "search_text": "ngôn ngữ language tiếng việt 1 tuổi, 1 years, chậm nói luyện nói kích thích ngôn ngữ rối loạn tự kỷ asd pecs đồng dao tiềm thức Chậm nói Chậm nói - Chưa có ngôn ngữ Chậm nói - Chưa nói được từ đơn Chậm nói - Chưa nói được từ ghép Chậm nói - Chưa nói được câu dài Tự kỷ/ tự kỉ Tự kỷ - Phát triển kĩ năng tiền đề Tự kỷ - Phát triển giao tiếp cơ bản Tự kỷ - Phát triển giao tiếp nâng cao Tự kỷ - Phát triển kĩ năng xã hội và hành vi Tự kỷ - Phát triển kĩ năng học tập cơ bản Tiền lớp 1/tiền tiểu học Tiền lớp 1 giai đoạn làm quen (4 tuổi) Tiền lớp 1 giai đoạn phát triển (5-6 tuổi) Tiền lớp 1 giai đoạn hoàn thiện (6-7 tuổi) Giáo dục sớm Giáo dục sớm từ 1-3 tuổi Giáo dục sớm từ 4-5 tuổi Giáo dục sớm từ 6-7 tuổi 1 tuổi 2 tuổi 3 tuổi 1 year 2 years 3 years 4 tuổi 5 tuổi 4 years 5 years 6 tuổi 7 tuổi 6 years 7 years não trái left brain"
+  },
+  {
+    "id": "ngonngu_list_dovattheocap",
+    "category": "ngonngu",
+    "name": {
+      "en": "Rhyming objects",
+      "vi": "Nối cặp hình liên quan"
+    },
+    "difficulty": "C",
+    "search_text": "ngôn ngữ language tiếng việt 4 tuổi, 5 tuổi, 6 tuổi, 4 years, 5 years, 6 years, Đồ vật theo cặp, language rhyming objects pairs matching words đồ vật theo cặp từ vựng chậm nói luyện nói kích thích ngôn ngữ rối loạn tự kỷ asd pecs Tự kỷ/ tự kỉ Tự kỷ - Phát triển kĩ năng học tập cơ bản Tiền lớp 1/tiền tiểu học Tiền lớp 1 giai đoạn phát triển (5-6 tuổi) Tiền lớp 1 giai đoạn hoàn thiện (6-7 tuổi) Giáo dục sớm Giáo dục sớm từ 4-5 tuổi Giáo dục sớm từ 6-7 tuổi não trái left brain"
+  },
+  {
+    "id": "ngonngu_list_hinhcungdauthanh",
+    "category": "ngonngu",
+    "name": {
+      "en": "Shapes with diacritics",
+      "vi": "Hình cùng dấu thanh"
+    },
+    "difficulty": "D",
+    "search_text": "ngôn ngữ language tiếng việt 7 tuổi, 8 tuổi, 7 years, 8 years, language diacritics tone marks accent marks shapes dấu thanh thanh điệu luyện nói kích thích ngôn ngữ rối loạn tự kỷ asd pecs Tự kỷ/ tự kỉ Tự kỷ - Phát triển kĩ năng học tập cơ bản Tiền lớp 1/tiền tiểu học Tiền lớp 1 giai đoạn hoàn thiện (6-7 tuổi) Giáo dục sớm Giáo dục sớm từ 6-7 tuổi não trái left brain"
+  },
+  {
+    "id": "ngonngu_list_noitughep",
+    "category": "ngonngu",
+    "name": {
+      "en": "Word matching",
+      "vi": "Nối từ ghép"
+    },
+    "difficulty": "D",
+    "search_text": "ngôn ngữ language tiếng việt 7 tuổi, 8 tuổi, 7 years, 8 years, language word matching compound words connect words ghép từ từ ghép nối từ luyện nói kích thích ngôn ngữ rối loạn tự kỷ asd pecs Tự kỷ/ tự kỉ Tự kỷ - Phát triển kĩ năng học tập cơ bản Tiền lớp 1/tiền tiểu học Tiền lớp 1 giai đoạn hoàn thiện (6-7 tuổi) Giáo dục sớm Giáo dục sớm từ 6-7 tuổi não trái left brain"
+  },
+  {
+    "id": "ngonngu_list_rungram",
+    "category": "ngonngu",
+    "name": {
+      "en": "Jungle",
+      "vi": "Rừng rậm"
+    },
+    "difficulty": "A",
+    "search_text": "ngôn ngữ language tiếng việt 1 tuổi, 1 years, chậm nói luyện nói kích thích ngôn ngữ rối loạn tự kỷ asd pecs ai ở đâu Chậm nói Chậm nói - Chưa nói được từ đơn Chậm nói - Chưa nói được từ ghép Chậm nói - Chưa nói được câu dài Tự kỷ/ tự kỉ Tự kỷ - Phát triển giao tiếp cơ bản Tiền lớp 1/tiền tiểu học Tiền lớp 1 giai đoạn làm quen (4 tuổi) Giáo dục sớm Giáo dục sớm từ 1-3 tuổi 1 tuổi 2 tuổi 3 tuổi 1 year 2 years 3 years 4 tuổi 5 tuổi 4 years 5 years 6 tuổi 7 tuổi 6 years 7 years não trái left brain"
+  },
+  {
+    "id": "ngonngu_list_sapxepcau",
+    "category": "ngonngu",
+    "name": {
+      "en": "Sentence arranging",
+      "vi": "Sắp xếp câu"
+    },
+    "difficulty": "D",
+    "search_text": "ngôn ngữ language tiếng việt 7 tuổi, 8 tuổi, 7 years, 8 years, language sentence arrange order word order syntax sắp xếp câu trật tự từ ngữ pháp luyện nói kích thích ngôn ngữ rối loạn tự kỷ asd pecs Tự kỷ/ tự kỉ Tự kỷ - Phát triển kĩ năng học tập cơ bản Tiền lớp 1/tiền tiểu học Tiền lớp 1 giai đoạn hoàn thiện (6-7 tuổi) Giáo dục sớm Giáo dục sớm từ 6-7 tuổi não trái left brain"
+  },
+  {
+    "id": "ngonngu_list_tho",
+    "category": "ngonngu",
+    "name": {
+      "en": "Poetry",
+      "vi": "Thơ"
+    },
+    "difficulty": "A",
+    "search_text": "ngôn ngữ language tiếng việt 1 tuổi, 1 years, poetry poem verse rhymes literature thơ ca vần điệu văn học chậm nói luyện nói kích thích ngôn ngữ rối loạn tự kỷ asd pecs thơ tiềm thức Chậm nói Chậm nói - Chưa có ngôn ngữ Chậm nói - Chưa nói được từ đơn Tự kỷ/ tự kỉ Tự kỷ - Phát triển kĩ năng tiền đề Tự kỷ - Phát triển giao tiếp cơ bản Tự kỷ - Phát triển giao tiếp nâng cao Tự kỷ - Phát triển kĩ năng xã hội và hành vi Tự kỷ - Phát triển kĩ năng học tập cơ bản Tiền lớp 1/tiền tiểu học Tiền lớp 1 giai đoạn làm quen (4 tuổi) Tiền lớp 1 giai đoạn phát triển (5-6 tuổi) Tiền lớp 1 giai đoạn hoàn thiện (6-7 tuổi) Giáo dục sớm Giáo dục sớm từ 1-3 tuổi Giáo dục sớm từ 4-5 tuổi Giáo dục sớm từ 6-7 tuổi 1 tuổi 2 tuổi 3 tuổi 1 year 2 years 3 years 4 tuổi 5 tuổi 4 years 5 years 6 tuổi 7 tuổi 6 years 7 years não trái left brain"
+  },
+  {
+    "id": "ngonngu_list_timchu",
+    "category": "ngonngu",
+    "name": {
+      "en": "Find word",
+      "vi": "Tìm chữ"
+    },
+    "difficulty": "C",
+    "search_text": "ngôn ngữ language tiếng việt 4 tuổi, 5 tuổi, 6 tuổi, 4 years, 5 years, 6 years, language find word search locate word recognition tìm chữ từ ngữ nhận biết luyện nói kích thích ngôn ngữ rối loạn tự kỷ asd pecs Tự kỷ/ tự kỉ Tự kỷ - Phát triển kĩ năng học tập cơ bản Tiền lớp 1/tiền tiểu học Tiền lớp 1 giai đoạn hoàn thiện (6-7 tuổi) Giáo dục sớm Giáo dục sớm từ 6-7 tuổi não trái left brain"
+  },
+  {
+    "id": "ngonngu_list_timdau",
+    "category": "ngonngu",
+    "name": {
+      "en": "Find diacritics",
+      "vi": "Tìm dấu"
+    },
+    "difficulty": "D",
+    "search_text": "ngôn ngữ language tiếng việt 7 tuổi, 8 tuổi, 7 years, 8 years, language find diacritics tone marks accent marks dấu thanh thanh điệu luyện nói kích thích ngôn ngữ rối loạn tự kỷ asd pecs Tự kỷ/ tự kỉ Tự kỷ - Phát triển kĩ năng học tập cơ bản Tiền lớp 1/tiền tiểu học Tiền lớp 1 giai đoạn hoàn thiện (6-7 tuổi) Giáo dục sớm Giáo dục sớm từ 6-7 tuổi não trái left brain"
+  },
+  {
+    "id": "ngonngu_list_truyen",
+    "category": "ngonngu",
+    "name": {
+      "en": "Story",
+      "vi": "Truyện"
+    },
+    "difficulty": "A",
+    "search_text": "ngôn ngữ language tiếng việt 1 tuổi, 1 years, language story narrative tale literature read truyện kể văn học chậm nói luyện nói kích thích ngôn ngữ rối loạn tự kỷ asd pecs đọc truyện tiềm thức Chậm nói Chậm nói - Chưa có ngôn ngữ Chậm nói - Chưa nói được từ đơn Chậm nói - Chưa nói được từ ghép Chậm nói - Chưa nói được câu dài Tự kỷ/ tự kỉ Tự kỷ - Phát triển kĩ năng tiền đề Tự kỷ - Phát triển giao tiếp cơ bản Tự kỷ - Phát triển giao tiếp nâng cao Tự kỷ - Phát triển kĩ năng xã hội và hành vi Tự kỷ - Phát triển kĩ năng học tập cơ bản Tiền lớp 1/tiền tiểu học Tiền lớp 1 giai đoạn làm quen (4 tuổi) Tiền lớp 1 giai đoạn phát triển (5-6 tuổi) Tiền lớp 1 giai đoạn hoàn thiện (6-7 tuổi) Giáo dục sớm Giáo dục sớm từ 1-3 tuổi Giáo dục sớm từ 4-5 tuổi Giáo dục sớm từ 6-7 tuổi 1 tuổi 2 tuổi 3 tuổi 1 year 2 years 3 years 4 tuổi 5 tuổi 4 years 5 years 6 tuổi 7 tuổi 6 years 7 years não trái left brain"
+  },
+  {
+    "id": "ngonngu_list_tutrainghia",
+    "category": "ngonngu",
+    "name": {
+      "en": "Antonyms",
+      "vi": "Từ trái nghĩa"
+    },
+    "difficulty": "D",
+    "search_text": "ngôn ngữ language tiếng việt 7 tuổi, 8 tuổi, 7 years, 8 years, language antonyms opposites words vocabulary từ trái nghĩa từ vựng đối lập chậm nói luyện nói kích thích ngôn ngữ rối loạn tự kỷ asd pecs Chậm nói Chậm nói - Chưa nói được từ đơn Chậm nói - Chưa nói được từ ghép Tự kỷ/ tự kỉ Tự kỷ - Phát triển kĩ năng học tập cơ bản Tiền lớp 1/tiền tiểu học Tiền lớp 1 giai đoạn làm quen (4 tuổi) Tiền lớp 1 giai đoạn hoàn thiện (6-7 tuổi) Giáo dục sớm Giáo dục sớm từ 1-3 tuổi Giáo dục sớm từ 6-7 tuổi não trái left brain"
+  },
+  {
+    "id": "taptrung_list_bimtocmau",
+    "category": "taptrung",
+    "name": {
+      "en": "Colored braids",
+      "vi": "Bím tóc màu"
+    },
+    "difficulty": "C",
+    "search_text": "4 tuổi, 5 tuổi, 6 tuổi, 4 years, 5 years, 6 years, focus attention braids hair color concentration bím tóc màu tóc giảm chú ý quan sát watching Tiền lớp 1/tiền tiểu học Tiền lớp 1 giai đoạn hoàn thiện (6-7 tuổi) Giáo dục sớm từ 6-7 tuổi não trái não phải left brain right brain"
+  },
+  {
+    "id": "taptrung_list_caphinhdenhau",
+    "category": "taptrung",
+    "name": {
+      "en": "Pair of overlapping images",
+      "vi": "Cặp hình đè nhau"
+    },
+    "difficulty": "C",
+    "search_text": "4 tuổi, 5 tuổi, 6 tuổi, 4 years, 5 years, 6 years, focus attention kém tập trung mất tập trung tăng động giảm chú ý kiên nhẫn căng thẳng ADHD Attention Deficit Hyperactivity Disorder quan sát watching Tự kỷ/ tự kỉ Tự kỷ - Phát triển kĩ năng học tập cơ bản Tiền lớp 1/tiền tiểu học Tiền lớp 1 giai đoạn phát triển (5-6 tuổi) Giáo dục sớm từ 4-5 tuổi não trái não phải left brain right brain"
+  },
+  {
+    "id": "taptrung_list_chiecorucro",
+    "category": "taptrung",
+    "name": {
+      "en": "Colorful umbrella",
+      "vi": "Chiếc ô rực rỡ"
+    },
+    "difficulty": "C",
+    "search_text": "4 tuổi, 5 tuổi, 6 tuổi, 4 years, 5 years, 6 years, focus attention kém tập trung mất tập trung tăng động giảm chú ý kiên nhẫn căng thẳng ADHD Attention Deficit Hyperactivity Disorder quan sát watching hình chiếu Tiền lớp 1/tiền tiểu học Tiền lớp 1 giai đoạn hoàn thiện (6-7 tuổi) Giáo dục sớm từ 6-7 tuổi não trái não phải left brain right brain"
+  },
+  {
+    "id": "taptrung_list_chonnhanpizza",
+    "category": "taptrung",
+    "timeout": 200,
+    "name": {
+      "en": "Choose pizza toppings",
+      "vi": "Chọn nhân pizza"
+    },
+    "difficulty": "B",
+    "search_text": "2 tuổi, 3 tuổi, 2 years, 3 years, focus attention kém tập trung mất tập trung tăng động giảm chú ý kiên nhẫn căng thẳng ADHD Attention Deficit Hyperactivity Disorder quan sát watching Chậm nói Chậm nói - Chưa nói được từ đơn Chậm nói - Chưa nói được từ ghép Tự kỷ/ tự kỉ Tự kỷ - Phát triển giao tiếp cơ bản Tự kỷ - Phát triển giao tiếp nâng cao Tiền lớp 1/tiền tiểu học Tiền lớp 1 giai đoạn phát triển (5-6 tuổi) Giáo dục sớm từ 1-3 tuổi Giáo dục sớm từ 4-5 tuổi não trái não phải left brain right brain"
+  },
+  {
+    "id": "taptrung_list_demchim",
+    "category": "taptrung",
+    "timeout": 120,
+    "name": {
+      "en": "Counting birds",
+      "vi": "Đếm chim"
+    },
+    "difficulty": "B",
+    "search_text": "2 tuổi, 3 tuổi, 2 years, 3 years, focus attention kém tập trung mất tập trung tăng động giảm chú ý kiên nhẫn căng thẳng ADHD Attention Deficit Hyperactivity Disorder quan sát watching Tiền lớp 1/tiền tiểu học Tiền lớp 1 giai đoạn phát triển (5-6 tuổi) Giáo dục sớm từ 4-5 tuổi não trái não phải left brain right brain"
+  },
+  {
+    "id": "taptrung_list_doigiay",
+    "category": "taptrung",
+    "name": {
+      "en": "Pairs of shoes",
+      "vi": "Đôi giày"
+    },
+    "difficulty": "B",
+    "search_text": "2 tuổi, 3 tuổi, 2 years, 3 years, matching shoes concentration đôi giày cặp giày focus attention kém tập trung mất tập trung tăng động giảm chú ý kiên nhẫn căng thẳng ADHD Attention Deficit Hyperactivity Disorder quan sát watching Chậm nói Chậm nói - Chưa nói được từ đơn Chậm nói - Chưa nói được từ ghép Tự kỷ/ tự kỉ Tự kỷ - Phát triển giao tiếp cơ bản Tiền lớp 1/tiền tiểu học Tiền lớp 1 giai đoạn làm quen (4 tuổi) Giáo dục sớm từ 1-3 tuổi Giáo dục sớm từ 4-5 tuổi não trái não phải left brain right brain"
+  },
+  {
+    "id": "taptrung_list_doitat",
+    "category": "taptrung",
+    "name": {
+      "en": "Pairs of socks",
+      "vi": "Đôi tất"
+    },
+    "difficulty": "B",
+    "search_text": "2 tuổi, 3 tuổi, 2 years, 3 years, matching socks concentration đôi tất cặp tất focus attention kém tập trung mất tập trung tăng động giảm chú ý kiên nhẫn căng thẳng ADHD Attention Deficit Hyperactivity Disorder quan sát watching não trái não phải left brain right brain"
+  },
+  {
+    "id": "taptrung_list_duongchamdiem",
+    "category": "taptrung",
+    "name": {
+      "en": "Line touch point",
+      "vi": "Đường chạm điểm"
+    },
+    "difficulty": "D",
+    "search_text": "7 tuổi, 8 tuổi, 7 years, 8 years, focus attention kém tập trung mất tập trung tăng động giảm chú ý kiên nhẫn căng thẳng ADHD Attention Deficit Hyperactivity Disorder quan sát watching Tự kỷ/ tự kỉ Tự kỷ - Phát triển kĩ năng xã hội và hành vi Tự kỷ - Phát triển kĩ năng học tập cơ bản Tiền lớp 1/tiền tiểu học Tiền lớp 1 giai đoạn phát triển (5-6 tuổi) Tiền lớp 1 giai đoạn hoàn thiện (6-7 tuổi) Giáo dục sớm từ 4-5 tuổi Giáo dục sớm từ 6-7 tuổi não trái não phải left brain right brain"
+  },
+  {
+    "id": "taptrung_list_hinhchieuhop",
+    "category": "taptrung",
+    "timeout": 120,
+    "name": {
+      "en": "Cube projection",
+      "vi": "Hình chiếu hộp"
+    },
+    "difficulty": "D",
+    "search_text": "7 tuổi, 8 tuổi, 7 years, 8 years, focus attention kém tập trung mất tập trung tăng động giảm chú ý kiên nhẫn căng thẳng ADHD Attention Deficit Hyperactivity Disorder quan sát watching Tiền lớp 1/tiền tiểu học Tiền lớp 1 giai đoạn phát triển (5-6 tuổi) Tiền lớp 1 giai đoạn hoàn thiện (6-7 tuổi) Giáo dục sớm từ 4-5 tuổi Giáo dục sớm từ 6-7 tuổi não trái não phải left brain right brain"
+  },
+  {
+    "id": "tuduy_list_kimtuthap",
+    "category": "tuduy",
+    "name": {
+      "en": "Pyramid",
+      "vi": "Kim tự tháp"
+    },
+    "difficulty": "C",
+    "search_text": "4 tuổi, 5 tuổi, 6 tuổi, 4 years, 5 years, 6 years, focus attention kém tập trung mất tập trung tăng động giảm chú ý kiên nhẫn căng thẳng ADHD Attention Deficit Hyperactivity Disorder quan sát watching Tiền lớp 1/tiền tiểu học Tiền lớp 1 giai đoạn hoàn thiện (6-7 tuổi) Giáo dục sớm từ 6-7 tuổi não trái não phải left brain right brain"
+  },
+  {
+    "id": "taptrung_list_kimtuthap",
+    "category": "taptrung",
+    "name": {
+      "en": "Pyramid",
+      "vi": "Kim tự tháp"
+    },
+    "difficulty": "C",
+    "search_text": "4 tuổi, 5 tuổi, 6 tuổi, 4 years, 5 years, 6 years, focus attention kém tập trung mất tập trung tăng động giảm chú ý kiên nhẫn căng thẳng ADHD Attention Deficit Hyperactivity Disorder quan sát watching Tiền lớp 1/tiền tiểu học Tiền lớp 1 giai đoạn hoàn thiện (6-7 tuổi) Giáo dục sớm từ 6-7 tuổi não trái não phải left brain right brain"
+  },
+  {
+    "id": "taptrung_list_kinhlup",
+    "category": "taptrung",
+    "name": {
+      "en": "Magnifying glass",
+      "vi": "Kính lúp"
+    },
+    "difficulty": "A",
+    "search_text": "1 tuổi, 1 years, glass zoom in focus attention kém tập trung mất tập trung tăng động giảm chú ý kiên nhẫn căng thẳng ADHD Attention Deficit Hyperactivity Disorder quan sát watching Chậm nói Chậm nói - Chưa nói được từ đơn Chậm nói - Chưa nói được từ ghép Tự kỷ/ tự kỉ Tự kỷ - Phát triển giao tiếp cơ bản Tiền lớp 1/tiền tiểu học Tiền lớp 1 giai đoạn làm quen (4 tuổi) Giáo dục sớm từ 1-3 tuổi Giáo dục sớm từ 4-5 tuổi não trái não phải left brain right brain"
+  },
+  {
+    "id": "taptrung_list_lamkemocque",
+    "category": "taptrung",
+    "timeout": 200,
+    "name": {
+      "en": "Making popsicle",
+      "vi": "Làm kem ốc quế"
+    },
+    "difficulty": "B",
+    "freetoplay": true,
+    "search_text": "2 tuổi, 3 tuổi, 2 years, 3 years, make ice cream icecream focus attention kém tập trung mất tập trung tăng động giảm chú ý kiên nhẫn căng thẳng ADHD Attention Deficit Hyperactivity Disorder quan sát watching Chậm nói Chậm nói - Chưa nói được từ ghép Chậm nói - Chưa nói được câu dài Tự kỷ/ tự kỉ Tự kỷ - Phát triển giao tiếp cơ bản Tự kỷ - Phát triển giao tiếp nâng cao Tự kỷ - Phát triển kĩ năng xã hội và hành vi Tiền lớp 1/tiền tiểu học Tiền lớp 1 giai đoạn phát triển (5-6 tuổi) Giáo dục sớm từ 4-5 tuổi não trái não phải left brain right brain"
+  },
+  {
+    "id": "taptrung_list_lanbi",
+    "category": "taptrung",
+    "timeout": 120,
+    "name": {
+      "en": "Rolling marbles",
+      "vi": "Lăn bi"
+    },
+    "difficulty": "C",
+    "search_text": "4 tuổi, 5 tuổi, 6 tuổi, 4 years, 5 years, 6 years, focus attention kém tập trung mất tập trung tăng động giảm chú ý kiên nhẫn căng thẳng ADHD Attention Deficit Hyperactivity Disorder thăng bằng cân bằng vận động tinh fine motor Tự kỷ/ tự kỉ Tự kỷ - Phát triển kĩ năng xã hội và hành vi Tiền lớp 1/tiền tiểu học Tiền lớp 1 giai đoạn hoàn thiện (6-7 tuổi) Giáo dục sớm từ 6-7 tuổi não trái não phải left brain right brain"
+  },
+  {
+    "id": "taptrung_list_lat2thehinh",
+    "category": "taptrung",
+    "timeout": 200,
+    "name": {
+      "en": "card flipping",
+      "vi": "Lật thẻ hình"
+    },
+    "difficulty": "C",
+    "search_text": "4 tuổi, 5 tuổi, 6 tuổi, 4 years, 5 years, 6 years, focus attention kém tập trung mất tập trung tăng động giảm chú ý kiên nhẫn căng thẳng ADHD Attention Deficit Hyperactivity Disorder vận động tinh fine motor Chậm nói Chậm nói - Chưa nói được từ đơn Chậm nói - Chưa nói được từ ghép Chậm nói - Chưa nói được câu dài Tự kỷ/ tự kỉ Tự kỷ - Phát triển giao tiếp nâng cao Tiền lớp 1/tiền tiểu học Tiền lớp 1 giai đoạn làm quen (4 tuổi) Giáo dục sớm Giáo dục sớm từ 1-3 tuổi 1 tuổi 2 tuổi 3 tuổi 1 year 2 years 3 years 4 tuổi 5 tuổi 4 years 5 years 6 tuổi 7 tuổi 6 years 7 years Chậm nói Chậm nói - Chưa nói được từ ghép Chậm nói - Chưa nói được câu dài Tự kỷ/ tự kỉ Tự kỷ - Phát triển giao tiếp nâng cao Tiền lớp 1/tiền tiểu học Tiền lớp 1 giai đoạn làm quen (4 tuổi) Giáo dục sớm từ 4-5 tuổi não trái não phải left brain right brain"
+  },
+  {
+    "id": "taptrung_list_lat3thehinh",
+    "category": "taptrung",
+    "timeout": 200,
+    "name": {
+      "en": "card flipping",
+      "vi": "Lật thẻ hình"
+    },
+    "difficulty": "C",
+    "search_text": "4 tuổi, 5 tuổi, 6 tuổi, 4 years, 5 years, 6 years, focus attention kém tập trung mất tập trung tăng động giảm chú ý kiên nhẫn căng thẳng ADHD Attention Deficit Hyperactivity Disorder vận động tinh fine motor Chậm nói Chậm nói - Chưa nói được từ đơn Chậm nói - Chưa nói được từ ghép Chậm nói - Chưa nói được câu dài Chậm nói Chậm nói - Chưa nói được từ ghép Tự kỷ/ tự kỉ Tự kỷ - Phát triển giao tiếp cơ bản Tiền lớp 1/tiền tiểu học Tiền lớp 1 giai đoạn làm quen (4 tuổi) Tiền lớp 1 giai đoạn phát triển (5-6 tuổi) Giáo dục sớm từ 4-5 tuổi não trái não phải left brain right brain"
+  },
+  {
+    "id": "taptrung_list_mecung",
+    "category": "taptrung",
+    "timeout": 200,
+    "name": {
+      "en": "Maze",
+      "vi": "Mê cung"
+    },
+    "difficulty": "B",
+    "search_text": "2 tuổi, 3 tuổi, 2 years, 3 years, focus attention kém tập trung mất tập trung tăng động giảm chú ý kiên nhẫn căng thẳng ADHD Attention Deficit Hyperactivity Disorder vận động tinh fine motor Tự kỷ/ tự kỉ Tự kỷ - Phát triển kĩ năng xã hội và hành vi Tiền lớp 1/tiền tiểu học Tiền lớp 1 giai đoạn phát triển (5-6 tuổi) Giáo dục sớm từ 4-5 tuổi não trái não phải left brain right brain"
+  },
+  {
+    "id": "taptrung_list_nhochuoihinh",
+    "category": "taptrung",
+    "timeout": 120,
+    "name": {
+      "en": "Remember the sequence of images",
+      "vi": "Nhớ chuỗi hình"
+    },
+    "difficulty": "C",
+    "search_text": "4 tuổi, 5 tuổi, 6 tuổi, 4 years, 5 years, 6 years, focus attention kém tập trung mất tập trung tăng động giảm chú ý kiên nhẫn căng thẳng ADHD Attention Deficit Hyperactivity Disorder ghi nhớ Tự kỷ/ tự kỉ Tự kỷ - Phát triển kĩ năng xã hội và hành vi Tiền lớp 1/tiền tiểu học Tiền lớp 1 giai đoạn làm quen (4 tuổi) Tiền lớp 1 giai đoạn phát triển (5-6 tuổi) Giáo dục sớm từ 4-5 tuổi não trái não phải left brain right brain"
+  },
+  {
+    "id": "taptrung_list_noidaychun",
+    "category": "taptrung",
+    "timeout": 200,
+    "name": {
+      "en": "Connect the rubber band",
+      "vi": "Nối dây chun"
+    },
+    "difficulty": "C",
+    "search_text": "4 tuổi, 5 tuổi, 6 tuổi, 4 years, 5 years, 6 years, focus attention kém tập trung mất tập trung tăng động giảm chú ý kiên nhẫn căng thẳng ADHD Attention Deficit Hyperactivity Disorder vận động tinh fine motor Tự kỷ/ tự kỉ Tự kỷ - Phát triển kĩ năng xã hội và hành vi Tiền lớp 1/tiền tiểu học Tiền lớp 1 giai đoạn phát triển (5-6 tuổi) Giáo dục sớm từ 4-5 tuổi não trái não phải left brain right brain"
+  },
+  {
+    "id": "taptrung_list_ongnhom",
+    "category": "taptrung",
+    "name": {
+      "en": "Binoculars",
+      "vi": "Ống nhòm"
+    },
+    "difficulty": "A",
+    "search_text": "1 tuổi, 1 years, telescope focus attention kém tập trung mất tập trung tăng động giảm chú ý kiên nhẫn căng thẳng ADHD Attention Deficit Hyperactivity Disorder vận động tinh fine motor não trái não phải left brain right brain"
+  },
+  {
+    "id": "taptrung_list_stickman",
+    "category": "taptrung",
+    "timeout": 200,
+    "name": {
+      "en": "Stickman",
+      "vi": "người que"
+    },
+    "difficulty": "B",
+    "search_text": "2 tuổi, 3 tuổi, 2 years, 3 years, focus attention kém tập trung mất tập trung tăng động giảm chú ý kiên nhẫn căng thẳng ADHD Attention Deficit Hyperactivity Disorder vận động tinh fine motor Tự kỷ/ tự kỉ Tự kỷ - Phát triển kĩ năng xã hội và hành vi Tiền lớp 1/tiền tiểu học Tiền lớp 1 giai đoạn phát triển (5-6 tuổi) não trái não phải left brain right brain"
+  },
+  {
+    "id": "taptrung_list_thapmau",
+    "category": "taptrung",
+    "name": {
+      "en": "Color tower",
+      "vi": "Tháp màu"
+    },
+    "difficulty": "C",
+    "search_text": "4 tuổi, 5 tuổi, 6 tuổi, 4 years, 5 years, 6 years, building blocks focus attention kém tập trung mất tập trung tăng động giảm chú ý kiên nhẫn căng thẳng ADHD Attention Deficit Hyperactivity Disorder quan sát watching Tự kỷ/ tự kỉ Tự kỷ - Phát triển kĩ năng học tập cơ bản Tiền lớp 1/tiền tiểu học Tiền lớp 1 giai đoạn phát triển (5-6 tuổi) Giáo dục sớm từ 4-5 tuổi não trái não phải left brain right brain"
+  },
+  {
+    "id": "taptrung_list_thoibongbay",
+    "category": "taptrung",
+    "timeout": 200,
+    "name": {
+      "en": "Blowing balloons",
+      "vi": "Thổi bóng bay"
+    },
+    "difficulty": "A",
+    "search_text": "1 tuổi, 1 years, focus attention kém tập trung mất tập trung tăng động giảm chú ý kiên nhẫn căng thẳng ADHD Attention Deficit Hyperactivity Disorder breath control điều khiển hơi thở Chậm nói Chậm nói - Chưa nói được từ đơn Tự kỷ/ tự kỉ Tự kỷ - Phát triển giao tiếp cơ bản Tự kỷ - Phát triển giao tiếp nâng cao Tự kỷ - Phát triển kĩ năng xã hội và hành vi Giáo dục sớm từ 1-3 tuổi não trái não phải left brain right brain"
+  },
+  {
+    "id": "taptrung_list_thoibongxaphong",
+    "category": "taptrung",
+    "timeout": 200,
+    "name": {
+      "en": "Blowing soap bubbles",
+      "vi": "Thổi bóng xà phòng"
+    },
+    "difficulty": "A",
+    "search_text": "1 tuổi, 1 years, focus attention kém tập trung mất tập trung tăng động giảm chú ý kiên nhẫn căng thẳng ADHD Attention Deficit Hyperactivity Disorder breath control điều khiển hơi thở Chậm nói Chậm nói - Chưa nói được từ đơn Tự kỷ/ tự kỉ Tự kỷ - Phát triển giao tiếp cơ bản Giáo dục sớm từ 1-3 tuổi não trái não phải left brain right brain"
+  },
+  {
+    "id": "taptrung_list_thoichongchong",
+    "category": "taptrung",
+    "name": {
+      "en": "Blowing pinwheel",
+      "vi": "Thổi chong chóng"
+    },
+    "difficulty": "A",
+    "freetoplay": true,
+    "search_text": "1 tuổi, 1 years, focus attention kém tập trung mất tập trung tăng động giảm chú ý kiên nhẫn căng thẳng ADHD Attention Deficit Hyperactivity Disorder breath control điều khiển hơi thở Chậm nói Chậm nói - Chưa có ngôn ngữ Chậm nói - Chưa nói được từ đơn Tự kỷ/ tự kỉ Tự kỷ - Phát triển kĩ năng tiền đề Tự kỷ - Phát triển giao tiếp cơ bản Giáo dục sớm từ 1-3 tuổi não trái não phải left brain right brain"
+  },
+  {
+    "id": "taptrung_list_thoithuyengiay",
+    "category": "taptrung",
+    "timeout": 200,
+    "name": {
+      "en": "Blowing paper boat",
+      "vi": "Thổi thuyền giấy"
+    },
+    "difficulty": "A",
+    "search_text": "1 tuổi, 1 years, focus attention kém tập trung mất tập trung tăng động giảm chú ý kiên nhẫn căng thẳng ADHD Attention Deficit Hyperactivity Disorder breath control điều khiển hơi thở Chậm nói Chậm nói - Chưa nói được từ đơn Tự kỷ/ tự kỉ Tự kỷ - Phát triển giao tiếp cơ bản Tự kỷ - Phát triển giao tiếp nâng cao Giáo dục sớm từ 6-7 tuổi não trái não phải left brain right brain"
+  },
+  {
+    "id": "taptrung_list_timbongdongvat",
+    "category": "taptrung",
+    "name": {
+      "en": "Find animal shadows",
+      "vi": "Tìm bóng động vật"
+    },
+    "difficulty": "A",
+    "search_text": "1 tuổi, 1 years, focus attention kém tập trung mất tập trung tăng động giảm chú ý kiên nhẫn căng thẳng ADHD Attention Deficit Hyperactivity Disorder quan sát watching Chậm nói Chậm nói - Chưa có ngôn ngữ Chậm nói - Chưa nói được từ đơn Tự kỷ/ tự kỉ Tự kỷ - Phát triển kĩ năng tiền đề Tự kỷ - Phát triển giao tiếp cơ bản Tiền lớp 1/tiền tiểu học Tiền lớp 1 giai đoạn làm quen (4 tuổi) Giáo dục sớm từ 1-3 tuổi Giáo dục sớm từ 4-5 tuổi não trái não phải left brain right brain"
+  },
+  {
+    "id": "taptrung_list_timcaphinhgiongnhau",
+    "category": "taptrung",
+    "name": {
+      "en": "Find matching shapes",
+      "vi": "Tìm cặp hình giống nhau"
+    },
+    "difficulty": "A",
+    "search_text": "1 tuổi, 1 years, focus attention kém tập trung mất tập trung tăng động giảm chú ý kiên nhẫn căng thẳng ADHD Attention Deficit Hyperactivity Disorder quan sát watching não trái não phải left brain right brain"
+  },
+  {
+    "id": "taptrung_list_vedoixung",
+    "category": "taptrung",
+    "timeout": 200,
+    "name": {
+      "en": "Symmetry drawing",
+      "vi": "Vẽ đối xứng"
+    },
+    "difficulty": "D",
+    "search_text": "7 tuổi, 8 tuổi, 7 years, 8 years, symmetry drawing reflection mirror image hình ảnh phản chiếu focus attention kém tập trung mất tập trung tăng động giảm chú ý kiên nhẫn căng thẳng ADHD Attention Deficit Hyperactivity Disorder vận động tinh fine motor Tự kỷ/ tự kỉ Tự kỷ - Phát triển giao tiếp nâng cao Tự kỷ - Phát triển kĩ năng xã hội và hành vi não trái não phải left brain right brain"
+  },
+  {
+    "id": "taptrung_list_veduongdi",
+    "category": "taptrung",
+    "timeout": 200,
+    "name": {
+      "en": "Drawing path",
+      "vi": "Vẽ đường đi"
+    },
+    "difficulty": "C",
+    "search_text": "4 tuổi, 5 tuổi, 6 tuổi, 4 years, 5 years, 6 years, draw path trace line direction focus attention kém tập trung mất tập trung tăng động giảm chú ý kiên nhẫn căng thẳng ADHD Attention Deficit Hyperactivity Disorder vận động tinh fine motor Tự kỷ/ tự kỉ Tự kỷ - Phát triển kĩ năng xã hội và hành vi Tiền lớp 1/tiền tiểu học Tiền lớp 1 giai đoạn phát triển (5-6 tuổi) Giáo dục sớm từ 4-5 tuổi não trái não phải left brain right brain"
+  },
+  {
+    "id": "taptrung_list_vehaitay",
+    "category": "taptrung",
+    "timeout": 200,
+    "name": {
+      "en": "Draw with both hands",
+      "vi": "Xóa hai tay"
+    },
+    "difficulty": "D",
+    "search_text": "7 tuổi, 8 tuổi, 7 years, 8 years, erase 2 hands drawing 2 hands dùng 2 tay đồng thời focus attention kém tập trung mất tập trung tăng động giảm chú ý kiên nhẫn căng thẳng ADHD Attention Deficit Hyperactivity Disorder vận động tinh fine motor Tự kỷ/ tự kỉ Tự kỷ - Phát triển giao tiếp nâng cao Tự kỷ - Phát triển kĩ năng xã hội và hành vi Tiền lớp 1/tiền tiểu học Tiền lớp 1 giai đoạn làm quen (4 tuổi) Tiền lớp 1 giai đoạn phát triển (5-6 tuổi) Giáo dục sớm từ 7-8 tuổi não trái não phải left brain right brain"
+  },
+  {
+    "id": "taptrung_list_xephinh4mieng",
+    "category": "taptrung",
+    "timeout": 200,
+    "name": {
+      "en": "4 pieces puzzle",
+      "vi": "Xếp hình 4 miếng"
+    },
+    "difficulty": "B",
+    "search_text": "2 tuổi, 3 tuổi, 2 years, 3 years, focus attention shape sorting categorize shapes concentration xếp hình phân loại hình dạng tập trung chú ý puzzle não trái não phải left brain right brain"
+  },
+  {
+    "id": "taptrung_list_xephinhgo",
+    "category": "taptrung",
+    "timeout": 200,
+    "name": {
+      "en": "Wooden shape sorting",
+      "vi": "Xếp hình gỗ"
+    },
+    "difficulty": "D",
+    "search_text": "7 tuổi, 8 tuổi, 7 years, 8 years, đồ chơi gỗ focus attention kém tập trung mất tập trung tăng động giảm chú ý kiên nhẫn căng thẳng ADHD Attention Deficit Hyperactivity Disorder vận động tinh fine motor jigsaw puzzle Tự kỷ/ tự kỉ Tự kỷ - Phát triển kĩ năng xã hội và hành vi Tiền lớp 1/tiền tiểu học Tiền lớp 1 giai đoạn phát triển (5-6 tuổi) Giáo dục sớm từ 7-8 tuổi não trái não phải left brain right brain"
+  },
+  {
+    "id": "taptrung_list_xephop",
+    "category": "taptrung",
+    "timeout": 200,
+    "name": {
+      "en": "Box sorting",
+      "vi": "Xếp hộp"
+    },
+    "difficulty": "B",
+    "freetoplay": true,
+    "search_text": "2 tuổi, 3 tuổi, 2 years, 3 years, boxes focus attention kém tập trung mất tập trung tăng động giảm chú ý kiên nhẫn căng thẳng ADHD Attention Deficit Hyperactivity Disorder vận động tinh fine motor Tự kỷ/ tự kỉ Tự kỷ - Phát triển kĩ năng xã hội và hành vi Tiền lớp 1/tiền tiểu học Tiền lớp 1 giai đoạn phát triển (5-6 tuổi) Giáo dục sớm từ 2-3 tuổi não trái não phải left brain right brain"
+  },
+  {
+    "id": "taptrung_list_xoayhinh",
+    "category": "taptrung",
+    "name": {
+      "en": "Shape rotation",
+      "vi": "Xoay hình"
+    },
+    "difficulty": "A",
+    "search_text": "1 tuổi, 1 years, rotate shape focus attention kém tập trung mất tập trung tăng động giảm chú ý kiên nhẫn căng thẳng ADHD Attention Deficit Hyperactivity Disorder vận động tinh fine motor Chậm nói Chậm nói - Chưa nói được từ đơn Chậm nói - Chưa nói được từ ghép Tự kỷ/ tự kỉ Tự kỷ - Phát triển giao tiếp cơ bản Tự kỷ - Phát triển giao tiếp nâng cao Tự kỷ - Phát triển kĩ năng xã hội và hành vi Tiền lớp 1/tiền tiểu học Tiền lớp 1 giai đoạn làm quen (4 tuổi) Giáo dục sớm từ 1-3 tuổi Giáo dục sớm từ 4-5 tuổi não trái não phải left brain right brain"
+  },
+  {
+    "id": "taptrung_list_upcoc",
+    "category": "taptrung",
+    "name": {
+      "en": "shellgame",
+      "vi": "úp cốc"
+    },
+    "difficulty": "B",
+    "search_text": "2 tuổi, 3 tuổi, 2 years, 3 years, focus attention kém tập trung mất tập trung tăng động giảm chú ý kiên nhẫn căng thẳng ADHD Attention Deficit Hyperactivity Disorder watching quan sát shellgame não trái não phải left brain right brain"
+  },
+  {
+    "id": "toancoban_list_5canhhoa",
+    "category": "toancoban",
+    "name": {
+      "en": "5 petals",
+      "vi": "5 cánh hoa"
+    },
+    "difficulty": "B",
+    "search_text": "toán 2 tuổi, 3 tuổi, 2 years, 3 years, math nhận biết số đếm số lượng counting count số 5 number 5 não trái left brain"
+  },
+  {
+    "id": "toancoban_list_5toatau",
+    "category": "toancoban",
+    "name": {
+      "en": "5 building blocks",
+      "vi": "5 tòa tàu"
+    },
+    "difficulty": "B",
+    "search_text": "toán 2 tuổi, 3 tuổi, 2 years, 3 years, math nhận biết số đếm số lượng counting count số 5 number 5 não trái left brain"
+  },
+  {
+    "id": "toancoban_list_7saccauvong",
+    "category": "toancoban",
+    "timeout": 200,
+    "name": {
+      "en": "7 colors of the rainbow",
+      "vi": "7 sắc cầu vồng"
+    },
+    "difficulty": "B",
+    "search_text": "toán 2 tuổi, 3 tuổi, 2 years, 3 years, math nhận biết số đếm số lượng counting count số 7 number 7 nhận biết màu sắc Tự kỷ/ tự kỉ Tự kỷ - Phát triển kĩ năng xã hội và hành vi Tiền lớp 1/tiền tiểu học Tiền lớp 1 giai đoạn làm quen (4 tuổi) Giáo dục sớm từ 4-5 tuổi não trái left brain"
+  },
+  {
+    "id": "toancoban_list_8xuctu",
+    "category": "toancoban",
+    "name": {
+      "en": "8 octopuses",
+      "vi": "8 xúc tu"
+    },
+    "difficulty": "B",
+    "search_text": "toán 2 tuổi, 3 tuổi, 2 years, 3 years, math nhận biết số đếm số lượng counting count số 8 number 8 tentacles bạch tuộc Tự kỷ/ tự kỉ Tự kỷ - Phát triển giao tiếp cơ bản Tự kỷ - Phát triển giao tiếp nâng cao Tiền lớp 1/tiền tiểu học Tiền lớp 1 giai đoạn làm quen (4 tuổi) Giáo dục sớm từ 1-3 tuổi Giáo dục sớm từ 4-5 tuổi não trái left brain"
+  },
+  {
+    "id": "toancoban_list_9bacthang",
+    "category": "toancoban",
+    "timeout": 120,
+    "name": {
+      "en": "9 steps",
+      "vi": "9 bậc thang"
+    },
+    "difficulty": "B",
+    "search_text": "toán 2 tuổi, 3 tuổi, 2 years, 3 years, math nhận biết số đếm số lượng counting count số 9 number 9 jump jumping Chậm nói Chậm nói - Chưa nói được từ đơn Tự kỷ/ tự kỉ Tự kỷ - Phát triển giao tiếp cơ bản Tự kỷ - Phát triển giao tiếp nâng cao Tiền lớp 1/tiền tiểu học Tiền lớp 1 giai đoạn làm quen (4 tuổi) Giáo dục sớm từ 1-3 tuổi Giáo dục sớm từ 4-5 tuổi não trái left brain"
+  },
+  {
+    "id": "toancoban_list_congbacthang",
+    "category": "toancoban",
+    "timeout": 120,
+    "name": {
+      "en": "plus steps",
+      "vi": "cộng bậc thang"
+    },
+    "difficulty": "C",
+    "search_text": "toán 4 tuổi, 5 tuổi, 6 tuổi, 4 years, 5 years, 6 years, math math number grouping categorize numbers classification toán nhóm số phân loại số Tự kỷ/ tự kỉ Tự kỷ - Phát triển kĩ năng học tập cơ bản Tiền lớp 1 giai đoạn phát triển (5-6 tuổi) Giáo dục sớm từ 4-5 tuổi não trái left brain"
+  },
+  {
+    "id": "toancoban_list_capbophan",
+    "category": "toancoban",
+    "timeout": 120,
+    "name": {
+      "en": "Body parts matching",
+      "vi": "Cặp bộ phận"
+    },
+    "difficulty": "B",
+    "search_text": "toán 2 tuổi, 3 tuổi, 2 years, 3 years, bộ phận cơ thể math nhận biết số đếm số lượng counting count số 2 number 2 couple Chậm nói Chậm nói - Chưa có ngôn ngữ Chậm nói - Chưa nói được từ đơn Tự kỷ/ tự kỉ Tự kỷ - Phát triển kĩ năng tiền đề Tự kỷ - Phát triển giao tiếp cơ bản Giáo dục sớm từ 1-3 tuổi não trái left brain"
+  },
+  {
+    "id": "toancoban_list_caycaothap",
+    "category": "toancoban",
+    "name": {
+      "en": "Tall and short trees",
+      "vi": "Cây cao thấp"
+    },
+    "difficulty": "B",
+    "search_text": "toán 2 tuổi, 3 tuổi, 2 years, 3 years, comparison tall short trees height so sánh cao thấp cây cối chiều cao Tự kỷ/ tự kỉ Tự kỷ - Phát triển kĩ năng học tập cơ bản Tiền lớp 1 giai đoạn làm quen (4 tuổi) Giáo dục sớm từ 4-5 tuổi não trái left brain"
+  },
+  {
+    "id": "toancoban_list_chauhoa",
+    "category": "toancoban",
+    "name": {
+      "en": "Flower pot",
+      "vi": "Chậu hoa"
+    },
+    "difficulty": "B",
+    "freetoplay": true,
+    "search_text": "toán 2 tuổi, 3 tuổi, 2 years, 3 years, math nhận biết số đếm số lượng counting count số 1 number 1 Tự kỷ/ tự kỉ Tự kỷ - Phát triển giao tiếp nâng cao Tiền lớp 1/tiền tiểu học Tiền lớp 1 giai đoạn làm quen (4 tuổi) Giáo dục sớm từ 4-5 tuổi não trái left brain"
+  },
+  {
+    "id": "toancoban_list_chinhgio",
+    "category": "toancoban",
+    "timeout": 90,
+    "name": {
+      "en": "Set time clock",
+      "vi": "Chỉnh giờ"
+    },
+    "difficulty": "D",
+    "search_text": "toán 7 tuổi, 8 tuổi, 7 years, 8 years, time telling clock o'clock set time xem giờ đồng hồ chỉnh giờ não trái left brain"
+  },
+  {
+    "id": "toancoban_list_chonpheptoan",
+    "category": "toancoban",
+    "name": {
+      "en": "Choose operation",
+      "vi": "Chọn phép toán"
+    },
+    "difficulty": "C",
+    "search_text": "toán 4 tuổi, 5 tuổi, 6 tuổi, 4 years, 5 years, 6 years, add addition subtract subtraction phép toán phép cộng phép trừ Tự kỷ/ tự kỉ Tự kỷ - Phát triển kĩ năng học tập cơ bản Tiền lớp 1 giai đoạn phát triển (5-6 tuổi) Giáo dục sớm từ 4-5 tuổi não trái left brain"
+  },
+  {
+    "id": "toancoban_list_congchamtron",
+    "category": "toancoban",
+    "name": {
+      "en": "Addition dots",
+      "vi": "Cộng chấm tròn"
+    },
+    "difficulty": "C",
+    "search_text": "toán 4 tuổi, 5 tuổi, 6 tuổi, 4 years, 5 years, 6 years, add addition phép toán phép cộng Tự kỷ/ tự kỉ Tự kỷ - Phát triển kĩ năng học tập cơ bản Tiền lớp 1 giai đoạn phát triển (5-6 tuổi) Giáo dục sớm từ 4-5 tuổi não trái left brain"
+  },
+  {
+    "id": "toancoban_list_congmatong",
+    "category": "toancoban",
+    "name": {
+      "en": "Addition honey bee",
+      "vi": "Cộng mật ong"
+    },
+    "difficulty": "C",
+    "search_text": "toán 4 tuổi, 5 tuổi, 6 tuổi, 4 years, 5 years, 6 years, add addition phép toán phép cộng phạm vi 10 Tự kỷ/ tự kỉ Tự kỷ - Phát triển kĩ năng học tập cơ bản Tiền lớp 1 giai đoạn phát triển (5-6 tuổi) Giáo dục sớm từ 4-5 tuổi não trái left brain"
+  },
+  {
+    "id": "toancoban_list_congngontay",
+    "category": "toancoban",
+    "timeout": 120,
+    "name": {
+      "en": "Addition fingers",
+      "vi": "Cộng ngón tay"
+    },
+    "difficulty": "C",
+    "search_text": "toán 4 tuổi, 5 tuổi, 6 tuổi, 4 years, 5 years, 6 years, add addition phép toán phép cộng phạm vi 10 Tự kỷ/ tự kỉ Tự kỷ - Phát triển kĩ năng học tập cơ bản Tiền lớp 1 giai đoạn phát triển (5-6 tuổi) Giáo dục sớm từ 4-5 tuổi não trái left brain"
+  },
+  {
+    "id": "toancoban_list_congtruphamvi5",
+    "category": "toancoban",
+    "timeout": 120,
+    "name": {
+      "en": "Add and subtract within 5",
+      "vi": "Cộng trừ phạm vi 5"
+    },
+    "difficulty": "C",
+    "freetoplay": true,
+    "search_text": "toán 4 tuổi, 5 tuổi, 6 tuổi, 4 years, 5 years, 6 years, add addition phép toán phép cộng trừ phạm vi 5 Tự kỷ/ tự kỉ Tự kỷ - Phát triển kĩ năng học tập cơ bản Tiền lớp 1 giai đoạn phát triển (5-6 tuổi) Giáo dục sớm từ 4-5 tuổi não trái left brain"
+  },
+  {
+    "id": "toancoban_list_chuoisosanh",
+    "category": "toancoban",
+    "timeout": 120,
+    "name": {
+      "en": "Comparison chain",
+      "vi": "Chuỗi so sánh"
+    },
+    "difficulty": "C",
+    "search_text": "toán 4 tuổi, 5 tuổi, 6 tuổi, 4 years, 5 years, 6 years, comparison chain sequence ordering chuỗi so sánh lớn nhỏ Tự kỷ/ tự kỉ Tự kỷ - Phát triển kĩ năng học tập cơ bản Tiền lớp 1 giai đoạn hoàn thiện (6-7 tuổi) Giáo dục sớm từ 6-7 tuổi não trái left brain"
+  },
+  {
+    "id": "toancoban_list_congtru3so",
+    "category": "toancoban",
+    "timeout": 120,
+    "name": {
+      "en": "Add and subtract 3 numbers",
+      "vi": "Cộng trừ 3 số"
+    },
+    "difficulty": "D",
+    "search_text": "toán 7 tuổi, 8 tuổi, 7 years, 8 years, Addition and subtraction math addition subtraction Tự kỷ/ tự kỉ Tự kỷ - Phát triển kĩ năng học tập cơ bản Tiền lớp 1 giai đoạn hoàn thiện (6-7 tuổi) Giáo dục sớm từ 6-7 tuổi não trái left brain"
+  },
+  {
+    "id": "toancoban_list_congtruphamvi20",
+    "category": "toancoban",
+    "timeout": 120,
+    "name": {
+      "en": "Add and subtract within 20",
+      "vi": "Cộng trừ phạm vi 20"
+    },
+    "difficulty": "C",
+    "search_text": "toán 4 tuổi, 5 tuổi, 6 tuổi, 4 years, 5 years, 6 years, Addition and subtraction math addition subtraction não trái left brain"
+  },
+  {
+    "id": "toancoban_list_congtruphamvi100",
+    "category": "toancoban",
+    "timeout": 120,
+    "name": {
+      "en": "Add and subtract within 100",
+      "vi": "Cộng trừ phạm vi 100"
+    },
+    "difficulty": "C",
+    "search_text": "toán 4 tuổi, 5 tuổi, 6 tuổi, 4 years, 5 years, 6 years, Addition and subtraction math addition subtraction Tự kỷ/ tự kỉ Tự kỷ - Phát triển kĩ năng học tập cơ bản Tiền lớp 1 giai đoạn hoàn thiện (6-7 tuổi) Giáo dục sớm từ 6-7 tuổi não trái left brain"
+  },
+  {
+    "id": "toancoban_list_congtrutronchuc",
+    "category": "toancoban",
+    "name": {
+      "en": "Addition and subtraction round tens",
+      "vi": "Cộng trừ tròn chục"
+    },
+    "difficulty": "C",
+    "search_text": "toán 4 tuổi, 5 tuổi, 6 tuổi, 4 years, 5 years, 6 years, math addition subtraction round tens tens multiples toán cộng trừ tròn chục bội số của 10 Tự kỷ/ tự kỉ Tự kỷ - Phát triển kĩ năng học tập cơ bản Tiền lớp 1 giai đoạn hoàn thiện (6-7 tuổi) Giáo dục sớm từ 6-7 tuổi não trái left brain"
+  },
+  {
+    "id": "toancoban_list_datcotdoc",
+    "category": "toancoban",
+    "name": {
+      "en": "Vertical column placement",
+      "vi": "Đặt cột dọc"
+    },
+    "difficulty": "C",
+    "search_text": "toán 4 tuổi, 5 tuổi, 6 tuổi, 4 years, 5 years, 6 years, math column placement vertical addition subtraction toán đặt cột dọc phép cộng trừ Tự kỷ/ tự kỉ Tự kỷ - Phát triển kĩ năng học tập cơ bản Tiền lớp 1 giai đoạn hoàn thiện (6-7 tuổi) Giáo dục sớm từ 6-7 tuổi não trái left brain"
+  },
+  {
+    "id": "toancoban_list_datcotdoc2",
+    "category": "toancoban",
+    "name": {
+      "en": "Vertical column placement 2",
+      "vi": "Đặt cột dọc 2"
+    },
+    "difficulty": "D",
+    "search_text": "toán 7 tuổi, 8 tuổi, 7 years, 8 years, math column placement vertical addition subtraction toán đặt cột dọc phép cộng trừ nâng cao Tự kỷ/ tự kỉ Tự kỷ - Phát triển kĩ năng học tập cơ bản Tiền lớp 1 giai đoạn hoàn thiện (6-7 tuổi) Giáo dục sớm từ 6-7 tuổi não trái left brain"
+  },
+  {
+    "id": "toancoban_list_daysotangdan",
+    "category": "toancoban",
+    "name": {
+      "en": "Ascending number sequence",
+      "vi": "Dãy số tăng dần"
+    },
+    "difficulty": "B",
+    "freetoplay": true,
+    "search_text": "toán 2 tuổi, 3 tuổi, 2 years, 3 years, math number sequence ascending order increasing toán dãy số tăng dần thứ tự Tự kỷ/ tự kỉ Tự kỷ - Phát triển kĩ năng học tập cơ bản Tiền lớp 1 giai đoạn phát triển (5-6 tuổi) Giáo dục sớm từ 4-5 tuổi não trái left brain"
+  },
+  {
+    "id": "toancoban_list_demcanhdagiac",
+    "category": "toancoban",
+    "name": {
+      "en": "Count polygon sides",
+      "vi": "Đếm cạnh đa giác"
+    },
+    "difficulty": "C",
+    "search_text": "toán 4 tuổi, 5 tuổi, 6 tuổi, 4 years, 5 years, 6 years, math shape polygon sides count geometry toán hình đa giác cạnh đếm hình học Tự kỷ/ tự kỉ Tự kỷ - Phát triển kĩ năng học tập cơ bản Tiền lớp 1 giai đoạn hoàn thiện (6-7 tuổi) Giáo dục sớm từ 6-7 tuổi não trái left brain"
+  },
+  {
+    "id": "toancoban_list_demcanhhinh",
+    "category": "toancoban",
+    "name": {
+      "en": "Count shape sides",
+      "vi": "Đếm cạnh hình"
+    },
+    "difficulty": "B",
+    "search_text": "toán 2 tuổi, 3 tuổi, 2 years, 3 years, math shape sides count geometry basic shapes toán hình cạnh đếm hình học cơ bản não trái left brain"
+  },
+  {
+    "id": "toancoban_list_demchan",
+    "category": "toancoban",
+    "name": {
+      "en": "Count legs",
+      "vi": "Đếm chân"
+    },
+    "difficulty": "C",
+    "search_text": "toán 4 tuổi, 5 tuổi, 6 tuổi, 4 years, 5 years, 6 years, math counting legs animals insects toán đếm chân động vật côn trùng số lượng Tự kỷ/ tự kỉ Tự kỷ - Phát triển kĩ năng học tập cơ bản Tiền lớp 1 giai đoạn hoàn thiện (6-7 tuổi) Giáo dục sớm từ 6-7 tuổi não trái left brain"
+  },
+  {
+    "id": "toancoban_list_demchim",
+    "category": "toancoban",
+    "timeout": 120,
+    "name": {
+      "en": "Counting birds",
+      "vi": "Đếm chim"
+    },
+    "difficulty": "B",
+    "search_text": "toán 2 tuổi, 3 tuổi, 2 years, 3 years, math nhận biết số đếm số lượng counting count birds number recognition toán đếm chim nhận biết số Tự kỷ/ tự kỉ Tự kỷ - Phát triển giao tiếp cơ bản não trái left brain"
+  },
+  {
+    "id": "toancoban_list_demcuaso",
+    "category": "toancoban",
+    "name": {
+      "en": "Count windows",
+      "vi": "Đếm cửa sổ"
+    },
+    "difficulty": "B",
+    "search_text": "toán 2 tuổi, 3 tuổi, 2 years, 3 years, math counting windows objects number recognition toán math nhận biết số đếm số lượng counting count số 4 number 4 não trái left brain"
+  },
+  {
+    "id": "toancoban_list_demhop",
+    "category": "toancoban",
+    "name": {
+      "en": "Count boxes",
+      "vi": "Đếm hộp"
+    },
+    "difficulty": "B",
+    "search_text": "toán 2 tuổi, 3 tuổi, 2 years, 3 years, math nhận biết số đếm số lượng counting count số number Tự kỷ/ tự kỉ Tự kỷ - Phát triển kĩ năng học tập cơ bản Tiền lớp 1 giai đoạn phát triển (5-6 tuổi) Giáo dục sớm từ 4-5 tuổi não trái left brain"
+  },
+  {
+    "id": "toancoban_list_demngontay",
+    "category": "toancoban",
+    "timeout": 120,
+    "name": {
+      "en": "Count fingers",
+      "vi": "Đếm ngón tay"
+    },
+    "difficulty": "B",
+    "search_text": "toán 2 tuổi, 3 tuổi, 2 years, 3 years, fingers hands body parts đếm ngón tay math nhận biết số đếm số lượng counting count number não trái left brain"
+  },
+  {
+    "id": "toancoban_list_demphanloai",
+    "category": "toancoban",
+    "name": {
+      "en": "Categorized counting",
+      "vi": "Đếm phân loại"
+    },
+    "difficulty": "B",
+    "search_text": "toán 2 tuổi, 3 tuổi, 2 years, 3 years, categorize classify objects math nhận biết số đếm số lượng counting count số number đồ vật nhóm não trái left brain"
+  },
+  {
+    "id": "toancoban_list_demsao",
+    "category": "toancoban",
+    "name": {
+      "en": "Counting stars",
+      "vi": "Đếm sao"
+    },
+    "difficulty": "B",
+    "search_text": "toán 2 tuổi, 3 tuổi, 2 years, 3 years, math nhận biết số đếm số lượng counting count số number cánh sao não trái left brain"
+  },
+  {
+    "id": "toancoban_list_demtienxu",
+    "category": "toancoban",
+    "name": {
+      "en": "Count coins",
+      "vi": "Đếm tiền xu"
+    },
+    "difficulty": "C",
+    "search_text": "toán 4 tuổi, 5 tuổi, 6 tuổi, 4 years, 5 years, 6 years, math nhận biết số đếm số lượng counting count số number coins money currency đếm tiền xu tiền tệ Tự kỷ/ tự kỉ Tự kỷ - Phát triển kĩ năng học tập cơ bản Tiền lớp 1 giai đoạn phát triển (5-6 tuổi) Giáo dục sớm từ 4-5 tuổi não trái left brain"
+  },
+  {
+    "id": "toancoban_list_tratienxu",
+    "category": "toancoban",
+    "timeout": 90,
+    "name": {
+      "en": "Pay in coins",
+      "vi": "Trả tiền xu"
+    },
+    "difficulty": "C",
+    "search_text": "toán 4 tuổi, 5 tuổi, 6 tuổi, 4 years, 5 years, 6 years, math nhận biết số đếm số lượng counting count số number coins money currency đếm tiền xu tiền tệ tính tổng sum Addition Tự kỷ/ tự kỉ Tự kỷ - Phát triển kĩ năng học tập cơ bản Tiền lớp 1 giai đoạn phát triển (5-6 tuổi) Giáo dục sớm từ 4-5 tuổi não trái left brain"
+  },
+  {
+    "id": "toancoban_list_demtraicay",
+    "category": "toancoban",
+    "name": {
+      "en": "Count fruits",
+      "vi": "Đếm trái cây"
+    },
+    "difficulty": "B",
+    "search_text": "toán 2 tuổi, 3 tuổi, 2 years, 3 years, math nhận biết số đếm số lượng counting count số number đếm quả não trái left brain"
+  },
+  {
+    "id": "toancoban_list_demtrung",
+    "category": "toancoban",
+    "name": {
+      "en": "Count eggs",
+      "vi": "Đếm trứng"
+    },
+    "difficulty": "B",
+    "search_text": "toán 2 tuổi, 3 tuổi, 2 years, 3 years, math nhận biết số đếm số lượng counting count số 2 số 3 number não trái left brain"
+  },
+  {
+    "id": "toancoban_list_diendau",
+    "category": "toancoban",
+    "timeout": 90,
+    "name": {
+      "en": "Fill in comparison sign",
+      "vi": "Điền dấu so sánh"
+    },
+    "difficulty": "D",
+    "search_text": "toán 7 tuổi, 8 tuổi, 7 years, 8 years, math symbols fill in operations addition subtraction toán dấu phép toán điền dấu cộng trừ Tự kỷ/ tự kỉ Tự kỷ - Phát triển kĩ năng học tập cơ bản Tiền lớp 1 giai đoạn phát triển (5-6 tuổi) Giáo dục sớm từ 4-5 tuổi não trái left brain"
+  },
+  {
+    "id": "toancoban_list_dienso",
+    "category": "toancoban",
+    "timeout": 90,
+    "name": {
+      "en": "Fill in numbers",
+      "vi": "Điền số"
+    },
+    "difficulty": "D",
+    "search_text": "toán 7 tuổi, 8 tuổi, 7 years, 8 years, math numbers fill in number recognition toán số điền số nhận biết số Tự kỷ/ tự kỉ Tự kỷ - Phát triển kĩ năng học tập cơ bản Tiền lớp 1 giai đoạn phát triển (5-6 tuổi) Giáo dục sớm từ 4-5 tuổi não trái left brain"
+  },
+  {
+    "id": "toancoban_list_dobutchi",
+    "category": "toancoban",
+    "name": {
+      "en": "Pencil Measurement",
+      "vi": "Đo bút chì"
+    },
+    "difficulty": "C",
+    "search_text": "toán 4 tuổi, 5 tuổi, 6 tuổi, 4 years, 5 years, 6 years, ruler thước kẻ math nhận biết số đếm số lượng counting count số number Tự kỷ/ tự kỉ Tự kỷ - Phát triển kĩ năng học tập cơ bản Tiền lớp 1 giai đoạn phát triển (5-6 tuổi) Giáo dục sớm từ 4-5 tuổi não trái left brain"
+  },
+  {
+    "id": "toancoban_list_doidua",
+    "category": "toancoban",
+    "timeout": 120,
+    "name": {
+      "en": "Pairs of Chopsticks",
+      "vi": "Đôi đũa"
+    },
+    "difficulty": "B",
+    "search_text": "toán 2 tuổi, 3 tuổi, 2 years, 3 years, math numbers fill in number recognition toán số điền số nhận biết số 2 cặp đôi não trái left brain"
+  },
+  {
+    "id": "toancoban_list_doigiay",
+    "category": "toancoban",
+    "name": {
+      "en": "Pairs of shoes",
+      "vi": "Đôi giày"
+    },
+    "difficulty": "B",
+    "search_text": "toán 2 tuổi, 3 tuổi, 2 years, 3 years, math pairs shoes matching objects toán đôi giày ghép cặp đồ vật não trái left brain"
+  },
+  {
+    "id": "toancoban_list_doitat",
+    "category": "toancoban",
+    "name": {
+      "en": "Pairs of socks",
+      "vi": "Đôi tất"
+    },
+    "difficulty": "B",
+    "search_text": "toán 2 tuổi, 3 tuổi, 2 years, 3 years, math pairs socks matching objects toán đôi tất ghép cặp đồ vật Chậm nói Chậm nói - Chưa nói được từ đơn Chậm nói - Chưa nói được từ ghép Tự kỷ/ tự kỉ Tự kỷ - Phát triển kĩ năng tiền đề Tự kỷ - Phát triển giao tiếp cơ bản Tự kỷ - Phát triển giao tiếp nâng cao Tiền lớp 1/tiền tiểu học Tiền lớp 1 giai đoạn làm quen (4 tuổi) Giáo dục sớm từ 1-3 tuổi Giáo dục sớm từ 4-5 tuổi não trái left brain"
+  },
+  {
+    "id": "toancoban_list_dongvatcaothap",
+    "category": "toancoban",
+    "name": {
+      "en": "Tall and short animals",
+      "vi": "Động vật cao thấp"
+    },
+    "difficulty": "B",
+    "search_text": "toán 2 tuổi, 3 tuổi, 2 years, 3 years, math comparison tall short animals height toán so sánh cao thấp động vật chiều cao Tự kỷ/ tự kỉ Tự kỷ - Phát triển kĩ năng học tập cơ bản Tiền lớp 1 giai đoạn làm quen (4 tuổi) Giáo dục sớm từ 4-5 tuổi não trái left brain"
+  },
+  {
+    "id": "toancoban_list_dovat4chan",
+    "category": "toancoban",
+    "name": {
+      "en": "4-legged animals",
+      "vi": "Đồ vật 4 chân"
+    },
+    "difficulty": "B",
+    "search_text": "toán 2 tuổi, 3 tuổi, 2 years, 3 years, math animals 4 legs counting classification toán động vật 4 chân đếm phân loại não trái left brain"
+  },
+  {
+    "id": "toancoban_list_giohoatdong",
+    "category": "toancoban",
+    "name": {
+      "en": "Activity time",
+      "vi": "Giờ hoạt động"
+    },
+    "difficulty": "D",
+    "search_text": "toán 7 tuổi, 8 tuổi, 7 years, 8 years, math time activity schedule clock time management toán thời gian hoạt động lịch trình đồng hồ quản lý thời gian Tự kỷ/ tự kỉ Tự kỷ - Phát triển kĩ năng học tập cơ bản Tiền lớp 1 giai đoạn hoàn thiện (6-7 tuổi) Giáo dục sớm từ 6-7 tuổi não trái left brain"
+  },
+  {
+    "id": "toancoban_list_goidienthoai",
+    "category": "toancoban",
+    "name": {
+      "en": "Phone call",
+      "vi": "Gọi điện thoại"
+    },
+    "difficulty": "C",
+    "search_text": "toán 4 tuổi, 5 tuổi, 6 tuổi, 4 years, 5 years, 6 years, math numbers phone call dialing digits toán số gọi điện thoại bấm số Tự kỷ/ tự kỉ Tự kỷ - Phát triển kĩ năng học tập cơ bản Tiền lớp 1 giai đoạn hoàn thiện (6-7 tuổi) Giáo dục sớm từ 6-7 tuổi não trái left brain"
+  },
+  {
+    "id": "toancoban_list_keosovaodongho",
+    "category": "toancoban",
+    "name": {
+      "en": "Drag hands to clock",
+      "vi": "Kéo số vào đồng hồ"
+    },
+    "difficulty": "B",
+    "freetoplay": true,
+    "search_text": "toán 2 tuổi, 3 tuổi, 2 years, 3 years, math time clock drag and drop numbers telling time toán thời gian đồng hồ kéo thả số xem giờ Tự kỷ/ tự kỉ Tự kỷ - Phát triển kĩ năng học tập cơ bản Tiền lớp 1 giai đoạn hoàn thiện (6-7 tuổi) Giáo dục sớm từ 6-7 tuổi não trái left brain"
+  },
+  {
+    "id": "toancoban_list_kiemtrapheptoan",
+    "category": "toancoban",
+    "name": {
+      "en": "Operation checking",
+      "vi": "Kiểm tra phép toán"
+    },
+    "difficulty": "D",
+    "search_text": "toán 7 tuổi, 8 tuổi, 7 years, 8 years, math operation checking verify addition subtraction toán phép toán kiểm tra xác minh cộng trừ Tự kỷ/ tự kỉ Tự kỷ - Phát triển kĩ năng học tập cơ bản Tiền lớp 1 giai đoạn phát triển (5-6 tuổi) Giáo dục sớm từ 4-5 tuổi não trái left brain"
+  },
+  {
+    "id": "toancoban_list_loaivat4chan",
+    "category": "toancoban",
+    "name": {
+      "en": "4-legged creatures",
+      "vi": "Loài vật 4 chân"
+    },
+    "difficulty": "B",
+    "search_text": "toán 2 tuổi, 3 tuổi, 2 years, 3 years, math creatures 4 legs counting classification toán loài vật 4 chân đếm phân loại não trái left brain"
+  },
+  {
+    "id": "toancoban_list_ngonnen",
+    "category": "toancoban",
+    "name": {
+      "en": "Candle",
+      "vi": "Ngọn nến"
+    },
+    "difficulty": "B",
+    "search_text": "toán 2 tuổi, 3 tuổi, 2 years, 3 years, math nhận biết số đếm số 1 số 2 số 3 lượng counting count số number 123 não trái left brain"
+  },
+  {
+    "id": "toancoban_list_nhomso",
+    "category": "toancoban",
+    "timeout": 90,
+    "name": {
+      "en": "Number grouping",
+      "vi": "Nhóm số"
+    },
+    "difficulty": "C",
+    "search_text": "toán 4 tuổi, 5 tuổi, 6 tuổi, 4 years, 5 years, 6 years, math number grouping categorize numbers classification toán nhóm số phân loại số Tự kỷ/ tự kỉ Tự kỷ - Phát triển kĩ năng học tập cơ bản Tiền lớp 1 giai đoạn phát triển (5-6 tuổi) Giáo dục sớm từ 4-5 tuổi não trái left brain"
+  },
+  {
+    "id": "toancoban_list_noichanle",
+    "category": "toancoban",
+    "name": {
+      "en": "Connect even and odd",
+      "vi": "Nối chẵn lẻ"
+    },
+    "difficulty": "C",
+    "search_text": "toán 4 tuổi, 5 tuổi, 6 tuổi, 4 years, 5 years, 6 years, math even odd numbers connect matching toán số chẵn lẻ nối ghép cặp Tự kỷ/ tự kỉ Tự kỷ - Phát triển kĩ năng học tập cơ bản Tiền lớp 1 giai đoạn hoàn thiện (6-7 tuổi) Giáo dục sớm từ 6-7 tuổi não trái left brain"
+  },
+  {
+    "id": "toancoban_list_noicungsoqua",
+    "category": "toancoban",
+    "name": {
+      "en": "Connect same number of fruits",
+      "vi": "Nối cùng số quả"
+    },
+    "difficulty": "B",
+    "search_text": "toán 2 tuổi, 3 tuổi, 2 years, 3 years, math fruits counting connect matching number toán trái cây đếm nối ghép số lượng math nhận biết số đếm số lượng counting count số não trái left brain"
+  },
+  {
+    "id": "toancoban_list_noipheptinh",
+    "category": "toancoban",
+    "name": {
+      "en": "Connect operations",
+      "vi": "Nối phép tính"
+    },
+    "difficulty": "C",
+    "search_text": "toán 4 tuổi, 5 tuổi, 6 tuổi, 4 years, 5 years, 6 years, math operations connect matching addition subtraction toán phép tính nối ghép cặp cộng trừ Tự kỷ/ tự kỉ Tự kỷ - Phát triển kĩ năng học tập cơ bản Tiền lớp 1 giai đoạn phát triển (5-6 tuổi) Giáo dục sớm từ 4-5 tuổi não trái left brain"
+  },
+  {
+    "id": "toancoban_list_ongroito",
+    "category": "toancoban",
+    "name": {
+      "en": "Bees leave the nest",
+      "vi": "Ong rời tổ"
+    },
+    "difficulty": "D",
+    "search_text": "toán 7 tuổi, 8 tuổi, 7 years, 8 years, math nhận biết số đếm số lượng counting count số phép tính phép trừ subtraction Tự kỷ/ tự kỉ Tự kỷ - Phát triển kĩ năng học tập cơ bản Tiền lớp 1 giai đoạn phát triển (5-6 tuổi) Giáo dục sớm từ 4-5 tuổi não trái left brain"
+  },
+  {
+    "id": "toancoban_list_ongtimmat",
+    "category": "toancoban",
+    "name": {
+      "en": "Bee find honey",
+      "vi": "Ong tìm mật"
+    },
+    "difficulty": "B",
+    "search_text": "toán 2 tuổi, 3 tuổi, 2 years, 3 years, math nhận biết số đếm số lượng counting count số phép tính phép cộng addition não trái left brain"
+  },
+  {
+    "id": "toancoban_list_pheptinhbongbay",
+    "category": "toancoban",
+    "name": {
+      "en": "Balloon math",
+      "vi": "Phép tính bóng bay"
+    },
+    "difficulty": "D",
+    "search_text": "toán 7 tuổi, 8 tuổi, 7 years, 8 years, math operation balloons addition subtraction toán phép tính bóng bay cộng trừ Tự kỷ/ tự kỉ Tự kỷ - Phát triển kĩ năng học tập cơ bản Tiền lớp 1 giai đoạn hoàn thiện (6-7 tuổi) Giáo dục sớm từ 6-7 tuổi não trái left brain"
+  },
+  {
+    "id": "toancoban_list_pheptinhchanle",
+    "category": "toancoban",
+    "name": {
+      "en": "Even and odd math",
+      "vi": "Phép tính chẵn lẻ"
+    },
+    "difficulty": "C",
+    "search_text": "toán 4 tuổi, 5 tuổi, 6 tuổi, 4 years, 5 years, 6 years, math even odd numbers operations addition subtraction toán số chẵn lẻ phép tính cộng trừ Tự kỷ/ tự kỉ Tự kỷ - Phát triển kĩ năng học tập cơ bản Tiền lớp 1 giai đoạn hoàn thiện (6-7 tuổi) Giáo dục sớm từ 6-7 tuổi não trái left brain"
+  },
+  {
+    "id": "toancoban_list_pheptinhchanlechu",
+    "category": "toancoban",
+    "name": {
+      "en": "Even and odd math with letters",
+      "vi": "Phép tính chẵn lẻ chữ"
+    },
+    "difficulty": "D",
+    "search_text": "toán 7 tuổi, 8 tuổi, 7 years, 8 years, math even odd numbers letters operations addition subtraction toán số chẵn lẻ chữ cái phép tính cộng trừ Tự kỷ/ tự kỉ Tự kỷ - Phát triển kĩ năng học tập cơ bản Tiền lớp 1 giai đoạn hoàn thiện (6-7 tuổi) Giáo dục sớm từ 6-7 tuổi não trái left brain"
+  },
+  {
+    "id": "toancoban_list_pheptinhtaorung",
+    "category": "toancoban",
+    "timeout": 120,
+    "name": {
+      "en": "Apple Fall Calculation",
+      "vi": "Phép tính táo rụng"
+    },
+    "difficulty": "D",
+    "search_text": "toán 7 tuổi, 8 tuổi, 7 years, 8 years, math nhận biết số đếm số lượng counting count số phép tính phép trừ subtraction Tự kỷ/ tự kỉ Tự kỷ - Phát triển kĩ năng học tập cơ bản Tiền lớp 1 giai đoạn hoàn thiện (6-7 tuổi) Giáo dục sớm từ 6-7 tuổi não trái left brain"
+  },
+  {
+    "id": "toancoban_list_pheptinhtraicay",
+    "category": "toancoban",
+    "timeout": 120,
+    "name": {
+      "en": "Fruit math",
+      "vi": "Phép tính trái cây"
+    },
+    "difficulty": "C",
+    "search_text": "toán 4 tuổi, 5 tuổi, 6 tuổi, 4 years, 5 years, 6 years, math operation fruits addition subtraction toán phép tính quả cộng trừ Tự kỷ/ tự kỉ Tự kỷ - Phát triển kĩ năng học tập cơ bản Tiền lớp 1 giai đoạn phát triển (5-6 tuổi) Giáo dục sớm từ 4-5 tuổi não trái left brain"
+  },
+  {
+    "id": "toancoban_list_pheptoanongroito",
+    "category": "toancoban",
+    "timeout": 120,
+    "name": {
+      "en": "Bees leave the nest",
+      "vi": "Phép toán ong rời tổ"
+    },
+    "difficulty": "D",
+    "search_text": "toán 7 tuổi, 8 tuổi, 7 years, 8 years, math nhận biết số đếm số lượng counting count số phép tính phép trừ subtraction Tự kỷ/ tự kỉ Tự kỷ - Phát triển kĩ năng học tập cơ bản Tiền lớp 1 giai đoạn hoàn thiện (6-7 tuổi) Giáo dục sớm từ 6-7 tuổi não trái left brain"
+  },
+  {
+    "id": "toancoban_list_quachanle",
+    "category": "toancoban",
+    "name": {
+      "en": "Even and odd fruits",
+      "vi": "Quả chẵn lẻ"
+    },
+    "difficulty": "C",
+    "search_text": "toán 4 tuổi, 5 tuổi, 6 tuổi, 4 years, 5 years, 6 years, math even odd numbers fruits classification toán số chẵn lẻ trái cây phân loại Tự kỷ/ tự kỉ Tự kỷ - Phát triển kĩ năng học tập cơ bản Tiền lớp 1 giai đoạn hoàn thiện (6-7 tuổi) Giáo dục sớm từ 6-7 tuổi não trái left brain"
+  },
+  {
+    "id": "toancoban_list_solientruoc",
+    "category": "toancoban",
+    "name": {
+      "en": "Previous number",
+      "vi": "Số liền trước"
+    },
+    "difficulty": "C",
+    "search_text": "toán 4 tuổi, 5 tuổi, 6 tuổi, 4 years, 5 years, 6 years, math number previous number before number sequence toán số số liền trước dãy số Tự kỷ/ tự kỉ Tự kỷ - Phát triển kĩ năng học tập cơ bản Tiền lớp 1 giai đoạn hoàn thiện (6-7 tuổi) Giáo dục sớm từ 6-7 tuổi não trái left brain"
+  },
+  {
+    "id": "toancoban_list_solonnhat",
+    "category": "toancoban",
+    "name": {
+      "en": "Largest number",
+      "vi": "Số lớn nhất"
+    },
+    "difficulty": "C",
+    "search_text": "toán 4 tuổi, 5 tuổi, 6 tuổi, 4 years, 5 years, 6 years, math number largest number biggest number comparison toán số số lớn nhất so sánh Tự kỷ/ tự kỉ Tự kỷ - Phát triển kĩ năng học tập cơ bản Tiền lớp 1 giai đoạn hoàn thiện (6-7 tuổi) Giáo dục sớm từ 6-7 tuổi não trái left brain"
+  },
+  {
+    "id": "toancoban_list_sonha",
+    "category": "toancoban",
+    "timeout": 200,
+    "name": {
+      "en": "House number",
+      "vi": "Số nhà"
+    },
+    "difficulty": "B",
+    "search_text": "toán 2 tuổi, 3 tuổi, 2 years, 3 years, math house odd number even number recognition address toán số nhà nhận biết số địa chỉ số chẵn số lẻ chẵn lẻ Tự kỷ/ tự kỉ Tự kỷ - Phát triển kĩ năng học tập cơ bản Tiền lớp 1 giai đoạn phát triển (5-6 tuổi) Giáo dục sớm từ 4-5 tuổi não trái left brain"
+  },
+  {
+    "id": "toancoban_list_sosanhbutchi",
+    "category": "toancoban",
+    "name": {
+      "en": "Pencil comparison",
+      "vi": "So sánh bút chì"
+    },
+    "difficulty": "B",
+    "search_text": "toán 2 tuổi, 3 tuổi, 2 years, 3 years, math comparison pencils length long short toán so sánh bút chì chiều dài dài ngắn Tự kỷ/ tự kỉ Tự kỷ - Phát triển kĩ năng học tập cơ bản Tiền lớp 1 giai đoạn làm quen (4 tuổi) Giáo dục sớm từ 4-5 tuổi não trái left brain"
+  },
+  {
+    "id": "toancoban_list_sosanhcaothap",
+    "category": "toancoban",
+    "name": {
+      "en": "Tall and short comparison",
+      "vi": "So sánh cao thấp"
+    },
+    "difficulty": "B",
+    "search_text": "toán 2 tuổi, 3 tuổi, 2 years, 3 years, math comparison tall short height objects toán so sánh cao thấp chiều cao đồ vật Tự kỷ/ tự kỉ Tự kỷ - Phát triển kĩ năng học tập cơ bản Tiền lớp 1 giai đoạn làm quen (4 tuổi) Giáo dục sớm từ 4-5 tuổi não trái left brain"
+  },
+  {
+    "id": "toancoban_list_sosanhdaingan",
+    "category": "toancoban",
+    "name": {
+      "en": "Long and short comparison",
+      "vi": "So sánh dài ngắn"
+    },
+    "difficulty": "C",
+    "search_text": "toán 4 tuổi, 5 tuổi, 6 tuổi, 4 years, 5 years, 6 years, math comparison long short length objects toán so sánh dài ngắn chiều dài đồ vật Tự kỷ/ tự kỉ Tự kỷ - Phát triển kĩ năng học tập cơ bản Tiền lớp 1 giai đoạn làm quen (4 tuổi) Tiền lớp 1 giai đoạn hoàn thiện (6-7 tuổi) Giáo dục sớm từ 4-5 tuổi Giáo dục sớm từ 6-7 tuổi não trái left brain"
+  },
+  {
+    "id": "toancoban_list_sosanhdomino",
+    "category": "toancoban",
+    "name": {
+      "en": "Domino comparison",
+      "vi": "So sánh domino"
+    },
+    "difficulty": "C",
+    "search_text": "toán 4 tuổi, 5 tuổi, 6 tuổi, 4 years, 5 years, 6 years, math comparison domino dots number value toán so sánh domino số chấm giá trị số Tự kỷ/ tự kỉ Tự kỷ - Phát triển kĩ năng học tập cơ bản Tiền lớp 1 giai đoạn hoàn thiện (6-7 tuổi) Giáo dục sớm từ 6-7 tuổi não trái left brain"
+  },
+  {
+    "id": "toancoban_list_sosanhganxa",
+    "category": "toancoban",
+    "name": {
+      "en": "Near and far comparison",
+      "vi": "So sánh gần xa"
+    },
+    "difficulty": "B",
+    "search_text": "toán 2 tuổi, 3 tuổi, 2 years, 3 years, math comparison near far distance objects toán so sánh gần xa khoảng cách chó xương dog bone Tự kỷ/ tự kỉ Tự kỷ - Phát triển kĩ năng học tập cơ bản Tiền lớp 1 giai đoạn làm quen (4 tuổi) Giáo dục sớm từ 4-5 tuổi não trái left brain"
+  },
+  {
+    "id": "toancoban_list_sosanhkeo",
+    "category": "toancoban",
+    "name": {
+      "en": "Candy comparison",
+      "vi": "So sánh kẹo"
+    },
+    "difficulty": "C",
+    "search_text": "toán 4 tuổi, 5 tuổi, 6 tuổi, 4 years, 5 years, 6 years, math quantity more less toán so sánh kẹo số lượng nhiều ít Tự kỷ/ tự kỉ Tự kỷ - Phát triển kĩ năng học tập cơ bản Tiền lớp 1 giai đoạn phát triển (5-6 tuổi) Giáo dục sớm từ 4-5 tuổi não trái left brain"
+  },
+  {
+    "id": "toancoban_list_sosanhluongdovat",
+    "category": "toancoban",
+    "name": {
+      "en": "Object quantity comparison",
+      "vi": "So sánh lượng đồ vật"
+    },
+    "difficulty": "C",
+    "search_text": "toán 4 tuổi, 5 tuổi, 6 tuổi, 4 years, 5 years, 6 years, math comparison quantity objects more less toán so sánh số lượng đồ vật nhiều ít Tự kỷ/ tự kỉ Tự kỷ - Phát triển kĩ năng học tập cơ bản Tiền lớp 1 giai đoạn hoàn thiện (6-7 tuổi) Giáo dục sớm từ 6-7 tuổi não trái left brain"
+  },
+  {
+    "id": "toancoban_list_sosanhtraicay",
+    "category": "toancoban",
+    "name": {
+      "en": "Fruit comparison",
+      "vi": "So sánh trái cây"
+    },
+    "difficulty": "C",
+    "search_text": "toán 4 tuổi, 5 tuổi, 6 tuổi, 4 years, 5 years, 6 years, math comparison fruits quantity more less toán so sánh quả số lượng nhiều ít Tự kỷ/ tự kỉ Tự kỷ - Phát triển kĩ năng học tập cơ bản Tiền lớp 1 giai đoạn phát triển (5-6 tuổi) Giáo dục sớm từ 4-5 tuổi não trái left brain"
+  },
+  {
+    "id": "toancoban_list_sosanhtuoi",
+    "category": "toancoban",
+    "name": {
+      "en": "Age comparison",
+      "vi": "So sánh tuổi"
+    },
+    "difficulty": "D",
+    "freetoplay": true,
+    "search_text": "toán 7 tuổi, 8 tuổi, 7 years, 8 years, math comparison age older younger people toán so sánh tuổi lớn hơn nhỏ hơn người phép trừ subtraction Tự kỷ/ tự kỉ Tự kỷ - Phát triển kĩ năng học tập cơ bản Tiền lớp 1 giai đoạn hoàn thiện (6-7 tuổi) Giáo dục sớm từ 6-7 tuổi não trái left brain"
+  },
+  {
+    "id": "toancoban_list_sotrongguong",
+    "category": "toancoban",
+    "name": {
+      "en": "Number in mirror",
+      "vi": "Số trong gương"
+    },
+    "difficulty": "C",
+    "search_text": "toán 4 tuổi, 5 tuổi, 6 tuổi, 4 years, 5 years, 6 years, math number mirror reflection image number recognition toán số gương hình ảnh phản chiếu nhận biết số Tự kỷ/ tự kỉ Tự kỷ - Phát triển kĩ năng học tập cơ bản Tiền lớp 1 giai đoạn hoàn thiện (6-7 tuổi) Giáo dục sớm từ 6-7 tuổi não trái left brain"
+  },
+  {
+    "id": "toancoban_list_sovietsai",
+    "category": "toancoban",
+    "name": {
+      "en": "Incorrect number writing",
+      "vi": "Số viết sai"
+    },
+    "difficulty": "B",
+    "search_text": "toán 2 tuổi, 3 tuổi, 2 years, 3 years, math number writing incorrect mistake correct toán số viết sai lỗi sửa đúng viết số ngược não trái left brain"
+  },
+  {
+    "id": "toancoban_list_taochunhat",
+    "category": "toancoban",
+    "timeout": 120,
+    "name": {
+      "en": "Create rectangle",
+      "vi": "Tạo chữ nhật"
+    },
+    "difficulty": "C",
+    "search_text": "toán 4 tuổi, 5 tuổi, 6 tuổi, 4 years, 5 years, 6 years, math shape rectangle create build geometry toán vẽ hình chữ nhật tạo dựng hình học diện tích Tự kỷ/ tự kỉ Tự kỷ - Phát triển kĩ năng học tập cơ bản Tiền lớp 1 giai đoạn hoàn thiện (6-7 tuổi) Giáo dục sớm từ 6-7 tuổi não trái left brain"
+  },
+  {
+    "id": "toancoban_list_taopheptinhpv10",
+    "category": "toancoban",
+    "timeout": 120,
+    "name": {
+      "en": "Create math operation within 10",
+      "vi": "Tạo phép tính phạm vi 10"
+    },
+    "difficulty": "C",
+    "search_text": "toán 4 tuổi, 5 tuổi, 6 tuổi, 4 years, 5 years, 6 years, math operation create addition subtraction within 10 toán phép tính tạo cộng trừ phạm vi 10 Tự kỷ/ tự kỉ Tự kỷ - Phát triển kĩ năng học tập cơ bản Tiền lớp 1 giai đoạn phát triển (5-6 tuổi) Giáo dục sớm từ 4-5 tuổi não trái left brain"
+  },
+  {
+    "id": "toancoban_list_taosomaxmin",
+    "category": "toancoban",
+    "timeout": 90,
+    "name": {
+      "en": "Create max min number",
+      "vi": "Tạo số max min"
+    },
+    "difficulty": "C",
+    "search_text": "toán 4 tuổi, 5 tuổi, 6 tuổi, 4 years, 5 years, 6 years, math number create max min largest smallest toán số tạo số lớn nhất nhỏ nhất não trái left brain"
+  },
+  {
+    "id": "toancoban_list_thuocke",
+    "category": "toancoban",
+    "timeout": 90,
+    "name": {
+      "en": "Ruler",
+      "vi": "Thước kẻ"
+    },
+    "difficulty": "B",
+    "search_text": "toán 2 tuổi, 3 tuổi, 2 years, 3 years, math ruler measuring tool length unit cm toán thước kẻ đo chiều dài đơn vị cm não trái left brain"
+  },
+  {
+    "id": "toancoban_list_timso",
+    "category": "toancoban",
+    "timeout": 90,
+    "name": {
+      "en": "Find number",
+      "vi": "Tìm số"
+    },
+    "difficulty": "C",
+    "search_text": "toán 4 tuổi, 5 tuổi, 6 tuổi, 4 years, 5 years, 6 years, math number find search locate number recognition toán số tìm kiếm định vị nhận biết số Tự kỷ/ tự kỉ Tự kỷ - Phát triển kĩ năng học tập cơ bản não trái left brain"
+  },
+  {
+    "id": "toancoban_list_timsomaxmin",
+    "category": "toancoban",
+    "name": {
+      "en": "Find max min number",
+      "vi": "Tìm số max min"
+    },
+    "difficulty": "B",
+    "freetoplay": true,
+    "search_text": "toán 2 tuổi, 3 tuổi, 2 years, 3 years, math number find max min largest smallest number recognition toán số tìm số lớn nhất nhỏ nhất nhận biết số Tự kỷ/ tự kỉ Tự kỷ - Phát triển kĩ năng học tập cơ bản Tiền lớp 1 giai đoạn làm quen (4 tuổi) Giáo dục sớm từ 4-5 tuổi Tự kỷ/ tự kỉ Tự kỷ - Phát triển kĩ năng học tập cơ bản Tiền lớp 1 giai đoạn hoàn thiện (6-7 tuổi) Giáo dục sớm từ 6-7 tuổi não trái left brain"
+  },
+  {
+    "id": "toancoban_list_timsomaxminpv100",
+    "category": "toancoban",
+    "name": {
+      "en": "Find max min number within 100",
+      "vi": "Tìm số max min phạm vi 100"
+    },
+    "difficulty": "C",
+    "search_text": "toán 4 tuổi, 5 tuổi, 6 tuổi, 4 years, 5 years, 6 years, math number find max min largest smallest within 100 toán số tìm số lớn nhất nhỏ nhất phạm vi 100 Tự kỷ/ tự kỉ Tự kỷ - Phát triển kĩ năng học tập cơ bản Tiền lớp 1 giai đoạn hoàn thiện (6-7 tuổi) Giáo dục sớm từ 6-7 tuổi não trái left brain"
+  },
+  {
+    "id": "toancoban_list_timsothieu",
+    "category": "toancoban",
+    "name": {
+      "en": "Find missing number",
+      "vi": "Tìm số thiếu"
+    },
+    "difficulty": "B",
+    "search_text": "toán 2 tuổi, 3 tuổi, 2 years, 3 years, math number missing number find sequence toán số số thiếu tìm dãy số Tự kỷ/ tự kỉ Tự kỷ - Phát triển kĩ năng học tập cơ bản Tiền lớp 1/tiền tiểu học Tiền lớp 1 giai đoạn làm quen (4 tuổi) Tiền lớp 1 giai đoạn phát triển (5-6 tuổi) Giáo dục sớm từ 4-5 tuổi não trái left brain"
+  },
+  {
+    "id": "toancoban_list_toanchuthap",
+    "category": "toancoban",
+    "timeout": 120,
+    "name": {
+      "en": "Crossword math",
+      "vi": "Toán chữ thập"
+    },
+    "difficulty": "C",
+    "search_text": "toán 4 tuổi, 5 tuổi, 6 tuổi, 4 years, 5 years, 6 years, math crossword math puzzle addition subtraction toán chữ thập ô chữ phép cộng trừ Tự kỷ/ tự kỉ Tự kỷ - Phát triển kĩ năng học tập cơ bản Tiền lớp 1 giai đoạn phát triển (5-6 tuổi) Giáo dục sớm từ 4-5 tuổi não trái left brain"
+  },
+  {
+    "id": "toancoban_list_toanchuthap2",
+    "category": "toancoban",
+    "timeout": 120,
+    "name": {
+      "en": "Crossword math 2",
+      "vi": "Toán chữ thập 2"
+    },
+    "difficulty": "D",
+    "search_text": "toán 7 tuổi, 8 tuổi, 7 years, 8 years, math crossword math puzzle addition subtraction toán chữ thập ô chữ phép cộng trừ nâng cao Tự kỷ/ tự kỉ Tự kỷ - Phát triển kĩ năng học tập cơ bản Tiền lớp 1 giai đoạn hoàn thiện (6-7 tuổi) Giáo dục sớm từ 6-7 tuổi não trái left brain"
+  },
+  {
+    "id": "toancoban_list_tomautheoso",
+    "category": "toancoban",
+    "timeout": 200,
+    "name": {
+      "en": "Coloring by number",
+      "vi": "Tô màu theo số"
+    },
+    "difficulty": "B",
+    "search_text": "toán 2 tuổi, 3 tuổi, 2 years, 3 years, math coloring by number color recognition numbers toán tô màu theo số nhận biết màu số não trái left brain"
+  },
+  {
+    "id": "toancoban_list_vedoanthang",
+    "category": "toancoban",
+    "timeout": 90,
+    "name": {
+      "en": "Draw line segment",
+      "vi": "Vẽ đoạn thẳng"
+    },
+    "difficulty": "C",
+    "search_text": "toán 4 tuổi, 5 tuổi, 6 tuổi, 4 years, 5 years, 6 years, math geometry line segment draw straight line toán hình học đoạn thẳng vẽ đường thẳng Tự kỷ/ tự kỉ Tự kỷ - Phát triển kĩ năng học tập cơ bản Tiền lớp 1 giai đoạn phát triển (5-6 tuổi) Giáo dục sớm từ 4-5 tuổi não trái left brain"
+  },
+  {
+    "id": "toancoban_list_xemgiochan",
+    "category": "toancoban",
+    "name": {
+      "en": "Read time",
+      "vi": "Xem giờ chẵn"
+    },
+    "difficulty": "C",
+    "search_text": "toán 4 tuổi, 5 tuổi, 6 tuổi, 4 years, 5 years, 6 years, math time telling clock o'clock read time hour toán xem giờ đồng hồ giờ đúng Tự kỷ/ tự kỉ Tự kỷ - Phát triển kĩ năng học tập cơ bản Tiền lớp 1 giai đoạn hoàn thiện (6-7 tuổi) Giáo dục sớm từ 6-7 tuổi não trái left brain"
+  },
+  {
+    "id": "toancoban_list_xemgiophut",
+    "category": "toancoban",
+    "timeout": 90,
+    "name": {
+      "en": "Read hour and minute",
+      "vi": "Xem giờ phút"
+    },
+    "difficulty": "D",
+    "search_text": "toán 7 tuổi, 8 tuổi, 7 years, 8 years, math time telling clock hour minute read time toán xem giờ đồng hồ giờ phút Tự kỷ/ tự kỉ Tự kỷ - Phát triển kĩ năng học tập cơ bản Tiền lớp 1 giai đoạn hoàn thiện (6-7 tuổi) Giáo dục sớm từ 6-7 tuổi não trái left brain"
+  },
+  {
+    "id": "toancoban_list_xemphut",
+    "category": "toancoban",
+    "name": {
+      "en": "Read minutes",
+      "vi": "Xem phút"
+    },
+    "difficulty": "D",
+    "search_text": "toán 7 tuổi, 8 tuổi, 7 years, 8 years, math time telling clock minute read minutes toán xem giờ đồng hồ phút Tự kỷ/ tự kỉ Tự kỷ - Phát triển kĩ năng học tập cơ bản Tiền lớp 1 giai đoạn hoàn thiện (6-7 tuổi) Giáo dục sớm từ 6-7 tuổi não trái left brain"
+  },
+  {
+    "id": "toancoban_list_xephang",
+    "category": "toancoban",
+    "name": {
+      "en": "Line up",
+      "vi": "Xếp hàng"
+    },
+    "difficulty": "B",
+    "search_text": "toán 2 tuổi, 3 tuổi, 2 years, 3 years, math ordering line up sequence arrange toán thứ tự xếp hàng sắp xếp thấp cao Tự kỷ/ tự kỉ Tự kỷ - Phát triển kĩ năng học tập cơ bản Tiền lớp 1 giai đoạn làm quen (4 tuổi) Giáo dục sớm từ 4-5 tuổi não trái left brain"
+  },
+  {
+    "id": "toancoban_list_xepquediem",
+    "category": "toancoban",
+    "timeout": 120,
+    "name": {
+      "en": "Matchsticks",
+      "vi": "Xếp que diêm"
+    },
+    "difficulty": "B",
+    "search_text": "toán 2 tuổi, 3 tuổi, 2 years, 3 years, toán que diêm sắp xếp math nhận biết số đếm số lượng counting count số não trái left brain"
+  },
+  {
+    "id": "toannangcao_list_12thang",
+    "category": "toannangcao",
+    "timeout": 120,
+    "name": {
+      "en": "12 months",
+      "vi": "12 tháng"
+    },
+    "difficulty": "D",
+    "search_text": "toán 4 tuổi, 5 tuổi, 4 years, 5 years, math months year calendar 12 months toán thời gian tháng năm lịch 12 tháng 4 mùa xuân hè thu đông não trái left brain"
+  },
+  {
+    "id": "toannangcao_list_banhrangxoay",
+    "category": "toannangcao",
+    "name": {
+      "en": "Rotating gears",
+      "vi": "Bánh răng xoay"
+    },
+    "difficulty": "D",
+    "search_text": "toán Kangaroo IKMC IMEC GJMAT FISO WIMO TIMO HKIMO SEAMO SASMO ASMO AMC IMAS APMOPS Olympic quốc tế mô phỏng vật lý chuyển động ăn khớp stem não trái left brain"
+  },
+  {
+    "id": "toannangcao_list_banhxebian",
+    "category": "toannangcao",
+    "timeout": 120,
+    "name": {
+      "en": "Number wheel puzzle",
+      "vi": "Bánh xe bí ẩn"
+    },
+    "difficulty": "D",
+    "search_text": "bánh xe số tính tổng đối diện toán Kangaroo IKMC IMEC GJMAT FISO WIMO TIMO HKIMO SEAMO SASMO ASMO AMC IMAS APMOPS Olympic quốc tế ghép cặp số tổng đối xứng stem não trái left brain"
+  },
+  {
+    "id": "toannangcao_list_banhxemau",
+    "category": "toannangcao",
+    "timeout": 120,
+    "name": {
+      "en": "Colored wheels",
+      "vi": "Bánh xe màu"
+    },
+    "difficulty": "D",
+    "search_text": "toán Kangaroo IKMC IMEC GJMAT FISO WIMO TIMO HKIMO SEAMO SASMO ASMO AMC IMAS APMOPS Olympic quốc tế stem não trái left brain"
+  },
+  {
+    "id": "toannangcao_list_bothop",
+    "category": "toannangcao",
+    "name": {
+      "en": "Box removal puzzle",
+      "vi": "Loại bỏ khối hộp"
+    },
+    "difficulty": "D",
+    "search_text": "toán Kangaroo IKMC IMEC GJMAT FISO WIMO TIMO HKIMO SEAMO SASMO ASMO AMC IMAS APMOPS Olympic quốc tế stem trừ subtraction stacking puzzle không gian não trái left brain"
+  },
+  {
+    "id": "toannangcao_list_botxu",
+    "category": "toannangcao",
+    "name": {
+      "en": "Coin removal puzzle",
+      "vi": "Bớt xu"
+    },
+    "difficulty": "D",
+    "search_text": "toán Kangaroo IKMC IMEC GJMAT FISO WIMO TIMO HKIMO SEAMO SASMO ASMO AMC IMAS APMOPS Olympic quốc tế stem trừ subtraction stacking puzzle não trái left brain"
+  },
+  {
+    "id": "toannangcao_list_cantui",
+    "category": "toannangcao",
+    "name": {
+      "en": "Bag scale",
+      "vi": "Cân túi"
+    },
+    "difficulty": "D",
+    "search_text": "toán Kangaroo IKMC IMEC GJMAT FISO WIMO TIMO HKIMO SEAMO SASMO ASMO AMC IMAS APMOPS Olympic quốc tế stem trừ subtraction stacking puzzle não trái left brain"
+  },
+  {
+    "id": "toannangcao_list_chiakeo",
+    "category": "toannangcao",
+    "name": {
+      "en": "Candy sharing",
+      "vi": "Chia kẹo"
+    },
+    "difficulty": "D",
+    "search_text": "toán 6 tuổi, 7 tuổi, 8 tuổi, 6 years, 7 years, 8 years, math sharing divide candy distribution equal parts toán chia kẹo phân chia đều phần bằng nhau não trái left brain"
+  },
+  {
+    "id": "toannangcao_list_chiapizza",
+    "category": "toannangcao",
+    "name": {
+      "en": "Pizza sharing",
+      "vi": "Chia pizza"
+    },
+    "difficulty": "D",
+    "search_text": "toán 4 tuổi, 5 tuổi, 4 years, 5 years, math sharing divide pizza slices distribution equal parts toán chia pizza miếng phân chia đều phần bằng nhau não trái left brain"
+  },
+  {
+    "id": "toannangcao_list_chokeo",
+    "category": "toannangcao",
+    "name": {
+      "en": "Candy giving",
+      "vi": "Cho kẹo"
+    },
+    "difficulty": "D",
+    "search_text": "toán 4 tuổi, 5 tuổi, 4 years, 5 years, math giving candy sharing distribution equal parts toán cho kẹo phân chia đều phần bằng nhau não trái left brain"
+  },
+  {
+    "id": "toannangcao_list_conghinh",
+    "category": "toannangcao",
+    "name": {
+      "en": "Shape addition",
+      "vi": "Cộng hình"
+    },
+    "difficulty": "D",
+    "search_text": "toán Kangaroo IKMC IMEC GJMAT FISO WIMO TIMO HKIMO SEAMO SASMO ASMO AMC IMAS APMOPS Olympic quốc tế stem math shape addition combine shapes geometry toán hình cộng hình kết hợp hình học não trái left brain"
+  },
+  {
+    "id": "toannangcao_list_congtraicay",
+    "category": "toannangcao",
+    "name": {
+      "en": "Fruit addition",
+      "vi": "Cộng trái cây"
+    },
+    "difficulty": "D",
+    "search_text": "toán Kangaroo IKMC IMEC GJMAT FISO WIMO TIMO HKIMO SEAMO SASMO ASMO AMC IMAS APMOPS Olympic quốc tế stem math fruit addition combine fruits counting toán trái cây cộng trái cây kết hợp đếm số lượng não trái left brain"
+  },
+  {
+    "id": "toannangcao_list_dayso",
+    "category": "toannangcao",
+    "name": {
+      "en": "Number sequence",
+      "vi": "Dãy số"
+    },
+    "difficulty": "D",
+    "search_text": "toán Kangaroo IKMC IMEC GJMAT FISO WIMO TIMO HKIMO SEAMO SASMO ASMO AMC IMAS APMOPS Olympic quốc tế stem math number sequence pattern logic reasoning toán dãy số hình mẫu logic suy luận não trái left brain"
+  },
+  {
+    "id": "toannangcao_list_dembantay",
+    "category": "toannangcao",
+    "name": {
+      "en": "Count fingers",
+      "vi": "Đếm bàn tay"
+    },
+    "difficulty": "D",
+    "search_text": "toán Kangaroo IKMC IMEC GJMAT FISO WIMO TIMO HKIMO SEAMO SASMO ASMO AMC IMAS APMOPS Olympic quốc tế stem math counting hands body parts number recognition toán đếm ngón tay bàn tay bộ phận cơ thể nhận biết số não trái left brain"
+  },
+  {
+    "id": "toannangcao_list_demdoanday",
+    "category": "toannangcao",
+    "name": {
+      "en": "Count the wire",
+      "vi": "Đếm đoạn dây"
+    },
+    "difficulty": "D",
+    "search_text": "toán Kangaroo IKMC IMEC GJMAT FISO WIMO TIMO HKIMO SEAMO SASMO ASMO AMC IMAS APMOPS Olympic quốc tế stem rope cắt dây thừng não trái left brain"
+  },
+  {
+    "id": "toannangcao_list_demdongvatnuoi",
+    "category": "toannangcao",
+    "name": {
+      "en": "Count pets",
+      "vi": "Đếm động vật nuôi"
+    },
+    "difficulty": "D",
+    "search_text": "toán Kangaroo IKMC IMEC GJMAT FISO WIMO TIMO HKIMO SEAMO SASMO ASMO AMC IMAS APMOPS Olympic quốc tế stem math counting pets animals domestic animals number recognition thú cưng nhận biết số não trái left brain"
+  },
+  {
+    "id": "toannangcao_list_demgach",
+    "category": "toannangcao",
+    "name": {
+      "en": "Count bricks",
+      "vi": "Đếm gạch"
+    },
+    "difficulty": "D",
+    "search_text": "toán Kangaroo IKMC IMEC GJMAT FISO WIMO TIMO HKIMO SEAMO SASMO ASMO AMC IMAS APMOPS Olympic quốc tế stem math counting bricks building blocks number recognition toán đếm gạch khối xây dựng nhận biết số não trái left brain"
+  },
+  {
+    "id": "toannangcao_list_demgachkhuyet",
+    "category": "toannangcao",
+    "name": {
+      "en": "Count missing bricks",
+      "vi": "Đếm gạch khuyết"
+    },
+    "difficulty": "D",
+    "search_text": "toán 6 tuổi, 7 tuổi, 8 tuổi, 6 years, 7 years, 8 years, math counting missing bricks building blocks number recognition toán đếm gạch khuyết khối xây dựng nhận biết số não trái left brain"
+  },
+  {
+    "id": "toannangcao_list_demhinh",
+    "category": "toannangcao",
+    "name": {
+      "en": "Count shapes",
+      "vi": "Đếm hình"
+    },
+    "difficulty": "D",
+    "search_text": "toán Kangaroo IKMC IMEC GJMAT FISO WIMO TIMO HKIMO SEAMO SASMO ASMO AMC IMAS APMOPS Olympic quốc tế stem math counting shapes geometry number recognition toán đếm hình hình học nhận biết số não trái left brain"
+  },
+  {
+    "id": "toannangcao_list_demhinhquyluat",
+    "category": "toannangcao",
+    "name": {
+      "en": "Count shapes with pattern",
+      "vi": "Đếm hình quy luật"
+    },
+    "difficulty": "D",
+    "search_text": "toán Kangaroo IKMC IMEC GJMAT FISO WIMO TIMO HKIMO SEAMO SASMO ASMO AMC IMAS APMOPS Olympic quốc tế stem math counting shapes pattern sequence logic toán đếm hình hình mẫu dãy số logic não trái left brain"
+  },
+  {
+    "id": "toannangcao_list_demtaytraiphai",
+    "category": "toannangcao",
+    "name": {
+      "en": "Count left and right hands",
+      "vi": "Đếm tay trái phải"
+    },
+    "difficulty": "D",
+    "search_text": "toán Kangaroo IKMC IMEC GJMAT FISO WIMO TIMO HKIMO SEAMO SASMO ASMO AMC IMAS APMOPS Olympic quốc tế stem math counting left right hands body parts orientation toán đếm tay trái phải bộ phận cơ thể định hướng não trái left brain"
+  },
+  {
+    "id": "toannangcao_list_demtiengga",
+    "category": "toannangcao",
+    "name": {
+      "en": "Count chicken crows",
+      "vi": "Đếm tiếng gà"
+    },
+    "difficulty": "D",
+    "search_text": "toán Kangaroo IKMC IMEC GJMAT FISO WIMO TIMO HKIMO SEAMO SASMO ASMO AMC IMAS APMOPS Olympic quốc tế stem math counting chick crows sounds animal sounds number recognition toán đếm tiếng gà âm thanh động vật nhận biết số não trái left brain"
+  },
+  {
+    "id": "toannangcao_list_themquediem",
+    "category": "toannangcao",
+    "name": {
+      "en": "Add Matchsticks",
+      "vi": "Thêm que diêm"
+    },
+    "difficulty": "D",
+    "search_text": "toán Kangaroo IKMC IMEC GJMAT FISO WIMO TIMO HKIMO SEAMO SASMO ASMO AMC IMAS APMOPS Olympic quốc tế stem math dots move slide position coordinate geometry toán que diêm dịch chuyển vị trí tọa độ hình học vẽ số tạo số tạo phép tính đúng não trái left brain"
+  },
+  {
+    "id": "toannangcao_list_botquediem",
+    "category": "toannangcao",
+    "name": {
+      "en": "Remove Matchsticks",
+      "vi": "Bớt que diêm"
+    },
+    "difficulty": "D",
+    "search_text": "toán Kangaroo IKMC IMEC GJMAT FISO WIMO TIMO HKIMO SEAMO SASMO ASMO AMC IMAS APMOPS Olympic quốc tế stem math dots move slide position coordinate geometry toán que diêm dịch chuyển vị trí tọa độ hình học vẽ số tạo số tạo phép tính đúng não trái left brain"
+  },
+  {
+    "id": "toannangcao_list_dichuyenquediem",
+    "category": "toannangcao",
+    "name": {
+      "en": "Move Matchsticks",
+      "vi": "Dịch chuyển que diêm"
+    },
+    "difficulty": "D",
+    "search_text": "toán Kangaroo IKMC IMEC GJMAT FISO WIMO TIMO HKIMO SEAMO SASMO ASMO AMC IMAS APMOPS Olympic quốc tế stem math dots move slide position coordinate geometry toán que diêm dịch chuyển vị trí tọa độ hình học vẽ số tạo số tạo phép tính đúng não trái left brain"
+  },
+  {
+    "id": "toannangcao_list_dienhop",
+    "category": "toannangcao",
+    "name": {
+      "en": "Fill in boxes",
+      "vi": "Điền hộp"
+    },
+    "difficulty": "D",
+    "search_text": "toán Kangaroo IKMC IMEC GJMAT FISO WIMO TIMO HKIMO SEAMO SASMO ASMO AMC IMAS APMOPS Olympic quốc tế stem math boxes fill in numbers missing numbers sequence toán hộp điền số số thiếu dãy số não trái left brain"
+  },
+  {
+    "id": "toannangcao_list_demvongtronchuabong",
+    "category": "toannangcao",
+    "name": {
+      "en": "Count the circles containing the ball",
+      "vi": "Đếm vòng tròn chứa bóng"
+    },
+    "difficulty": "D",
+    "search_text": "toán Kangaroo IKMC IMEC GJMAT FISO WIMO TIMO HKIMO SEAMO SASMO ASMO AMC IMAS APMOPS Olympic quốc tế stem tenis não trái left brain"
+  },
+  {
+    "id": "toannangcao_list_doitien",
+    "category": "toannangcao",
+    "name": {
+      "en": "Money exchange",
+      "vi": "Đổi tiền"
+    },
+    "difficulty": "D",
+    "search_text": "toán Kangaroo IKMC IMEC GJMAT FISO WIMO TIMO HKIMO SEAMO SASMO ASMO AMC IMAS APMOPS Olympic quốc tế stem math money exchange currency value transaction toán đổi tiền tiền tệ giá trị giao dịch não trái left brain"
+  },
+  {
+    "id": "toannangcao_list_doixu",
+    "category": "toannangcao",
+    "name": {
+      "en": "Coin exchange",
+      "vi": "Đổi xu"
+    },
+    "difficulty": "D",
+    "search_text": "toán Kangaroo IKMC IMEC GJMAT FISO WIMO TIMO HKIMO SEAMO SASMO ASMO AMC IMAS APMOPS Olympic quốc tế stem math coin exchange currency value transaction toán đổi xu tiền xu tiền tệ giá trị giao dịch não trái left brain"
+  },
+  {
+    "id": "toannangcao_list_dotonhen",
+    "category": "toannangcao",
+    "name": {
+      "en": "Spider silk measurement",
+      "vi": "Đo tơ nhện"
+    },
+    "difficulty": "D",
+    "search_text": "toán Kangaroo IKMC IMEC GJMAT FISO WIMO TIMO HKIMO SEAMO SASMO ASMO AMC IMAS APMOPS Olympic quốc tế stem math ruler measuring tool length unit cm toán thước kẻ đo chiều dài đơn vị cm não trái left brain"
+  },
+  {
+    "id": "toannangcao_list_duongongbay",
+    "category": "toannangcao",
+    "name": {
+      "en": "Flying bee trail",
+      "vi": "Đường ong bay"
+    },
+    "difficulty": "D",
+    "search_text": "toán Kangaroo IKMC IMEC GJMAT FISO WIMO TIMO HKIMO SEAMO SASMO ASMO AMC IMAS APMOPS Olympic quốc tế stem quỹ đạo vật lý não trái left brain"
+  },
+  {
+    "id": "toannangcao_list_hinhnangnhe",
+    "category": "toannangcao",
+    "name": {
+      "en": "Heavy and light shapes",
+      "vi": "Hình nặng nhẹ"
+    },
+    "difficulty": "D",
+    "search_text": "toán Kangaroo IKMC IMEC GJMAT FISO WIMO TIMO HKIMO SEAMO SASMO ASMO AMC IMAS APMOPS Olympic quốc tế stem math comparison heavy light shapes weight balance toán so sánh nặng nhẹ hình dạng trọng lượng cân bằng não trái left brain"
+  },
+  {
+    "id": "toannangcao_list_lanhdiaong",
+    "category": "toannangcao",
+    "name": {
+      "en": "Bee territory",
+      "vi": "Lãnh địa ong"
+    },
+    "difficulty": "D",
+    "search_text": "toán Kangaroo IKMC IMEC GJMAT FISO WIMO TIMO HKIMO SEAMO SASMO ASMO AMC IMAS APMOPS Olympic quốc tế stem count counting flowers in out shapes circle rectangle triangle đếm hoa trong ngoài hình tam giác hình tròn hình chữ nhật não trái left brain"
+  },
+  {
+    "id": "toannangcao_list_laphoptrong",
+    "category": "toannangcao",
+    "name": {
+      "en": "Fill in the blank box",
+      "vi": "Lấp hộp trống"
+    },
+    "difficulty": "D",
+    "search_text": "toán Kangaroo IKMC IMEC GJMAT FISO WIMO TIMO HKIMO SEAMO SASMO ASMO AMC IMAS APMOPS Olympic quốc tế stem math box assemble hollow build 3D geometry toán hình học không gian não trái left brain"
+  },
+  {
+    "id": "toannangcao_list_loaibohinh",
+    "category": "toannangcao",
+    "name": {
+      "en": "Shape elimination",
+      "vi": "Loại bỏ hình"
+    },
+    "difficulty": "D",
+    "search_text": "toán Kangaroo IKMC IMEC GJMAT FISO WIMO TIMO HKIMO SEAMO SASMO ASMO AMC IMAS APMOPS Olympic quốc tế stem math shape elimination remove identify different shape toán hình loại bỏ hình nhận biết hình khác biệt não trái left brain"
+  },
+  {
+    "id": "toannangcao_list_mahoacaesar",
+    "category": "toannangcao",
+    "name": {
+      "en": "Caesar cipher",
+      "vi": "Mã hóa caesar"
+    },
+    "difficulty": "D",
+    "search_text": "toán Kangaroo IKMC IMEC GJMAT FISO WIMO TIMO HKIMO SEAMO SASMO ASMO AMC IMAS APMOPS Olympic quốc tế stem math cipher caesar code cryptography secret message toán mã hóa caesar mật mã thông điệp bí mật não trái left brain"
+  },
+  {
+    "id": "toannangcao_list_ngaymai",
+    "category": "toannangcao",
+    "name": {
+      "en": "Tomorrow",
+      "vi": "Ngày mai"
+    },
+    "difficulty": "D",
+    "search_text": "toán Kangaroo IKMC IMEC GJMAT FISO WIMO TIMO HKIMO SEAMO SASMO ASMO AMC IMAS APMOPS Olympic quốc tế stem math time day tomorrow calendar sequence toán thời gian ngày mai lịch trình tự não trái left brain"
+  },
+  {
+    "id": "toannangcao_list_ngaythu",
+    "category": "toannangcao",
+    "name": {
+      "en": "Day of week",
+      "vi": "Ngày thứ"
+    },
+    "difficulty": "D",
+    "search_text": "toán Kangaroo IKMC IMEC GJMAT FISO WIMO TIMO HKIMO SEAMO SASMO ASMO AMC IMAS APMOPS Olympic quốc tế stem math time day of week calendar days sequence toán thời gian ngày thứ lịch ngày trong tuần trình tự não trái left brain"
+  },
+  {
+    "id": "toannangcao_list_tuansau",
+    "category": "toannangcao",
+    "name": {
+      "en": "Next week",
+      "vi": "Tuần sau"
+    },
+    "difficulty": "D",
+    "search_text": "toán Kangaroo IKMC IMEC GJMAT FISO WIMO TIMO HKIMO SEAMO SASMO ASMO AMC IMAS APMOPS Olympic quốc tế stem math time day of week calendar days sequence toán thời gian ngày thứ lịch ngày trong tuần trình tự tuần kế tiếp não trái left brain"
+  },
+  {
+    "id": "toannangcao_list_nhadiem",
+    "category": "toannangcao",
+    "name": {
+      "en": "Matchsticks House",
+      "vi": "Nhà diêm"
+    },
+    "difficulty": "D",
+    "search_text": "toán Kangaroo IKMC IMEC GJMAT FISO WIMO TIMO HKIMO SEAMO SASMO ASMO AMC IMAS APMOPS Olympic quốc tế stem math connect geometry toán xếp que diêm hình nhà hình cầu hình học não trái left brain"
+  },
+  {
+    "id": "toannangcao_list_o5so",
+    "category": "toannangcao",
+    "timeout": 120,
+    "name": {
+      "en": "5 number cells",
+      "vi": "Ô 5 số"
+    },
+    "difficulty": "D",
+    "search_text": "toán Kangaroo IKMC IMEC GJMAT FISO WIMO TIMO HKIMO SEAMO SASMO ASMO AMC IMAS APMOPS Olympic quốc tế stem math number cells 5 numbers grid puzzle toán ô số 5 số lưới tic tac toe não trái left brain"
+  },
+  {
+    "id": "toannangcao_list_quangduongchu",
+    "category": "toannangcao",
+    "name": {
+      "en": "Letter path",
+      "vi": "Quãng đường chữ"
+    },
+    "difficulty": "D",
+    "search_text": "toán Kangaroo IKMC IMEC GJMAT FISO WIMO TIMO HKIMO SEAMO SASMO ASMO AMC IMAS APMOPS Olympic quốc tế stem math letter path alphabet sequence direction toán chữ cái quãng đường bảng chữ cái trình tự hướng đi não trái left brain"
+  },
+  {
+    "id": "toannangcao_list_quyluatchu",
+    "category": "toannangcao",
+    "name": {
+      "en": "Letter pattern",
+      "vi": "Quy luật chữ"
+    },
+    "difficulty": "D",
+    "search_text": "toán Kangaroo IKMC IMEC GJMAT FISO WIMO TIMO HKIMO SEAMO SASMO ASMO AMC IMAS APMOPS Olympic quốc tế stem math letter pattern alphabet sequence logic toán chữ cái hình mẫu bảng chữ cái trình tự logic não trái left brain"
+  },
+  {
+    "id": "toannangcao_list_songaytuan",
+    "category": "toannangcao",
+    "name": {
+      "en": "Days of the week",
+      "vi": "Số ngày tuần"
+    },
+    "difficulty": "D",
+    "search_text": "toán Kangaroo IKMC IMEC GJMAT FISO WIMO TIMO HKIMO SEAMO SASMO ASMO AMC IMAS APMOPS Olympic quốc tế stem math days of week number calendar time sequence toán số ngày tuần lịch thời gian trình tự não trái left brain"
+  },
+  {
+    "id": "toannangcao_list_tamopsango",
+    "category": "toannangcao",
+    "name": {
+      "en": "Wood floor panels",
+      "vi": "Tấm ốp sàn gỗ"
+    },
+    "difficulty": "D",
+    "search_text": "toán Kangaroo IKMC IMEC GJMAT FISO WIMO TIMO HKIMO SEAMO SASMO ASMO AMC IMAS APMOPS Olympic quốc tế stem length width tính chiều dài chiều rộng não trái left brain"
+  },
+  {
+    "id": "toannangcao_list_taopheptinhpv20",
+    "category": "toannangcao",
+    "timeout": 120,
+    "name": {
+      "en": "Create math operation within 20",
+      "vi": "Tạo phép tính phạm vi 20"
+    },
+    "difficulty": "D",
+    "search_text": "toán Kangaroo IKMC IMEC GJMAT FISO WIMO TIMO HKIMO SEAMO SASMO ASMO AMC IMAS APMOPS Olympic quốc tế stem math operation create addition subtraction within 20 toán phép tính tạo cộng trừ phạm vi 20 Tự kỷ/ tự kỉ Tự kỷ - Phát triển kĩ năng học tập cơ bản Tiền lớp 1 giai đoạn hoàn thiện (6-7 tuổi) Giáo dục sớm từ 6-7 tuổi não trái left brain"
+  },
+  {
+    "id": "toannangcao_list_taopheptinhpv50",
+    "category": "toannangcao",
+    "timeout": 120,
+    "name": {
+      "en": "Create math operation within 50",
+      "vi": "Tạo phép tính phạm vi 50"
+    },
+    "difficulty": "D",
+    "search_text": "toán Kangaroo IKMC IMEC GJMAT FISO WIMO TIMO HKIMO SEAMO SASMO ASMO AMC IMAS APMOPS Olympic quốc tế stem math operation create addition subtraction within 50 toán phép tính tạo cộng trừ phạm vi 50 não trái left brain"
+  },
+  {
+    "id": "toannangcao_list_taopheptinhpv100",
+    "category": "toannangcao",
+    "timeout": 120,
+    "name": {
+      "en": "Create math operation within 100",
+      "vi": "Tạo phép tính phạm vi 100"
+    },
+    "difficulty": "D",
+    "search_text": "toán Kangaroo IKMC IMEC GJMAT FISO WIMO TIMO HKIMO SEAMO SASMO ASMO AMC IMAS APMOPS Olympic quốc tế stem math operation create addition subtraction within 100 toán phép tính tạo cộng trừ phạm vi 100 não trái left brain"
+  },
+  {
+    "id": "toannangcao_list_thapvuongtron",
+    "category": "toannangcao",
+    "name": {
+      "en": "Square circle tower",
+      "vi": "Tháp vuông tròn"
+    },
+    "difficulty": "D",
+    "search_text": "toán Kangaroo IKMC IMEC GJMAT FISO WIMO TIMO HKIMO SEAMO SASMO ASMO AMC IMAS APMOPS Olympic quốc tế stem math tower square circle shapes geometry 3D toán tháp vuông tròn hình dạng hình học 3D não trái left brain"
+  },
+  {
+    "id": "toannangcao_list_tinhgionhay",
+    "category": "toannangcao",
+    "name": {
+      "en": "Calculate jumping hours",
+      "vi": "Tính giờ nhảy"
+    },
+    "difficulty": "D",
+    "search_text": "toán Kangaroo IKMC IMEC GJMAT FISO WIMO TIMO HKIMO SEAMO SASMO ASMO AMC IMAS APMOPS Olympic quốc tế stem math time calculate jumping hours time interval toán thời gian tính giờ nhảy khoảng thời gian jump jumping boy não trái left brain"
+  },
+  {
+    "id": "toannangcao_list_toanchuthappv10",
+    "category": "toannangcao",
+    "timeout": 120,
+    "name": {
+      "en": "Crossword math within 10",
+      "vi": "Toán chữ thập phạm vi 10"
+    },
+    "difficulty": "D",
+    "search_text": "toán Kangaroo IKMC IMEC GJMAT FISO WIMO TIMO HKIMO SEAMO SASMO ASMO AMC IMAS APMOPS Olympic quốc tế stem math crossword math puzzle addition subtraction within 10 toán chữ thập ô chữ phép cộng trừ phạm vi 10 não trái left brain"
+  },
+  {
+    "id": "toannangcao_list_toanchuthappv20",
+    "category": "toannangcao",
+    "timeout": 120,
+    "name": {
+      "en": "Crossword math within 20",
+      "vi": "Toán chữ thập phạm vi 20"
+    },
+    "difficulty": "D",
+    "search_text": "toán Kangaroo IKMC IMEC GJMAT FISO WIMO TIMO HKIMO SEAMO SASMO ASMO AMC IMAS APMOPS Olympic quốc tế stem math crossword math puzzle addition subtraction within 20 toán chữ thập ô chữ phép cộng trừ phạm vi 20 nâng cao não trái left brain"
+  },
+  {
+    "id": "toannangcao_list_toanchuthappv50",
+    "category": "toannangcao",
+    "timeout": 200,
+    "name": {
+      "en": "Crossword math within 50",
+      "vi": "Toán chữ thập phạm vi 50"
+    },
+    "difficulty": "D",
+    "search_text": "toán Kangaroo IKMC IMEC GJMAT FISO WIMO TIMO HKIMO SEAMO SASMO ASMO AMC IMAS APMOPS Olympic quốc tế stem math crossword math puzzle addition subtraction within 50 toán chữ thập ô chữ phép cộng trừ phạm vi 50 não trái left brain"
+  },
+  {
+    "id": "toannangcao_list_toanchuthappv100",
+    "category": "toannangcao",
+    "timeout": 200,
+    "name": {
+      "en": "Crossword math within 100",
+      "vi": "Toán chữ thập phạm vi 100"
+    },
+    "difficulty": "D",
+    "search_text": "toán Kangaroo IKMC IMEC GJMAT FISO WIMO TIMO HKIMO SEAMO SASMO ASMO AMC IMAS APMOPS Olympic quốc tế stem math crossword math puzzle addition subtraction within 100 toán chữ thập ô chữ phép cộng trừ phạm vi 100 não trái left brain"
+  },
+  {
+    "id": "toannangcao_list_tongcanhtamgiac",
+    "category": "toannangcao",
+    "timeout": 120,
+    "name": {
+      "en": "Sum of triangle sides",
+      "vi": "Tổng cạnh tam giác"
+    },
+    "difficulty": "D",
+    "search_text": "toán Kangaroo IKMC IMEC GJMAT FISO WIMO TIMO HKIMO SEAMO SASMO ASMO AMC IMAS APMOPS Olympic quốc tế stem math triangle sum sides geometry perimeter toán tam giác tổng cạnh hình học chu vi não trái left brain"
+  },
+  {
+    "id": "toannangcao_list_tuantruoc",
+    "category": "toannangcao",
+    "name": {
+      "en": "Last week",
+      "vi": "Tuần trước"
+    },
+    "difficulty": "D",
+    "search_text": "toán Kangaroo IKMC IMEC GJMAT FISO WIMO TIMO HKIMO SEAMO SASMO ASMO AMC IMAS APMOPS Olympic quốc tế stem math time week last week calendar sequence toán thời gian tuần tuần trước lịch trình tự não trái left brain"
+  },
+  {
+    "id": "toannangcao_list_xeppheptoan",
+    "category": "toannangcao",
+    "name": {
+      "en": "Arrange operations",
+      "vi": "Xếp phép toán"
+    },
+    "difficulty": "D",
+    "search_text": "toán Kangaroo IKMC IMEC GJMAT FISO WIMO TIMO HKIMO SEAMO SASMO ASMO AMC IMAS APMOPS Olympic quốc tế stem math operation arrange order sequence addition subtraction toán phép toán sắp xếp thứ tự dãy số cộng trừ não trái left brain"
+  },
+  {
+    "id": "toannangcao_list_xucxac",
+    "category": "toannangcao",
+    "name": {
+      "en": "Dice",
+      "vi": "Xúc xắc"
+    },
+    "difficulty": "D",
+    "search_text": "toán Kangaroo IKMC IMEC GJMAT FISO WIMO TIMO HKIMO SEAMO SASMO ASMO AMC IMAS APMOPS Olympic quốc tế stem puzzle sắp xếp cube não trái left brain"
+  },
+  {
+    "id": "tuduy_list_2manhghep",
+    "category": "tuduy",
+    "name": {
+      "en": "2 puzzle pieces",
+      "vi": "2 mảnh ghép"
+    },
+    "difficulty": "C",
+    "search_text": "4 tuổi, 5 tuổi, 6 tuổi, 4 years, 5 years, 6 years, logic puzzle pieces 2 pieces jigsaw ghép hình mảnh ghép 2 mảnh tư duy Tiền lớp 1/tiền tiểu học Tiền lớp 1 giai đoạn hoàn thiện (6-7 tuổi) Giáo dục sớm từ 6-7 tuổi não trái não phải left brain right brain"
+  },
+  {
+    "id": "tuduy_list_2viengach",
+    "category": "tuduy",
+    "name": {
+      "en": "2 bricks",
+      "vi": "2 viên gạch"
+    },
+    "difficulty": "C",
+    "search_text": "4 tuổi, 5 tuổi, 6 tuổi, 4 years, 5 years, 6 years, logic bricks building blocks 2 bricks construction gạch xây dựng 2 viên gạch lắp ráp tư duy suy luận lập luận phản biện critical thinking hệ thống iq lập trình trí tuệ Tiền lớp 1/tiền tiểu học Tiền lớp 1 giai đoạn hoàn thiện (6-7 tuổi) Giáo dục sớm từ 6-7 tuổi não trái não phải left brain right brain"
+  },
+  {
+    "id": "tuduy_list_bongnuoc",
+    "category": "tuduy",
+    "name": {
+      "en": "Water bubbles",
+      "vi": "Bóng nước"
+    },
+    "difficulty": "C",
+    "search_text": "4 tuổi, 5 tuổi, 6 tuổi, 4 years, 5 years, 6 years, logic water bubbles liquid soap bubbles physics bong bóng nước xà phòng vật lý tư duy suy luận lập luận phản biện critical thinking hệ thống iq lập trình trí tuệ Tiền lớp 1/tiền tiểu học Tiền lớp 1 giai đoạn hoàn thiện (6-7 tuổi) Giáo dục sớm từ 6-7 tuổi não trái não phải left brain right brain"
+  },
+  {
+    "id": "tuduy_list_catgiay",
+    "category": "tuduy",
+    "name": {
+      "en": "Paper cutting",
+      "vi": "Cắt giấy"
+    },
+    "difficulty": "C",
+    "search_text": "4 tuổi, 5 tuổi, 6 tuổi, 4 years, 5 years, 6 years, logic paper cutting craft scissors paper art cắt giấy thủ công kéo giấy mỹ thuật tư duy suy luận lập luận phản biện critical thinking hệ thống iq lập trình trí tuệ Tiền lớp 1/tiền tiểu học Tiền lớp 1 giai đoạn phát triển (5-6 tuổi) Giáo dục sớm từ 4-5 tuổi não trái não phải left brain right brain"
+  },
+  {
+    "id": "tuduy_list_chonggiaymau",
+    "category": "tuduy",
+    "name": {
+      "en": "Colored paper stacking",
+      "vi": "Chồng giấy màu"
+    },
+    "difficulty": "C",
+    "search_text": "4 tuổi, 5 tuổi, 6 tuổi, 4 years, 5 years, 6 years, logic paper colored paper stacking layers color chồng giấy màu giấy màu lớp lớp tư duy suy luận lập luận phản biện critical thinking hệ thống iq lập trình trí tuệ Tiền lớp 1/tiền tiểu học Tiền lớp 1 giai đoạn phát triển (5-6 tuổi) Giáo dục sớm từ 4-5 tuổi não trái não phải left brain right brain"
+  },
+  {
+    "id": "tuduy_list_thekhoetlo",
+    "category": "tuduy",
+    "name": {
+      "en": "Hole punched card",
+      "vi": "Thẻ khoét lỗ"
+    },
+    "difficulty": "C",
+    "search_text": "4 tuổi, 5 tuổi, 6 tuổi, 4 years, 5 years, 6 years, logic paper colored paper stacking layers tư duy suy luận lập luận phản biện critical thinking hệ thống iq lập trình trí tuệ xếp chồng stack star ngôi sao Tiền lớp 1/tiền tiểu học Tiền lớp 1 giai đoạn phát triển (5-6 tuổi) Giáo dục sớm từ 4-5 tuổi não trái não phải left brain right brain"
+  },
+  {
+    "id": "tuduy_list_chuechxanh",
+    "category": "tuduy",
+    "name": {
+      "en": "Green frog",
+      "vi": "Chú ếch xanh"
+    },
+    "difficulty": "C",
+    "search_text": "4 tuổi, 5 tuổi, 6 tuổi, 4 years, 5 years, 6 years, logic frog animal green color nature ếch động vật xanh lá cây thiên nhiên tư duy suy luận lập luận phản biện critical thinking hệ thống iq lập trình trí tuệ jump jumping điều khiển control tìm đường đi Tiền lớp 1/tiền tiểu học Tiền lớp 1 giai đoạn phát triển (5-6 tuổi) Giáo dục sớm từ 4-5 tuổi não trái não phải left brain right brain"
+  },
+  {
+    "id": "tuduy_list_diemxuyenchonggiay",
+    "category": "tuduy",
+    "name": {
+      "en": "Pierce through paper layers",
+      "vi": "Điểm xuyên chồng giấy"
+    },
+    "difficulty": "C",
+    "search_text": "4 tuổi, 5 tuổi, 6 tuổi, 4 years, 5 years, 6 years, logic paper pierce layers hole point giấy xuyên lớp điểm lỗ thủng tư duy suy luận lập luận phản biện critical thinking hệ thống iq lập trình trí tuệ Tiền lớp 1/tiền tiểu học Tiền lớp 1 giai đoạn phát triển (5-6 tuổi) Giáo dục sớm từ 4-5 tuổi não trái não phải left brain right brain"
+  },
+  {
+    "id": "tuduy_list_dieukhienoto",
+    "category": "tuduy",
+    "timeout": 200,
+    "name": {
+      "en": "Car control",
+      "vi": "Điều khiển ô tô"
+    },
+    "difficulty": "C",
+    "search_text": "4 tuổi, 5 tuổi, 6 tuổi, 4 years, 5 years, 6 years, logic car control driving vehicle steering wheel ô tô điều khiển lái xe vô lăng tư duy suy luận lập luận phản biện critical thinking hệ thống iq lập trình trí tuệ Tiền lớp 1/tiền tiểu học Tiền lớp 1 giai đoạn phát triển (5-6 tuổi) Giáo dục sớm từ 4-5 tuổi não trái não phải left brain right brain"
+  },
+  {
+    "id": "tuduy_list_domino",
+    "category": "tuduy",
+    "timeout": 60,
+    "name": {
+      "en": "Domino",
+      "vi": "Domino"
+    },
+    "difficulty": "C",
+    "search_text": "4 tuổi, 5 tuổi, 6 tuổi, 4 years, 5 years, 6 years, logic domino tiles game matching pattern quân domino trò chơi ghép hình mẫu tư duy suy luận lập luận phản biện critical thinking hệ thống iq lập trình trí tuệ Tiền lớp 1/tiền tiểu học Tiền lớp 1 giai đoạn phát triển (5-6 tuổi) Giáo dục sớm từ 4-5 tuổi não trái não phải left brain right brain"
+  },
+  {
+    "id": "tuduy_list_dovatlan",
+    "category": "tuduy",
+    "name": {
+      "en": "Rolling objects",
+      "vi": "Đồ vật lăn"
+    },
+    "difficulty": "B",
+    "search_text": "2 tuổi, 3 tuổi, 2 years, 3 years, logic rolling objects roll movement physics gravity đồ vật lăn chuyển động vật lý trọng lực tư duy suy luận lập luận phản biện critical thinking hệ thống iq lập trình trí tuệ Tiền lớp 1/tiền tiểu học Tiền lớp 1 giai đoạn phát triển (5-6 tuổi) Giáo dục sớm từ 4-5 tuổi não trái não phải left brain right brain"
+  },
+  {
+    "id": "tuduy_list_dovatnoi",
+    "category": "tuduy",
+    "name": {
+      "en": "Floating objects",
+      "vi": "Đồ vật nổi"
+    },
+    "difficulty": "B",
+    "search_text": "2 tuổi, 3 tuổi, 2 years, 3 years, logic floating objects float water buoyancy physics đồ vật nổi nước lực đẩy vật lý tư duy suy luận lập luận phản biện critical thinking hệ thống iq lập trình trí tuệ Tiền lớp 1/tiền tiểu học Tiền lớp 1 giai đoạn phát triển (5-6 tuổi) Giáo dục sớm từ 4-5 tuổi não trái não phải left brain right brain"
+  },
+  {
+    "id": "tuduy_list_gapkhoihop",
+    "category": "tuduy",
+    "name": {
+      "en": "Fold cube",
+      "vi": "Gấp khối hộp"
+    },
+    "difficulty": "D",
+    "search_text": "7 tuổi, 8 tuổi, 7 years, 8 years, logic cube fold paper origami 3D shape khối hộp gấp giấy origami 3D hình dạng hình không gian tư duy suy luận lập luận phản biện critical thinking hệ thống iq lập trình trí tuệ Tiền lớp 1/tiền tiểu học Tiền lớp 1 giai đoạn hoàn thiện (6-7 tuổi) Giáo dục sớm từ 6-7 tuổi não trái não phải left brain right brain"
+  },
+  {
+    "id": "tuduy_list_hatmau",
+    "category": "tuduy",
+    "name": {
+      "en": "Colored beads",
+      "vi": "Hạt màu"
+    },
+    "difficulty": "C",
+    "search_text": "4 tuổi, 5 tuổi, 6 tuổi, 4 years, 5 years, 6 years, logic beads colored beads color sorting craft hạt màu hạt cườm màu sắc phân loại thủ công tư duy suy luận lập luận phản biện critical thinking hệ thống iq lập trình trí tuệ Tiền lớp 1/tiền tiểu học Tiền lớp 1 giai đoạn hoàn thiện (6-7 tuổi) Giáo dục sớm từ 6-7 tuổi não trái não phải left brain right brain"
+  },
+  {
+    "id": "tuduy_list_hophoavan",
+    "category": "tuduy",
+    "name": {
+      "en": "Patterned box",
+      "vi": "Hộp hoa văn"
+    },
+    "difficulty": "D",
+    "search_text": "tư duy 7 tuổi, 8 tuổi, 7 years, 8 years, logic box pattern design decoration ornament hộp hoa văn thiết kế trang trí họa tiết tư duy Tiền lớp 1/tiền tiểu học Tiền lớp 1 giai đoạn hoàn thiện (6-7 tuổi) Giáo dục sớm từ 6-7 tuổi não trái não phải left brain right brain"
+  },
+  {
+    "id": "tuduy_list_khobaudaiduong",
+    "category": "tuduy",
+    "name": {
+      "en": "Ocean treasure",
+      "vi": "Kho báu đại dương"
+    },
+    "difficulty": "C",
+    "search_text": "4 tuổi, 5 tuổi, 6 tuổi, 4 years, 5 years, 6 years, logic ocean treasure sea underwater pirate kho báu đại dương biển dưới nước cướp biển tư duy suy luận lập luận phản biện critical thinking hệ thống iq lập trình trí tuệ điều khiển tàu control ship bom mìn Tiền lớp 1/tiền tiểu học Tiền lớp 1 giai đoạn phát triển (5-6 tuổi) Giáo dục sớm từ 4-5 tuổi não trái não phải left brain right brain"
+  },
+  {
+    "id": "tuduy_list_khoigachmau",
+    "category": "tuduy",
+    "name": {
+      "en": "Colored brick blocks",
+      "vi": "Khối gạch màu"
+    },
+    "difficulty": "C",
+    "search_text": "4 tuổi, 5 tuổi, 6 tuổi, 4 years, 5 years, 6 years, logic brick blocks colored blocks building construction khối gạch màu gạch màu xây dựng lắp ráp tư duy suy luận lập luận phản biện critical thinking hệ thống iq lập trình trí tuệ Tiền lớp 1/tiền tiểu học Tiền lớp 1 giai đoạn phát triển (5-6 tuổi) Giáo dục sớm từ 4-5 tuổi não trái não phải left brain right brain"
+  },
+  {
+    "id": "tuduy_list_khoikhongian",
+    "category": "tuduy",
+    "name": {
+      "en": "Spatial blocks",
+      "vi": "Khối không gian"
+    },
+    "difficulty": "D",
+    "search_text": "7 tuổi, 8 tuổi, 7 years, 8 years, logic spatial blocks 3D blocks geometry shape khối không gian 3D hình khối hình học tư duy suy luận lập luận phản biện critical thinking hệ thống iq lập trình trí tuệ Tiền lớp 1/tiền tiểu học Tiền lớp 1 giai đoạn hoàn thiện (6-7 tuổi) Giáo dục sớm từ 6-7 tuổi não trái não phải left brain right brain"
+  },
+  {
+    "id": "tuduy_list_manhghep",
+    "category": "tuduy",
+    "name": {
+      "en": "Puzzle pieces",
+      "vi": "Mảnh ghép"
+    },
+    "difficulty": "B",
+    "search_text": "2 tuổi, 3 tuổi, 2 years, 3 years, logic puzzle pieces jigsaw matching connect ghép hình mảnh ghép khớp nối tư duy suy luận lập luận phản biện critical thinking hệ thống iq lập trình trí tuệ Tiền lớp 1/tiền tiểu học Tiền lớp 1 giai đoạn phát triển (5-6 tuổi) Giáo dục sớm từ 4-5 tuổi não trái não phải left brain right brain"
+  },
+  {
+    "id": "tuduy_list_manhtamgiac",
+    "category": "tuduy",
+    "name": {
+      "en": "Triangle pieces",
+      "vi": "Mảnh tam giác"
+    },
+    "difficulty": "C",
+    "search_text": "4 tuổi, 5 tuổi, 6 tuổi, 4 years, 5 years, 6 years, logic triangle pieces shape geometry puzzle mảnh tam giác hình dạng hình học ghép hình tư duy suy luận lập luận phản biện critical thinking hệ thống iq lập trình trí tuệ Tiền lớp 1/tiền tiểu học Tiền lớp 1 giai đoạn hoàn thiện (6-7 tuổi) Giáo dục sớm từ 6-7 tuổi não trái não phải left brain right brain"
+  },
+  {
+    "id": "tuduy_list_mattrang",
+    "category": "tuduy",
+    "name": {
+      "en": "Moon",
+      "vi": "Mặt trăng"
+    },
+    "difficulty": "C",
+    "search_text": "4 tuổi, 5 tuổi, 6 tuổi, 4 years, 5 years, 6 years, logic moon space night sky celestial body mặt trăng vũ trụ bầu trời đêm thiên thể tư duy sáng tối suy luận lập luận phản biện critical thinking hệ thống iq lập trình trí tuệ Tiền lớp 1/tiền tiểu học Tiền lớp 1 giai đoạn phát triển (5-6 tuổi) Giáo dục sớm từ 4-5 tuổi não trái não phải left brain right brain"
+  },
+  {
+    "id": "tuduy_list_noidaydenmau",
+    "category": "tuduy",
+    "timeout": 120,
+    "name": {
+      "en": "Colored light wire",
+      "vi": "Nối dây đèn màu"
+    },
+    "difficulty": "C",
+    "freetoplay": true,
+    "search_text": "4 tuổi, 5 tuổi, 6 tuổi, 4 years, 5 years, 6 years, logic stringing colored string color follow line nối dây đèn màu dây màu theo đường tư duy thắp sáng lighting bulb up suy luận lập luận phản biện critical thinking hệ thống iq lập trình trí tuệ Tiền lớp 1/tiền tiểu học Tiền lớp 1 giai đoạn phát triển (5-6 tuổi) Giáo dục sớm từ 4-5 tuổi não trái não phải left brain right brain"
+  },
+  {
+    "id": "tuduy_list_ongnuoc",
+    "category": "tuduy",
+    "timeout": 120,
+    "name": {
+      "en": "Water pipes",
+      "vi": "Ống nước"
+    },
+    "difficulty": "C",
+    "search_text": "4 tuổi, 5 tuổi, 6 tuổi, 4 years, 5 years, 6 years, logic water pipes plumbing connect flow water ống nước hệ thống ống nước kết nối dòng chảy nước tư duy suy luận lập luận phản biện critical thinking hệ thống iq lập trình trí tuệ nối ống nước tưới cây tưới hoa vòi nước Tiền lớp 1/tiền tiểu học Tiền lớp 1 giai đoạn phát triển (5-6 tuổi) Giáo dục sớm từ 4-5 tuổi não trái não phải left brain right brain"
+  },
+  {
+    "id": "tuduy_list_phanbuchunhat",
+    "category": "tuduy",
+    "name": {
+      "en": "Rectangular Complement",
+      "vi": "Phần bù chữ nhật"
+    },
+    "difficulty": "C",
+    "search_text": "4 tuổi, 5 tuổi, 6 tuổi, 4 years, 5 years, 6 years, logic rectangle division divide parts geometry shape chữ nhật phân chia phần hình học hình dạng tư duy suy luận lập luận phản biện critical thinking hệ thống iq lập trình trí tuệ Tiền lớp 1/tiền tiểu học Tiền lớp 1 giai đoạn phát triển (5-6 tuổi) Giáo dục sớm từ 4-5 tuổi não trái não phải left brain right brain"
+  },
+  {
+    "id": "tuduy_list_quyluathinh",
+    "category": "tuduy",
+    "timeout": 120,
+    "name": {
+      "en": "Shape pattern",
+      "vi": "Quy luật hình"
+    },
+    "difficulty": "D",
+    "search_text": "7 tuổi, 8 tuổi, 7 years, 8 years, logic shape pattern sequence recognize identify hình mẫu hình dạng dãy số nhận biết tư duy suy luận lập luận phản biện critical thinking hệ thống iq lập trình trí tuệ Tiền lớp 1/tiền tiểu học Tiền lớp 1 giai đoạn hoàn thiện (6-7 tuổi) Giáo dục sớm từ 6-7 tuổi não trái não phải left brain right brain"
+  },
+  {
+    "id": "tuduy_list_quyluathinhmau",
+    "category": "tuduy",
+    "timeout": 120,
+    "name": {
+      "en": "Color shape pattern",
+      "vi": "Quy luật hình màu"
+    },
+    "difficulty": "D",
+    "search_text": "7 tuổi, 8 tuổi, 7 years, 8 years, logic color shape pattern sequence recognize identify hình mẫu hình dạng màu sắc dãy số nhận biết tư duy suy luận lập luận phản biện critical thinking hệ thống iq lập trình trí tuệ Tiền lớp 1/tiền tiểu học Tiền lớp 1 giai đoạn hoàn thiện (6-7 tuổi) Giáo dục sớm từ 6-7 tuổi não trái não phải left brain right brain"
+  },
+  {
+    "id": "tuduy_list_quyluattron",
+    "category": "tuduy",
+    "name": {
+      "en": "Circle pattern",
+      "vi": "Quy luật tròn"
+    },
+    "difficulty": "D",
+    "search_text": "7 tuổi, 8 tuổi, 7 years, 8 years, logic circle pattern sequence recognize identify hình tròn hình mẫu dãy số nhận biết tư duy suy luận lập luận phản biện critical thinking hệ thống iq lập trình trí tuệ Tiền lớp 1/tiền tiểu học Tiền lớp 1 giai đoạn hoàn thiện (6-7 tuổi) Giáo dục sớm từ 6-7 tuổi não trái não phải left brain right brain"
+  },
+  {
+    "id": "tuduy_list_robothutbui",
+    "category": "tuduy",
+    "name": {
+      "en": "Robot vacuum",
+      "vi": "Robot hút bụi"
+    },
+    "difficulty": "C",
+    "search_text": "4 tuổi, 5 tuổi, 6 tuổi, 4 years, 5 years, 6 years, logic robot vacuum cleaning technology automation robot hút bụi làm sạch công nghệ tự động hóa tư duy suy luận lập luận phản biện critical thinking hệ thống iq lập trình trí tuệ điều khiển control Tiền lớp 1/tiền tiểu học Tiền lớp 1 giai đoạn phát triển (5-6 tuổi) Giáo dục sớm từ 4-5 tuổi não trái não phải left brain right brain"
+  },
+  {
+    "id": "tuduy_list_rotnuoc",
+    "category": "tuduy",
+    "timeout": 120,
+    "name": {
+      "en": "Pouring water",
+      "vi": "Rót nước"
+    },
+    "difficulty": "C",
+    "freetoplay": true,
+    "search_text": "4 tuổi, 5 tuổi, 6 tuổi, 4 years, 5 years, 6 years, logic pouring water liquid volume container rót nước chất lỏng thể tích bình chứa tư duy suy luận lập luận phản biện critical thinking hệ thống iq lập trình trí tuệ thí nghiệm experiment Tiền lớp 1/tiền tiểu học Tiền lớp 1 giai đoạn phát triển (5-6 tuổi) Giáo dục sớm từ 4-5 tuổi não trái não phải left brain right brain"
+  },
+  {
+    "id": "tuduy_list_tangram",
+    "category": "tuduy",
+    "name": {
+      "en": "Tangram",
+      "vi": "Tangram"
+    },
+    "difficulty": "B",
+    "search_text": "2 tuổi, 3 tuổi, 2 years, 3 years, logic tangram puzzle shape geometry pieces ghép hình tangram hình dạng hình học mảnh ghép tư duy suy luận lập luận phản biện critical thinking hệ thống iq lập trình trí tuệ trí uẩn xếp hình 7 miếng Tự kỷ/ tự kỉ Tự kỷ - Phát triển giao tiếp nâng cao Tự kỷ - Phát triển kĩ năng xã hội và hành vi Tiền lớp 1/tiền tiểu học Tiền lớp 1 giai đoạn làm quen (4 tuổi) Giáo dục sớm từ 1-3 tuổi não trái não phải left brain right brain"
+  },
+  {
+    "id": "tuduy_list_tetris",
+    "category": "tuduy",
+    "name": {
+      "en": "Tetris",
+      "vi": "Tetris"
+    },
+    "difficulty": "B",
+    "freetoplay": true,
+    "search_text": "2 tuổi, 3 tuổi, 2 years, 3 years, logic tetris game blocks puzzle shapes ghép hình tetris khối hình câu đố tư duy suy luận lập luận phản biện critical thinking hệ thống iq lập trình trí tuệ xếp hình Tiền lớp 1/tiền tiểu học Tiền lớp 1 giai đoạn làm quen (4 tuổi) Giáo dục sớm từ 1-3 tuổi não trái não phải left brain right brain"
+  },
+  {
+    "id": "tuduy_list_thaphanoi",
+    "category": "tuduy",
+    "timeout": 90,
+    "name": {
+      "en": "Tower of Hanoi",
+      "vi": "Tháp hà nội"
+    },
+    "difficulty": "C",
+    "search_text": "4 tuổi, 5 tuổi, 6 tuổi, 4 years, 5 years, 6 years, logic tower of hanoi puzzle disks rings strategy tháp hà nội câu đố đĩa vòng chiến lược tư duy suy luận lập luận phản biện critical thinking hệ thống iq lập trình trí tuệ Tiền lớp 1/tiền tiểu học Tiền lớp 1 giai đoạn hoàn thiện (6-7 tuổi) Giáo dục sớm từ 6-7 tuổi não trái não phải left brain right brain"
+  },
+  {
+    "id": "tuduy_list_thaybongden",
+    "category": "tuduy",
+    "name": {
+      "en": "Replacing light bulb",
+      "vi": "Thay bóng đèn"
+    },
+    "difficulty": "C",
+    "search_text": "4 tuổi, 5 tuổi, 6 tuổi, 4 years, 5 years, 6 years, logic light bulb replace change fix repair bóng đèn thay thế sửa chữa khắc phục tư duy suy luận lập luận phản biện critical thinking hệ thống iq lập trình trí tuệ pattern quy luật lặp lại law of repetition Tiền lớp 1/tiền tiểu học Tiền lớp 1 giai đoạn phát triển (5-6 tuổi) Giáo dục sớm từ 4-5 tuổi não trái não phải left brain right brain"
+  },
+  {
+    "id": "tuduy_list_thaybongden2",
+    "category": "tuduy",
+    "name": {
+      "en": "Replacing light bulb",
+      "vi": "Thay bóng đèn"
+    },
+    "difficulty": "D",
+    "search_text": "7 tuổi, 8 tuổi, 7 years, 8 years, logic light bulb replace change fix repair bóng đèn thay thế sửa chữa khắc phục tư duy suy luận lập luận phản biện critical thinking hệ thống iq lập trình trí tuệ pattern quy luật lặp lại law of repetition não trái não phải left brain right brain"
+  },
+  {
+    "id": "tuduy_list_timnha",
+    "category": "tuduy",
+    "name": {
+      "en": "Find house",
+      "vi": "Tìm nhà"
+    },
+    "difficulty": "D",
+    "search_text": "7 tuổi, 8 tuổi, 7 years, 8 years, logic find house locate search home building tìm nhà định vị tìm kiếm tòa nhà tư duy suy luận lập luận phản biện critical thinking hệ thống iq lập trình trí tuệ farm animal home nhà vật nuôi phán đoán gợi ý judgment suggestion Tiền lớp 1/tiền tiểu học Tiền lớp 1 giai đoạn hoàn thiện (6-7 tuổi) Giáo dục sớm từ 6-7 tuổi não trái não phải left brain right brain"
+  },
+  {
+    "id": "tuduy_list_xauhatmau",
+    "category": "tuduy",
+    "name": {
+      "en": "Stringing colored beads",
+      "vi": "Xâu hạt màu"
+    },
+    "difficulty": "D",
+    "search_text": "7 tuổi, 8 tuổi, 7 years, 8 years, logic stringing beads colored beads color sequence xâu hạt màu hạt cườm màu sắc trình tự tư duy suy luận lập luận phản biện critical thinking hệ thống iq lập trình trí tuệ pattern Tiền lớp 1/tiền tiểu học Tiền lớp 1 giai đoạn phát triển (5-6 tuổi) Giáo dục sớm từ 4-5 tuổi Tiền lớp 1/tiền tiểu học Tiền lớp 1 giai đoạn hoàn thiện (6-7 tuổi) Giáo dục sớm từ 6-7 tuổi não trái não phải left brain right brain"
+  },
+  {
+    "id": "tuduy_list_xepgach",
+    "category": "tuduy",
+    "timeout": 120,
+    "name": {
+      "en": "Brick laying",
+      "vi": "Xếp gạch"
+    },
+    "difficulty": "C",
+    "freetoplay": true,
+    "search_text": "4 tuổi, 5 tuổi, 6 tuổi, 4 years, 5 years, 6 years, logic brick laying bricks build construction xếp gạch gạch xây dựng lắp ráp tư duy suy luận lập luận phản biện critical thinking hệ thống iq lập trình trí tuệ xếp hình puzzle Tiền lớp 1/tiền tiểu học Tiền lớp 1 giai đoạn phát triển (5-6 tuổi) Giáo dục sớm từ 4-5 tuổi não trái não phải left brain right brain"
+  },
+  {
+    "id": "tuduy_list_xepkimcuong",
+    "category": "tuduy",
+    "timeout": 120,
+    "name": {
+      "en": "Diamond sorting",
+      "vi": "Xếp kim cương"
+    },
+    "difficulty": "C",
+    "search_text": "4 tuổi, 5 tuổi, 6 tuổi, 4 years, 5 years, 6 years, logic diamond sorting shape gemstone jewels xếp kim cương hình dạng đá quý trang sức tư duy suy luận lập luận phản biện critical thinking hệ thống iq lập trình trí tuệ xếp hình puzzle Tiền lớp 1/tiền tiểu học Tiền lớp 1 giai đoạn phát triển (5-6 tuổi) Giáo dục sớm từ 4-5 tuổi não trái não phải left brain right brain"
+  },
+  {
+    "id": "tuduy_list_xeptamgiac",
+    "category": "tuduy",
+    "name": {
+      "en": "Triangle sorting",
+      "vi": "Xếp tam giác"
+    },
+    "difficulty": "C",
+    "search_text": "4 tuổi, 5 tuổi, 6 tuổi, 4 years, 5 years, 6 years, logic triangle sorting shape geometry xếp tam giác hình dạng hình học phân loại tư duy suy luận lập luận phản biện critical thinking hệ thống iq lập trình trí tuệ puzzle xếp hình Tiền lớp 1/tiền tiểu học Tiền lớp 1 giai đoạn phát triển (5-6 tuổi) Giáo dục sớm từ 4-5 tuổi não trái não phải left brain right brain"
+  },
+  {
+    "id": "ngonngu_list_balloon",
+    "category": "ngonngu",
+    "name": {
+      "en": "Balloon",
+      "vi": "Bóng bay"
+    },
+    "difficulty": "C",
+    "search_text": "ngôn ngữ language tiếng việt 4 tuổi, 5 tuổi, 6 tuổi, 4 years, 5 years, 6 years, chậm nói luyện nói kích thích ngôn ngữ rối loạn tự kỷ asd pecs chọn chữ cái âm đập bóng nổ não trái left brain"
+  },
+  {
+    "id": "phonics_list_balloon",
+    "category": "phonics",
+    "name": {
+      "en": "Balloon",
+      "vi": "Bóng bay"
+    },
+    "difficulty": "B",
+    "search_text": "2 tuổi, 3 tuổi, 2 years, 3 years, english phonics đánh vần tiếng anh chọn chữ cái âm đập bóng nổ Tự kỷ/ tự kỉ Tự kỷ - Phát triển kĩ năng học tập cơ bản Tiền lớp 1/tiền tiểu học Tiền lớp 1 giai đoạn phát triển (5-6 tuổi) Giáo dục sớm Giáo dục sớm từ 4-5 tuổi não trái left brain"
+  },
+  {
+    "id": "ngonngu_list_basketball",
+    "category": "ngonngu",
+    "name": {
+      "en": "Basketball",
+      "vi": "Bóng rổ"
+    },
+    "difficulty": "C",
+    "search_text": "tiếng việt 4 tuổi, 5 tuổi, 6 tuổi, 4 years, 5 years, 6 years, language find word search locate word recognition tìm chữ từ ngữ nhận biết chậm nói luyện nói kích thích ngôn ngữ rối loạn tự kỷ asd pecs ném bóng rổ chữ cái âm Tự kỷ/ tự kỉ Tự kỷ - Phát triển kĩ năng học tập cơ bản Tiền lớp 1/tiền tiểu học Tiền lớp 1 giai đoạn làm quen (4 tuổi) Tiền lớp 1 giai đoạn phát triển (5-6 tuổi) Giáo dục sớm Giáo dục sớm từ 1-3 tuổi Giáo dục sớm từ 4-5 tuổi não trái left brain"
+  },
+  {
+    "id": "phonics_list_basketball",
+    "category": "phonics",
+    "name": {
+      "en": "Basketball",
+      "vi": "Bóng rổ"
+    },
+    "difficulty": "B",
+    "search_text": "2 tuổi, 3 tuổi, 2 years, 3 years, language find word search locate word recognition english phonics đánh vần tiếng anh ném bóng rổ chữ cái âm não trái left brain"
+  },
+  {
+    "id": "ngonngu_list_bee",
+    "category": "ngonngu",
+    "name": {
+      "en": "Bee",
+      "vi": "Ong mật"
+    },
+    "difficulty": "C",
+    "search_text": "tiếng việt 4 tuổi, 5 tuổi, 6 tuổi, 4 years, 5 years, 6 years, chậm nói luyện nói kích thích ngôn ngữ rối loạn tự kỷ asd pecs chọn chữ cái âm ong tìm mật honey bee Tự kỷ/ tự kỉ Tự kỷ - Phát triển kĩ năng học tập cơ bản Tiền lớp 1/tiền tiểu học Tiền lớp 1 giai đoạn phát triển (5-6 tuổi) Giáo dục sớm Giáo dục sớm từ 4-5 tuổi não trái left brain"
+  },
+  {
+    "id": "phonics_list_bee",
+    "category": "phonics",
+    "name": {
+      "en": "Bee",
+      "vi": "Ong mật"
+    },
+    "difficulty": "B",
+    "search_text": "2 tuổi, 3 tuổi, 2 years, 3 years, english phonics đánh vần tiếng anh chọn chữ cái âm ong tìm mật honey bee não trái left brain"
+  },
+  {
+    "id": "phonics_list_beginningsound",
+    "category": "phonics",
+    "name": {
+      "en": "Beginning sound",
+      "vi": "Âm đầu"
+    },
+    "difficulty": "B",
+    "search_text": "2 tuổi, 3 tuổi, 2 years, 3 years, english phonics đánh vần tiếng anh tìm âm còn thiếu trong từ não trái left brain"
+  },
+  {
+    "id": "ngonngu_list_crab",
+    "category": "ngonngu",
+    "name": {
+      "en": "Crab",
+      "vi": "Cua"
+    },
+    "difficulty": "C",
+    "search_text": "tiếng việt 4 tuổi, 5 tuổi, 6 tuổi, 4 years, 5 years, 6 years, chậm nói luyện nói kích thích ngôn ngữ rối loạn tự kỷ asd pecs chọn chữ cái âm cua bò trên bãi biển Tự kỷ/ tự kỉ Tự kỷ - Phát triển kĩ năng học tập cơ bản Tiền lớp 1/tiền tiểu học Tiền lớp 1 giai đoạn phát triển (5-6 tuổi) Giáo dục sớm Giáo dục sớm từ 4-5 tuổi não trái left brain"
+  },
+  {
+    "id": "phonics_list_crab",
+    "category": "phonics",
+    "name": {
+      "en": "Crab",
+      "vi": "Cua"
+    },
+    "difficulty": "B",
+    "search_text": "2 tuổi, 3 tuổi, 2 years, 3 years, english phonics đánh vần tiếng anh chọn chữ cái âm cua bò trên bãi biển sand beach não trái left brain"
+  },
+  {
+    "id": "ngonngu_list_canyouhear",
+    "category": "ngonngu",
+    "name": {
+      "en": "Can you hear",
+      "vi": "Bé có nghe"
+    },
+    "difficulty": "D",
+    "search_text": "tiếng việt 7 tuổi, 8 tuổi, 7 years, 8 years, chậm nói luyện nói kích thích ngôn ngữ rối loạn tự kỷ asd pecs chữ cái alphabet nghe âm trong từ Tự kỷ/ tự kỉ Tự kỷ - Phát triển kĩ năng học tập cơ bản Tiền lớp 1/tiền tiểu học Tiền lớp 1 giai đoạn hoàn thiện (6-7 tuổi) Giáo dục sớm Giáo dục sớm từ 6-7 tuổi não trái left brain"
+  },
+  {
+    "id": "phonics_list_canyouhear",
+    "category": "phonics",
+    "name": {
+      "en": "Can you hear",
+      "vi": "Bé có nghe"
+    },
+    "difficulty": "D",
+    "search_text": "7 tuổi, 8 tuổi, 7 years, 8 years, english phonics đánh vần tiếng anh chữ cái alphabet nghe âm trong từ não trái left brain"
+  },
+  {
+    "id": "phonics_list_chant",
+    "category": "phonics",
+    "name": {
+      "en": "Chant word",
+      "vi": "Vè luyện từ"
+    },
+    "difficulty": "C",
+    "search_text": "4 tuổi, 5 tuổi, 6 tuổi, 4 years, 5 years, 6 years, english phonics đánh vần tiếng anh đọc từ theo nhạc não trái left brain"
+  },
+  {
+    "id": "phonics_list_chantbeat1",
+    "category": "phonics",
+    "name": {
+      "en": "Chant sound",
+      "vi": "Vè luyện âm"
+    },
+    "difficulty": "B",
+    "search_text": "2 tuổi, 3 tuổi, 2 years, 3 years, english phonics đánh vần tiếng anh đọc âm theo nhạc não trái left brain"
+  },
+  {
+    "id": "ngonngu_list_letterandsound",
+    "category": "ngonngu",
+    "name": {
+      "en": "Letter and sound",
+      "vi": "Chữ và âm"
+    },
+    "difficulty": "C",
+    "search_text": "tiếng việt 4 tuổi, 5 tuổi, 6 tuổi, 4 years, 5 years, 6 years, language find word search locate word recognition tìm chữ từ ngữ nhận biết luyện nói kích thích ngôn ngữ rối loạn tự kỷ asd pecs tập nghe âm Tự kỷ/ tự kỉ Tự kỷ - Phát triển kĩ năng học tập cơ bản Tiền lớp 1/tiền tiểu học Tiền lớp 1 giai đoạn phát triển (5-6 tuổi) Tiền lớp 1 giai đoạn hoàn thiện (6-7 tuổi) Giáo dục sớm Giáo dục sớm từ 4-5 tuổi Giáo dục sớm từ 6-7 tuổi não trái left brain"
+  },
+  {
+    "id": "phonics_list_letterandsound",
+    "category": "phonics",
+    "name": {
+      "en": "Letter and sound",
+      "vi": "Chữ và âm"
+    },
+    "difficulty": "B",
+    "search_text": "2 tuổi, 3 tuổi, 2 years, 3 years, language find word search locate word recognition english phonics đánh vần tiếng anh tập nghe âm não trái left brain"
+  },
+  {
+    "id": "ngonngu_list_listenandcheck",
+    "category": "ngonngu",
+    "name": {
+      "en": "Listen and check",
+      "vi": "Lắng nghe và chọn"
+    },
+    "difficulty": "D",
+    "search_text": "tiếng việt 7 tuổi, 8 tuổi, 7 years, 8 years, language find word search locate word recognition tìm chữ từ ngữ nhận biết luyện nói kích thích ngôn ngữ rối loạn tự kỷ asd pecs tập nghe âm Tự kỷ/ tự kỉ Tự kỷ - Phát triển kĩ năng tiền đề Tự kỷ - Phát triển giao tiếp cơ bản Tự kỷ - Phát triển kĩ năng học tập cơ bản Tiền lớp 1/tiền tiểu học Tiền lớp 1 giai đoạn làm quen (4 tuổi) Giáo dục sớm Giáo dục sớm từ 1-3 tuổi não trái left brain"
+  },
+  {
+    "id": "phonics_list_listenandcheck",
+    "category": "phonics",
+    "name": {
+      "en": "Listen and check",
+      "vi": "Lắng nghe và chọn"
+    },
+    "difficulty": "C",
+    "search_text": "4 tuổi, 5 tuổi, 6 tuổi, 4 years, 5 years, 6 years, language find word search locate word recognition english phonics đánh vần tiếng anh tập nghe âm não trái left brain"
+  },
+  {
+    "id": "ngonngu_list_listenfor1",
+    "category": "ngonngu",
+    "name": {
+      "en": "Listen and check",
+      "vi": "Lắng nghe và chọn âm"
+    },
+    "difficulty": "C",
+    "search_text": "tiếng việt 4 tuổi, 5 tuổi, 6 tuổi, 4 years, 5 years, 6 years, language find word search locate word recognition tìm chữ từ ngữ nhận biết kích thích ngôn ngữ rối loạn tự kỷ asd pecs tập nghe âm Tự kỷ/ tự kỉ Tự kỷ - Phát triển kĩ năng học tập cơ bản Tiền lớp 1/tiền tiểu học Tiền lớp 1 giai đoạn hoàn thiện (6-7 tuổi) Giáo dục sớm Giáo dục sớm từ 6-7 tuổi não trái left brain"
+  },
+  {
+    "id": "phonics_list_listenfor1",
+    "category": "phonics",
+    "name": {
+      "en": "Listen and check",
+      "vi": "Lắng nghe và chọn âm"
+    },
+    "difficulty": "C",
+    "search_text": "4 tuổi, 5 tuổi, 6 tuổi, 4 years, 5 years, 6 years, language find word search locate word recognition english phonics đánh vần tiếng anh tập nghe âm não trái left brain"
+  },
+  {
+    "id": "ngonngu_list_listenfor2",
+    "category": "ngonngu",
+    "name": {
+      "en": "Listen and check",
+      "vi": "Lắng nghe và chọn từ"
+    },
+    "difficulty": "D",
+    "search_text": "tiếng việt 7 tuổi, 8 tuổi, 7 years, 8 years, language find word search locate word recognition tìm chữ từ ngữ nhận biết luyện nói kích thích ngôn ngữ rối loạn tự kỷ asd pecs tập nghe từ Tự kỷ/ tự kỉ Tự kỷ - Phát triển kĩ năng học tập cơ bản Tiền lớp 1/tiền tiểu học Tiền lớp 1 giai đoạn hoàn thiện (6-7 tuổi) Giáo dục sớm Giáo dục sớm từ 6-7 tuổi não trái left brain"
+  },
+  {
+    "id": "phonics_list_listenfor2",
+    "category": "phonics",
+    "name": {
+      "en": "Listen and check",
+      "vi": "Lắng nghe và chọn từ"
+    },
+    "difficulty": "D",
+    "search_text": "7 tuổi, 8 tuổi, 7 years, 8 years, language find word search locate word recognition english phonics đánh vần tiếng anh tập nghe từ não trái left brain"
+  },
+  {
+    "id": "phonics_list_listening",
+    "category": "phonics",
+    "name": {
+      "en": "Sentence Listening",
+      "vi": "Lắng nghe câu"
+    },
+    "difficulty": "D",
+    "search_text": "7 tuổi, 8 tuổi, 7 years, 8 years, language find word search locate word recognition english phonics đánh vần tiếng anh tập nghe câu não trái left brain"
+  },
+  {
+    "id": "ngonngu_list_memory",
+    "category": "ngonngu",
+    "timeout": 120,
+    "name": {
+      "en": "Memory cards",
+      "vi": "Ghi nhớ thẻ"
+    },
+    "difficulty": "C",
+    "search_text": "tiếng việt 4 tuổi, 5 tuổi, 6 tuổi, 4 years, 5 years, 6 years, language find word search locate word recognition tìm chữ từ ngữ nhận biết chậm nói luyện nói kích thích ngôn ngữ rối loạn tự kỷ asd pecs lật thẻ lật cặp thẻ flip the cards Chậm nói Chậm nói - Chưa nói được từ đơn Chậm nói - Chưa nói được từ ghép Tự kỷ/ tự kỉ Tự kỷ - Phát triển kĩ năng học tập cơ bản não trái left brain"
+  },
+  {
+    "id": "phonics_list_memory",
+    "category": "phonics",
+    "timeout": 120,
+    "name": {
+      "en": "Memory cards",
+      "vi": "Ghi nhớ thẻ"
+    },
+    "difficulty": "B",
+    "search_text": "2 tuổi, 3 tuổi, 2 years, 3 years, language find word search locate word recognition english phonics đánh vần tiếng anh lật thẻ lật cặp thẻ flip the cards não trái left brain"
+  },
+  {
+    "id": "ngonngu_list_missingletter",
+    "category": "ngonngu",
+    "name": {
+      "en": "Missing letter",
+      "vi": "Chữ bị thiếu"
+    },
+    "difficulty": "D",
+    "search_text": "tiếng việt 7 tuổi, 8 tuổi, 7 years, 8 years, language find word search locate word recognition tìm chữ từ ngữ nhận biết luyện nói kích thích ngôn ngữ rối loạn tự kỷ asd pecs tìm chữ còn thiếu Tự kỷ/ tự kỉ Tự kỷ - Phát triển kĩ năng học tập cơ bản Tiền lớp 1/tiền tiểu học Tiền lớp 1 giai đoạn hoàn thiện (6-7 tuổi) Giáo dục sớm Giáo dục sớm từ 6-7 tuổi não trái left brain"
+  },
+  {
+    "id": "phonics_list_missingletter",
+    "category": "phonics",
+    "name": {
+      "en": "Missing letter",
+      "vi": "Chữ bị thiếu"
+    },
+    "difficulty": "D",
+    "search_text": "7 tuổi, 8 tuổi, 7 years, 8 years, language find word search locate word recognition english phonics đánh vần tiếng anh tìm chữ còn thiếu não trái left brain"
+  },
+  {
+    "id": "phonics_list_read",
+    "category": "phonics",
+    "name": {
+      "en": "Reading",
+      "vi": "Đọc từ"
+    },
+    "difficulty": "D",
+    "search_text": "7 tuổi, 8 tuổi, 7 years, 8 years, language find word search locate word recognition english phonics đánh vần tiếng anh tập đọc tập phát âm não trái left brain"
+  },
+  {
+    "id": "phonics_list_readtheword",
+    "category": "phonics",
+    "name": {
+      "en": "Read the word",
+      "vi": "Tập đọc từ"
+    },
+    "difficulty": "D",
+    "search_text": "7 tuổi, 8 tuổi, 7 years, 8 years, language find word search locate word recognition english phonics đánh vần tiếng anh đọc chữ não trái left brain"
+  },
+  {
+    "id": "phonics_list_reading2",
+    "category": "phonics",
+    "name": {
+      "en": "Read the word",
+      "vi": "Tập đọc từ"
+    },
+    "difficulty": "D",
+    "search_text": "7 tuổi, 8 tuổi, 7 years, 8 years, language find word search locate word recognition english phonics đánh vần tiếng anh đọc câu kéo thả từ còn thiếu não trái left brain"
+  },
+  {
+    "id": "phonics_list_rhyme",
+    "category": "phonics",
+    "name": {
+      "en": "Rhyme",
+      "vi": "từ cùng vần"
+    },
+    "difficulty": "D",
+    "search_text": "7 tuổi, 8 tuổi, 7 years, 8 years, language find word search locate word recognition english phonics đánh vần tiếng anh đọc từ cùng vần não trái left brain"
+  },
+  {
+    "id": "phonics_list_samerhyme",
+    "category": "phonics",
+    "name": {
+      "en": "Same Rhyme",
+      "vi": "từ cùng vần"
+    },
+    "difficulty": "D",
+    "search_text": "7 tuổi, 8 tuổi, 7 years, 8 years, language find word search locate word recognition english phonics đánh vần tiếng anh đọc từ cùng vần não trái left brain"
+  },
+  {
+    "id": "phonics_list_spelltheword",
+    "category": "phonics",
+    "name": {
+      "en": "Spell the word",
+      "vi": "Đánh vần từ"
+    },
+    "difficulty": "D",
+    "search_text": "7 tuổi, 8 tuổi, 7 years, 8 years, language find word search locate word recognition english phonics đánh vần tiếng anh tập đánh vần tập đọc spelling não trái left brain"
+  },
+  {
+    "id": "phonics_list_samebeginningsound",
+    "category": "phonics",
+    "name": {
+      "en": "Same beginning sound",
+      "vi": "Từ có cùng âm đầu"
+    },
+    "difficulty": "C",
+    "search_text": "4 tuổi, 5 tuổi, 6 tuổi, 4 years, 5 years, 6 years, language find word search locate word recognition english phonics đánh vần tiếng anh tập đọc từ não trái left brain"
+  },
+  {
+    "id": "ngonngu_list_readandcheck",
+    "category": "ngonngu",
+    "name": {
+      "en": "Read and check",
+      "vi": "Chọn đúng tên"
+    },
+    "difficulty": "C",
+    "search_text": "tiếng việt 4 tuổi, 5 tuổi, 6 tuổi, 4 years, 5 years, 6 years, language find word search locate word recognition tìm chữ từ ngữ nhận biết luyện nói kích thích ngôn ngữ rối loạn tự kỷ asd pecs tập đọc từ Tự kỷ/ tự kỉ Tự kỷ - Phát triển kĩ năng học tập cơ bản Tiền lớp 1/tiền tiểu học Tiền lớp 1 giai đoạn hoàn thiện (6-7 tuổi) Giáo dục sớm Giáo dục sớm từ 6-7 tuổi chọn tên đúng não trái left brain"
+  },
+  {
+    "id": "phonics_list_readandcheck",
+    "category": "phonics",
+    "name": {
+      "en": "Read and check",
+      "vi": "Đọc và chọn từ"
+    },
+    "difficulty": "C",
+    "search_text": "4 tuổi, 5 tuổi, 6 tuổi, 4 years, 5 years, 6 years, language find word search locate word recognition english phonics đánh vần tiếng anh tập đọc từ não trái left brain"
+  },
+  {
+    "id": "ngonngu_list_stickers",
+    "category": "ngonngu",
+    "name": {
+      "en": "Stickers",
+      "vi": "Dán nhãn sticker"
+    },
+    "difficulty": "D",
+    "search_text": "tiếng việt 7 tuổi, 8 tuổi, 7 years, 8 years, language find word search locate word recognition tìm chữ từ ngữ nhận biết chậm nói luyện nói kích thích ngôn ngữ rối loạn tự kỷ asd pecs tập đọc từ Tự kỷ/ tự kỉ Tự kỷ - Phát triển kĩ năng học tập cơ bản Tiền lớp 1/tiền tiểu học Tiền lớp 1 giai đoạn hoàn thiện (6-7 tuổi) Giáo dục sớm Giáo dục sớm từ 6-7 tuổi não trái left brain"
+  },
+  {
+    "id": "phonics_list_stickers",
+    "category": "phonics",
+    "name": {
+      "en": "Stickers",
+      "vi": "Dán nhãn sticker"
+    },
+    "difficulty": "C",
+    "search_text": "4 tuổi, 5 tuổi, 6 tuổi, 4 years, 5 years, 6 years, language find word search locate word recognition english phonics đánh vần tiếng anh tập đọc từ kéo thả sticker não trái left brain"
+  },
+  {
+    "id": "ngonngu_list_unscramble",
+    "category": "ngonngu",
+    "name": {
+      "en": "Unscramble",
+      "vi": "Giải mã từ"
+    },
+    "difficulty": "D",
+    "search_text": "tiếng việt 7 tuổi, 8 tuổi, 7 years, 8 years, language find word search locate word recognition tìm chữ từ ngữ nhận biết luyện nói kích thích ngôn ngữ rối loạn tự kỷ asd pecs sắp xếp chữ thành từ Tự kỷ/ tự kỉ Tự kỷ - Phát triển kĩ năng học tập cơ bản Tiền lớp 1/tiền tiểu học Tiền lớp 1 giai đoạn hoàn thiện (6-7 tuổi) Giáo dục sớm Giáo dục sớm từ 6-7 tuổi não trái left brain"
+  },
+  {
+    "id": "phonics_list_unscramble",
+    "category": "phonics",
+    "name": {
+      "en": "Unscramble",
+      "vi": "Giải mã từ"
+    },
+    "difficulty": "C",
+    "search_text": "4 tuổi, 5 tuổi, 6 tuổi, 4 years, 5 years, 6 years, language find word search locate word recognition english phonics đánh vần tiếng anh sắp xếp chữ thành từ não trái left brain"
+  },
+  {
+    "id": "ngonngu_list_whatletteristhis",
+    "category": "ngonngu",
+    "name": {
+      "en": "Connect Uppercase Lowercase",
+      "vi": "Nối chữ hoa chữ thường"
+    },
+    "difficulty": "C",
+    "search_text": "tiếng việt 4 tuổi, 5 tuổi, 6 tuổi, 4 years, 5 years, 6 years, language find word search locate word recognition tìm chữ từ ngữ nhận biết luyện nói kích thích ngôn ngữ rối loạn tự kỷ asd pecs Tự kỷ/ tự kỉ Tự kỷ - Phát triển kĩ năng học tập cơ bản Tiền lớp 1/tiền tiểu học Tiền lớp 1 giai đoạn hoàn thiện (6-7 tuổi) Giáo dục sớm Giáo dục sớm từ 6-7 tuổi não trái left brain"
+  },
+  {
+    "id": "phonics_list_whatletteristhis",
+    "category": "phonics",
+    "name": {
+      "en": "Connect Uppercase Lowercase",
+      "vi": "Nối chữ hoa chữ thường"
+    },
+    "difficulty": "B",
+    "search_text": "2 tuổi, 3 tuổi, 2 years, 3 years, language find word search locate word recognition english phonics đánh vần tiếng anh alphabet não trái left brain"
+  },
+  {
+    "id": "ngonngu_list_whatsoundisthis",
+    "category": "ngonngu",
+    "name": {
+      "en": "Uppercase Lowercase",
+      "vi": "Chọn chữ hoa chữ thường"
+    },
+    "difficulty": "C",
+    "search_text": "tiếng việt 4 tuổi, 5 tuổi, 6 tuổi, 4 years, 5 years, 6 years, language find word search locate word recognition tìm chữ từ ngữ nhận biết chậm nói luyện nói kích thích ngôn ngữ rối loạn tự kỷ asd pecs Tự kỷ/ tự kỉ Tự kỷ - Phát triển kĩ năng học tập cơ bản Tiền lớp 1/tiền tiểu học Tiền lớp 1 giai đoạn phát triển (5-6 tuổi) Tiền lớp 1 giai đoạn hoàn thiện (6-7 tuổi) Giáo dục sớm Giáo dục sớm từ 4-5 tuổi Giáo dục sớm từ 6-7 tuổi não trái left brain"
+  },
+  {
+    "id": "phonics_list_whatsoundisthis",
+    "category": "phonics",
+    "name": {
+      "en": "Uppercase Lowercase",
+      "vi": "Chọn chữ hoa chữ thường"
+    },
+    "difficulty": "B",
+    "search_text": "2 tuổi, 3 tuổi, 2 years, 3 years, language find word search locate word recognition english phonics đánh vần tiếng anh alphabet não trái left brain"
+  },
+  {
+    "id": "ngonngu_list_wordpuzzle",
+    "category": "ngonngu",
+    "timeout": 120,
+    "name": {
+      "en": "Word puzzle",
+      "vi": "Sắp xếp chữ"
+    },
+    "difficulty": "C",
+    "search_text": "tiếng việt 4 tuổi, 5 tuổi, 6 tuổi, 4 years, 5 years, 6 years, language find word search locate word recognition tìm chữ từ ngữ nhận biết luyện nói kích thích ngôn ngữ rối loạn tự kỷ asd pecs Tự kỷ/ tự kỉ Tự kỷ - Phát triển kĩ năng học tập cơ bản Tiền lớp 1/tiền tiểu học Tiền lớp 1 giai đoạn hoàn thiện (6-7 tuổi) Giáo dục sớm Giáo dục sớm từ 6-7 tuổi não trái left brain"
+  },
+  {
+    "id": "phonics_list_wordpuzzle",
+    "category": "phonics",
+    "timeout": 120,
+    "name": {
+      "en": "Word puzzle",
+      "vi": "Sắp xếp chữ"
+    },
+    "difficulty": "B",
+    "search_text": "2 tuổi, 3 tuổi, 2 years, 3 years, language find word search locate word recognition english phonics đánh vần tiếng anh não trái left brain"
+  },
+  {
+    "id": "phonics_list_writing",
+    "category": "phonics",
+    "timeout": 120,
+    "name": {
+      "en": "Writing Uppercase Lowercase",
+      "vi": "Tập viết chữ hoa chữ thường"
+    },
+    "difficulty": "B",
+    "search_text": "2 tuổi, 3 tuổi, 2 years, 3 years, language find word search locate word recognition english phonics đánh vần tiếng anh alphabet trace tracing letter não trái left brain"
+  },
+  {
+    "id": "nhanbiet_list_bongbay",
+    "category": "nhanbiet",
+    "name": {
+      "en": "tap balloon",
+      "vi": "đập bóng bay"
+    },
+    "difficulty": "A",
+    "search_text": "nhận biết 1 tuổi, 1 years não trái left brain"
+  },
+  {
+    "id": "nhanbiet_list_bongnuoc",
+    "category": "nhanbiet",
+    "name": {
+      "en": "bubble",
+      "vi": "bóng nước"
+    },
+    "difficulty": "C",
+    "search_text": "nhận biết 4 tuổi, 5 tuổi, 6 tuổi, 4 years, 5 years, 6 years, bubbles não trái left brain"
+  },
+  {
+    "id": "nhanbiet_list_ghephinhten",
+    "category": "nhanbiet",
+    "name": {
+      "en": "picture name combination",
+      "vi": "ghép tên hình"
+    },
+    "difficulty": "A",
+    "search_text": "nhận biết 1 tuổi, 1 years não trái left brain"
+  },
+  {
+    "id": "nhanbiet_list_kinhlup",
+    "category": "nhanbiet",
+    "name": {
+      "en": "magnifying glass",
+      "vi": "kính lúp"
+    },
+    "difficulty": "A",
+    "search_text": "nhận biết 1 tuổi, 1 years zoom in não trái left brain"
+  },
+  {
+    "id": "nhanbiet_list_hinhvabong",
+    "category": "nhanbiet",
+    "name": {
+      "en": "picture and shadow",
+      "vi": "hình và bóng"
+    },
+    "difficulty": "A",
+    "search_text": "nhận biết 1 tuổi, 1 years não trái left brain"
+  },
+  {
+    "id": "nhanbiet_list_ghephinhngang",
+    "category": "nhanbiet",
+    "timeout": 120,
+    "name": {
+      "en": "horizontal puzzle",
+      "vi": "ghép hình ngang"
+    },
+    "difficulty": "B",
+    "search_text": "nhận biết 2 tuổi, 3 tuổi, 2 years, 3 years horizontal não trái left brain"
+  },
+  {
+    "id": "nhanbiet_list_xepthanhngang",
+    "category": "nhanbiet",
+    "timeout": 120,
+    "name": {
+      "en": "horizontal bar puzzle",
+      "vi": "xếp thanh ngang"
+    },
+    "difficulty": "B",
+    "search_text": "nhận biết 2 tuổi, 3 tuổi, 2 years, 3 years horizontal bar não trái left brain"
+  },
+  {
+    "id": "nhanbiet_list_xepthanhdoc",
+    "category": "nhanbiet",
+    "timeout": 120,
+    "name": {
+      "en": "vertical bar puzzle",
+      "vi": "xếp thanh dọc"
+    },
+    "difficulty": "B",
+    "search_text": "nhận biết 2 tuổi, 3 tuổi, 2 years, 3 years vertical bar não trái left brain"
+  },
+  {
+    "id": "nhanbiet_list_remdoc",
+    "category": "nhanbiet",
+    "name": {
+      "en": "vertical curtain",
+      "vi": "rèm dọc"
+    },
+    "difficulty": "A",
+    "search_text": "nhận biết 1 tuổi, 1 years horizontal bar blinds hide seek trốn tìm não trái left brain"
+  },
+  {
+    "id": "nhanbiet_list_remngang",
+    "category": "nhanbiet",
+    "name": {
+      "en": "horizontal curtain",
+      "vi": "rèm ngang"
+    },
+    "difficulty": "A",
+    "search_text": "nhận biết 1 tuổi, 1 years horizontal bar blinds hide seek trốn tìm não trái left brain"
+  },
+  {
+    "id": "nhanbiet_list_phanbiet",
+    "category": "nhanbiet",
+    "name": {
+      "en": "recognition",
+      "vi": "phân biệt"
+    },
+    "difficulty": "B",
+    "search_text": "nhận biết 2 tuổi, 3 tuổi, 2 years, 3 years nhận dạng não trái left brain"
+  },
+  {
+    "id": "nhanbiet_list_canhcua",
+    "category": "nhanbiet",
+    "name": {
+      "en": "door",
+      "vi": "cánh cửa"
+    },
+    "difficulty": "B",
+    "search_text": "nhận biết 2 tuổi, 3 tuổi, 2 years, 3 years não trái left brain"
+  },
+  {
+    "id": "nhanbiet_list_xoayhinh",
+    "category": "nhanbiet",
+    "timeout": 90,
+    "name": {
+      "en": "Shape rotation",
+      "vi": "xoay hình"
+    },
+    "difficulty": "A",
+    "search_text": "nhận biết 1 tuổi, 1 years rotation adjust angle Chậm nói Chậm nói - Chưa nói được từ đơn Chậm nói - Chưa nói được từ ghép Tự kỷ/ tự kỉ Tự kỷ - Phát triển giao tiếp cơ bản Tự kỷ - Phát triển giao tiếp nâng cao Tự kỷ - Phát triển kĩ năng xã hội và hành vi Tiền lớp 1/tiền tiểu học Tiền lớp 1 giai đoạn làm quen (4 tuổi) Giáo dục sớm từ 1-3 tuổi Giáo dục sớm từ 4-5 tuổi não trái left brain"
+  },
+  {
+    "id": "nhanbiet_list_phoido",
+    "category": "nhanbiet",
+    "name": {
+      "en": "hang clothes",
+      "vi": "phơi đồ"
+    },
+    "difficulty": "C",
+    "search_text": "nhận biết 4 tuổi, 5 tuổi, 6 tuổi, 4 years, 5 years, 6 years não trái left brain"
+  },
+  {
+    "id": "nhanbiet_list_ruottraicay",
+    "category": "nhanbiet",
+    "name": {
+      "en": "fruit pulp",
+      "vi": "ruột trái cây"
+    },
+    "difficulty": "C",
+    "search_text": "nhận biết 4 tuổi, 5 tuổi, 6 tuổi, 4 years, 5 years, 6 years não trái left brain"
+  },
+  {
+    "id": "nhanbiet_list_tudo",
+    "category": "nhanbiet",
+    "name": {
+      "en": "wardrobe",
+      "vi": "tủ đồ"
+    },
+    "difficulty": "C",
+    "search_text": "nhận biết 4 tuổi, 5 tuổi, 6 tuổi, 4 years, 5 years, 6 years dụng cụ thể thao sports equipment não trái left brain"
+  },
+  {
+    "id": "nhanbiet_list_upcoc",
+    "category": "nhanbiet",
+    "name": {
+      "en": "shellgame",
+      "vi": "úp cốc"
+    },
+    "difficulty": "B",
+    "search_text": "nhận biết 2 tuổi, 3 tuổi, 2 years, 3 years 3 cups 3 cup 3 cốc não trái left brain"
+  },
+  {
+    "id": "nhanbiet_list_ongnhom",
+    "category": "nhanbiet",
+    "name": {
+      "en": "binoculars",
+      "vi": "ống nhòm"
+    },
+    "difficulty": "A",
+    "search_text": "nhận biết 1 tuổi, 1 years blur image clear image hình mờ hình nhòe Chậm nói Chậm nói - Chưa nói được từ đơn Chậm nói - Chưa nói được từ ghép Tự kỷ/ tự kỉ Tự kỷ - Phát triển giao tiếp cơ bản Tự kỷ - Phát triển giao tiếp nâng cao Tự kỷ - Phát triển kĩ năng xã hội và hành vi Tiền lớp 1/tiền tiểu học Tiền lớp 1 giai đoạn làm quen (4 tuổi) Giáo dục sớm từ 1-3 tuổi Giáo dục sớm từ 4-5 tuổi não trái left brain"
+  },
+  {
+    "id": "nhanbiet_list_veduongvien",
+    "category": "nhanbiet",
+    "timeout": 200,
+    "name": {
+      "en": "draw outline",
+      "vi": "vẽ đường viền"
+    },
+    "difficulty": "C",
+    "search_text": "nhận biết 4 tuổi, 5 tuổi, 6 tuổi, 4 years, 5 years, 6 years não phải right brain"
+  },
+  {
+    "id": "nhanbiet_list_xephinh4mieng",
+    "category": "nhanbiet",
+    "name": {
+      "en": "4 pieces puzzle",
+      "vi": "xếp hình 4 miếng"
+    },
+    "difficulty": "B",
+    "search_text": "nhận biết 2 tuổi, 3 tuổi, 2 years, 3 years Chậm nói Chậm nói - Chưa có ngôn ngữ Chậm nói - Chưa nói được từ đơn Tự kỷ/ tự kỉ Tự kỷ - Phát triển kĩ năng tiền đề Tự kỷ - Phát triển giao tiếp cơ bản Tiền lớp 1/tiền tiểu học Tiền lớp 1 giai đoạn làm quen (4 tuổi) Giáo dục sớm từ 1-3 tuổi Giáo dục sớm từ 4-5 tuổi não trái left brain"
+  },
+  {
+    "id": "nhanbiet_list_latthehinh",
+    "category": "nhanbiet",
+    "timeout": 200,
+    "name": {
+      "en": "flip card",
+      "vi": "lật thẻ hình"
+    },
+    "difficulty": "C",
+    "search_text": "nhận biết 4 tuổi, 5 tuổi, 6 tuổi, 4 years, 5 years, 6 years, Chậm nói Chậm nói - Chưa nói được từ đơn Chậm nói - Chưa nói được từ ghép Chậm nói - Chưa nói được câu dài Tự kỷ/ tự kỉ Tự kỷ - Phát triển giao tiếp nâng cao Tiền lớp 1/tiền tiểu học Tiền lớp 1 giai đoạn làm quen (4 tuổi) Giáo dục sớm Giáo dục sớm từ 1-3 tuổi 1 tuổi 2 tuổi 3 tuổi 1 year 2 years 3 years 4 tuổi 5 tuổi 4 years 5 years 6 tuổi 7 tuổi 6 years 7 years não trái left brain"
+  },
+  {
+    "id": "vocab_list_bongbay",
+    "category": "vocab",
+    "name": {
+      "en": "tap balloon",
+      "vi": "đập bóng bay"
+    },
+    "difficulty": "A",
+    "search_text": "language find word search locate word recognition english phonics đánh vần tiếng anh 1 tuổi, 1 years não trái left brain"
+  },
+  {
+    "id": "vocab_list_bongnuoc",
+    "category": "vocab",
+    "name": {
+      "en": "bubble",
+      "vi": "bóng nước"
+    },
+    "difficulty": "C",
+    "search_text": "language find word search locate word recognition english phonics đánh vần tiếng anh 4 tuổi, 5 tuổi, 6 tuổi, 4 years, 5 years, 6 years bubbles não trái left brain"
+  },
+  {
+    "id": "vocab_list_ghephinhten",
+    "category": "vocab",
+    "name": {
+      "en": "picture name combination",
+      "vi": "ghép tên hình"
+    },
+    "difficulty": "A",
+    "search_text": "language find word search locate word recognition english phonics đánh vần tiếng anh 1 tuổi, 1 years não trái left brain"
+  },
+  {
+    "id": "vocab_list_kinhlup",
+    "category": "vocab",
+    "name": {
+      "en": "magnifying glass",
+      "vi": "kính lúp"
+    },
+    "difficulty": "A",
+    "search_text": "language find word search locate word recognition english phonics đánh vần tiếng anh 1 tuổi, 1 years zoom in não trái left brain"
+  },
+  {
+    "id": "vocab_list_hinhvabong",
+    "category": "vocab",
+    "name": {
+      "en": "picture and shadow",
+      "vi": "hình và bóng"
+    },
+    "difficulty": "A",
+    "search_text": "language find word search locate word recognition english phonics đánh vần tiếng anh 1 tuổi, 1 years não trái left brain"
+  },
+  {
+    "id": "vocab_list_ghephinhngang",
+    "category": "vocab",
+    "timeout": 120,
+    "name": {
+      "en": "horizontal puzzle",
+      "vi": "ghép hình ngang"
+    },
+    "difficulty": "B",
+    "search_text": "language find word search locate word recognition english phonics đánh vần tiếng anh 2 tuổi, 3 tuổi, 2 years, 3 years horizontal não trái left brain"
+  },
+  {
+    "id": "vocab_list_xepthanhngang",
+    "category": "vocab",
+    "timeout": 120,
+    "name": {
+      "en": "horizontal bar puzzle",
+      "vi": "xếp thanh ngang"
+    },
+    "difficulty": "B",
+    "search_text": "language find word search locate word recognition english phonics đánh vần tiếng anh 2 tuổi, 3 tuổi, 2 years, 3 years horizontal bar não trái left brain"
+  },
+  {
+    "id": "vocab_list_xepthanhdoc",
+    "category": "vocab",
+    "timeout": 120,
+    "name": {
+      "en": "vertical bar puzzle",
+      "vi": "xếp thanh dọc"
+    },
+    "difficulty": "B",
+    "search_text": "language find word search locate word recognition english phonics đánh vần tiếng anh 2 tuổi, 3 tuổi, 2 years, 3 years vertical bar não trái left brain"
+  },
+  {
+    "id": "vocab_list_remdoc",
+    "category": "vocab",
+    "name": {
+      "en": "vertical curtain",
+      "vi": "rèm dọc"
+    },
+    "difficulty": "A",
+    "search_text": "language find word search locate word recognition english phonics đánh vần tiếng anh 1 tuổi, 1 years horizontal bar blinds hide seek trốn tìm não trái left brain"
+  },
+  {
+    "id": "vocab_list_remngang",
+    "category": "vocab",
+    "name": {
+      "en": "horizontal curtain",
+      "vi": "rèm ngang"
+    },
+    "difficulty": "A",
+    "search_text": "language find word search locate word recognition english phonics đánh vần tiếng anh 1 tuổi, 1 years horizontal bar blinds hide seek trốn tìm não trái left brain"
+  },
+  {
+    "id": "vocab_list_phanbiet",
+    "category": "vocab",
+    "name": {
+      "en": "recognition",
+      "vi": "phân biệt"
+    },
+    "difficulty": "B",
+    "search_text": "language find word search locate word recognition english phonics đánh vần tiếng anh 2 tuổi, 3 tuổi, 2 years, 3 years nhận dạng não trái left brain"
+  },
+  {
+    "id": "vocab_list_canhcua",
+    "category": "vocab",
+    "name": {
+      "en": "the door",
+      "vi": "cánh cửa"
+    },
+    "difficulty": "B",
+    "search_text": "language find word search locate word recognition english phonics đánh vần tiếng anh 2 tuổi, 3 tuổi, 2 years, 3 years não trái left brain"
+  },
+  {
+    "id": "vocab_list_xoayhinh",
+    "category": "vocab",
+    "timeout": 90,
+    "name": {
+      "en": "Shape rotation",
+      "vi": "xoay hình"
+    },
+    "difficulty": "A",
+    "search_text": "language find word search locate word recognition english phonics đánh vần tiếng anh 1 tuổi, 1 years rotation adjust angle não trái left brain"
+  },
+  {
+    "id": "vocab_list_phoido",
+    "category": "vocab",
+    "name": {
+      "en": "hang clothes",
+      "vi": "phơi đồ"
+    },
+    "difficulty": "C",
+    "search_text": "language find word search locate word recognition english phonics đánh vần tiếng anh 4 tuổi, 5 tuổi, 6 tuổi, 4 years, 5 years, 6 years não trái left brain"
+  },
+  {
+    "id": "vocab_list_ruottraicay",
+    "category": "vocab",
+    "name": {
+      "en": "fruit pulp",
+      "vi": "ruột trái cây"
+    },
+    "difficulty": "C",
+    "search_text": "language find word search locate word recognition english phonics đánh vần tiếng anh 4 tuổi, 5 tuổi, 6 tuổi, 4 years, 5 years, 6 years não trái left brain"
+  },
+  {
+    "id": "vocab_list_tudo",
+    "category": "vocab",
+    "name": {
+      "en": "wardrobe",
+      "vi": "tủ đồ"
+    },
+    "difficulty": "C",
+    "search_text": "language find word search locate word recognition english phonics đánh vần tiếng anh 4 tuổi, 5 tuổi, 6 tuổi, 4 years, 5 years, 6 years dụng cụ thể thao sports equipment não trái left brain"
+  },
+  {
+    "id": "vocab_list_upcoc",
+    "category": "vocab",
+    "name": {
+      "en": "shellgame",
+      "vi": "úp cốc"
+    },
+    "difficulty": "B",
+    "search_text": "language find word search locate word recognition english phonics đánh vần tiếng anh 2 tuổi, 3 tuổi, 2 years, 3 years 3 cups 3 cup 3 cốc Tự kỷ/ tự kỉ Tự kỷ - Phát triển giao tiếp cơ bản Tự kỷ - Phát triển giao tiếp nâng cao Tiền lớp 1/tiền tiểu học Tiền lớp 1 giai đoạn phát triển (5-6 tuổi) Giáo dục sớm từ 4-5 tuổi não trái left brain"
+  },
+  {
+    "id": "vocab_list_ongnhom",
+    "category": "vocab",
+    "name": {
+      "en": "binoculars",
+      "vi": "ống nhòm"
+    },
+    "difficulty": "A",
+    "search_text": "language find word search locate word recognition english phonics đánh vần tiếng anh 1 tuổi, 1 years blur image clear image hình mờ hình nhòe não trái left brain"
+  },
+  {
+    "id": "vocab_list_veduongvien",
+    "category": "vocab",
+    "timeout": 200,
+    "name": {
+      "en": "draw outline",
+      "vi": "vẽ đường viền"
+    },
+    "difficulty": "C",
+    "search_text": "language find word search locate word recognition english phonics đánh vần tiếng anh 4 tuổi, 5 tuổi, 6 tuổi, 4 years, 5 years, 6 years não trái left brain"
+  },
+  {
+    "id": "vocab_list_xephinh4mieng",
+    "category": "vocab",
+    "name": {
+      "en": "4 pieces puzzle",
+      "vi": "xếp hình 4 miếng"
+    },
+    "difficulty": "B",
+    "search_text": "language find word search locate word recognition english phonics đánh vần tiếng anh 2 tuổi, 3 tuổi, 2 years, 3 years não trái left brain"
+  },
+  {
+    "id": "vocab_list_latthehinh",
+    "category": "vocab",
+    "timeout": 200,
+    "name": {
+      "en": "flip cards",
+      "vi": "lật thẻ hình"
+    },
+    "difficulty": "C",
+    "search_text": "language find word search locate word recognition english phonics đánh vần tiếng anh 4 tuổi, 5 tuổi, 6 tuổi, 4 years, 5 years, 6 years não trái left brain"
+  },
+  {
+    "id": "vocab_list_wordpuzzle",
+    "category": "vocab",
+    "timeout": 120,
+    "name": {
+      "en": "Word puzzle",
+      "vi": "Sắp xếp chữ"
+    },
+    "difficulty": "C",
+    "search_text": "language find word search locate word recognition english phonics đánh vần tiếng anh 2 tuổi, 3 tuổi, 2 years, 3 years, language find word search locate word recognition english phonics đánh vần tiếng anh não trái left brain"
+  },
+  {
+    "id": "vocab_list_stickers",
+    "category": "vocab",
+    "name": {
+      "en": "Stickers",
+      "vi": "Dán nhãn sticker"
+    },
+    "difficulty": "C",
+    "search_text": "language find word search locate word recognition english phonics đánh vần tiếng anh 4 tuổi, 5 tuổi, 6 tuổi, 4 years, 5 years, 6 years, language find word search locate word recognition english phonics đánh vần tiếng anh tập đọc từ kéo thả sticker não trái left brain"
+  },
+  {
+    "id": "vocab_list_spelltheword",
+    "category": "vocab",
+    "name": {
+      "en": "Spell the word",
+      "vi": "Đánh vần từ"
+    },
+    "difficulty": "D",
+    "search_text": "language find word search locate word recognition english phonics đánh vần tiếng anh 7 tuổi, 8 tuổi, 7 years, 8 years, language find word search locate word recognition english phonics đánh vần tiếng anh tập đánh vần tập đọc spelling não trái left brain"
+  },
+  {
+    "id": "vocab_list_listenandcheck",
+    "category": "vocab",
+    "name": {
+      "en": "Listen and check",
+      "vi": "Lắng nghe và chọn"
+    },
+    "difficulty": "C",
+    "search_text": "language find word search locate word recognition english phonics đánh vần tiếng anh 4 tuổi, 5 tuổi, 6 tuổi, 4 years, 5 years, 6 years, language find word search locate word recognition english phonics đánh vần tiếng anh tập nghe âm não trái left brain"
+  },
+  {
+    "id": "vocab_list_unscramble",
+    "category": "vocab",
+    "name": {
+      "en": "Unscramble",
+      "vi": "Giải mã từ"
+    },
+    "difficulty": "C",
+    "search_text": "language find word search locate word recognition english phonics đánh vần tiếng anh 4 tuổi, 5 tuổi, 6 tuổi, 4 years, 5 years, 6 years, language find word search locate word recognition english phonics đánh vần tiếng anh sắp xếp chữ thành từ não trái left brain"
+  },
+  {
+    "id": "vocab_list_readtheword",
+    "category": "vocab",
+    "name": {
+      "en": "Read the word",
+      "vi": "Tập đọc từ"
+    },
+    "difficulty": "D",
+    "search_text": "language find word search locate word recognition english phonics đánh vần tiếng anh 7 tuổi, 8 tuổi, 7 years, 8 years, language find word search locate word recognition english phonics đánh vần tiếng anh đọc chữ não trái left brain"
+  },
+  {
+    "id": "vocab_list_readandcheck",
+    "category": "vocab",
+    "name": {
+      "en": "Read and check",
+      "vi": "Đọc và chọn từ"
+    },
+    "difficulty": "C",
+    "search_text": "language find word search locate word recognition english phonics đánh vần tiếng anh 4 tuổi, 5 tuổi, 6 tuổi, 4 years, 5 years, 6 years, language find word search locate word recognition english phonics đánh vần tiếng anh tập đọc từ não trái left brain"
+  },
+  {
+    "id": "vocab_list_missingletter",
+    "category": "vocab",
+    "name": {
+      "en": "Missing letter",
+      "vi": "Chữ bị thiếu"
+    },
+    "difficulty": "D",
+    "search_text": "language find word search locate word recognition english phonics đánh vần tiếng anh 7 tuổi, 8 tuổi, 7 years, 8 years, language find word search locate word recognition english phonics đánh vần tiếng anh tìm chữ còn thiếu não trái left brain"
+  },
+  {
+    "id": "vocab_list_read",
+    "category": "vocab",
+    "name": {
+      "en": "Reading",
+      "vi": "Đọc từ"
+    },
+    "difficulty": "D",
+    "search_text": "language find word search locate word recognition english phonics đánh vần tiếng anh 7 tuổi, 8 tuổi, 7 years, 8 years, language find word search locate word recognition english phonics đánh vần tiếng anh tập đọc tập phát âm não trái left brain"
+  },
+  {
+    "id": "flashcards_list_main",
+    "category": "flashcards",
+    "name": {
+      "en": "Flashcards",
+      "vi": "Tráo thẻ"
+    },
+    "difficulty": "A",
+    "search_text": "Chậm nói Chậm nói - Chưa có ngôn ngữ Chậm nói - Chưa nói được từ đơn Chậm nói - Chưa nói được từ ghép Tự kỷ/ tự kỉ Tự kỷ - Phát triển kĩ năng tiền đề Tự kỷ - Phát triển giao tiếp cơ bản Tự kỷ - Phát triển giao tiếp nâng cao Tự kỷ - Phát triển kĩ năng xã hội và hành vi Tự kỷ - Phát triển kĩ năng học tập cơ bản Giáo dục sớm Giáo dục sớm từ 1-3 tuổi não trái left brain"
+  },
+  {
+    "id": "phonics_list_main",
+    "category": "phonics",
+    "name": {
+      "en": "English Phonics",
+      "vi": "Đánh vần tiếng Anh"
+    },
+    "difficulty": "B",
+    "search_text": "Tiền lớp 1/tiền tiểu học Tiền lớp 1 giai đoạn làm quen (4 tuổi) Tiền lớp 1 giai đoạn phát triển (5-6 tuổi) Tiền lớp 1 giai đoạn hoàn thiện (6-7 tuổi) Giáo dục sớm Giáo dục sớm từ 4-5 tuổi Giáo dục sớm từ 6-7 tuổi não trái left brain"
+  },
+  {
+    "id": "tapdoc_list_main",
+    "category": "tapdoc",
+    "name": {
+      "en": "Vietnamese alphabet",
+      "vi": "Bảng chữ cái"
+    },
+    "difficulty": "C",
+    "search_text": "Tự kỷ/ tự kỉ Tự kỷ - Phát triển kĩ năng học tập cơ bản Tiền lớp 1/tiền tiểu học Tiền lớp 1 giai đoạn phát triển (5-6 tuổi) Giáo dục sớm Giáo dục sớm từ 4-5 tuổi não trái left brain"
+  },
+  {
+    "id": "tapvietchuthuong_list_main",
+    "category": "tapviet",
+    "name": {
+      "en": "Vietnamese uppercase writing",
+      "vi": "Tập viết chữ thường tiếng Việt"
+    },
+    "difficulty": "C",
+    "search_text": "Tự kỷ/ tự kỉ Tự kỷ - Phát triển kĩ năng học tập cơ bản Tiền lớp 1/tiền tiểu học Tiền lớp 1 giai đoạn phát triển (5-6 tuổi) Giáo dục sớm Giáo dục sớm từ 4-5 tuổi não trái left brain"
+  },
+  {
+    "id": "tapvietchuhoa_list_main",
+    "category": "tapviet",
+    "name": {
+      "en": "Vietnamese lowercase writing",
+      "vi": "Tập viết chữ hoa tiếng Việt"
+    },
+    "difficulty": "C",
+    "search_text": "Tự kỷ/ tự kỉ Tự kỷ - Phát triển kĩ năng học tập cơ bản Tiền lớp 1/tiền tiểu học Tiền lớp 1 giai đoạn hoàn thiện (6-7 tuổi) Giáo dục sớm Giáo dục sớm từ 6-7 tuổi não trái left brain"
+  },
+  {
+    "id": "tapvietchuhoa2_list_main",
+    "category": "tapviet",
+    "name": {
+      "en": "Vietnamese lowercase writing style 2",
+      "vi": "Tập viết chữ hoa tiếng Việt kiểu 2"
+    },
+    "difficulty": "C",
+    "search_text": "Tự kỷ/ tự kỉ Tự kỷ - Phát triển kĩ năng học tập cơ bản Tiền lớp 1 giai đoạn hoàn thiện (6-7 tuổi) Giáo dục sớm từ 6-7 tuổi não trái left brain"
+  },
+  {
+    "id": "tapvietso_list_main",
+    "category": "tapviet",
+    "name": {
+      "en": "Vietnamese lowercase writing style 1",
+      "vi": "Tập viết chữ hoa tiếng Việt kiểu 1"
+    },
+    "difficulty": "C",
+    "search_text": "Tự kỷ/ tự kỉ Tự kỷ - Phát triển kĩ năng học tập cơ bản Tiền lớp 1/tiền tiểu học Tiền lớp 1 giai đoạn làm quen (4 tuổi) Tiền lớp 1 giai đoạn phát triển (5-6 tuổi) Giáo dục sớm Giáo dục sớm từ 1-3 tuổi Giáo dục sớm từ 4-5 tuổi não trái left brain"
+  },
+  {
+    "id": "tapvietso2_list_main",
+    "category": "tapviet",
+    "name": {
+      "en": "Vietnamese lowercase writing style 2",
+      "vi": "Tập viết chữ hoa tiếng Việt kiểu 2"
+    },
+    "difficulty": "C",
+    "search_text": "Tự kỷ/ tự kỉ Tự kỷ - Phát triển kĩ năng học tập cơ bản Tiền lớp 1 giai đoạn hoàn thiện (6-7 tuổi) Giáo dục sớm từ 6-7 tuổi não trái left brain"
+  },
+  {
+    "id": "ngonngu_list_dauthanh",
+    "category": "ngonngu",
+    "name": {
+      "en": "tone marks",
+      "vi": "Dấu thanh"
+    },
+    "difficulty": "C",
+    "search_text": "tiếng việt 4 tuổi, 5 tuổi, 6 tuổi, 4 years, 5 years, 6 years, chọn dấu thanh, dấu huyền, dấu sắc, dấu hỏi, dấu ngã, dấu nặng, không dấu, language find word search locate word recognition tìm chữ từ ngữ nhận biết luyện nói kích thích ngôn ngữ rối loạn tự kỷ asd pecs Tự kỷ/ tự kỉ Tự kỷ - Phát triển kĩ năng học tập cơ bản Tiền lớp 1/tiền tiểu học Tiền lớp 1 giai đoạn hoàn thiện (6-7 tuổi) Giáo dục sớm Giáo dục sớm từ 6-7 tuổi não trái left brain"
+  },
+  {
+    "id": "toannangcao_list_sapxeptile",
+    "category": "toannangcao",
+    "name": {
+      "en": "Fraction Order",
+      "vi": "Sắp xếp tỉ lệ"
+    },
+    "difficulty": "D",
+    "search_text": "Rèn tư duy logic phân số giải đố tỉ lệ Sắp xếp phân số toán Kangaroo IKMC IMEC GJMAT FISO WIMO TIMO HKIMO SEAMO SASMO ASMO AMC IMAS APMOPS Olympic quốc tế não trái não phải left brain right brain"
+  },
+  {
+    "id": "toannangcao_list_mecungtho",
+    "category": "toannangcao",
+    "name": {
+      "en": "Bunny Maze",
+      "vi": "Mê cung thỏ"
+    },
+    "difficulty": "D",
+    "search_text": "thỏ tìm cà rốt carrot toán Kangaroo IKMC IMEC GJMAT FISO WIMO TIMO HKIMO SEAMO SASMO ASMO AMC IMAS APMOPS Olympic quốc tế não trái left brain"
+  },
+  {
+    "id": "toannangcao_list_doitraicay",
+    "category": "toannangcao",
+    "name": {
+      "en": "Fruit Exchange",
+      "vi": "Đổi trái cây"
+    },
+    "difficulty": "D",
+    "search_text": "toán Kangaroo IKMC IMEC GJMAT FISO WIMO TIMO HKIMO SEAMO SASMO ASMO AMC IMAS APMOPS Olympic quốc tế não trái left brain"
+  },
+  {
+    "id": "toannangcao_list_kientimduong",
+    "category": "toannangcao",
+    "name": {
+      "en": "Ant Path",
+      "vi": "Kiến tìm đường"
+    },
+    "difficulty": "D",
+    "search_text": "Ant Maze kiến tìm hoa quả fruits toán Kangaroo IKMC IMEC GJMAT FISO WIMO TIMO HKIMO SEAMO SASMO ASMO AMC IMAS APMOPS Olympic quốc tế não trái left brain"
+  },
+  {
+    "id": "toannangcao_list_taotonglonnhat",
+    "category": "toannangcao",
+    "name": {
+      "en": "biggest sum",
+      "vi": "Tạo tổng lớn nhất"
+    },
+    "difficulty": "D",
+    "search_text": "maximum sum kéo số tạo ra tổng toán Kangaroo IKMC IMEC GJMAT FISO WIMO TIMO HKIMO SEAMO SASMO ASMO AMC IMAS APMOPS Olympic quốc tế não trái left brain"
+  },
+  {
+    "id": "toannangcao_list_chauchau",
+    "category": "toannangcao",
+    "name": {
+      "en": "Grasshopper jumping",
+      "vi": "Châu chấu"
+    },
+    "difficulty": "D",
+    "search_text": "count đếm bước nhảy toán Kangaroo IKMC IMEC GJMAT FISO WIMO TIMO HKIMO SEAMO SASMO ASMO AMC IMAS APMOPS Olympic quốc tế não trái left brain"
+  },
+  {
+    "id": "toannangcao_list_vongduquay",
+    "category": "toannangcao",
+    "name": {
+      "en": "Ferris Wheel Rotation",
+      "vi": "Vòng đu quay"
+    },
+    "difficulty": "D",
+    "search_text": "Find the Seat Tìm chỗ ngồi Wheel Position Vị trí trên vòng quay toán Kangaroo IKMC IMEC GJMAT FISO WIMO TIMO HKIMO SEAMO SASMO ASMO AMC IMAS APMOPS Olympic quốc tế não trái left brain"
+  },
+  {
+    "id": "toannangcao_list_borua",
+    "category": "toannangcao",
+    "name": {
+      "en": "Ladybug Sum",
+      "vi": "Bọ rùa"
+    },
+    "difficulty": "D",
+    "search_text": "Spot Count Đếm chấm toán Kangaroo IKMC IMEC GJMAT FISO WIMO TIMO HKIMO SEAMO SASMO ASMO AMC IMAS APMOPS Olympic quốc tế não trái left brain"
+  },
+  {
+    "id": "toannangcao_list_2doantau",
+    "category": "toannangcao",
+    "name": {
+      "en": "Symmetry Train",
+      "vi": "2 đoàn tàu"
+    },
+    "difficulty": "D",
+    "search_text": "Tàu đối xứng Train Reflection toán Kangaroo IKMC IMEC GJMAT FISO WIMO TIMO HKIMO SEAMO SASMO ASMO AMC IMAS APMOPS Olympic quốc tế não trái left brain"
+  },
+  {
+    "id": "toannangcao_list_themhoa",
+    "category": "toannangcao",
+    "name": {
+      "en": "Make Two Pots Same",
+      "vi": "Thêm hoa"
+    },
+    "difficulty": "D",
+    "search_text": "Tạo hai chậu hoa giống nhau Balance the Blooms Cân bằng hoa toán Kangaroo IKMC IMEC GJMAT FISO WIMO TIMO HKIMO SEAMO SASMO ASMO AMC IMAS APMOPS Olympic quốc tế não trái left brain"
+  },
+  {
+    "id": "toannangcao_list_timtutoado",
+    "category": "toannangcao",
+    "name": {
+      "en": "Word Coordinates",
+      "vi": "Tìm từ tọa độ"
+    },
+    "difficulty": "D",
+    "search_text": "Find the Word Grid Words Từ trong lưới Word Locator Xác định vị trí từ toán Kangaroo IKMC IMEC GJMAT FISO WIMO TIMO HKIMO SEAMO SASMO ASMO AMC IMAS APMOPS Olympic quốc tế não trái left brain"
+  },
+  {
+    "id": "toannangcao_list_sotuongtrung",
+    "category": "toannangcao",
+    "name": {
+      "en": "Shape Number",
+      "vi": "Số tượng trưng"
+    },
+    "difficulty": "D",
+    "search_text": "Shape Code Mã số của hình Match the Shape Ghép hình với số toán Kangaroo IKMC IMEC GJMAT FISO WIMO TIMO HKIMO SEAMO SASMO ASMO AMC IMAS APMOPS Olympic quốc tế não trái left brain"
+  },
+  {
+    "id": "toannangcao_list_tonglonnhat",
+    "category": "toannangcao",
+    "name": {
+      "en": "Maximum Sum",
+      "vi": "Tổng lớn nhất"
+    },
+    "difficulty": "D",
+    "search_text": "Make the Biggest Sum Tạo tổng lớn nhất cộng lớn nhất toán Kangaroo IKMC IMEC GJMAT FISO WIMO TIMO HKIMO SEAMO SASMO ASMO AMC IMAS APMOPS Olympic quốc tế não trái left brain"
+  },
+  {
+    "id": "toannangcao_list_buocnhay",
+    "category": "toannangcao",
+    "name": {
+      "en": "Frog Jump Catch Grasshopper",
+      "vi": "Bước nhảy"
+    },
+    "difficulty": "D",
+    "search_text": "Ếch nhảy bắt châu chấu Jump Count Đếm số lần nhảy toán Kangaroo IKMC IMEC GJMAT FISO WIMO TIMO HKIMO SEAMO SASMO ASMO AMC IMAS APMOPS Olympic quốc tế não trái left brain"
+  },
+  {
+    "id": "toannangcao_list_tao2tong",
+    "category": "toannangcao",
+    "name": {
+      "en": "Equal Sums",
+      "vi": "Tạo 2 tổng"
+    },
+    "difficulty": "D",
+    "search_text": "Hai tổng bằng nhau Sum Balance Cân bằng tổng toán Kangaroo IKMC IMEC GJMAT FISO WIMO TIMO HKIMO SEAMO SASMO ASMO AMC IMAS APMOPS Olympic quốc tế não trái left brain"
+  },
+  {
+    "id": "toannangcao_list_phanso",
+    "category": "toannangcao",
+    "name": {
+      "en": "Fraction Match",
+      "vi": "Phân số"
+    },
+    "difficulty": "D",
+    "search_text": "Shape & Fraction Hình và phân số Fraction Shapes Các hình biểu diễn phân số Visual Fractions Phân số trực quan toán Kangaroo IKMC IMEC GJMAT FISO WIMO TIMO HKIMO SEAMO SASMO ASMO AMC IMAS APMOPS Olympic quốc tế não trái left brain"
+  },
+  {
+    "id": "toannangcao_list_dayxich",
+    "category": "toannangcao",
+    "name": {
+      "en": "Measure the Chain",
+      "vi": "Dây xích"
+    },
+    "difficulty": "D",
+    "search_text": "Chain Length đo chiều dài sợi xích đo mắt xích toán Kangaroo IKMC IMEC GJMAT FISO WIMO TIMO HKIMO SEAMO SASMO ASMO AMC IMAS APMOPS Olympic quốc tế não trái left brain"
+  },
+  {
+    "id": "toannangcao_list_bancung",
+    "category": "toannangcao",
+    "name": {
+      "en": "Archery Score",
+      "vi": "Bắn cung"
+    },
+    "difficulty": "D",
+    "search_text": "Tính điểm bắn cung Target Points Điểm trên bia Arrow Score Điểm mũi tên toán Kangaroo IKMC IMEC GJMAT FISO WIMO TIMO HKIMO SEAMO SASMO ASMO AMC IMAS APMOPS Olympic quốc tế não trái left brain"
+  },
+  {
+    "id": "toannangcao_list_hoandoithe",
+    "category": "toannangcao",
+    "name": {
+      "en": "Swap Cards steps",
+      "vi": "Hoán đổi thẻ"
+    },
+    "difficulty": "D",
+    "search_text": "đếm số lần hoán cặp thẻ đổi vị trí cặp thẻ toán Kangaroo IKMC IMEC GJMAT FISO WIMO TIMO HKIMO SEAMO SASMO ASMO AMC IMAS APMOPS Olympic quốc tế não trái left brain"
+  },
+  {
+    "id": "toannangcao_list_tongnhonhat",
+    "category": "toannangcao",
+    "name": {
+      "en": "Minimum Sum",
+      "vi": "Tổng nhỏ nhất"
+    },
+    "difficulty": "D",
+    "search_text": "Smallest Sum MinSum cộng tổng toán Kangaroo IKMC IMEC GJMAT FISO WIMO TIMO HKIMO SEAMO SASMO ASMO AMC IMAS APMOPS Olympic quốc tế não trái left brain"
+  },
+  {
+    "id": "ngonngu_tientieuhoc_danhvan",
+    "category": "danhvan",
+    "name": {
+      "en": "rhyming",
+      "vi": "Đánh vần"
+    },
+    "difficulty": "C",
+    "search_text": "ghép vần tập đọc Phát triển kĩ năng học tập cơ bản Tiền lớp 1/tiền tiểu học Tiền lớp 1 giai đoạn hoàn thiện (6-7 tuổi) Giáo dục sớm Giáo dục sớm từ 6-7 tuổi não trái left brain"
+  }
+]

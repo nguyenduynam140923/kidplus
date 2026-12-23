@@ -1,0 +1,19 @@
+<UserControl x:Class="projectname.Paths.dau_lang_tron" d:DesignHeight="400" d:DesignWidth="400" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:d="http://schemas.microsoft.com/expression/blend/2008" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" mc:Ignorable="d" FontFamily="{StaticResource PhoneFontFamilyNormal}">
+    <UserControl.Resources>
+        <Storyboard x:Name="sb" RepeatBehavior="Forever">
+            <DoubleAnimationUsingKeyFrames Storyboard.TargetName="path" Storyboard.TargetProperty="(UIElement.Opacity)">
+                <EasingDoubleKeyFrame KeyTime="00:00:00" Value="0"/>
+                <EasingDoubleKeyFrame KeyTime="00:00:00.5000000" Value="1"/>
+                <EasingDoubleKeyFrame KeyTime="00:00:01" Value="0"/>
+            </DoubleAnimationUsingKeyFrames>
+        </Storyboard>
+    </UserControl.Resources>
+    <Grid Width="400" Height="400">
+            <Path Fill="#74B6FF" Data="M400,203.6H0v-7.3h400V203.6z M0,146.9h400v-7.3H0V146.9z M400,309.8H0v7.3h400V309.8z M0,90.2h400v-7.3H0&#xD;&#xA;	V90.2z M400,253.1H0v7.3h400V253.1z">
+            </Path>
+            <Path Fill="#8BADB7" Data="M235.6,142.9c0-1.8-1.5-3.6-3.6-3.6h-7.3h-49.5H168&#xD;&#xA;	c-1.8,0-3.6,1.5-3.6,3.6l0,0c0,1.8,1.5,3.6,3.6,3.6h3.3c2.2,0,4,1.8,4,4v13.8c0,2.9,2.5,5.5,5.5,5.5h38.5c2.9,0,5.5-2.5,5.5-5.5&#xD;&#xA;	v-13.8c0-2.2,1.8-4,4-4h3.3C234.2,146.5,235.6,144.7,235.6,142.9L235.6,142.9z">
+            </Path>
+            <Path x:Name="path" Opacity="0" Data="M235.6,142.9c0-1.8-1.5-3.6-3.6-3.6h-7.3h-49.5H168&#xD;&#xA;	c-1.8,0-3.6,1.5-3.6,3.6l0,0c0,1.8,1.5,3.6,3.6,3.6h3.3c2.2,0,4,1.8,4,4v13.8c0,2.9,2.5,5.5,5.5,5.5h38.5c2.9,0,5.5-2.5,5.5-5.5&#xD;&#xA;	v-13.8c0-2.2,1.8-4,4-4h3.3C234.2,146.5,235.6,144.7,235.6,142.9L235.6,142.9z" Fill="#000000">
+            </Path>
+        </Grid>
+</UserControl>
