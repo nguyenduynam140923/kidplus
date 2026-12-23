@@ -1,0 +1,702 @@
+[
+  {
+    "id": "ngonngu_list_caudo",
+    "subject": "ngonngu",
+    "title": {
+      "vi": "Câu đố",
+      "en": "Riddles"
+    },
+    "difficulty": "B",
+    "free": false,
+    "screen": "hub",
+    "mechanic": "hub",
+    "objective_vi": "Mở kho câu đố ngắn để bé nghe mô tả và đoán đúng đồ vật.",
+    "practice": []
+  },
+  {
+    "id": "ngonngu_list_chonchu",
+    "subject": "ngonngu",
+    "title": {
+      "vi": "Chọn chữ",
+      "en": "Choose letter"
+    },
+    "difficulty": "D",
+    "free": false,
+    "screen": "ChonChuGameFragment",
+    "mechanic": "match",
+    "objective_vi": "Nhìn hình đồ vật và chọn chữ cái đứng đầu tên của hình đó.",
+    "practice": [
+      {
+        "prompt_vi": "Hình quả cam bắt đầu bằng chữ nào?",
+        "answer": "c"
+      },
+      {
+        "prompt_vi": "Hình con mèo bắt đầu bằng chữ nào?",
+        "answer": "m"
+      }
+    ]
+  },
+  {
+    "id": "ngonngu_list_daiduong",
+    "subject": "ngonngu",
+    "title": {
+      "vi": "Đại dương",
+      "en": "Ocean"
+    },
+    "difficulty": "A",
+    "free": true,
+    "screen": "AiDangODauGameFragment",
+    "mechanic": "match",
+    "objective_vi": "Nhận ra con vật sống ở biển và chọn đúng tên của từng con.",
+    "practice": [
+      {
+        "prompt_vi": "Con nào sống dưới biển và có vây?",
+        "answer": "cá"
+      },
+      {
+        "prompt_vi": "Con nào bò ngang dưới nước và có hai càng?",
+        "answer": "cua"
+      }
+    ]
+  },
+  {
+    "id": "ngonngu_list_dongdao",
+    "subject": "ngonngu",
+    "title": {
+      "vi": "Đồng dao",
+      "en": "Folk songs"
+    },
+    "difficulty": "A",
+    "free": false,
+    "screen": "hub",
+    "mechanic": "hub",
+    "objective_vi": "Mở kho đồng dao ngắn để bé đọc và vỗ tay theo nhịp câu.",
+    "practice": []
+  },
+  {
+    "id": "ngonngu_list_dovattheocap",
+    "subject": "ngonngu",
+    "title": {
+      "vi": "Nối cặp hình liên quan",
+      "en": "Rhyming objects"
+    },
+    "difficulty": "C",
+    "free": false,
+    "screen": "DoVatTheoCapGameFragment",
+    "mechanic": "match",
+    "objective_vi": "Nối hai từ có cùng vần để bé nghe thấy tiếng cuối giống nhau.",
+    "practice": [
+      {
+        "prompt_vi": "Từ nào vần với mèo?",
+        "answer": "kẹo"
+      },
+      {
+        "prompt_vi": "Từ nào vần với cá?",
+        "answer": "gà"
+      }
+    ]
+  },
+  {
+    "id": "ngonngu_list_hinhcungdauthanh",
+    "subject": "ngonngu",
+    "title": {
+      "vi": "Hình cùng dấu thanh",
+      "en": "Pictures with same tone mark"
+    },
+    "difficulty": "D",
+    "free": false,
+    "screen": "NoiHinhCungDauGameFragment",
+    "mechanic": "match",
+    "objective_vi": "Nối những từ mang cùng một dấu thanh sắc, huyền, hỏi, ngã hoặc nặng.",
+    "practice": [
+      {
+        "prompt_vi": "Từ nào cùng dấu huyền với gà?",
+        "answer": "bàn"
+      },
+      {
+        "prompt_vi": "Từ nào cùng dấu sắc với cá?",
+        "answer": "lá"
+      }
+    ]
+  },
+  {
+    "id": "ngonngu_list_noitughep",
+    "subject": "ngonngu",
+    "title": {
+      "vi": "Nối từ ghép",
+      "en": "Word matching"
+    },
+    "difficulty": "D",
+    "free": false,
+    "screen": "NoiTuGhepGameFragment",
+    "mechanic": "match",
+    "objective_vi": "Nối hai tiếng riêng thành một từ ghép bé gặp hằng ngày.",
+    "practice": [
+      {
+        "prompt_vi": "Ghép với tiếng bàn để thành bộ đồ ngồi học.",
+        "answer": "ghế"
+      },
+      {
+        "prompt_vi": "Ghép với tiếng xe để thành xe có hai bánh.",
+        "answer": "đạp"
+      }
+    ]
+  },
+  {
+    "id": "ngonngu_list_rungram",
+    "subject": "ngonngu",
+    "title": {
+      "vi": "Rừng rậm",
+      "en": "Jungle"
+    },
+    "difficulty": "A",
+    "free": false,
+    "screen": "AiDangODauTrongRungGameFragment",
+    "mechanic": "match",
+    "objective_vi": "Nhận ra con vật sống trong rừng và chọn đúng tên của từng con.",
+    "practice": [
+      {
+        "prompt_vi": "Con nào trong rừng có vòi dài?",
+        "answer": "voi"
+      },
+      {
+        "prompt_vi": "Con nào leo cây và hay ăn chuối?",
+        "answer": "khỉ"
+      }
+    ]
+  },
+  {
+    "id": "ngonngu_list_sapxepcau",
+    "subject": "ngonngu",
+    "title": {
+      "vi": "Sắp xếp câu",
+      "en": "Sentence arranging"
+    },
+    "difficulty": "D",
+    "free": false,
+    "screen": "SapXepCauGameFragment",
+    "mechanic": "sequence",
+    "objective_vi": "Xếp các tiếng lộn thứ tự thành một câu ngắn có đủ ý.",
+    "practice": [
+      {
+        "prompt_vi": "Xếp các tiếng thành câu: Bé / uống / sữa.",
+        "answer": "Bé uống sữa"
+      },
+      {
+        "prompt_vi": "Xếp các tiếng thành câu: Mưa / rơi / nhẹ.",
+        "answer": "Mưa rơi nhẹ"
+      }
+    ]
+  },
+  {
+    "id": "ngonngu_list_tho",
+    "subject": "ngonngu",
+    "title": {
+      "vi": "Thơ",
+      "en": "Poetry"
+    },
+    "difficulty": "A",
+    "free": false,
+    "screen": "hub",
+    "mechanic": "hub",
+    "objective_vi": "Mở kho thơ ngắn để bé nghe và đọc lại từng dòng.",
+    "practice": []
+  },
+  {
+    "id": "ngonngu_list_timchu",
+    "subject": "ngonngu",
+    "title": {
+      "vi": "Tìm chữ",
+      "en": "Find letter"
+    },
+    "difficulty": "C",
+    "free": false,
+    "screen": "TimChuGameFragment",
+    "mechanic": "match",
+    "objective_vi": "Tìm chữ cái đang đứng ở đầu một từ quen thuộc.",
+    "practice": [
+      {
+        "prompt_vi": "Chữ đứng đầu từ lá là chữ nào?",
+        "answer": "l"
+      },
+      {
+        "prompt_vi": "Chữ đứng đầu từ nón là chữ nào?",
+        "answer": "n"
+      }
+    ]
+  },
+  {
+    "id": "ngonngu_list_timdau",
+    "subject": "ngonngu",
+    "title": {
+      "vi": "Tìm dấu",
+      "en": "Find diacritics"
+    },
+    "difficulty": "D",
+    "free": false,
+    "screen": "TimDauGameFragment",
+    "mechanic": "match",
+    "objective_vi": "Tìm đúng dấu thanh đang gắn trên chữ trong từ được cho.",
+    "practice": [
+      {
+        "prompt_vi": "Từ bé mang dấu nào?",
+        "answer": "sắc"
+      },
+      {
+        "prompt_vi": "Từ mẹ mang dấu nào?",
+        "answer": "nặng"
+      }
+    ]
+  },
+  {
+    "id": "ngonngu_list_truyen",
+    "subject": "ngonngu",
+    "title": {
+      "vi": "Truyện",
+      "en": "Story"
+    },
+    "difficulty": "A",
+    "free": false,
+    "screen": "hub",
+    "mechanic": "hub",
+    "objective_vi": "Mở kho truyện ngắn để bé nghe và nhớ một việc vừa xảy ra.",
+    "practice": []
+  },
+  {
+    "id": "ngonngu_list_tutrainghia",
+    "subject": "ngonngu",
+    "title": {
+      "vi": "Từ trái nghĩa",
+      "en": "Antonyms"
+    },
+    "difficulty": "D",
+    "free": false,
+    "screen": "TuTraiNghiaGameFragment",
+    "mechanic": "match",
+    "objective_vi": "Chọn từ có nghĩa ngược lại với từ được nêu.",
+    "practice": [
+      {
+        "prompt_vi": "Trái nghĩa của to là gì?",
+        "answer": "nhỏ"
+      },
+      {
+        "prompt_vi": "Trái nghĩa của nóng là gì?",
+        "answer": "lạnh"
+      }
+    ]
+  },
+  {
+    "id": "ngonngu_list_balloon",
+    "subject": "ngonngu",
+    "title": {
+      "vi": "Bóng bay",
+      "en": "Balloon"
+    },
+    "difficulty": "C",
+    "free": false,
+    "screen": "BalloonGameFragment",
+    "mechanic": "match",
+    "objective_vi": "Chọn quả bóng bay ghi đúng chữ cái được yêu cầu.",
+    "practice": [
+      {
+        "prompt_vi": "Tiếng bé mở đầu bằng chữ nào? Chọn bóng đó.",
+        "answer": "b"
+      },
+      {
+        "prompt_vi": "Tiếng hoa mở đầu bằng chữ nào? Chọn bóng đó.",
+        "answer": "h"
+      }
+    ]
+  },
+  {
+    "id": "ngonngu_list_basketball",
+    "subject": "ngonngu",
+    "title": {
+      "vi": "Bóng rổ",
+      "en": "Basketball"
+    },
+    "difficulty": "C",
+    "free": false,
+    "screen": "BasketBallGameFragment",
+    "mechanic": "match",
+    "objective_vi": "Ném bóng vào rổ đang ghi đúng từ được đọc.",
+    "practice": [
+      {
+        "prompt_vi": "Nghe từ hoa. Ném vào rổ nào?",
+        "answer": "hoa"
+      },
+      {
+        "prompt_vi": "Nghe từ lá. Ném vào rổ nào?",
+        "answer": "lá"
+      }
+    ]
+  },
+  {
+    "id": "ngonngu_list_bee",
+    "subject": "ngonngu",
+    "title": {
+      "vi": "Ong mật",
+      "en": "Bee"
+    },
+    "difficulty": "C",
+    "free": false,
+    "screen": "BeeGameFragment",
+    "mechanic": "match",
+    "objective_vi": "Đưa ong đến bông hoa ghi đúng vần của từ được hỏi.",
+    "practice": [
+      {
+        "prompt_vi": "Từ bông có vần nào?",
+        "answer": "ông"
+      },
+      {
+        "prompt_vi": "Từ bàn có vần nào?",
+        "answer": "an"
+      }
+    ]
+  },
+  {
+    "id": "ngonngu_list_crab",
+    "subject": "ngonngu",
+    "title": {
+      "vi": "Cua",
+      "en": "Crab"
+    },
+    "difficulty": "C",
+    "free": false,
+    "screen": "CrabGameFragment",
+    "mechanic": "match",
+    "objective_vi": "Giúp cua kẹp đúng chữ cái mở đầu tên con vật.",
+    "practice": [
+      {
+        "prompt_vi": "Tên con tôm mở đầu bằng chữ nào?",
+        "answer": "t"
+      },
+      {
+        "prompt_vi": "Tên con cua mở đầu bằng chữ nào?",
+        "answer": "c"
+      }
+    ]
+  },
+  {
+    "id": "ngonngu_list_canyouhear",
+    "subject": "ngonngu",
+    "title": {
+      "vi": "Bé có nghe",
+      "en": "Can you hear"
+    },
+    "difficulty": "D",
+    "free": false,
+    "screen": "CanYouHearGameFragment",
+    "mechanic": "listen",
+    "objective_vi": "Nghe một tiếng chỉ con vật rồi chọn đúng hình con đó.",
+    "practice": [
+      {
+        "prompt_vi": "Nghe tiếng mèo thì chọn con nào?",
+        "answer": "mèo"
+      },
+      {
+        "prompt_vi": "Nghe tiếng gà thì chọn con nào?",
+        "answer": "gà"
+      }
+    ]
+  },
+  {
+    "id": "ngonngu_list_letterandsound",
+    "subject": "ngonngu",
+    "title": {
+      "vi": "Chữ và âm",
+      "en": "Letter and sound"
+    },
+    "difficulty": "C",
+    "free": false,
+    "screen": "LetterAndSoundGameFragment",
+    "mechanic": "listen",
+    "objective_vi": "Nghe âm đọc tên chữ rồi chọn đúng chữ cái tương ứng.",
+    "practice": [
+      {
+        "prompt_vi": "Nghe âm bờ rồi chọn chữ nào?",
+        "answer": "b"
+      },
+      {
+        "prompt_vi": "Nghe âm lờ rồi chọn chữ nào?",
+        "answer": "l"
+      }
+    ]
+  },
+  {
+    "id": "ngonngu_list_listenandcheck",
+    "subject": "ngonngu",
+    "title": {
+      "vi": "Lắng nghe và chọn",
+      "en": "Listen and check"
+    },
+    "difficulty": "D",
+    "free": false,
+    "screen": "ListenAndCheckGameFragment",
+    "mechanic": "listen",
+    "objective_vi": "Nghe một câu ngắn rồi chọn việc đúng với câu vừa nghe.",
+    "practice": [
+      {
+        "prompt_vi": "Nghe câu Bé đội nón. Bé đang làm gì?",
+        "answer": "đội nón"
+      },
+      {
+        "prompt_vi": "Nghe câu Mèo uống sữa. Mèo đang làm gì?",
+        "answer": "uống sữa"
+      }
+    ]
+  },
+  {
+    "id": "ngonngu_list_listenfor1",
+    "subject": "ngonngu",
+    "title": {
+      "vi": "Lắng nghe và chọn âm",
+      "en": "Listen and check (1)"
+    },
+    "difficulty": "C",
+    "free": false,
+    "screen": "ListenFor1GameFragment",
+    "mechanic": "listen",
+    "objective_vi": "Nghe một tiếng rồi chọn đúng âm đứng ở đầu tiếng đó.",
+    "practice": [
+      {
+        "prompt_vi": "Tiếng cá bắt đầu bằng âm nào?",
+        "answer": "c"
+      },
+      {
+        "prompt_vi": "Tiếng nón bắt đầu bằng âm nào?",
+        "answer": "n"
+      }
+    ]
+  },
+  {
+    "id": "ngonngu_list_listenfor2",
+    "subject": "ngonngu",
+    "title": {
+      "vi": "Lắng nghe và chọn từ",
+      "en": "Listen and check (2)"
+    },
+    "difficulty": "D",
+    "free": false,
+    "screen": "ListenFor2GameFragment",
+    "mechanic": "listen",
+    "objective_vi": "Nghe một tiếng rồi chọn đúng từ trong các từ đưa ra.",
+    "practice": [
+      {
+        "prompt_vi": "Nghe và chọn đúng từ hoa.",
+        "answer": "hoa"
+      },
+      {
+        "prompt_vi": "Nghe và chọn đúng từ sách.",
+        "answer": "sách"
+      }
+    ]
+  },
+  {
+    "id": "ngonngu_list_memory",
+    "subject": "ngonngu",
+    "title": {
+      "vi": "Ghi nhớ thẻ",
+      "en": "Memory cards"
+    },
+    "difficulty": "C",
+    "free": false,
+    "screen": "MemoryGameFragment",
+    "mechanic": "memory",
+    "objective_vi": "Lật thẻ và ghép chữ với hình có cùng nghĩa.",
+    "practice": [
+      {
+        "prompt_vi": "Thẻ chữ cá đi với hình nào?",
+        "answer": "con cá"
+      },
+      {
+        "prompt_vi": "Thẻ chữ nón đi với hình nào?",
+        "answer": "cái nón"
+      }
+    ]
+  },
+  {
+    "id": "ngonngu_list_missingletter",
+    "subject": "ngonngu",
+    "title": {
+      "vi": "Chữ bị thiếu",
+      "en": "Missing letter"
+    },
+    "difficulty": "D",
+    "free": false,
+    "screen": "MissingLetterGameFragment",
+    "mechanic": "puzzle",
+    "objective_vi": "Điền chữ cái còn thiếu để hoàn thành một từ có nghĩa.",
+    "practice": [
+      {
+        "prompt_vi": "Điền chữ thiếu vào _á để ra con vật dưới nước.",
+        "answer": "c"
+      },
+      {
+        "prompt_vi": "Điền chữ thiếu vào _ón để ra đồ đội đầu.",
+        "answer": "n"
+      }
+    ]
+  },
+  {
+    "id": "ngonngu_list_readandcheck",
+    "subject": "ngonngu",
+    "title": {
+      "vi": "Chọn đúng tên",
+      "en": "Read and check"
+    },
+    "difficulty": "C",
+    "free": false,
+    "screen": "ReadAndCheckGameFragment",
+    "mechanic": "match",
+    "objective_vi": "Đọc các cách viết và chọn tên đúng với hình đang hiện.",
+    "practice": [
+      {
+        "prompt_vi": "Hình quả cam viết đúng là từ nào?",
+        "answer": "cam"
+      },
+      {
+        "prompt_vi": "Hình cái bàn viết đúng là từ nào?",
+        "answer": "bàn"
+      }
+    ]
+  },
+  {
+    "id": "ngonngu_list_stickers",
+    "subject": "ngonngu",
+    "title": {
+      "vi": "Dán nhãn sticker",
+      "en": "Stickers"
+    },
+    "difficulty": "D",
+    "free": false,
+    "screen": "StickersGameFragment",
+    "mechanic": "drag",
+    "objective_vi": "Kéo nhãn chữ thả đúng lên đồ vật trong bức tranh.",
+    "practice": [
+      {
+        "prompt_vi": "Nhãn nào dán lên quả chuối?",
+        "answer": "chuối"
+      },
+      {
+        "prompt_vi": "Nhãn nào dán lên cái ghế?",
+        "answer": "ghế"
+      }
+    ]
+  },
+  {
+    "id": "ngonngu_list_unscramble",
+    "subject": "ngonngu",
+    "title": {
+      "vi": "Giải mã từ",
+      "en": "Unscramble"
+    },
+    "difficulty": "D",
+    "free": false,
+    "screen": "UnscrambleGameFragment",
+    "mechanic": "puzzle",
+    "objective_vi": "Sắp các chữ cái đang lộn xộn thành một từ có nghĩa.",
+    "practice": [
+      {
+        "prompt_vi": "Xếp các chữ l và á thành một từ.",
+        "answer": "lá"
+      },
+      {
+        "prompt_vi": "Xếp các chữ c, a và m thành một từ.",
+        "answer": "cam"
+      }
+    ]
+  },
+  {
+    "id": "ngonngu_list_whatletteristhis",
+    "subject": "ngonngu",
+    "title": {
+      "vi": "Nối chữ hoa chữ thường",
+      "en": "Connect Uppercase Lowercase"
+    },
+    "difficulty": "C",
+    "free": false,
+    "screen": "WhatLetterIsThisGameFragment",
+    "mechanic": "match",
+    "objective_vi": "Nối mỗi chữ hoa với chữ thường của cùng một chữ cái.",
+    "practice": [
+      {
+        "prompt_vi": "Chữ hoa B nối với chữ thường nào?",
+        "answer": "b"
+      },
+      {
+        "prompt_vi": "Chữ hoa H nối với chữ thường nào?",
+        "answer": "h"
+      }
+    ]
+  },
+  {
+    "id": "ngonngu_list_whatsoundisthis",
+    "subject": "ngonngu",
+    "title": {
+      "vi": "Chọn chữ hoa chữ thường",
+      "en": "Uppercase Lowercase"
+    },
+    "difficulty": "C",
+    "free": false,
+    "screen": "WhatSoundIsThisGameFragment",
+    "mechanic": "match",
+    "objective_vi": "Chọn cặp chữ hoa và chữ thường đúng với âm được nêu.",
+    "practice": [
+      {
+        "prompt_vi": "Âm mờ ứng với cặp chữ nào?",
+        "answer": "M-m"
+      },
+      {
+        "prompt_vi": "Âm tờ ứng với cặp chữ nào?",
+        "answer": "T-t"
+      }
+    ]
+  },
+  {
+    "id": "ngonngu_list_wordpuzzle",
+    "subject": "ngonngu",
+    "title": {
+      "vi": "Sắp xếp chữ",
+      "en": "Word puzzle"
+    },
+    "difficulty": "C",
+    "free": false,
+    "screen": "WordPuzzleGameFragment",
+    "mechanic": "sequence",
+    "objective_vi": "Kéo từng chữ cái vào ô theo đúng thứ tự của từ.",
+    "practice": [
+      {
+        "prompt_vi": "Xếp chữ thành từ chỉ con mèo.",
+        "answer": "mèo"
+      },
+      {
+        "prompt_vi": "Xếp chữ thành từ chỉ cái nón.",
+        "answer": "nón"
+      }
+    ]
+  },
+  {
+    "id": "ngonngu_list_dauthanh",
+    "subject": "ngonngu",
+    "title": {
+      "vi": "Dấu thanh",
+      "en": "tone marks"
+    },
+    "difficulty": "C",
+    "free": false,
+    "screen": "DauThanhGameFragment",
+    "mechanic": "match",
+    "objective_vi": "Gắn đúng dấu thanh vào tiếng để ra từ được yêu cầu.",
+    "practice": [
+      {
+        "prompt_vi": "Thêm dấu sắc vào ba thì được tiếng nào?",
+        "answer": "bá"
+      },
+      {
+        "prompt_vi": "Thêm dấu huyền vào ba thì được tiếng nào?",
+        "answer": "bà"
+      }
+    ]
+  }
+]

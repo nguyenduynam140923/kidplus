@@ -1,0 +1,487 @@
+[
+  {
+    "type": "game am",
+    "games": [
+          {
+            "animations": [
+              {
+                "name": "game",
+                "game": "sound",
+                "value1": "@letter",
+                "text": "second#@letter#second#@letter#second#đây là âm#@letter#sound#second#second#chúng mình cùng đọc to nào#second#@letter#second#@letter"
+              }
+            ]
+          },
+		  {
+            "animations": [
+              {
+                "name": "game",
+                "game": "bee",
+                "value": "a,b",
+                "text": "bé hãy chọn tất cả những chú ong có mang âm#@letter"
+              }
+            ]
+          },
+		  {
+            "animations": [
+              {
+                "name": "game",
+                "game": "balloon",
+                "value": "a,b",
+                "text": "bé hãy đập vỡ tất cả quả bóng có âm#@letter"
+              }
+            ]
+          },
+		  {
+            "animations": [
+              {
+                "name": "game",
+                "game": "crab",
+                "value": "b,a",
+                "text": "bé hãy chọn tất cả những chú cua có mang âm#@letter"
+              }
+            ]
+          },
+		  {
+            "animations": [
+              {
+                "name": "game",
+                "game": "stickers",
+                "values": [
+                  "ant",
+                  "ax",
+                  "apple",
+                  "alligator"
+                ],
+                "text": "bé hãy kéo tất cả các hình vào đúng tên của chúng"
+              }
+            ]
+          },
+		  {
+            "animations": [
+              {
+                "name": "game",
+                "game": "listen and check",
+                "title": "listen and find",
+                "values": [
+                  "ant",
+                  "ax",
+                  "apple",
+                  "alligator"
+                ],
+                "text": "bé hãy lắng nghe và chọn đúng hình"
+              }
+            ]
+          },
+		  {
+            "animations": [
+              {
+                "name": "game",
+                "game": "read the word",
+                "values": [
+                  "ant",
+                  "ax",
+                  "apple",
+                  "alligator"
+                ],
+                "text": "bé hãy chọn đúng hình có ghi tên bên dưới"
+              }
+            ]
+          },
+		  {
+            "animations": [
+              {
+                "name": "game",
+                "game": "read and check",
+                "values": [
+                  "ant",
+                  "ax",
+                  "apple",
+                  "alligator"
+                ],
+                "text": "bé hãy chọn đúng tên của hình bên cạnh"
+              }
+            ]
+          },
+		  {
+            "animations": [
+              {
+                "name": "game",
+                "game": "chant beat1",
+                "values": [
+                  "ant",
+                  "ax",
+                  "apple",
+                  "alligator"
+                ],
+                "text": "bé hãy lắng nghe và hát theo nhạc"
+              }
+            ]
+          },
+		  {
+            "animations": [
+              {
+                "name": "game",
+                "game": "chant",
+                "values": [
+                  "ant",
+                  "ax",
+                  "apple",
+                  "alligator"
+                ],
+                "text": "bé hãy lắng nghe và hát theo nhạc"
+              }
+            ]
+          }
+        ]
+      },
+	  {
+    "type": "game chu",
+    "games": [
+		  {
+            "animations": [
+              {
+                "name": "game",
+                "game": "letter intro",
+                "values": [
+                  "a","A"
+                ],
+                "text": "đây là chữ#@letter1#second#đọc là#@letter#second#chữ#@letter1#có hai cách viết#second#@#@letter1#thường#second#và#@#@letter1#hoa"
+              }
+            ]
+          },
+		  {
+            "animations": [
+              {
+                "name": "game",
+                "game": "bee",
+                "value": "a1,b1",
+                "text": "bé hãy chọn tất cả những chú ong có mang chữ#@letter"
+              }
+            ]
+          },
+		  {
+            "animations": [
+              {
+                "name": "game",
+                "game": "balloon",
+                "value": "a1,b1",
+                "text": "bé hãy đập vỡ tất cả quả bóng có chữ#@letter"
+              }
+            ]
+          },
+		  {
+            "animations": [
+              {
+                "name": "game",
+                "game": "crab",
+                "value": "b1,a1",
+                "text": "bé hãy chọn tất cả những chú cua có mang chữ#@letter"
+              }
+            ]
+          },
+		  {
+            "animations": [
+              {
+                "name": "game",
+                "game": "drag the letter",
+                "values": [
+                  "ant",
+                  "ax",
+                  "apple",
+                  "alligator"
+                ],
+                "text": "bé hãy kéo chữ#@letter#vào hình#@"
+              }
+            ]
+          },
+          {
+            "animations": [
+              {
+                "name": "game",
+                "game": "word puzzle",
+                "values": [
+                  "ant",
+                  "apple",
+                  "alligator"
+                ],
+                "text": "bé hãy di chuyển các chữ cái để tạo thành từ#@"
+              }
+            ]
+          },
+          {
+            "animations": [
+              {
+                "name": "game",
+                "game": "unscramble",
+                "values": [
+                  "ant",
+                  "apple"
+                ],
+                "text": "bé hãy sắp xếp lại các chữ cái cho đúng thứ tự"
+              }
+            ]
+          },
+          {
+            "animations": [
+              {
+                "name": "game",
+                "game": "memory",
+                "type": "picture",
+                "values": [
+                  "ant",
+                  "ax",
+                  "apple",
+                  "alligator"
+                ],
+                "text": "bé hãy lật các thẻ có hình giống nhau"
+              }
+            ]
+          }
+		  ]
+	  },
+	  {
+    "type": "game on tap",
+    "games": [
+		  {
+            "animations": [
+              {
+                "name": "game",
+                "game": "basketball",
+                "values": [
+                  "a",
+                  "b",
+                  "c"
+                ],
+                "text": "bé hãy lắng nghe và lựa chọn đúng rổ để ném bóng"
+              }
+            ]
+          },
+		  {
+            "animations": [
+              {
+                "name": "game",
+                "game": "letter and sound",
+                "values": [
+                  "a",
+                  "b",
+                  "c"
+                ],
+                "text": "đố bé chữ cái nào đọc là#@"
+              }
+            ]
+          },
+          {
+            "animations": [
+              {
+                "name": "game",
+                "game": "what letter is this",
+                "title": "Upper & lower case",
+                "values": [
+                  "a1",
+                  "b1",
+                  "c1"
+                ],
+                "text": "bé hãy nối chữ thường với chữ hoa"
+              }
+            ]
+          },
+          {
+            "animations": [
+              {
+                "name": "game",
+                "game": "beginning sound",
+                "values1": [
+                  "a",
+                  "b",
+                  "c"
+                ],
+                "values": [
+                  "a_nt",
+                  "a_x",
+                  "a_pple",
+                  "a_lligator",
+                  "b_ee",
+                  "b_ox",
+                  "b_ed",
+                  "b_ear",
+                  "b_ird",
+                  "b_anana",
+                  "c_ar",
+                  "c_at",
+                  "c_ot",
+                  "c_up",
+                  "c_omputer"
+                ],
+                "questions": 3,
+                "text": "bé hãy chọn đúng âm đầu tiên của từ#@"
+              }
+            ]
+          },
+          {
+            "animations": [
+              {
+                "name": "game",
+                "game": "what sound is this",
+                "title": "Upper & lower case",
+                "values": [
+                  "a",
+                  "b",
+                  "c"
+                ],
+                "text": "bé hãy chọn đúng chữ viết hoa"
+              }
+            ]
+          },
+          {
+            "animations": [
+              {
+                "name": "game",
+                "game": "memory",
+                "type": "letter",
+                "values": [
+                  "a1",
+                  "b1",
+                  "c1"
+                ],
+                "text": "bé hãy lật các thẻ có chữ giống nhau"
+              }
+            ]
+          },
+          {
+            "animations": [
+              {
+                "name": "game",
+                "game": "same beginning sound",
+                "values": [
+                  "ant",
+                  "ax",
+                  "apple",
+                  "alligator",
+                  "bee",
+                  "box",
+                  "bed",
+                  "bear",
+                  "bird",
+                  "banana",
+                  "car",
+                  "cat",
+                  "cot",
+                  "cup",
+                  "computer"
+                ],
+                "text": "bé hãy chọn các hình có tên chứa âm đầu giống nhau"
+              }
+            ]
+          },
+          {
+            "animations": [
+              {
+                "name": "game",
+                "game": "can you hear",
+                "values1": [
+                  "a",
+                  "b",
+                  "c"
+                ],
+                "values": [
+                  "ant",
+                  "ax",
+                  "apple",
+                  "alligator",
+                  "bee",
+                  "box",
+                  "bed",
+                  "bird",
+                  "cot",
+                  "cup",
+                  "computer"
+                ],
+                "questions": 3,
+                "text": "bé hãy chọn dấu tích nếu nghe thấy âm#@1#ở trong từ#@2#second#nếu không hãy chọn dấu x"
+              }
+            ]
+          },
+          {
+            "animations": [
+              {
+                "name": "game",
+                "game": "listen for1",
+                "title": "listen for",
+                "values1": [
+                  "a",
+                  "b",
+                  "c"
+                ],
+                "values": [
+                  "_a_nt",
+                  "_a_x",
+                  "_a_pple",
+                  "_a_lligator",
+                  "_b_ee",
+                  "_b_ox",
+                  "_b_ed",
+                  "_b_ear",
+                  "_b_ird",
+                  "_c_ot",
+                  "_c_up",
+                  "_c_omputer"
+                ],
+                "text": "bé hãy chọn hình có tên chứa âm#@"
+              }
+            ]
+          },
+          {
+            "animations": [
+              {
+                "name": "game",
+                "game": "listen for2",
+                "title": "listen for",
+                "values1": [
+                  "a",
+                  "b",
+                  "c"
+                ],
+                "values": [
+                  "_a_nt",
+                  "_a_x",
+                  "_a_pple",
+                  "_a_lligator",
+                  "_b_ee",
+                  "_b_ox",
+                  "_b_ed",
+                  "_b_ear",
+                  "_b_ird",
+                  "_c_ot",
+                  "_c_up",
+                  "_c_omputer"
+                ],
+                "text": "bé hãy đọc và chọn tên có chứa âm#@"
+              }
+            ]
+          },
+          {
+            "animations": [
+              {
+                "name": "game",
+                "game": "missing letter",
+                "values1": [
+                  "a1",
+                  "b1",
+                  "c1"
+                ],
+                "values": [
+                  "bee",
+                  "box",
+                  "bed",
+                  "bear",
+                  "bird",
+                  "banana"
+                ],
+                "text": "bé hãy chọn đúng chữ còn thiếu trong từ trên"
+              }
+            ]
+          }
+		]
+	  }
+]
