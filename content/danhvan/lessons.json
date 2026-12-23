@@ -1,0 +1,16 @@
+[
+  {
+    "id": "ngonngu_tientieuhoc_danhvan",
+    "subject": "danhvan",
+    "title": {
+      "vi": "Đánh vần",
+      "en": "Vietnamese spelling"
+    },
+    "difficulty": "C",
+    "free": false,
+    "screen": "hub",
+    "mechanic": "hub",
+    "objective_vi": "Mở thang đánh vần để bé ghép nguyên âm, phụ âm đầu và âm cuối thành tiếng.",
+    "practice": []
+  }
+]

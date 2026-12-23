@@ -1,0 +1,248 @@
+{
+  "nguyen_am": [
+    {
+      "id": "nguyen_am_a",
+      "name": "a",
+      "objective_vi": "Nghe miệng mở rộng khi đọc a, rồi đánh vần tiếng ba."
+    },
+    {
+      "id": "nguyen_am_aw",
+      "name": "ă",
+      "objective_vi": "Nghe a ngắn trong ă, rồi đánh vần tiếng ăn."
+    },
+    {
+      "id": "nguyen_am_aa",
+      "name": "â",
+      "objective_vi": "Nghe a đội mũ trong â, rồi đánh vần tiếng ân."
+    },
+    {
+      "id": "nguyen_am_e",
+      "name": "e",
+      "objective_vi": "Nghe miệng hé khi đọc e, rồi đánh vần tiếng be."
+    },
+    {
+      "id": "nguyen_am_ee",
+      "name": "ê",
+      "objective_vi": "Nghe e đội mũ trong ê, rồi đánh vần tiếng bê."
+    },
+    {
+      "id": "nguyen_am_i",
+      "name": "i",
+      "objective_vi": "Nghe miệng kéo sang hai bên khi đọc i, rồi đánh vần tiếng bi."
+    },
+    {
+      "id": "nguyen_am_o",
+      "name": "o",
+      "objective_vi": "Nghe miệng tròn khi đọc o, rồi đánh vần tiếng bo."
+    },
+    {
+      "id": "nguyen_am_oo",
+      "name": "ô",
+      "objective_vi": "Nghe o đội mũ trong ô, rồi đánh vần tiếng cô."
+    },
+    {
+      "id": "nguyen_am_ow",
+      "name": "ơ",
+      "objective_vi": "Nghe o có râu trong ơ, rồi đánh vần tiếng mơ."
+    },
+    {
+      "id": "nguyen_am_u",
+      "name": "u",
+      "objective_vi": "Nghe miệng chu khi đọc u, rồi đánh vần tiếng thu."
+    },
+    {
+      "id": "nguyen_am_uw",
+      "name": "ư",
+      "objective_vi": "Nghe u có râu trong ư, rồi đánh vần tiếng thư."
+    },
+    {
+      "id": "nguyen_am_y",
+      "name": "y",
+      "objective_vi": "Nhận mặt chữ y khi nó làm nguyên âm, rồi đánh vần tiếng ly."
+    }
+  ],
+  "phu_am_dau": [
+    {
+      "id": "phu_am_dau_b",
+      "name": "b",
+      "objective_vi": "Nhận phụ âm b và ghép b với a để đọc tiếng ba."
+    },
+    {
+      "id": "phu_am_dau_c",
+      "name": "c",
+      "objective_vi": "Nhận phụ âm c, chỉ ghép với a ă â o ô ơ u ư, rồi đọc tiếng ca."
+    },
+    {
+      "id": "phu_am_dau_d",
+      "name": "d",
+      "objective_vi": "Nhận phụ âm d và ghép d với a để đọc tiếng da."
+    },
+    {
+      "id": "phu_am_dau_dd",
+      "name": "đ",
+      "objective_vi": "Nhận phụ âm đ, thấy gạch ngang khác chữ d, rồi đọc tiếng đa."
+    },
+    {
+      "id": "phu_am_dau_g",
+      "name": "g",
+      "objective_vi": "Nhận phụ âm g, chỉ ghép với a ă â o ô ơ u ư, rồi đọc tiếng ga."
+    },
+    {
+      "id": "phu_am_dau_h",
+      "name": "h",
+      "objective_vi": "Nhận phụ âm h và ghép h với a để đọc tiếng ha."
+    },
+    {
+      "id": "phu_am_dau_k",
+      "name": "k",
+      "objective_vi": "Nhận phụ âm k, chỉ ghép với e ê i y, rồi đọc tiếng ke."
+    },
+    {
+      "id": "phu_am_dau_l",
+      "name": "l",
+      "objective_vi": "Nhận phụ âm l và ghép l với a để đọc tiếng la."
+    },
+    {
+      "id": "phu_am_dau_m",
+      "name": "m",
+      "objective_vi": "Nhận phụ âm m và ghép m với a để đọc tiếng ma."
+    },
+    {
+      "id": "phu_am_dau_n",
+      "name": "n",
+      "objective_vi": "Nhận phụ âm n và ghép n với a để đọc tiếng na."
+    },
+    {
+      "id": "phu_am_dau_p",
+      "name": "p",
+      "objective_vi": "Nhận phụ âm p và đọc tiếng pin, vì p ít đứng đầu tiếng Việt."
+    },
+    {
+      "id": "phu_am_dau_q",
+      "name": "q",
+      "objective_vi": "Nhận chữ q và nhớ q luôn đi cùng u để thành qu."
+    },
+    {
+      "id": "phu_am_dau_r",
+      "name": "r",
+      "objective_vi": "Nhận phụ âm r và ghép r với a để đọc tiếng ra."
+    },
+    {
+      "id": "phu_am_dau_s",
+      "name": "s",
+      "objective_vi": "Nhận phụ âm s và ghép s với a để đọc tiếng sa."
+    },
+    {
+      "id": "phu_am_dau_t",
+      "name": "t",
+      "objective_vi": "Nhận phụ âm t và ghép t với a để đọc tiếng ta."
+    },
+    {
+      "id": "phu_am_dau_v",
+      "name": "v",
+      "objective_vi": "Nhận phụ âm v và ghép v với a để đọc tiếng va."
+    },
+    {
+      "id": "phu_am_dau_x",
+      "name": "x",
+      "objective_vi": "Nhận phụ âm x và ghép x với a để đọc tiếng xa."
+    },
+    {
+      "id": "phu_am_dau_ch",
+      "name": "ch",
+      "objective_vi": "Nhận phụ âm ghép ch và ghép ch với a để đọc tiếng cha."
+    },
+    {
+      "id": "phu_am_dau_gh",
+      "name": "gh",
+      "objective_vi": "Nhận phụ âm gh, chỉ đứng trước e ê i, rồi đọc tiếng ghe."
+    },
+    {
+      "id": "phu_am_dau_gi",
+      "name": "gi",
+      "objective_vi": "Nhận phụ âm ghép gi và ghép gi với a để đọc tiếng gia."
+    },
+    {
+      "id": "phu_am_dau_kh",
+      "name": "kh",
+      "objective_vi": "Nhận phụ âm ghép kh và ghép kh với a để đọc tiếng kha."
+    },
+    {
+      "id": "phu_am_dau_ng",
+      "name": "ng",
+      "objective_vi": "Nhận phụ âm ghép ng và ghép ng với a để đọc tiếng nga."
+    },
+    {
+      "id": "phu_am_dau_ngh",
+      "name": "ngh",
+      "objective_vi": "Nhận phụ âm ngh, chỉ đứng trước e ê i, rồi đọc tiếng nghe."
+    },
+    {
+      "id": "phu_am_dau_nh",
+      "name": "nh",
+      "objective_vi": "Nhận phụ âm ghép nh và ghép nh với a để đọc tiếng nha."
+    },
+    {
+      "id": "phu_am_dau_ph",
+      "name": "ph",
+      "objective_vi": "Nhận phụ âm ghép ph và ghép ph với a để đọc tiếng pha."
+    },
+    {
+      "id": "phu_am_dau_qu",
+      "name": "qu",
+      "objective_vi": "Nhận phụ âm qu và ghép qu với a để đọc tiếng qua."
+    },
+    {
+      "id": "phu_am_dau_th",
+      "name": "th",
+      "objective_vi": "Nhận phụ âm ghép th và ghép th với a để đọc tiếng tha."
+    },
+    {
+      "id": "phu_am_dau_tr",
+      "name": "tr",
+      "objective_vi": "Nhận phụ âm ghép tr và ghép tr với a để đọc tiếng tra."
+    }
+  ],
+  "am_cuoi": [
+    {
+      "id": "am_cuoi_c",
+      "name": "c",
+      "objective_vi": "Nghe âm cuối c trong tiếng bác và tách tiếng thành b với ác."
+    },
+    {
+      "id": "am_cuoi_p",
+      "name": "p",
+      "objective_vi": "Nghe âm cuối p trong tiếng đẹp và tách tiếng thành đ với ẹp."
+    },
+    {
+      "id": "am_cuoi_t",
+      "name": "t",
+      "objective_vi": "Nghe âm cuối t trong tiếng một và tách tiếng thành m với ột."
+    },
+    {
+      "id": "am_cuoi_m",
+      "name": "m",
+      "objective_vi": "Nghe âm cuối m trong tiếng em và tách tiếng thành e với m."
+    },
+    {
+      "id": "am_cuoi_n",
+      "name": "n",
+      "objective_vi": "Nghe âm cuối n trong tiếng con và tách tiếng thành c với on."
+    },
+    {
+      "id": "am_cuoi_ng",
+      "name": "ng",
+      "objective_vi": "Nghe âm cuối ng trong tiếng sông và tách tiếng thành s với ông."
+    },
+    {
+      "id": "am_cuoi_nh",
+      "name": "nh",
+      "objective_vi": "Nghe âm cuối nh trong tiếng xanh và tách tiếng thành x với anh."
+    },
+    {
+      "id": "am_cuoi_ch",
+      "name": "ch",
+      "objective_vi": "Nghe âm cuối ch trong tiếng sách và tách tiếng thành s với ách."
+    }
+  ]
+}
