@@ -1,0 +1,13 @@
+[
+  {
+    "id": "tapdoc_list_main",
+    "subject": "tapdoc",
+    "title": {
+      "vi": "Tập đọc",
+      "en": "Vietnamese Reading"
+    },
+    "difficulty": "C",
+    "free": false,
+    "screen": "hub"
+  }
+]

@@ -1,0 +1,397 @@
+[
+  {
+    "id": "toannangcao_list_xucxac",
+	"name": "Xúc xắc",
+    "text": "Trên xúc xắc, hai mặt đối diện không nằm cạnh nhau, các mặt đối diện là các mặt cách nhau 1 ô. Bé cứ thử hết các cặp, cộng lại bằng 7 hết là đúng."
+  },
+  {
+    "id": "toannangcao_list_o5so",
+	"name": "Ô 5 số",
+    "text": "Đây là trò giải đố Sudoku mini. Bé hãy chọn những hàng hoặc cột nào đã có gần đủ các số (chỉ thiếu 1 hoặc 2 ô) để điền trước."
+  },
+  {
+    "id": "toannangcao_list_chiakeo",
+	"name": "Chia kẹo",
+    "text": "Đầu tiên bé hãy đếm tổng số kẹo. Sau đó, mình lấy tổng số chia làm 2 phần bằng nhau (phép chia 2)"
+  },
+  {
+    "id": "toannangcao_list_chokeo",
+	"name": "Cho kẹo",
+    "text": "Đầu tiên bé đếm số kẹo của từng bạn. Sau đó, lấy số lớn trừ đi số bé, được kết quả thì chia làm 2 phần bằng nhau."
+  },
+  {
+    "id": "toannangcao_list_duongongbay",
+	"name": "Đường ong bay",
+    "text": "Bé hãy vẽ ra giấy nháp, mỗi khóm hoa bé viết số lượng hoa và khoanh tròn. Sau đó, nối từ chú ong đến số từ nhỏ đến lớn. Cuối cùng nhìn đường nối được để so sánh với các đáp án."
+  },
+  {
+    "id": "toannangcao_list_laphoptrong",
+	"name": "Lấp hộp trống",
+    "text": "Bé hãy đếm các ô còn trống lần tượt từng hàng một, từ trên xuống, từ trái qua phải."
+  },
+  {
+    "id": "toannangcao_list_banhxemau",
+	"name": "Bánh xe màu",
+    "text": "Mẹo nhỏ là bé hay kéo số lớn nhất vào đối diện số nhỏ nhất trong bánh xe. Tính tổng của cặp số này. Với mỗi số còn lại, lấy tổng trừ đi là ra số đối diện cần kéo vào."
+  },
+  {
+    "id": "toannangcao_list_banhxebian",
+	"name": "Bánh xe bí ẩn",
+    "text": "Để tìm số trong dấu hỏi, mình lấy số tổng trừ đi số đối diện là ra ngay."
+  },
+  {
+    "id": "toannangcao_list_dotonhen",
+	"name": "Đo tơ nhện",
+    "text": "Đoạn đường đu lên bằng đoạn nhện đu xuống trừ đi đoạn cách mạng nhện lúc đu lên"
+  },
+  {
+    "id": "toannangcao_list_demdoanday",
+	"name": "Đếm đoạn dây",
+    "text": "1 nhát cắt sẽ chia dây làm 2 đoạn, 2 nhát chia làm 3 đoạn... Số đoạn dây luôn nhiều hơn số nhát cắt là 1"
+  },
+  {
+    "id": "toannangcao_list_chiapizza",
+	"name": "Chia pizza",
+    "text": "Hãy kéo dài nhát cắt sang phía bánh bị khuyết, 1 nhát cắt được 2 miếng, 2 nhát cắt được 3 miếng... số miếng bánh luôn nhiều hơn số nhát cắt là 1"
+  },
+  {
+    "id": "toannangcao_list_demgachkhuyet",
+	"name": "Đếm gạch khuyết",
+    "text": "Hãy đếm từng hàng từ trên xuống, có thể gióng xuống các hàng không bị khuyết (cách 1 hàng) để dễ đếm"
+  },
+  {
+    "id": "toannangcao_list_demdongvatnuoi",
+	"name": "Đếm động vật nuôi",
+    "text": "Tính tổng 2 loài còn lại, trừ đi loài cần thêm."
+  },
+  {
+    "id": "toannangcao_list_dienhop",
+	"name": "Điền hộp",
+    "text": "Đếm lần lượt từng hàng từ trên xuống, trái sang phải để tránh đếm trùng"
+  },
+  {
+    "id": "toannangcao_list_bothop",
+	"name": "Loại bỏ khối hộp",
+    "text": "Hình ban đầu có 2 tầng, mỗi tầng 9 hộp, tổng 18 hộp. Lấy 18 trừ đi tổng số hộp bên dưới là ra số hộp cần bớt đi."
+  },
+  {
+    "id": "toannangcao_list_lanhdiaong",
+	"name": "Lãnh địa ong",
+    "text": "Bé cần xác định vùng yêu cầu trước khi đếm hoa."
+  },
+  {
+    "id": "toannangcao_list_demgach",
+	"name": "Đếm gạch khuyết",
+    "text": "Đặt chồng gạch nhỏ chồng khít lên chồng lớn, những viên gạch nào bị dư ra ngoài chính là số lượng chênh lệch"
+  },
+  {
+    "id": "toannangcao_list_demvongtronchuabong",
+	"name": "Đếm vòng tròn chứa bóng",
+    "text": "Để tránh đếm nhầm, bé đặt ngón tay lên bóng di dần ra ngoài, mỗi lần chạm đường tròn đang chứa bóng thì đếm thêm 1"
+  },
+  {
+    "id": "toannangcao_list_12thang",
+	"name": "12 tháng",
+    "text": "Mùa xuân tháng 1 2 3, mùa hè tháng 4 5 6, mùa thu tháng 7 8 9, mùa đông tháng 10 11 12"
+  },
+  {
+    "id": "toannangcao_list_doitien",
+	"name": "Đổi tiền",
+    "text": "Lấy số đồng vàng nhân với số cọc tiền"
+  },
+  {
+    "id": "toannangcao_list_demhinh",
+	"name": "Đếm hình quy luật",
+    "text": "Đếm từ hình nhỏ đến hình to (hình ghép). Hình vuông là hình chữ nhật, cũng là hình tứ giác. Hình chữ nhật cũng là hình tứ giác."
+  },
+  {
+    "id": "toannangcao_list_xeppheptoan",
+	"name": "Xếp phép toán",
+    "text": "Xếp miếng ngoài cùng trái, phải trước, rồi xếp các miếng ghép khớp với nhau."
+  },
+  {
+    "id": "toannangcao_list_cantui",
+	"name": "Cân túi",
+    "text": "Lấy số trên cân trừ đi cân nặng của bạn rồi chia 2"
+  },
+  {
+    "id": "toannangcao_list_dembantay",
+	"name": "Đếm bàn tay",
+    "text": "Lưu ý tay ngửa thì phía ngón cái cùng phía bàn tay, tay úp thì ngược lại."
+  },
+  {
+    "id": "toannangcao_list_demtaytraiphai",
+	"name": "Đếm tay trái phải",
+    "text": "Với bạn đang quay lưng lại thì có tay cùng phía với bé. Phân tích từng cặp lần lượt để xem tay nào đang nắm tay nào."
+  },
+  {
+    "id": "toannangcao_list_banhrangxoay",
+	"name": "Bánh răng xoay",
+    "text": "Bánh răng tím xoay ngược chiều với bánh răng hồng. Bánh răng tím dịch chuyển bằng số răng của bánh xe hồng."
+  },
+  {
+    "id": "toannangcao_list_nhadiem",
+	"name": "Nhà diêm",
+    "text": "Với nhịp cầu đầu tiên cần 3 que diêm, mỗi nhịp tiếp theo cần 4 que diêm. Vậy tổng số diêm bằng tổng số nhịp trừ 1 (nhịp đầu) nhân 4 (que diêm) cộng thêm 3 (que đầu). Với ngôi nhà đầu tiên cần 6 que diêm, mỗi ngôi nhà tiếp theo cần 5 que diêm. Vậy tổng số diêm bằng tổng số nhà trừ 1 (nhà đầu) nhân 5 (que diêm) cộng thêm 6 (que đầu)"
+  },
+  {
+    "id": "toannangcao_list_tongcanhtamgiac",
+	"name": "Tổng cạnh tam giác",
+    "text": "Bắt đầu tính từ cạnh chứa 2 số trước, lấy số giữa trừ đi 2 số này để tìm số còn lại trên cạnh. Chọn 1 cạnh tiếp theo, lấy số giữa trừ đi 1 đỉnh để được tổng 2 số còn lại. Nhẩm 3 số cần kéo xem 2 số nào có tổng bằng thì kéo còn lại vào giữa cạnh cuối cùng. Giải tiếp cạnh cuối trước, lấy số giữa trừ đi tổng 2 số đã có trên cạnh cuối."
+  },
+  {
+    "id": "toannangcao_list_taopheptinhpv100",
+	"name": "Tạo phép tính phạm vi 100",
+    "text": "Nếu có 2 dấu + thì lấy tổng trừ đi đáp số là ra số bị loại. Nếu có 2 dấu - thì lấy số lớn hơn đáp số đặt đầu tiên, trừ đi đáp số ra tổng 2 số còn lại, nếu có 2 số phù hợp thì kéo vào, không có thì thử lại từ đầu với số khác lớn hơn đáp số..."
+  },
+  {
+    "id": "toannangcao_list_quangduongchu",
+	"name": "Quãng đường chữ",
+    "text": "Đếm và chú ý thứ tự chữ cái bé đi qua."
+  },
+  {
+    "id": "toannangcao_list_demhinhquyluat",
+	"name": "Đếm hình quy luật",
+    "text": "Tìm ra quy luật lặp lại, đọc to đồng thời đếm khi xuất hiện hình được hỏi."
+  },
+  {
+    "id": "toannangcao_list_dayso",
+	"name": "Dãy số",
+    "text": "Tìm ra quy luật các số gần nhau hơn kém nhau bao nhiêu"
+  },
+  {
+    "id": "toannangcao_list_tamopsango",
+	"name": "Tấm ốp sàn gỗ",
+    "text": "Tìm chiều dài mỗi tấm gỗ dựa trên chiều rộng. Cộng dần các tấm gỗ để tìm tổng chiều dài cả sàn."
+  },
+  {
+    "id": "toannangcao_list_doixu",
+	"name": "Đổi xu",
+    "text": "Tính tổng các đồng xu bên trái. Trừ dần cho 5, mỗi lần được 1 đồng 5 xu, đến khi không trừ được nữa. Mẹo: Gom 2 đồng 2 xu với 1 đồng 1 xu là được một đồng 5 xu."
+  },
+  {
+    "id": "toannangcao_list_botxu",
+	"name": "Bớt xu",
+    "text": "Phân tích hàng, cột có nhiều hơn 2 xu, bớt thử từng xu xem các hàng cột khác có vừa đủ 2 xu không."
+  },
+  {
+    "id": "toannangcao_list_conghinh",
+	"name": "Cộng hình",
+    "text": "Chọn phép toán có 2 hình giống nhau, lấy đáp số chia 2 để tìm số ứng với hình đó. Từ hình đó giải các phép tính còn lại."
+  },
+  {
+    "id": "toannangcao_list_congtraicay",
+	"name": "Cộng trái cây",
+    "text": "Chọn phép toán có 2 quả giống nhau, lấy đáp số chia 2 để tìm số ứng với quả đó. Từ quả đó giải các phép tính còn lại."
+  },
+  {
+    "id": "toannangcao_list_hinhnangnhe",
+	"name": "Hình nặng nhẹ",
+    "text": "Để ý khối có màu có trên cả 2 cân (gọi là hình mẫu), lấy số hình 2 khối màu còn lại nhân với nhau. Tích này là khối lượng của 1 hình mẫu. Tính lại khối lượng từng hình trên mỗi cân bằng cách: nhân tích với số hình mẫu rồi chia cho số hình bên kia cân."
+  },
+  {
+    "id": "toannangcao_list_quyluatchu",
+	"name": "Quy luật chữ",
+    "text": "Tìm ra quy luật các chữ kề nhau dịch chuyển thế nào trên bảng chữ cái."
+  },
+  {
+    "id": "toannangcao_list_mahoacaesar",
+	"name": "Mã hóa Caesar",
+    "text": "Tìm ra quy luật mỗi chữ cái bên trên dịch chuyển mấy bước trên bảng chữ cái để giải mã các chữ bên dưới."
+  },
+  {
+    "id": "toannangcao_list_loaibohinh",
+	"name": "Loại bỏ hình",
+    "text": "Mục tiêu là giữ lại loại hình đang có nhiều nhất trong bảng. Lấy 16 trừ đi tổng số hình này."
+  },
+  {
+    "id": "toannangcao_list_tinhgionhay",
+	"name": "Tính giờ nhảy",
+    "text": "Lấy 4 nhân thời gian nhảy, 3 nhân thời gian nghỉ, cộng tổng thời gian lại."
+  },
+  {
+    "id": "toannangcao_list_demtiengga",
+	"name": "Đếm tiếng gà",
+    "text": "Đếm phía trước mặt mỗi bạn gà có bao nhiêu bạn khác rồi cộng dồn lại."
+  },
+  {
+    "id": "toancoban_list_toanchuthap",
+	"name": "Toán chữ thập",
+    "text": "Giải lần lượt các phép toán có đủ 2 số"
+  },
+  {
+    "id": "toancoban_list_toanchuthap2",
+	"name": "Toán chữ thập 2",
+    "text": "Giải lần lượt các phép toán có đủ 2 số"
+  },
+  {
+    "id": "toannangcao_list_toanchuthappv10",
+	"name": "Toán chữ thập phạm vi 10",
+    "text": "Giải lần lượt các phép toán có đủ 2 số"
+  },
+  {
+    "id": "toannangcao_list_toanchuthappv20",
+	"name": "Toán chữ thập phạm vi 20",
+    "text": "Giải lần lượt các phép toán có đủ 2 số"
+  },
+  {
+    "id": "toannangcao_list_toanchuthappv50",
+	"name": "Toán chữ thập phạm vi 50",
+    "text": "Giải lần lượt các phép toán có đủ 2 số"
+  },
+  {
+    "id": "toannangcao_list_toanchuthappv100",
+	"name": "Toán chữ thập phạm vi 100",
+    "text": "Giải lần lượt các phép toán có đủ 2 số"
+  },
+  {
+    "id": "toannangcao_list_ngaythu",
+	"name": "Ngày thứ",
+    "text": "Nếu ngày lịch phải lớn hơn lịch trái (tương lai) thì lấy lịch trái cộng dồn thứ lên. Nếu lịch phải nhỏ hơn lịch trái (quá khứ) thì lấy lịch trái trừ dần thứ đi. Mẹo: tuần có 7 ngày nên cứ cộng hoặc trừ 7 sẽ ra cùng thứ."
+  },
+  {
+    "id": "toannangcao_list_songaytuan",
+	"name": "Số ngày tuần",
+    "text": "Mỗi tuần là 7 ngày nên kết quả là số tuần nhân 7 cộng với số ngày."
+  },
+  {
+    "id": "toannangcao_list_ngaymai",
+	"name": "Ngày mai",
+    "text": "Biết hôm qua thì đếm thứ tiến lên 1, biết hôm kia thì đếm thứ tiến lên 2. Biết ngày mai thì đếm thứ lùi đi 1, ngày kia lùi đi 2."
+  },
+  {
+    "id": "toannangcao_list_tuansau",
+	"name": "Tuần sau",
+    "text": "Đếm thứ tiến lên (sang hẳn tuần sau) xem chênh lệch bao nhiêu ngày rồi cộng với số ngày của hiện tại."
+  },
+  {
+    "id": "toannangcao_list_tuantruoc",
+	"name": "Tuần trước",
+    "text": "Đếm thứ lùi lại (qua hẳn tuần) xem chênh lệch bao nhiêu ngày rồi lấy ngày hiện tại trừ đi."
+  },
+  {
+    "id": "toannangcao_list_thapvuongtron",
+	"name": "Tháp vuông tròn",
+    "text": "Ngoại trừ hàng đầu chỉ có 1 hình vuông, thì từ hàng 2 trở đi, mỗi hàng luôn có đúng 2 hình vuông 2 đầu, số hình tròn mỗi hàng luôn là (hàng - 1). Với x hàng, tổng hình vuông = 2x-1; tổng hình tròn = (x-1)*x/2. Vậy số hình tròn nhiều hơn hình vuông = (x^2 - 5x + 2)/2"
+  },
+  {
+    "id": "toannangcao_list_dichuyenquediem",
+	"name": "Di chuyển que diêm",
+    "text": "Có thể di chuyển cả dấu + thành -"
+  },
+  {
+    "id": "toannangcao_list_themquediem",
+	"name": "Thêm que diêm",
+    "text": "Có thể di chuyển vào dấu - thành +"
+  },
+  {
+    "id": "toannangcao_list_botquediem",
+	"name": "Bớt que diêm",
+    "text": "Có thể bớt cả que ở dấu + thành -"
+  },
+  {
+    "id": "toannangcao_list_sapxeptile",
+	"name": "Sắp xếp tỉ lệ",
+    "text": "Quy hình về tỉ lệ phần màu đậm / tổng số phần. Sau đó quy đồng mẫu rồi so sánh tử số."
+  },
+  {
+    "id": "toannangcao_list_mecungtho",
+	"name": "Mê cung thỏ",
+    "text": "Bạn thỏ có thể đi đến những chỗ không bị bức tường chặn lại. Bé hãy dùng tay chỉ khắp các lối thông nhau và đếm cà rốt trên đường."
+  },
+  {
+    "id": "toannangcao_list_doitraicay",
+	"name": "Đổi trái cây",
+    "text": "Đổi về cùng một loại quả trung gian rồi khoanh tròn từng nhóm quả trung gian là ra số quả cần đổi."
+  },
+  {
+    "id": "toannangcao_list_kientimduong",
+	"name": "Kiến tìm đường",
+    "text": "Đọc mật mã hướng đi kèm số ô di chuyển, lần lượt từ trên xuống. Dùng ngón tay di chuyển theo hành trình cho đỡ nhầm đường."
+  },
+  {
+    "id": "toannangcao_list_taotonglonnhat",
+	"name": "Tạo tổng lớn nhất",
+    "text": "Chọn ra 2 số lớn nhất đặt vào hàng chục của 2 số."
+  },
+  {
+    "id": "toannangcao_list_chauchau",
+	"name": "Châu chấu",
+    "text": "Chia làm 3 đường: trên giữa dưới, di chuyển và đếm số bước thỏa mãn điều kiện."
+  },
+  {
+    "id": "toannangcao_list_vongduquay",
+	"name": "Vòng đu quay",
+    "text": "Ô đỏ luôn cách ô xanh một khoảng cố định. Di chuyển ô xanh xuống dưới cùng theo hướng gần nhất mất mấy ô thì ô đỏ cũng di chuyển cùng hướng bây nhiêu ô."
+  },
+  {
+    "id": "toannangcao_list_borua",
+	"name": "Bọ rùa",
+    "text": "Tính tổng tất cả số chấm rồi trừ đi số trên nhị hoa là ra số chấm của con cần bay đi."
+  },
+  {
+    "id": "toannangcao_list_bancung",
+	"name": "Bắn cung",
+    "text": "Trên tấm bia đầu tiên có các mũi tên nằm trên cùng một vòng tròn, lấy tổng điểm chia số mũi tên ra điểm 1 mũi tên trên vòng tròn đó. Tấm bia thứ hai, tính tổng điểm trên vòng tròn giống tấm bia đầu (nhân số mũi tên) rồi lấy tổng điểm tấm bia 2 trừ đi là ra tổng điểm vòng tròn còn lại, tiếp tục chia cho số mũi tên để ra điểm 1 mũi tên. Đến tấm bia thứ ba, tính tổng điểm từng vòng tròn rồi cộng lại."
+  },
+  {
+    "id": "toannangcao_list_dayxich",
+	"name": "Dây xích",
+    "text": "Chia mỗi mắt xích ra các khoảng 1cm + 1cm + 2cm + 1cm + 1cm"
+  },
+  {
+    "id": "toannangcao_list_2doantau",
+	"name": "2 đoàn tàu",
+    "text": "Khi hai đoàn tàu có cùng số lượng toa gặp nhau, tổng số thứ tự của 2 toa đang đối diện nhau luôn là một số không đổi."
+  },
+  {
+    "id": "toannangcao_list_themhoa",
+	"name": "Thêm hoa",
+    "text": "So sánh 2 chậu và đếm xem có mấy bông hoa khác nhau."
+  },
+  {
+    "id": "toannangcao_list_timtutoado",
+	"name": "Tìm từ tọa độ",
+    "text": "Dò tìm tọa độ từng từ (dọc và ngang) rồi ghép lại."
+  },
+  {
+    "id": "toannangcao_list_sotuongtrung",
+	"name": "Số tượng trưng",
+    "text": "Tìm các hình giống nhau, áp vào các vị trí các dãy số, dãy nào có số khác nhau thì loại. Tiếp tục loại dãy số có chứa số giống với số đã xét lúc đầu (hình giống nhau)."
+  },
+  {
+    "id": "toannangcao_list_tonglonnhat",
+	"name": "Tổng lớn nhất",
+    "text": "Để có tổng lớn nhất bé cần đi qua càng nhiều phòng càng tốt, vì vậy nên ưu tiên đi theo hướng lên xuống (cột dọc) trước khi đi tiếp sang ngang. Nếu lối ra không cùng hàng lối vào, đến cột thứ 3 cần lựa chọn tiếp theo có số lớn hơn."
+  },
+  {
+    "id": "toannangcao_list_tongnhonhat",
+	"name": "Tổng nhỏ nhất",
+    "text": "Để có tổng nhỏ nhất bé cần đi qua càng ít phòng càng tốt, vì vậy nên ưu tiên đi theo hàng ngang. Hãy so sánh tổng 2 phương án đi hàng trên và đi hàng dưới."
+  },
+  {
+    "id": "toannangcao_list_hoandoithe",
+	"name": "Hoán đổi thẻ",
+    "text": "Hình dung dãy số tăng dần hoặc giảm dần, xét từng số xem đã đúng vị trí chưa, chưa thì thực hiện hoán đổi thẻ có số đúng và ghi nhớ vị trí mới đồng thời đếm số lần hoán đổi."
+  },
+  {
+    "id": "toannangcao_list_buocnhay",
+	"name": "Bước nhảy",
+    "text": "Mỗi lần nhảy, ếch thu ngắn khoảng cách với châu chấu 1 lá sen, nên số lần nhảy bằng với số lá sen cách nhau ban đầu."
+  },
+  {
+    "id": "toannangcao_list_tao2tong",
+	"name": "Tạo 2 tổng",
+    "text": "Số lớn nhất chính là tổng của cả 2 phép tính. Từ đó nhẩm từng cặp có tổng bằng số lớn nhất."
+  },
+  {
+    "id": "toannangcao_list_phanso",
+	"name": "Phân số",
+    "text": "Miếng có màu đậm là số ở trên (tử), tổng số miếng là số ở dưới (mẫu)"
+  },
+  {
+    "id": "toannangcao_list_socistercian",
+	"name": "Số Cistercian",
+    "text": "Sử dụng mật mã để ghép 2 hình tương ứng với 2 số."
+  }
+]

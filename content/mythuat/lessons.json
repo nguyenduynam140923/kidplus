@@ -1,0 +1,766 @@
+[
+  {
+    "id": "mythuat_list_7saccauvong",
+    "subject": "mythuat",
+    "title": {
+      "vi": "7 sắc cầu vồng",
+      "en": "7 colors of the rainbow"
+    },
+    "difficulty": "B",
+    "free": false,
+    "screen": "BaySacCauVongGameFragment",
+    "mechanic": "sequence",
+    "objective_vi": "Gọi tên bảy màu cầu vồng và xếp đúng thứ tự dải màu.",
+    "practice": [
+      {
+        "prompt_vi": "Màu đứng đầu cầu vồng là màu gì?",
+        "answer": "đỏ"
+      },
+      {
+        "prompt_vi": "Màu đứng cuối cầu vồng là màu gì?",
+        "answer": "tím"
+      }
+    ]
+  },
+  {
+    "id": "mythuat_list_maubongbay",
+    "subject": "mythuat",
+    "title": {
+      "vi": "Màu bóng bay",
+      "en": "Balloon colors"
+    },
+    "difficulty": "B",
+    "free": true,
+    "screen": "BongMauGameFragment",
+    "mechanic": "match",
+    "objective_vi": "Chọn quả bóng đúng màu mà bài yêu cầu.",
+    "practice": [
+      {
+        "prompt_vi": "Quả bóng màu đỏ là quả nào?",
+        "answer": "đỏ"
+      },
+      {
+        "prompt_vi": "Quả bóng màu vàng là quả nào?",
+        "answer": "vàng"
+      }
+    ]
+  },
+  {
+    "id": "mythuat_list_ghepmatna",
+    "subject": "mythuat",
+    "title": {
+      "vi": "Ghép mặt nạ",
+      "en": "Mask matching"
+    },
+    "difficulty": "B",
+    "free": false,
+    "screen": "GhepMatNaGameFragment",
+    "mechanic": "drag",
+    "objective_vi": "Kéo mắt, mũi và miệng vào đúng chỗ trên mặt nạ.",
+    "practice": [
+      {
+        "prompt_vi": "Bộ phận dùng để nhìn đặt ở vị trí nào?",
+        "answer": "mắt"
+      },
+      {
+        "prompt_vi": "Bộ phận dùng để cười đặt ở vị trí nào?",
+        "answer": "miệng"
+      }
+    ]
+  },
+  {
+    "id": "mythuat_list_hoatronmaucoban",
+    "subject": "mythuat",
+    "title": {
+      "vi": "Hòa trộn màu cơ bản",
+      "en": "Mix basic color"
+    },
+    "difficulty": "C",
+    "free": false,
+    "screen": "TronMauCoBanGameFragment",
+    "mechanic": "drag",
+    "objective_vi": "Trộn hai màu cơ bản và nói tên màu mới tạo thành.",
+    "practice": [
+      {
+        "prompt_vi": "Đỏ trộn vàng ra màu gì?",
+        "answer": "cam"
+      },
+      {
+        "prompt_vi": "Xanh dương trộn vàng ra màu gì?",
+        "answer": "xanh lá"
+      }
+    ]
+  },
+  {
+    "id": "mythuat_list_hoatronmaunangcao",
+    "subject": "mythuat",
+    "title": {
+      "vi": "Hòa trộn màu nâng cao",
+      "en": "Mix Advanced color"
+    },
+    "difficulty": "D",
+    "free": false,
+    "screen": "TronMauNangCaoGameFragment",
+    "mechanic": "drag",
+    "objective_vi": "Trộn màu để tạo màu bậc hai hoặc làm màu nhạt hơn.",
+    "practice": [
+      {
+        "prompt_vi": "Đỏ trộn xanh dương ra màu gì?",
+        "answer": "tím"
+      },
+      {
+        "prompt_vi": "Thêm trắng vào đỏ sẽ được màu gì?",
+        "answer": "hồng"
+      }
+    ]
+  },
+  {
+    "id": "mythuat_list_hopmau",
+    "subject": "mythuat",
+    "title": {
+      "vi": "Hộp màu",
+      "en": "Color pencil box"
+    },
+    "difficulty": "A",
+    "free": false,
+    "screen": "hub",
+    "mechanic": "hub",
+    "objective_vi": "Mở hộp màu để vào các bài chọn bút và gọi tên màu.",
+    "practice": []
+  },
+  {
+    "id": "mythuat_list_lat2thehinh",
+    "subject": "mythuat",
+    "title": {
+      "vi": "Lật thẻ hình",
+      "en": "Shape card flipping"
+    },
+    "difficulty": "C",
+    "free": false,
+    "screen": "LatTheHinh2GameFragment",
+    "mechanic": "memory",
+    "objective_vi": "Lật hai thẻ và nhớ cặp hình giống nhau.",
+    "practice": [
+      {
+        "prompt_vi": "Hai thẻ cùng vẽ vòng tròn thì cặp đó là hình gì?",
+        "answer": "hình tròn"
+      },
+      {
+        "prompt_vi": "Hai thẻ cùng vẽ bốn cạnh bằng nhau thì cặp đó là hình gì?",
+        "answer": "hình vuông"
+      }
+    ]
+  },
+  {
+    "id": "mythuat_list_lat3thehinh",
+    "subject": "mythuat",
+    "title": {
+      "vi": "Lật thẻ hình",
+      "en": "Shape card flipping"
+    },
+    "difficulty": "C",
+    "free": false,
+    "screen": "LatTheHinh3GameFragment",
+    "mechanic": "memory",
+    "objective_vi": "Lật thẻ và tìm bộ ba hình giống hệt nhau.",
+    "practice": [
+      {
+        "prompt_vi": "Ba thẻ cùng vẽ ngôi sao thuộc hình nào?",
+        "answer": "ngôi sao"
+      },
+      {
+        "prompt_vi": "Ba thẻ cùng vẽ trái tim thuộc hình nào?",
+        "answer": "trái tim"
+      }
+    ]
+  },
+  {
+    "id": "mythuat_list_lat2themau",
+    "subject": "mythuat",
+    "title": {
+      "vi": "Lật thẻ màu",
+      "en": "Color card flipping"
+    },
+    "difficulty": "B",
+    "free": false,
+    "screen": "LatTheMau2GameFragment",
+    "mechanic": "memory",
+    "objective_vi": "Lật hai thẻ và ghép đúng cặp cùng một màu.",
+    "practice": [
+      {
+        "prompt_vi": "Cặp thẻ đỏ với đỏ là màu gì?",
+        "answer": "đỏ"
+      },
+      {
+        "prompt_vi": "Cặp thẻ xanh với xanh là màu gì?",
+        "answer": "xanh"
+      }
+    ]
+  },
+  {
+    "id": "mythuat_list_lat3themau",
+    "subject": "mythuat",
+    "title": {
+      "vi": "Lật thẻ màu",
+      "en": "Color card flipping"
+    },
+    "difficulty": "B",
+    "free": false,
+    "screen": "LatTheMau3GameFragment",
+    "mechanic": "memory",
+    "objective_vi": "Nhớ vị trí thẻ và tìm bộ ba thẻ cùng màu.",
+    "practice": [
+      {
+        "prompt_vi": "Ba thẻ vàng hợp thành màu gì?",
+        "answer": "vàng"
+      },
+      {
+        "prompt_vi": "Ba thẻ tím hợp thành màu gì?",
+        "answer": "tím"
+      }
+    ]
+  },
+  {
+    "id": "mythuat_list_mauoto",
+    "subject": "mythuat",
+    "title": {
+      "vi": "Màu ô tô",
+      "en": "Car color"
+    },
+    "difficulty": "B",
+    "free": false,
+    "screen": "MauOToGameFragment",
+    "mechanic": "match",
+    "objective_vi": "Nhìn thân ô tô và chọn đúng thẻ màu của chiếc xe.",
+    "practice": [
+      {
+        "prompt_vi": "Ô tô đỏ chọn thẻ màu nào?",
+        "answer": "đỏ"
+      },
+      {
+        "prompt_vi": "Ô tô xanh chọn thẻ màu nào?",
+        "answer": "xanh"
+      }
+    ]
+  },
+  {
+    "id": "mythuat_list_hinhbanhquy",
+    "subject": "mythuat",
+    "title": {
+      "vi": "Hình bánh quy",
+      "en": "Cookie shape"
+    },
+    "difficulty": "B",
+    "free": false,
+    "screen": "HinhBanhQuyGameFragment",
+    "mechanic": "match",
+    "objective_vi": "Nhìn bánh quy và gọi đúng hình của chiếc bánh.",
+    "practice": [
+      {
+        "prompt_vi": "Bánh có ba cạnh là hình gì?",
+        "answer": "tam giác"
+      },
+      {
+        "prompt_vi": "Bánh viền cong khép kín là hình gì?",
+        "answer": "hình tròn"
+      }
+    ]
+  },
+  {
+    "id": "mythuat_list_noihinhvoimau",
+    "subject": "mythuat",
+    "title": {
+      "vi": "Nối hình với màu",
+      "en": "Match picture with color"
+    },
+    "difficulty": "B",
+    "free": false,
+    "screen": "NoiHinhVoiMauGameFragment",
+    "mechanic": "match",
+    "objective_vi": "Nối mỗi đồ vật với màu thường gặp của đồ vật đó.",
+    "practice": [
+      {
+        "prompt_vi": "Quả chuối nối với màu nào?",
+        "answer": "vàng"
+      },
+      {
+        "prompt_vi": "Lá cây nối với màu nào?",
+        "answer": "xanh"
+      }
+    ]
+  },
+  {
+    "id": "mythuat_list_phanbiethinhcoban",
+    "subject": "mythuat",
+    "title": {
+      "vi": "Phân biệt hình cơ bản",
+      "en": "Distinguish basic shapes"
+    },
+    "difficulty": "B",
+    "free": false,
+    "screen": "PhanBietHinhCoBanGameFragment",
+    "mechanic": "match",
+    "objective_vi": "Phân biệt hình tròn, hình vuông và hình tam giác.",
+    "practice": [
+      {
+        "prompt_vi": "Hình không góc, viền cong kín là hình gì?",
+        "answer": "hình tròn"
+      },
+      {
+        "prompt_vi": "Hình bốn cạnh bằng nhau là hình gì?",
+        "answer": "hình vuông"
+      }
+    ]
+  },
+  {
+    "id": "mythuat_list_phanbiethinhnangcao",
+    "subject": "mythuat",
+    "title": {
+      "vi": "Phân biệt hình nâng cao",
+      "en": "Distinguish advanced shapes"
+    },
+    "difficulty": "C",
+    "free": false,
+    "screen": "PhanBietHinhNangCaoGameFragment",
+    "mechanic": "match",
+    "objective_vi": "Nhận ra hình chữ nhật, hình ngôi sao và hình trái tim.",
+    "practice": [
+      {
+        "prompt_vi": "Hình có hai cạnh dài và hai cạnh ngắn đối nhau là hình gì?",
+        "answer": "hình chữ nhật"
+      },
+      {
+        "prompt_vi": "Hình nhiều cánh nhọn là hình gì?",
+        "answer": "ngôi sao"
+      }
+    ]
+  },
+  {
+    "id": "mythuat_list_phanbietmaucoban",
+    "subject": "mythuat",
+    "title": {
+      "vi": "Phân biệt màu cơ bản",
+      "en": "Distinguish basic colors"
+    },
+    "difficulty": "B",
+    "free": false,
+    "screen": "PhanBietMauCoBanGameFragment",
+    "mechanic": "match",
+    "objective_vi": "Chỉ đúng màu đỏ, vàng hoặc xanh khi thấy mẫu màu.",
+    "practice": [
+      {
+        "prompt_vi": "Màu của quả cà chua chín là màu gì?",
+        "answer": "đỏ"
+      },
+      {
+        "prompt_vi": "Màu của nắng giữa trưa là màu gì?",
+        "answer": "vàng"
+      }
+    ]
+  },
+  {
+    "id": "mythuat_list_phanbietmaunangcao",
+    "subject": "mythuat",
+    "title": {
+      "vi": "Phân biệt màu nâng cao",
+      "en": "Distinguish advanced colors"
+    },
+    "difficulty": "C",
+    "free": false,
+    "screen": "PhanBietMauNangCaoGameFragment",
+    "mechanic": "match",
+    "objective_vi": "Phân biệt các màu gần nhau như hồng, cam, tím và nâu.",
+    "practice": [
+      {
+        "prompt_vi": "Đỏ pha trắng trông gần với màu gì?",
+        "answer": "hồng"
+      },
+      {
+        "prompt_vi": "Màu của đất vườn sau mưa là màu gì?",
+        "answer": "nâu"
+      }
+    ]
+  },
+  {
+    "id": "mythuat_list_timcaphinhgiongnhau",
+    "subject": "mythuat",
+    "title": {
+      "vi": "Tìm cặp hình giống nhau",
+      "en": "Find matching shapes"
+    },
+    "difficulty": "B",
+    "free": false,
+    "screen": "CapHinhGameFragment",
+    "mechanic": "match",
+    "objective_vi": "Tìm hai hình cùng dạng trong một nhóm hình.",
+    "practice": [
+      {
+        "prompt_vi": "Cặp giống nhau là hai hình tròn hay một tròn một vuông?",
+        "answer": "hai hình tròn"
+      },
+      {
+        "prompt_vi": "Cặp giống nhau là hai ngôi sao hay một sao một tim?",
+        "answer": "hai ngôi sao"
+      }
+    ]
+  },
+  {
+    "id": "mythuat_list_tranhtomau",
+    "subject": "mythuat",
+    "title": {
+      "vi": "Tranh tô màu",
+      "en": "Coloring picture"
+    },
+    "difficulty": "A",
+    "free": false,
+    "screen": "hub",
+    "mechanic": "hub",
+    "objective_vi": "Mở kho tranh để chọn một bức và tô màu theo vùng.",
+    "practice": []
+  },
+  {
+    "id": "mythuat_list_vedoixung",
+    "subject": "mythuat",
+    "title": {
+      "vi": "Vẽ đối xứng",
+      "en": "Symmetry drawing"
+    },
+    "difficulty": "D",
+    "free": false,
+    "screen": "HalfDrawingGameFragment",
+    "mechanic": "draw",
+    "objective_vi": "Nhìn nửa hình có sẵn và vẽ nửa kia cho hai bên giống nhau.",
+    "practice": [
+      {
+        "prompt_vi": "Nửa cánh bên phải cần vẽ giống bên nào?",
+        "answer": "bên trái"
+      },
+      {
+        "prompt_vi": "Đường gấp ở giữa tranh gọi là đường gì?",
+        "answer": "đối xứng"
+      }
+    ]
+  },
+  {
+    "id": "mythuat_list_veduongvien",
+    "subject": "mythuat",
+    "title": {
+      "vi": "Vẽ đường viền",
+      "en": "Draw shape outlines"
+    },
+    "difficulty": "C",
+    "free": false,
+    "screen": "TracingGameFragment",
+    "mechanic": "draw",
+    "objective_vi": "Rê nét theo đường viền đến khi hình khép kín.",
+    "practice": [
+      {
+        "prompt_vi": "Đi nét quanh hình tròn, nét khép lại ở đâu?",
+        "answer": "điểm xuất phát"
+      },
+      {
+        "prompt_vi": "Hình vuông có mấy cạnh cần đi nét?",
+        "answer": "4"
+      }
+    ]
+  },
+  {
+    "id": "mythuat_list_vehaitay",
+    "subject": "mythuat",
+    "title": {
+      "vi": "Vẽ hai tay",
+      "en": "Draw with both hands"
+    },
+    "difficulty": "D",
+    "free": false,
+    "screen": "VeHaiTayGameFragment",
+    "mechanic": "draw",
+    "objective_vi": "Dùng hai tay cùng rê để vẽ hai nét đối nhau.",
+    "practice": [
+      {
+        "prompt_vi": "Hai tay cùng đi ra ngoài tạo nét như thế nào?",
+        "answer": "mở rộng"
+      },
+      {
+        "prompt_vi": "Hai tay cùng đi vào giữa tạo nét như thế nào?",
+        "answer": "khép lại"
+      }
+    ]
+  },
+  {
+    "id": "mythuat_list_vehinhcoban",
+    "subject": "mythuat",
+    "title": {
+      "vi": "Vẽ hình cơ bản",
+      "en": "Draw basic shapes"
+    },
+    "difficulty": "B",
+    "free": true,
+    "screen": "HinhCoBanGameFragment",
+    "mechanic": "draw",
+    "objective_vi": "Tự vẽ hình tròn, hình vuông và hình tam giác cho đúng nét.",
+    "practice": [
+      {
+        "prompt_vi": "Hình có ba cạnh gọi là hình gì?",
+        "answer": "tam giác"
+      },
+      {
+        "prompt_vi": "Hình bốn góc vuông, bốn cạnh bằng nhau gọi là hình gì?",
+        "answer": "hình vuông"
+      }
+    ]
+  },
+  {
+    "id": "mythuat_list_vetudo",
+    "subject": "mythuat",
+    "title": {
+      "vi": "Vẽ tự do",
+      "en": "Free drawing"
+    },
+    "difficulty": "A",
+    "free": false,
+    "screen": "VeTuDoGameFragment",
+    "mechanic": "draw",
+    "objective_vi": "Chọn màu và vẽ tự do một hình trên trang giấy.",
+    "practice": [
+      {
+        "prompt_vi": "Nét cong khép kín tạo thành hình gì?",
+        "answer": "hình tròn"
+      },
+      {
+        "prompt_vi": "Nét thẳng từ trên xuống dưới gọi là nét gì?",
+        "answer": "nét dọc"
+      }
+    ]
+  },
+  {
+    "id": "mythuat_list_vetungnet",
+    "subject": "mythuat",
+    "title": {
+      "vi": "Vẽ từng nét",
+      "en": "Draw stroke by stroke"
+    },
+    "difficulty": "C",
+    "free": false,
+    "screen": "VeTungNetGameFragment",
+    "mechanic": "draw",
+    "objective_vi": "Vẽ lần lượt nét ngang, nét dọc và nét cong theo thứ tự.",
+    "practice": [
+      {
+        "prompt_vi": "Nét nằm ngang gọi là nét gì?",
+        "answer": "nét ngang"
+      },
+      {
+        "prompt_vi": "Nét từ trên xuống dưới gọi là nét gì?",
+        "answer": "nét dọc"
+      }
+    ]
+  },
+  {
+    "id": "mythuat_list_daimau",
+    "subject": "mythuat",
+    "title": {
+      "vi": "Dải màu",
+      "en": "Color Band"
+    },
+    "difficulty": "C",
+    "free": false,
+    "screen": "DaiMauGameFragment",
+    "mechanic": "sequence",
+    "objective_vi": "Xếp các ô màu từ nhạt đến đậm trong cùng một dải.",
+    "practice": [
+      {
+        "prompt_vi": "Ô nhạt nhất của dải đứng ở đâu?",
+        "answer": "đầu dải"
+      },
+      {
+        "prompt_vi": "Ô đậm nhất của dải đứng ở đâu?",
+        "answer": "cuối dải"
+      }
+    ]
+  },
+  {
+    "id": "mythuat_list_mauhoa",
+    "subject": "mythuat",
+    "title": {
+      "vi": "Màu hoa",
+      "en": "Petal Colors"
+    },
+    "difficulty": "C",
+    "free": false,
+    "screen": "MauHoaGameFragment",
+    "mechanic": "match",
+    "objective_vi": "Chọn màu cánh và màu nhị đúng với bông hoa trong bài.",
+    "practice": [
+      {
+        "prompt_vi": "Cánh hoa hồng tô màu gì?",
+        "answer": "hồng"
+      },
+      {
+        "prompt_vi": "Nhị hoa hướng dương tô màu gì?",
+        "answer": "nâu"
+      }
+    ]
+  },
+  {
+    "id": "mythuat_list_rotrung",
+    "subject": "mythuat",
+    "title": {
+      "vi": "Rổ trứng",
+      "en": "Color Egg Drop"
+    },
+    "difficulty": "C",
+    "free": false,
+    "screen": "RoTrungGameFragment",
+    "mechanic": "match",
+    "objective_vi": "Đỡ quả trứng rơi vào rổ cùng màu với quả trứng.",
+    "practice": [
+      {
+        "prompt_vi": "Trứng đỏ rơi vào rổ màu nào?",
+        "answer": "đỏ"
+      },
+      {
+        "prompt_vi": "Trứng xanh rơi vào rổ màu nào?",
+        "answer": "xanh"
+      }
+    ]
+  },
+  {
+    "id": "mythuat_list_xepbutmau",
+    "subject": "mythuat",
+    "title": {
+      "vi": "Xếp bút màu",
+      "en": "Sort the Pencils"
+    },
+    "difficulty": "C",
+    "free": false,
+    "screen": "XepButMauGameFragment",
+    "mechanic": "drag",
+    "objective_vi": "Xếp mỗi bút chì vào khay đúng nhóm màu.",
+    "practice": [
+      {
+        "prompt_vi": "Bút đỏ đặt vào khay nào?",
+        "answer": "khay đỏ"
+      },
+      {
+        "prompt_vi": "Bút vàng đặt vào khay nào?",
+        "answer": "khay vàng"
+      }
+    ]
+  },
+  {
+    "id": "mythuat_list_tomauchohinh",
+    "subject": "mythuat",
+    "title": {
+      "vi": "Tô màu cho hình",
+      "en": "One Color Paint"
+    },
+    "difficulty": "C",
+    "free": false,
+    "screen": "ToMauChoHinhGameFragment",
+    "mechanic": "draw",
+    "objective_vi": "Tô kín một hình bằng đúng một màu được chọn.",
+    "practice": [
+      {
+        "prompt_vi": "Tô trái tim bằng màu đỏ. Màu cần dùng là gì?",
+        "answer": "đỏ"
+      },
+      {
+        "prompt_vi": "Tô ngôi nhà bằng màu vàng. Màu cần dùng là gì?",
+        "answer": "vàng"
+      }
+    ]
+  },
+  {
+    "id": "mythuat_list_tomaudoixungxoay",
+    "subject": "mythuat",
+    "title": {
+      "vi": "Tô màu đối xứng xoay",
+      "en": "Color the Rotationally Symmetric Shape"
+    },
+    "difficulty": "D",
+    "free": false,
+    "screen": "ToMauDoiXungXoayGameFragment",
+    "mechanic": "draw",
+    "objective_vi": "Tô các mảng xoay quanh tâm sao cho mảng giống nhau cùng màu.",
+    "practice": [
+      {
+        "prompt_vi": "Mảng đối diện qua tâm tô giống mảng nào?",
+        "answer": "mảng gốc"
+      },
+      {
+        "prompt_vi": "Hình xoay bốn lần thì có mấy mảng cùng màu?",
+        "answer": "4"
+      }
+    ]
+  },
+  {
+    "id": "mythuat_list_totranhmautron",
+    "subject": "mythuat",
+    "title": {
+      "vi": "Tô tranh màu trộn",
+      "en": "Mix and Color"
+    },
+    "difficulty": "D",
+    "free": false,
+    "screen": "ToTranhMauTronGameFragment",
+    "mechanic": "draw",
+    "objective_vi": "Pha màu rồi tô từng vùng tranh bằng màu vừa trộn.",
+    "practice": [
+      {
+        "prompt_vi": "Xanh dương trộn vàng cho vùng lá ra màu gì?",
+        "answer": "xanh lá"
+      },
+      {
+        "prompt_vi": "Đỏ trộn vàng cho vùng quả ra màu gì?",
+        "answer": "cam"
+      }
+    ]
+  },
+  {
+    "id": "mythuat_list_tomauluoi",
+    "subject": "mythuat",
+    "title": {
+      "vi": "Tô màu tranh lưới",
+      "en": "Grid Coloring"
+    },
+    "difficulty": "D",
+    "free": false,
+    "screen": "ToMauLuoiGameFragment",
+    "mechanic": "draw",
+    "objective_vi": "Tô các ô lưới theo ký hiệu màu để hiện ra bức tranh.",
+    "practice": [
+      {
+        "prompt_vi": "Ô ghi số 1 tô màu đỏ. Số 1 ứng với màu gì?",
+        "answer": "đỏ"
+      },
+      {
+        "prompt_vi": "Ô ghi số 2 tô màu xanh. Số 2 ứng với màu gì?",
+        "answer": "xanh"
+      }
+    ]
+  },
+  {
+    "id": "mythuat_list_xepthunghang",
+    "subject": "mythuat",
+    "title": {
+      "vi": "Xếp thùng hàng",
+      "en": "Cargo Box Stacking"
+    },
+    "difficulty": "D",
+    "free": false,
+    "screen": "XepThuHangGameFragment",
+    "mechanic": "drag",
+    "objective_vi": "Xếp thùng vào đúng chồng theo màu và hình trên mẫu.",
+    "practice": [
+      {
+        "prompt_vi": "Thùng đỏ đặt lên chồng nào?",
+        "answer": "chồng đỏ"
+      },
+      {
+        "prompt_vi": "Thùng vuông khớp với ô có hình gì?",
+        "answer": "hình vuông"
+      }
+    ]
+  }
+]

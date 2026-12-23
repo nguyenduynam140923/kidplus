@@ -1,0 +1,112 @@
+{
+  "notes": [
+    {
+      "name": "Đô",
+      "objective_vi": "Nghe và hát nốt Đô, nốt gốc để bắt đầu thang bảy nốt."
+    },
+    {
+      "name": "Rê",
+      "objective_vi": "Nghe nốt Rê và hát cao hơn Đô đúng một bậc."
+    },
+    {
+      "name": "Mi",
+      "objective_vi": "Nghe nốt Mi và hát cao hơn Rê đúng một bậc."
+    },
+    {
+      "name": "Fa",
+      "objective_vi": "Nghe nốt Fa và hát thấp hơn Sol đúng một bậc."
+    },
+    {
+      "name": "Sol",
+      "objective_vi": "Nghe nốt Sol và tìm đúng vị trí nốt này trên khuông khóa Sol."
+    },
+    {
+      "name": "La",
+      "objective_vi": "Nghe nốt La và hát lại đúng độ cao, không kéo lên Si."
+    },
+    {
+      "name": "Si",
+      "objective_vi": "Nghe nốt Si và hát nốt này ngay trước khi về Đô cao."
+    }
+  ],
+  "rhythm": [
+    {
+      "name": "Nhịp 2/4",
+      "objective_vi": "Gõ đều hai phách trong một ô, phách đầu mạnh hơn phách sau."
+    },
+    {
+      "name": "Nhịp 3/4",
+      "objective_vi": "Gõ một phách mạnh và hai phách nhẹ để đi hết ô nhịp ba."
+    },
+    {
+      "name": "Nhịp 4/4",
+      "objective_vi": "Đếm và gõ đủ bốn phách trong một ô trước khi sang ô mới."
+    },
+    {
+      "name": "Nốt đen và nốt trắng",
+      "objective_vi": "Phân biệt nốt đen kéo dài một phách và nốt trắng kéo dài hai phách."
+    }
+  ],
+  "songs": [
+    {
+      "title": "Giỏ mây của bé",
+      "beat": "2/4",
+      "lines": [
+        "Bé xách giỏ mây nhỏ",
+        "Đi nhặt lá vàng rơi",
+        "Lá nào cũng khô giòn",
+        "Bé xếp đầy một lớp"
+      ]
+    },
+    {
+      "title": "Hạt đậu trong khăn",
+      "beat": "4/4",
+      "lines": [
+        "Hạt đậu nằm trong khăn",
+        "Bé buộc nút thật chặt",
+        "Đem phơi lên bậc cửa",
+        "Nắng làm hạt thêm vàng"
+      ]
+    },
+    {
+      "title": "Cầu gỗ qua mương",
+      "beat": "2/4",
+      "lines": [
+        "Cầu gỗ bắc qua mương",
+        "Bé bước từng nhịp đều",
+        "Nước dưới cầu lăn tăn",
+        "Cá nhỏ thoáng rồi khuất"
+      ]
+    },
+    {
+      "title": "Nắp chai xếp vòng",
+      "beat": "4/4",
+      "lines": [
+        "Nắp chai màu xanh đỏ",
+        "Bé xếp thành vòng tròn",
+        "Vòng nào cũng khít nhau",
+        "Không chiếc nào bị lệch"
+      ]
+    },
+    {
+      "title": "Ô nắng trên sân",
+      "beat": "2/4",
+      "lines": [
+        "Sân nhà có ô nắng",
+        "Bé nhảy vào ô sáng",
+        "Ô nào vừa bằng chân",
+        "Bé đứng im một lúc"
+      ]
+    },
+    {
+      "title": "Chén nước và thìa",
+      "beat": "4/4",
+      "lines": [
+        "Chén nước để trên bàn",
+        "Thìa gỗ nằm bên cạnh",
+        "Bé khuấy một vòng chậm",
+        "Nước trong khẽ gợn sóng"
+      ]
+    }
+  ]
+}

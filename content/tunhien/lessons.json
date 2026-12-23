@@ -1,0 +1,1221 @@
+[
+  {
+    "id": "tunhien_list_gommay",
+    "subject": "tunhien",
+    "title": {
+      "vi": "Gom mây",
+      "en": "Gather Clouds"
+    },
+    "difficulty": "C",
+    "free": false,
+    "screen": "GomMayGameFragment",
+    "mechanic": "drag",
+    "objective_vi": "Bé nhận ra mây đen dày thường báo trời sắp mưa, còn mây trắng mỏng hay đi với trời nắng.",
+    "practice": [
+      {
+        "prompt_vi": "Mây đen dày trên trời thường báo điều gì?",
+        "answer": "trời sắp mưa"
+      },
+      {
+        "prompt_vi": "Mây được tụ từ những hạt rất nhỏ của chất gì?",
+        "answer": "nước"
+      }
+    ]
+  },
+  {
+    "id": "tunhien_list_macgi",
+    "subject": "tunhien",
+    "title": {
+      "vi": "Mặc gì",
+      "en": "Dress for the Weather"
+    },
+    "difficulty": "C",
+    "free": false,
+    "screen": "MacGiGameFragment",
+    "mechanic": "match",
+    "objective_vi": "Bé chọn áo mưa khi trời mưa, áo ấm khi trời lạnh và mũ che nắng khi nắng gắt.",
+    "practice": [
+      {
+        "prompt_vi": "Trời đang mưa, ra đường bé nên mặc gì?",
+        "answer": "áo mưa"
+      },
+      {
+        "prompt_vi": "Trời lạnh, bé mặc thêm loại áo nào?",
+        "answer": "áo ấm"
+      }
+    ]
+  },
+  {
+    "id": "tunhien_list_caynam",
+    "subject": "tunhien",
+    "title": {
+      "vi": "Cây nấm",
+      "en": "Grow Mushroom"
+    },
+    "difficulty": "C",
+    "free": false,
+    "screen": "CayNamGameFragment",
+    "mechanic": "sequence",
+    "objective_vi": "Bé sắp các bước nấm lớn lên từ bào tử và nhớ nấm không phải cây, nên không hái nấm lạ để ăn.",
+    "practice": [
+      {
+        "prompt_vi": "Nấm mọc từ bào tử hay từ hạt như cây xanh?",
+        "answer": "bào tử"
+      },
+      {
+        "prompt_vi": "Nấm lạ mọc ngoài vườn có được tự ý hái ăn không?",
+        "answer": "không"
+      }
+    ]
+  },
+  {
+    "id": "tunhien_list_anphannao",
+    "subject": "tunhien",
+    "title": {
+      "vi": "Ăn phần nào",
+      "en": "Eat Which Part"
+    },
+    "difficulty": "C",
+    "free": false,
+    "screen": "AnPhanNaoGameFragment",
+    "mechanic": "match",
+    "objective_vi": "Bé biết ta ăn những phần khác nhau của cây, như rễ cà rốt, lá rau và quả táo có hạt bên trong.",
+    "practice": [
+      {
+        "prompt_vi": "Phần cà rốt mà ta ăn là bộ phận nào của cây?",
+        "answer": "rễ"
+      },
+      {
+        "prompt_vi": "Trong quả táo có gì để có thể mọc thành cây mới?",
+        "answer": "hạt"
+      }
+    ]
+  },
+  {
+    "id": "tunhien_list_nongnoctimme",
+    "subject": "tunhien",
+    "title": {
+      "vi": "Nòng nọc tìm mẹ",
+      "en": "Tadpole Find Mother"
+    },
+    "difficulty": "C",
+    "free": false,
+    "screen": "NongNocTimMeGameFragment",
+    "mechanic": "puzzle",
+    "objective_vi": "Bé biết nòng nọc là con non của ếch, có đuôi và sống dưới nước trước khi lớn thành ếch.",
+    "practice": [
+      {
+        "prompt_vi": "Nòng nọc lớn lên thành con gì?",
+        "answer": "ếch"
+      },
+      {
+        "prompt_vi": "Nòng nọc còn nhỏ sống và bơi ở đâu?",
+        "answer": "dưới nước"
+      }
+    ]
+  },
+  {
+    "id": "tunhien_list_cuhayqua",
+    "subject": "tunhien",
+    "title": {
+      "vi": "Củ hay quả",
+      "en": "Root or Fruit"
+    },
+    "difficulty": "C",
+    "free": false,
+    "screen": "CuHayQuaGameFragment",
+    "mechanic": "match",
+    "objective_vi": "Bé phân biệt củ mọc dưới đất như cà rốt, củ cải với quả như chuối và cam.",
+    "practice": [
+      {
+        "prompt_vi": "Củ cải là củ hay quả?",
+        "answer": "củ"
+      },
+      {
+        "prompt_vi": "Quả cam là củ hay quả?",
+        "answer": "quả"
+      }
+    ]
+  },
+  {
+    "id": "tunhien_list_dacdiemhanhtinh",
+    "subject": "tunhien",
+    "title": {
+      "vi": "Đặc điểm hành tinh",
+      "en": "Planet Features"
+    },
+    "difficulty": "D",
+    "free": false,
+    "screen": "DacDiemHanhTinhGameFragment",
+    "mechanic": "match",
+    "objective_vi": "Bé nhớ đặc điểm đúng của các hành tinh, như Sao Thổ có vành đai dễ thấy và Sao Kim là hành tinh nóng nhất.",
+    "practice": [
+      {
+        "prompt_vi": "Hành tinh nào có vành đai lớn dễ thấy nhất?",
+        "answer": "Sao Thổ"
+      },
+      {
+        "prompt_vi": "Hành tinh nào nóng nhất trong hệ Mặt Trời?",
+        "answer": "Sao Kim"
+      }
+    ]
+  },
+  {
+    "id": "tunhien_list_echbatruoi",
+    "subject": "tunhien",
+    "title": {
+      "vi": "Ếch bắt ruồi",
+      "en": "Frog Catches Flies"
+    },
+    "difficulty": "C",
+    "free": false,
+    "screen": "EchBatRuoiGameFragment",
+    "mechanic": "drag",
+    "objective_vi": "Bé biết ếch trưởng thành dùng lưỡi dính để bắt côn trùng như ruồi.",
+    "practice": [
+      {
+        "prompt_vi": "Ếch lớn thường bắt con gì để ăn?",
+        "answer": "ruồi"
+      },
+      {
+        "prompt_vi": "Ếch phóng bộ phận nào để bắt mồi?",
+        "answer": "lưỡi"
+      }
+    ]
+  },
+  {
+    "id": "tunhien_list_tacke",
+    "subject": "tunhien",
+    "title": {
+      "vi": "Tắc kè",
+      "en": "Chameleon"
+    },
+    "difficulty": "D",
+    "free": false,
+    "screen": "TacKeGameFragment",
+    "mechanic": "match",
+    "objective_vi": "Bé biết tắc kè hoa có thể đổi màu da và dùng lưỡi dài để bắt côn trùng.",
+    "practice": [
+      {
+        "prompt_vi": "Tắc kè hoa có thể đổi gì trên da?",
+        "answer": "màu"
+      },
+      {
+        "prompt_vi": "Tắc kè hoa bắt côn trùng bằng bộ phận nào?",
+        "answer": "lưỡi"
+      }
+    ]
+  },
+  {
+    "id": "tunhien_list_boxuong",
+    "subject": "tunhien",
+    "title": {
+      "vi": "Bộ xương người",
+      "en": "Human Skeleton"
+    },
+    "difficulty": "D",
+    "free": false,
+    "screen": "BoXuongGameFragment",
+    "mechanic": "puzzle",
+    "objective_vi": "Bé biết xương giúp người đứng vững, xương sọ bảo vệ não và xương sườn bảo vệ tim cùng phổi.",
+    "practice": [
+      {
+        "prompt_vi": "Xương sọ bảo vệ cơ quan nào?",
+        "answer": "não"
+      },
+      {
+        "prompt_vi": "Xương sườn bảo vệ tim và cơ quan nào nữa?",
+        "answer": "phổi"
+      }
+    ]
+  },
+  {
+    "id": "tunhien_list_hethankinh",
+    "subject": "tunhien",
+    "title": {
+      "vi": "Hệ thần kinh",
+      "en": "Nervous System"
+    },
+    "difficulty": "D",
+    "free": false,
+    "screen": "HeThanKinhGameFragment",
+    "mechanic": "match",
+    "objective_vi": "Bé biết não điều khiển cơ thể và dây thần kinh đưa tin giữa não với mắt, tai, tay, chân.",
+    "practice": [
+      {
+        "prompt_vi": "Cơ quan nào trong đầu giúp bé suy nghĩ và ra lệnh cho cơ thể?",
+        "answer": "não"
+      },
+      {
+        "prompt_vi": "Bộ phận nào đưa tin từ mắt và tai về não?",
+        "answer": "dây thần kinh"
+      }
+    ]
+  },
+  {
+    "id": "tunhien_list_heco",
+    "subject": "tunhien",
+    "title": {
+      "vi": "Hệ cơ",
+      "en": "Muscular System"
+    },
+    "difficulty": "D",
+    "free": false,
+    "screen": "HeCoGameFragment",
+    "mechanic": "drag",
+    "objective_vi": "Bé biết bắp cơ kéo xương để tay chân cử động, và tim cũng là một bắp cơ có nhiệm vụ bơm máu.",
+    "practice": [
+      {
+        "prompt_vi": "Cơ ở cánh tay giúp tay làm gì?",
+        "answer": "cử động"
+      },
+      {
+        "prompt_vi": "Bắp cơ nào bơm máu đi khắp cơ thể?",
+        "answer": "tim"
+      }
+    ]
+  },
+  {
+    "id": "tunhien_list_hehohap",
+    "subject": "tunhien",
+    "title": {
+      "vi": "Hệ hô hấp",
+      "en": "Respiratory System"
+    },
+    "difficulty": "D",
+    "free": false,
+    "screen": "HeHoHapGameFragment",
+    "mechanic": "match",
+    "objective_vi": "Bé biết phổi nằm trong ngực, giúp hít không khí vào và thở ra qua mũi hoặc miệng.",
+    "practice": [
+      {
+        "prompt_vi": "Không khí ta hít vào đi tới bộ phận nào trong ngực?",
+        "answer": "phổi"
+      },
+      {
+        "prompt_vi": "Ngoài mũi, ta còn có thể thở ra bằng bộ phận nào?",
+        "answer": "miệng"
+      }
+    ]
+  },
+  {
+    "id": "tunhien_list_hetieuhoa",
+    "subject": "tunhien",
+    "title": {
+      "vi": "Hệ tiêu hóa",
+      "en": "Digestive System"
+    },
+    "difficulty": "D",
+    "free": false,
+    "screen": "HeTieuHoaGameFragment",
+    "mechanic": "sequence",
+    "objective_vi": "Bé biết thức ăn đi từ miệng qua thực quản xuống dạ dày, rồi tới ruột để cơ thể lấy chất bổ.",
+    "practice": [
+      {
+        "prompt_vi": "Thức ăn được nhai ở đâu trước khi nuốt?",
+        "answer": "miệng"
+      },
+      {
+        "prompt_vi": "Sau thực quản, thức ăn xuống bộ phận nào để được nhào trộn?",
+        "answer": "dạ dày"
+      }
+    ]
+  },
+  {
+    "id": "tunhien_list_cothedongvatcocanh",
+    "subject": "tunhien",
+    "title": {
+      "vi": "Cơ thể động vật có cánh",
+      "en": "Animals with Wings"
+    },
+    "difficulty": "D",
+    "free": false,
+    "screen": "CoTheDongVatCoCanhGameFragment",
+    "mechanic": "puzzle",
+    "objective_vi": "Bé phân biệt cánh chim có lông vũ, cánh dơi là cánh của loài thú, và cánh bướm là cánh côn trùng.",
+    "practice": [
+      {
+        "prompt_vi": "Lông vũ trên cánh là của chim hay của dơi?",
+        "answer": "chim"
+      },
+      {
+        "prompt_vi": "Dơi bay được, nhưng dơi là thú hay là chim?",
+        "answer": "thú"
+      }
+    ]
+  },
+  {
+    "id": "tunhien_list_thannguoi",
+    "subject": "tunhien",
+    "title": {
+      "vi": "Thân người",
+      "en": "Human Body"
+    },
+    "difficulty": "D",
+    "free": false,
+    "screen": "ThanNguoiGameFragment",
+    "mechanic": "drag",
+    "objective_vi": "Bé chỉ đúng phần thân: ngực có tim và phổi, bụng có dạ dày, tay chân giúp cử động.",
+    "practice": [
+      {
+        "prompt_vi": "Tim và phổi nằm ở phần nào của thân?",
+        "answer": "ngực"
+      },
+      {
+        "prompt_vi": "Dạ dày nằm ở ngực hay ở bụng?",
+        "answer": "bụng"
+      }
+    ]
+  },
+  {
+    "id": "tunhien_list_cothecontrung",
+    "subject": "tunhien",
+    "title": {
+      "vi": "Cơ thể côn trùng",
+      "en": "Insect Body"
+    },
+    "difficulty": "D",
+    "free": false,
+    "screen": "CoTheConTrungGameFragment",
+    "mechanic": "drag",
+    "objective_vi": "Bé biết côn trùng có ba phần là đầu, ngực và bụng, với sáu chân gắn ở ngực.",
+    "practice": [
+      {
+        "prompt_vi": "Côn trùng có mấy chân?",
+        "answer": "6"
+      },
+      {
+        "prompt_vi": "Ba phần cơ thể côn trùng là đầu, ngực và gì?",
+        "answer": "bụng"
+      }
+    ]
+  },
+  {
+    "id": "tunhien_list_cothedongvathoangda",
+    "subject": "tunhien",
+    "title": {
+      "vi": "Cơ thể động vật hoang dã",
+      "en": "Wild Animal Body"
+    },
+    "difficulty": "D",
+    "free": false,
+    "screen": "CoTheDongVatHoangDaGameFragment",
+    "mechanic": "puzzle",
+    "objective_vi": "Bé nhận bộ phận đặc trưng của thú hoang dã, như vòi voi dùng để lấy nước và cổ dài của hươu cao cổ để với lá.",
+    "practice": [
+      {
+        "prompt_vi": "Voi dùng bộ phận nào để lấy nước đưa vào miệng?",
+        "answer": "vòi"
+      },
+      {
+        "prompt_vi": "Hươu cao cổ với được lá trên cao nhờ bộ phận nào rất dài?",
+        "answer": "cổ"
+      }
+    ]
+  },
+  {
+    "id": "tunhien_list_daunguoi",
+    "subject": "tunhien",
+    "title": {
+      "vi": "Đầu người",
+      "en": "Human Head"
+    },
+    "difficulty": "C",
+    "free": false,
+    "screen": "DauNguoiGameFragment",
+    "mechanic": "drag",
+    "objective_vi": "Bé biết mắt để nhìn, tai để nghe, mũi để ngửi và miệng để ăn, nói.",
+    "practice": [
+      {
+        "prompt_vi": "Tai giúp bé làm gì?",
+        "answer": "nghe"
+      },
+      {
+        "prompt_vi": "Mũi giúp bé làm gì?",
+        "answer": "ngửi"
+      }
+    ]
+  },
+  {
+    "id": "tunhien_list_cothedongvatnuoi",
+    "subject": "tunhien",
+    "title": {
+      "vi": "Cơ thể động vật nuôi",
+      "en": "Farm Animal Body"
+    },
+    "difficulty": "D",
+    "free": false,
+    "screen": "CoTheDongVatNuoiGameFragment",
+    "mechanic": "match",
+    "objective_vi": "Bé nhận cơ thể vật nuôi quen thuộc: bò có bốn chân, gà có mỏ, hai chân và lông vũ.",
+    "practice": [
+      {
+        "prompt_vi": "Con bò có mấy chân?",
+        "answer": "4"
+      },
+      {
+        "prompt_vi": "Con gà mổ thóc bằng bộ phận nào?",
+        "answer": "mỏ"
+      }
+    ]
+  },
+  {
+    "id": "tunhien_list_longthu",
+    "subject": "tunhien",
+    "title": {
+      "vi": "Lông thú",
+      "en": "Animal Fur"
+    },
+    "difficulty": "C",
+    "free": false,
+    "screen": "LongThuGameFragment",
+    "mechanic": "match",
+    "objective_vi": "Bé phân biệt thú có lông mao, chim có lông vũ và cá có vảy chứ không có lông thú.",
+    "practice": [
+      {
+        "prompt_vi": "Gấu có lớp lông mao phủ trên người không?",
+        "answer": "có"
+      },
+      {
+        "prompt_vi": "Cá có lông mao như thú không?",
+        "answer": "không"
+      }
+    ]
+  },
+  {
+    "id": "tunhien_list_dietvikhuan",
+    "subject": "tunhien",
+    "title": {
+      "vi": "Diệt vi khuẩn",
+      "en": "Sunlight Kills Germs"
+    },
+    "difficulty": "C",
+    "free": false,
+    "screen": "DietViKhuanGameFragment",
+    "mechanic": "drag",
+    "objective_vi": "Bé biết ánh nắng giúp làm khô đồ phơi và làm giảm nhiều vi khuẩn trên bề mặt đó.",
+    "practice": [
+      {
+        "prompt_vi": "Phơi áo ướt dưới nắng giúp áo trở nên thế nào?",
+        "answer": "khô"
+      },
+      {
+        "prompt_vi": "Ánh nắng giúp giảm gì trên đồ đang phơi?",
+        "answer": "vi khuẩn"
+      }
+    ]
+  },
+  {
+    "id": "tunhien_list_phoido",
+    "subject": "tunhien",
+    "title": {
+      "vi": "Phơi đồ",
+      "en": "Dry Clothes in the Sun"
+    },
+    "difficulty": "C",
+    "free": false,
+    "screen": "PhoiDoGameFragment",
+    "mechanic": "drag",
+    "objective_vi": "Bé biết nước trên áo ướt bay vào không khí khi có nắng và gió, nên áo sẽ khô.",
+    "practice": [
+      {
+        "prompt_vi": "Áo ướt phơi ngoài nắng sẽ khô vì nước trên áo đi đâu?",
+        "answer": "bay vào không khí"
+      },
+      {
+        "prompt_vi": "Thứ gì thổi qua cũng giúp áo ướt mau khô hơn?",
+        "answer": "gió"
+      }
+    ]
+  },
+  {
+    "id": "tunhien_list_hoahuongduong",
+    "subject": "tunhien",
+    "title": {
+      "vi": "Hoa hướng dương",
+      "en": "Sunflower Blooms in the Sun"
+    },
+    "difficulty": "C",
+    "free": false,
+    "screen": "HoaHuongDuongGameFragment",
+    "mechanic": "drag",
+    "objective_vi": "Bé biết cây hướng dương non quay hoa theo phía Mặt Trời và cây cần ánh nắng để lớn.",
+    "practice": [
+      {
+        "prompt_vi": "Cây hướng dương non quay hoa về phía nào?",
+        "answer": "Mặt Trời"
+      },
+      {
+        "prompt_vi": "Cây cần ánh nắng để làm gì?",
+        "answer": "lớn lên"
+      }
+    ]
+  },
+  {
+    "id": "tunhien_list_duoimay",
+    "subject": "tunhien",
+    "title": {
+      "vi": "Đuổi mây",
+      "en": "Clear the Clouds"
+    },
+    "difficulty": "C",
+    "free": false,
+    "screen": "DuoiMayGameFragment",
+    "mechanic": "drag",
+    "objective_vi": "Bé biết mây có thể che Mặt Trời, và khi mây đi khỏi thì trời sáng hơn.",
+    "practice": [
+      {
+        "prompt_vi": "Khi mây che kín, ban ngày bé khó thấy gì trên trời?",
+        "answer": "Mặt Trời"
+      },
+      {
+        "prompt_vi": "Khi mây đi khỏi, trời thường trở nên thế nào?",
+        "answer": "sáng hơn"
+      }
+    ]
+  },
+  {
+    "id": "tunhien_list_doihinhbay",
+    "subject": "tunhien",
+    "title": {
+      "vi": "Đội hình bay",
+      "en": "Flying in Formation"
+    },
+    "difficulty": "C",
+    "free": false,
+    "screen": "DoiHinhBayGameFragment",
+    "mechanic": "sequence",
+    "objective_vi": "Bé biết nhiều loài chim bay đường dài xếp thành hình chữ V để những con phía sau đỡ tốn sức.",
+    "practice": [
+      {
+        "prompt_vi": "Đàn chim bay đường dài thường xếp thành hình gì?",
+        "answer": "chữ V"
+      },
+      {
+        "prompt_vi": "Chim bay phía sau trong đội hình đỡ phải mất nhiều gì?",
+        "answer": "sức"
+      }
+    ]
+  },
+  {
+    "id": "tunhien_list_hemattroi",
+    "subject": "tunhien",
+    "title": {
+      "vi": "Hệ mặt trời",
+      "en": "Solar System Mapping"
+    },
+    "difficulty": "D",
+    "free": false,
+    "screen": "HeMatTroiGameFragment",
+    "mechanic": "drag",
+    "objective_vi": "Bé biết tám hành tinh quay quanh Mặt Trời và Trái Đất là hành tinh thứ ba tính từ Mặt Trời.",
+    "practice": [
+      {
+        "prompt_vi": "Trái Đất quay quanh ngôi sao nào?",
+        "answer": "Mặt Trời"
+      },
+      {
+        "prompt_vi": "Tính từ Mặt Trời ra ngoài, Trái Đất là hành tinh thứ mấy?",
+        "answer": "3"
+      }
+    ]
+  },
+  {
+    "id": "tunhien_list_hanhtinh",
+    "subject": "tunhien",
+    "title": {
+      "vi": "Hành tinh",
+      "en": "Choose the Correct Planet"
+    },
+    "difficulty": "D",
+    "free": false,
+    "screen": "HanhTinhGameFragment",
+    "mechanic": "match",
+    "objective_vi": "Bé chọn đúng hành tinh: Sao Thủy gần Mặt Trời nhất, Sao Mộc lớn nhất và Trái Đất là nơi chúng ta sống.",
+    "practice": [
+      {
+        "prompt_vi": "Hành tinh nào gần Mặt Trời nhất?",
+        "answer": "Sao Thủy"
+      },
+      {
+        "prompt_vi": "Hành tinh lớn nhất hệ Mặt Trời là hành tinh nào?",
+        "answer": "Sao Mộc"
+      }
+    ]
+  },
+  {
+    "id": "tunhien_list_thamhoa",
+    "subject": "tunhien",
+    "title": {
+      "vi": "Thảm họa",
+      "en": "Disasters"
+    },
+    "difficulty": "D",
+    "free": false,
+    "screen": "ThamHoaGameFragment",
+    "mechanic": "match",
+    "objective_vi": "Bé gọi tên bão khi gió mưa rất mạnh, lũ khi nước dâng cao và hạn hán khi rất lâu không có mưa.",
+    "practice": [
+      {
+        "prompt_vi": "Gió rất mạnh kèm mưa lớn gọi là gì?",
+        "answer": "bão"
+      },
+      {
+        "prompt_vi": "Nhiều ngày không mưa, đất nứt khô, gọi là gì?",
+        "answer": "hạn hán"
+      }
+    ]
+  },
+  {
+    "id": "tunhien_list_thoitiet",
+    "subject": "tunhien",
+    "title": {
+      "vi": "Thời tiết",
+      "en": "Weather"
+    },
+    "difficulty": "C",
+    "free": false,
+    "screen": "ThoiTietGameFragment",
+    "mechanic": "match",
+    "objective_vi": "Bé phân biệt nắng, mưa và gió: mưa là nước rơi từ mây, gió là không khí đang chuyển động.",
+    "practice": [
+      {
+        "prompt_vi": "Nước rơi từ mây xuống đất gọi là gì?",
+        "answer": "mưa"
+      },
+      {
+        "prompt_vi": "Không khí chuyển động làm lá cây lay gọi là gì?",
+        "answer": "gió"
+      }
+    ]
+  },
+  {
+    "id": "tunhien_list_vongdoichuonchuon",
+    "subject": "tunhien",
+    "title": {
+      "vi": "Vòng đời chuồn chuồn",
+      "en": "Dragonfly Life Cycle"
+    },
+    "difficulty": "D",
+    "free": false,
+    "screen": "VongDoiChuonChuonGameFragment",
+    "mechanic": "sequence",
+    "objective_vi": "Bé sắp vòng đời chuồn chuồn: trứng, chuồn chuồn non sống dưới nước, rồi chuồn chuồn có cánh bay được.",
+    "practice": [
+      {
+        "prompt_vi": "Chuồn chuồn non mới lớn sống ở đâu?",
+        "answer": "dưới nước"
+      },
+      {
+        "prompt_vi": "Chuồn chuồn trưởng thành dùng cánh để làm gì?",
+        "answer": "bay"
+      }
+    ]
+  },
+  {
+    "id": "tunhien_list_thucandongvat",
+    "subject": "tunhien",
+    "title": {
+      "vi": "Thức ăn động vật",
+      "en": "Animal Food"
+    },
+    "difficulty": "C",
+    "free": false,
+    "screen": "ThucAnDongVatGameFragment",
+    "mechanic": "match",
+    "objective_vi": "Bé biết mỗi loài có thức ăn riêng: bò ăn cỏ, thỏ ăn rau cỏ, còn hổ ăn thịt.",
+    "practice": [
+      {
+        "prompt_vi": "Con bò trên đồng thường ăn gì?",
+        "answer": "cỏ"
+      },
+      {
+        "prompt_vi": "Con hổ ăn cỏ hay ăn thịt?",
+        "answer": "thịt"
+      }
+    ]
+  },
+  {
+    "id": "tunhien_list_choodongvat",
+    "subject": "tunhien",
+    "title": {
+      "vi": "Chỗ ở động vật",
+      "en": "Animal Habitats"
+    },
+    "difficulty": "C",
+    "free": false,
+    "screen": "ChoODongVatGameFragment",
+    "mechanic": "drag",
+    "objective_vi": "Bé ghép đúng chỗ ở: cá sống dưới nước, chim sẻ làm tổ trên cây và lạc đà sống ở sa mạc.",
+    "practice": [
+      {
+        "prompt_vi": "Cá sống ở đâu?",
+        "answer": "dưới nước"
+      },
+      {
+        "prompt_vi": "Lạc đà quen sống ở vùng khô nóng nào?",
+        "answer": "sa mạc"
+      }
+    ]
+  },
+  {
+    "id": "tunhien_list_bophancay",
+    "subject": "tunhien",
+    "title": {
+      "vi": "Bộ phận cây",
+      "en": "Parts of a Plant"
+    },
+    "difficulty": "D",
+    "free": false,
+    "screen": "BoPhanCayGameFragment",
+    "mechanic": "drag",
+    "objective_vi": "Bé chỉ đúng bộ phận cây: rễ hút nước, thân nâng cây, lá đón nắng để cây tạo chất nuôi thân.",
+    "practice": [
+      {
+        "prompt_vi": "Bộ phận nào của cây hút nước từ trong đất?",
+        "answer": "rễ"
+      },
+      {
+        "prompt_vi": "Bộ phận nào đón ánh nắng để cây tạo chất nuôi thân?",
+        "answer": "lá"
+      }
+    ]
+  },
+  {
+    "id": "tunhien_list_vongdoibuom",
+    "subject": "tunhien",
+    "title": {
+      "vi": "Vòng đời bướm",
+      "en": "Butterfly Life Cycle"
+    },
+    "difficulty": "D",
+    "free": false,
+    "screen": "VongDoiBuomGameFragment",
+    "mechanic": "sequence",
+    "objective_vi": "Bé sắp vòng đời bướm đúng thứ tự: trứng, sâu, nhộng, rồi bướm trưởng thành.",
+    "practice": [
+      {
+        "prompt_vi": "Trứng bướm nở ra con gì?",
+        "answer": "sâu"
+      },
+      {
+        "prompt_vi": "Sau giai đoạn nhộng, con non biến thành gì?",
+        "answer": "bướm"
+      }
+    ]
+  },
+  {
+    "id": "tunhien_list_vongdoiech",
+    "subject": "tunhien",
+    "title": {
+      "vi": "Vòng đời ếch",
+      "en": "Frog Life Cycle"
+    },
+    "difficulty": "D",
+    "free": false,
+    "screen": "VongDoiEchGameFragment",
+    "mechanic": "sequence",
+    "objective_vi": "Bé sắp vòng đời ếch: trứng trong nước nở thành nòng nọc có đuôi, rồi thành ếch có chân và không còn đuôi.",
+    "practice": [
+      {
+        "prompt_vi": "Trứng ếch trong bài này được đẻ ở đâu?",
+        "answer": "trong nước"
+      },
+      {
+        "prompt_vi": "Ếch trưởng thành còn cái đuôi dài của nòng nọc không?",
+        "answer": "không"
+      }
+    ]
+  },
+  {
+    "id": "tunhien_list_vongdoichim",
+    "subject": "tunhien",
+    "title": {
+      "vi": "Vòng đời chim",
+      "en": "Bird Life Cycle"
+    },
+    "difficulty": "D",
+    "free": false,
+    "screen": "VongDoiChimGameFragment",
+    "mechanic": "sequence",
+    "objective_vi": "Bé biết chim đẻ trứng có vỏ, chim non nở từ trứng rồi lớn lên, mọc đủ lông vũ thành chim trưởng thành.",
+    "practice": [
+      {
+        "prompt_vi": "Chim con sinh ra bằng cách nở từ đâu?",
+        "answer": "trứng"
+      },
+      {
+        "prompt_vi": "Lớp lông phủ trên mình chim gọi là gì?",
+        "answer": "lông vũ"
+      }
+    ]
+  },
+  {
+    "id": "tunhien_list_vongdoiong",
+    "subject": "tunhien",
+    "title": {
+      "vi": "Vòng đời ong",
+      "en": "Bee Life Cycle"
+    },
+    "difficulty": "D",
+    "free": false,
+    "screen": "VongDoiOngGameFragment",
+    "mechanic": "sequence",
+    "objective_vi": "Bé sắp vòng đời ong mật: trứng, ấu trùng, nhộng trong tổ, rồi ong trưởng thành bay đi lấy mật hoa.",
+    "practice": [
+      {
+        "prompt_vi": "Ong non của ong mật lớn lên trong đâu?",
+        "answer": "tổ"
+      },
+      {
+        "prompt_vi": "Ong thợ bay đến hoa để lấy chất ngọt nào?",
+        "answer": "mật hoa"
+      }
+    ]
+  },
+  {
+    "id": "tunhien_list_vongdoimuoi",
+    "subject": "tunhien",
+    "title": {
+      "vi": "Vòng đời muỗi",
+      "en": "Mosquito Life Cycle"
+    },
+    "difficulty": "D",
+    "free": false,
+    "screen": "VongDoiMuoiGameFragment",
+    "mechanic": "sequence",
+    "objective_vi": "Bé biết muỗi đẻ trứng trên nước đọng, trứng nở thành lăng quăng sống dưới nước rồi lớn thành muỗi.",
+    "practice": [
+      {
+        "prompt_vi": "Muỗi thường đẻ trứng ở đâu?",
+        "answer": "nước đọng"
+      },
+      {
+        "prompt_vi": "Lăng quăng sống ở đâu trước khi thành muỗi?",
+        "answer": "dưới nước"
+      }
+    ]
+  },
+  {
+    "id": "tunhien_list_vongdoiruabien",
+    "subject": "tunhien",
+    "title": {
+      "vi": "Vòng đời rùa biển",
+      "en": "Sea Turtle Life Cycle"
+    },
+    "difficulty": "D",
+    "free": false,
+    "screen": "VongDoiRuaBienGameFragment",
+    "mechanic": "sequence",
+    "objective_vi": "Bé biết rùa biển đẻ trứng trong cát ở bãi biển, rùa con nở ra rồi bò về biển để lớn.",
+    "practice": [
+      {
+        "prompt_vi": "Rùa biển đẻ trứng ở đâu?",
+        "answer": "trong cát"
+      },
+      {
+        "prompt_vi": "Rùa con mới nở bò về đâu?",
+        "answer": "ra biển"
+      }
+    ]
+  },
+  {
+    "id": "tunhien_list_vongdoiruoi",
+    "subject": "tunhien",
+    "title": {
+      "vi": "Vòng đời ruồi",
+      "en": "Fly Life Cycle"
+    },
+    "difficulty": "D",
+    "free": false,
+    "screen": "VongDoiRuoiGameFragment",
+    "mechanic": "sequence",
+    "objective_vi": "Bé sắp vòng đời ruồi nhà: trứng, ấu trùng, nhộng, rồi ruồi trưởng thành có một đôi cánh.",
+    "practice": [
+      {
+        "prompt_vi": "Ruồi nhà có mấy cánh?",
+        "answer": "2"
+      },
+      {
+        "prompt_vi": "Sau trứng, ấu trùng và nhộng, con non thành gì?",
+        "answer": "ruồi"
+      }
+    ]
+  },
+  {
+    "id": "tunhien_list_vongdoicay",
+    "subject": "tunhien",
+    "title": {
+      "vi": "Vòng đời cây",
+      "en": "Plant Life Cycle"
+    },
+    "difficulty": "D",
+    "free": false,
+    "screen": "VongDoiCayGameFragment",
+    "mechanic": "sequence",
+    "objective_vi": "Bé sắp vòng đời cây có hoa: hạt nảy mầm, cây lớn ra hoa, hoa tạo quả và quả lại chứa hạt mới.",
+    "practice": [
+      {
+        "prompt_vi": "Khi đủ nước và đủ ấm, hạt cây làm gì đầu tiên?",
+        "answer": "nảy mầm"
+      },
+      {
+        "prompt_vi": "Hoa của nhiều loài cây tàn đi rồi tạo thành gì có chứa hạt?",
+        "answer": "quả"
+      }
+    ]
+  },
+  {
+    "id": "tunhien_list_chucnangcothe",
+    "subject": "tunhien",
+    "title": {
+      "vi": "Chức năng cơ thể",
+      "en": "Body Functions"
+    },
+    "difficulty": "C",
+    "free": false,
+    "screen": "ChucNangCoTheGameFragment",
+    "mechanic": "match",
+    "objective_vi": "Bé nối đúng việc của từng bộ phận: mắt để nhìn, tai để nghe, phổi để thở và tim để bơm máu.",
+    "practice": [
+      {
+        "prompt_vi": "Mắt dùng để làm gì?",
+        "answer": "nhìn"
+      },
+      {
+        "prompt_vi": "Tim dùng để làm gì?",
+        "answer": "bơm máu"
+      }
+    ]
+  },
+  {
+    "id": "tunhien_list_vongdoiconnguoi",
+    "subject": "tunhien",
+    "title": {
+      "vi": "Vòng đời con người",
+      "en": "Human Life Cycle"
+    },
+    "difficulty": "D",
+    "free": false,
+    "screen": "VongDoiConNguoiGameFragment",
+    "mechanic": "sequence",
+    "objective_vi": "Bé sắp các chặng lớn lên của người theo thứ tự em bé, trẻ em, người lớn rồi người già.",
+    "practice": [
+      {
+        "prompt_vi": "Em bé lớn lên thành ai trước khi thành người lớn?",
+        "answer": "trẻ em"
+      },
+      {
+        "prompt_vi": "Ông bà đang ở chặng nào của vòng đời?",
+        "answer": "người già"
+      }
+    ]
+  },
+  {
+    "id": "tunhien_list_khoiluongdongvat",
+    "subject": "tunhien",
+    "title": {
+      "vi": "Khối lượng động vật",
+      "en": "Animal Weight"
+    },
+    "difficulty": "C",
+    "free": false,
+    "screen": "KhoiLuongDongVatGameFragment",
+    "mechanic": "match",
+    "objective_vi": "Bé so sánh khối lượng quen thuộc: voi nặng hơn mèo và gà nặng hơn kiến.",
+    "practice": [
+      {
+        "prompt_vi": "Con voi hay con mèo nặng hơn?",
+        "answer": "con voi"
+      },
+      {
+        "prompt_vi": "Con gà hay con kiến nặng hơn?",
+        "answer": "con gà"
+      }
+    ]
+  },
+  {
+    "id": "tunhien_list_dauchandongvat",
+    "subject": "tunhien",
+    "title": {
+      "vi": "Dấu chân động vật",
+      "en": "Animal Footprints"
+    },
+    "difficulty": "C",
+    "free": false,
+    "screen": "DauChanDongVatGameFragment",
+    "mechanic": "memory",
+    "objective_vi": "Bé nhớ dấu chân: vịt có màng bơi, mỗi chân ngựa chạm đất bằng một móng, dấu người có các ngón.",
+    "practice": [
+      {
+        "prompt_vi": "Dấu chân có màng bơi thường là của con gì?",
+        "answer": "vịt"
+      },
+      {
+        "prompt_vi": "Mỗi chân ngựa chạm đất bằng mấy móng?",
+        "answer": "1"
+      }
+    ]
+  },
+  {
+    "id": "tunhien_list_dongvatbay",
+    "subject": "tunhien",
+    "title": {
+      "vi": "Động vật bay",
+      "en": "Flying Animals"
+    },
+    "difficulty": "C",
+    "free": false,
+    "screen": "DongVatBayGameFragment",
+    "mechanic": "match",
+    "objective_vi": "Bé phân biệt con bay được như chim sẻ, bướm và dơi với con không bay như bò và chim cánh cụt.",
+    "practice": [
+      {
+        "prompt_vi": "Con dơi có bay được không?",
+        "answer": "có"
+      },
+      {
+        "prompt_vi": "Chim cánh cụt có bay được không?",
+        "answer": "không"
+      }
+    ]
+  },
+  {
+    "id": "tunhien_list_vitraicay",
+    "subject": "tunhien",
+    "title": {
+      "vi": "Vị trái cây",
+      "en": "Fruit Tastes"
+    },
+    "difficulty": "C",
+    "free": false,
+    "screen": "ViTraiCayGameFragment",
+    "mechanic": "match",
+    "objective_vi": "Bé nhận vị trái cây quen thuộc: chanh có vị chua và dưa hấu chín có vị ngọt.",
+    "practice": [
+      {
+        "prompt_vi": "Quả chanh có vị gì?",
+        "answer": "chua"
+      },
+      {
+        "prompt_vi": "Dưa hấu chín thường có vị gì?",
+        "answer": "ngọt"
+      }
+    ]
+  },
+  {
+    "id": "tunhien_list_hattraicay",
+    "subject": "tunhien",
+    "title": {
+      "vi": "Hạt trái cây",
+      "en": "Fruit Seeds"
+    },
+    "difficulty": "C",
+    "free": false,
+    "screen": "HatTraiCayGameFragment",
+    "mechanic": "count",
+    "objective_vi": "Bé đếm và so hạt: quả xoài thường có một hạt lớn, quả táo có vài hạt nhỏ bên trong.",
+    "practice": [
+      {
+        "prompt_vi": "Quả xoài thường có mấy hạt lớn?",
+        "answer": "1"
+      },
+      {
+        "prompt_vi": "Quả táo có một hạt lớn hay vài hạt nhỏ?",
+        "answer": "vài hạt nhỏ"
+      }
+    ]
+  },
+  {
+    "id": "tunhien_list_sungdongvat",
+    "subject": "tunhien",
+    "title": {
+      "vi": "Sừng động vật",
+      "en": "Horned Animals"
+    },
+    "difficulty": "C",
+    "free": false,
+    "screen": "SungDongVatGameFragment",
+    "mechanic": "match",
+    "objective_vi": "Bé nhận con có sừng như trâu, dê và con không có sừng như ngựa, thỏ.",
+    "practice": [
+      {
+        "prompt_vi": "Con trâu có sừng không?",
+        "answer": "có"
+      },
+      {
+        "prompt_vi": "Con ngựa có sừng không?",
+        "answer": "không"
+      }
+    ]
+  },
+  {
+    "id": "tunhien_list_dongvatsinhsan",
+    "subject": "tunhien",
+    "title": {
+      "vi": "Động vật sinh sản",
+      "en": "Animal Reproduction"
+    },
+    "difficulty": "C",
+    "free": false,
+    "screen": "DongVatSinhSanGameFragment",
+    "mechanic": "match",
+    "objective_vi": "Bé phân biệt gà, vịt đẻ trứng để con nở, còn chó và mèo đẻ con rồi cho con bú sữa.",
+    "practice": [
+      {
+        "prompt_vi": "Gà con nở ra từ đâu?",
+        "answer": "trứng"
+      },
+      {
+        "prompt_vi": "Mèo mẹ cho mèo con bú gì?",
+        "answer": "sữa"
+      }
+    ]
+  },
+  {
+    "id": "tunhien_list_demchandongvat",
+    "subject": "tunhien",
+    "title": {
+      "vi": "Đếm chân động vật",
+      "en": "Count Animal Legs"
+    },
+    "difficulty": "C",
+    "free": false,
+    "screen": "ChanDongVatGameFragment",
+    "mechanic": "count",
+    "objective_vi": "Bé đếm đúng số chân: chó có bốn chân, chim có hai chân và kiến có sáu chân.",
+    "practice": [
+      {
+        "prompt_vi": "Con chó có mấy chân?",
+        "answer": "4"
+      },
+      {
+        "prompt_vi": "Con kiến có mấy chân?",
+        "answer": "6"
+      }
+    ]
+  },
+  {
+    "id": "tunhien_list_dongvattreocay",
+    "subject": "tunhien",
+    "title": {
+      "vi": "Động vật trèo cây",
+      "en": "Climbing Animals"
+    },
+    "difficulty": "C",
+    "free": false,
+    "screen": "DongVatTreoCayGameFragment",
+    "mechanic": "match",
+    "objective_vi": "Bé biết khỉ và sóc trèo được lên cây, còn cá vàng và bò không trèo cây.",
+    "practice": [
+      {
+        "prompt_vi": "Con khỉ có trèo được lên cây không?",
+        "answer": "có"
+      },
+      {
+        "prompt_vi": "Con cá vàng có trèo cây không?",
+        "answer": "không"
+      }
+    ]
+  }
+]

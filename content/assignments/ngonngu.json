@@ -1,0 +1,354 @@
+[
+  {
+    "id": "ngonngu_list_caudo",
+    "subject": "ngonngu",
+    "title": {
+      "vi": "Câu đố",
+      "en": "Riddles"
+    },
+    "difficulty": "B",
+    "free": false,
+    "screen": "hub"
+  },
+  {
+    "id": "ngonngu_list_chonchu",
+    "subject": "ngonngu",
+    "title": {
+      "vi": "Chọn chữ",
+      "en": "Choose letter"
+    },
+    "difficulty": "D",
+    "free": false,
+    "screen": "ChonChuGameFragment"
+  },
+  {
+    "id": "ngonngu_list_daiduong",
+    "subject": "ngonngu",
+    "title": {
+      "vi": "Đại dương",
+      "en": "Ocean"
+    },
+    "difficulty": "A",
+    "free": true,
+    "screen": "AiDangODauGameFragment"
+  },
+  {
+    "id": "ngonngu_list_dongdao",
+    "subject": "ngonngu",
+    "title": {
+      "vi": "Đồng dao",
+      "en": "Folk songs"
+    },
+    "difficulty": "A",
+    "free": false,
+    "screen": "hub"
+  },
+  {
+    "id": "ngonngu_list_dovattheocap",
+    "subject": "ngonngu",
+    "title": {
+      "vi": "Nối cặp hình liên quan",
+      "en": "Rhyming objects"
+    },
+    "difficulty": "C",
+    "free": false,
+    "screen": "DoVatTheoCapGameFragment"
+  },
+  {
+    "id": "ngonngu_list_hinhcungdauthanh",
+    "subject": "ngonngu",
+    "title": {
+      "vi": "Hình cùng dấu thanh",
+      "en": "Pictures with same tone mark"
+    },
+    "difficulty": "D",
+    "free": false,
+    "screen": "NoiHinhCungDauGameFragment"
+  },
+  {
+    "id": "ngonngu_list_noitughep",
+    "subject": "ngonngu",
+    "title": {
+      "vi": "Nối từ ghép",
+      "en": "Word matching"
+    },
+    "difficulty": "D",
+    "free": false,
+    "screen": "NoiTuGhepGameFragment"
+  },
+  {
+    "id": "ngonngu_list_rungram",
+    "subject": "ngonngu",
+    "title": {
+      "vi": "Rừng rậm",
+      "en": "Jungle"
+    },
+    "difficulty": "A",
+    "free": false,
+    "screen": "AiDangODauTrongRungGameFragment"
+  },
+  {
+    "id": "ngonngu_list_sapxepcau",
+    "subject": "ngonngu",
+    "title": {
+      "vi": "Sắp xếp câu",
+      "en": "Sentence arranging"
+    },
+    "difficulty": "D",
+    "free": false,
+    "screen": "SapXepCauGameFragment"
+  },
+  {
+    "id": "ngonngu_list_tho",
+    "subject": "ngonngu",
+    "title": {
+      "vi": "Thơ",
+      "en": "Poetry"
+    },
+    "difficulty": "A",
+    "free": false,
+    "screen": "hub"
+  },
+  {
+    "id": "ngonngu_list_timchu",
+    "subject": "ngonngu",
+    "title": {
+      "vi": "Tìm chữ",
+      "en": "Find letter"
+    },
+    "difficulty": "C",
+    "free": false,
+    "screen": "TimChuGameFragment"
+  },
+  {
+    "id": "ngonngu_list_timdau",
+    "subject": "ngonngu",
+    "title": {
+      "vi": "Tìm dấu",
+      "en": "Find diacritics"
+    },
+    "difficulty": "D",
+    "free": false,
+    "screen": "TimDauGameFragment"
+  },
+  {
+    "id": "ngonngu_list_truyen",
+    "subject": "ngonngu",
+    "title": {
+      "vi": "Truyện",
+      "en": "Story"
+    },
+    "difficulty": "A",
+    "free": false,
+    "screen": "hub"
+  },
+  {
+    "id": "ngonngu_list_tutrainghia",
+    "subject": "ngonngu",
+    "title": {
+      "vi": "Từ trái nghĩa",
+      "en": "Antonyms"
+    },
+    "difficulty": "D",
+    "free": false,
+    "screen": "TuTraiNghiaGameFragment"
+  },
+  {
+    "id": "ngonngu_list_balloon",
+    "subject": "ngonngu",
+    "title": {
+      "vi": "Bóng bay",
+      "en": "Balloon"
+    },
+    "difficulty": "C",
+    "free": false,
+    "screen": "BalloonGameFragment"
+  },
+  {
+    "id": "ngonngu_list_basketball",
+    "subject": "ngonngu",
+    "title": {
+      "vi": "Bóng rổ",
+      "en": "Basketball"
+    },
+    "difficulty": "C",
+    "free": false,
+    "screen": "BasketBallGameFragment"
+  },
+  {
+    "id": "ngonngu_list_bee",
+    "subject": "ngonngu",
+    "title": {
+      "vi": "Ong mật",
+      "en": "Bee"
+    },
+    "difficulty": "C",
+    "free": false,
+    "screen": "BeeGameFragment"
+  },
+  {
+    "id": "ngonngu_list_crab",
+    "subject": "ngonngu",
+    "title": {
+      "vi": "Cua",
+      "en": "Crab"
+    },
+    "difficulty": "C",
+    "free": false,
+    "screen": "CrabGameFragment"
+  },
+  {
+    "id": "ngonngu_list_canyouhear",
+    "subject": "ngonngu",
+    "title": {
+      "vi": "Bé có nghe",
+      "en": "Can you hear"
+    },
+    "difficulty": "D",
+    "free": false,
+    "screen": "CanYouHearGameFragment"
+  },
+  {
+    "id": "ngonngu_list_letterandsound",
+    "subject": "ngonngu",
+    "title": {
+      "vi": "Chữ và âm",
+      "en": "Letter and sound"
+    },
+    "difficulty": "C",
+    "free": false,
+    "screen": "LetterAndSoundGameFragment"
+  },
+  {
+    "id": "ngonngu_list_listenandcheck",
+    "subject": "ngonngu",
+    "title": {
+      "vi": "Lắng nghe và chọn",
+      "en": "Listen and check"
+    },
+    "difficulty": "D",
+    "free": false,
+    "screen": "ListenAndCheckGameFragment"
+  },
+  {
+    "id": "ngonngu_list_listenfor1",
+    "subject": "ngonngu",
+    "title": {
+      "vi": "Lắng nghe và chọn âm",
+      "en": "Listen and check (1)"
+    },
+    "difficulty": "C",
+    "free": false,
+    "screen": "ListenFor1GameFragment"
+  },
+  {
+    "id": "ngonngu_list_listenfor2",
+    "subject": "ngonngu",
+    "title": {
+      "vi": "Lắng nghe và chọn từ",
+      "en": "Listen and check (2)"
+    },
+    "difficulty": "D",
+    "free": false,
+    "screen": "ListenFor2GameFragment"
+  },
+  {
+    "id": "ngonngu_list_memory",
+    "subject": "ngonngu",
+    "title": {
+      "vi": "Ghi nhớ thẻ",
+      "en": "Memory cards"
+    },
+    "difficulty": "C",
+    "free": false,
+    "screen": "MemoryGameFragment"
+  },
+  {
+    "id": "ngonngu_list_missingletter",
+    "subject": "ngonngu",
+    "title": {
+      "vi": "Chữ bị thiếu",
+      "en": "Missing letter"
+    },
+    "difficulty": "D",
+    "free": false,
+    "screen": "MissingLetterGameFragment"
+  },
+  {
+    "id": "ngonngu_list_readandcheck",
+    "subject": "ngonngu",
+    "title": {
+      "vi": "Chọn đúng tên",
+      "en": "Read and check"
+    },
+    "difficulty": "C",
+    "free": false,
+    "screen": "ReadAndCheckGameFragment"
+  },
+  {
+    "id": "ngonngu_list_stickers",
+    "subject": "ngonngu",
+    "title": {
+      "vi": "Dán nhãn sticker",
+      "en": "Stickers"
+    },
+    "difficulty": "D",
+    "free": false,
+    "screen": "StickersGameFragment"
+  },
+  {
+    "id": "ngonngu_list_unscramble",
+    "subject": "ngonngu",
+    "title": {
+      "vi": "Giải mã từ",
+      "en": "Unscramble"
+    },
+    "difficulty": "D",
+    "free": false,
+    "screen": "UnscrambleGameFragment"
+  },
+  {
+    "id": "ngonngu_list_whatletteristhis",
+    "subject": "ngonngu",
+    "title": {
+      "vi": "Nối chữ hoa chữ thường",
+      "en": "Connect Uppercase Lowercase"
+    },
+    "difficulty": "C",
+    "free": false,
+    "screen": "WhatLetterIsThisGameFragment"
+  },
+  {
+    "id": "ngonngu_list_whatsoundisthis",
+    "subject": "ngonngu",
+    "title": {
+      "vi": "Chọn chữ hoa chữ thường",
+      "en": "Uppercase Lowercase"
+    },
+    "difficulty": "C",
+    "free": false,
+    "screen": "WhatSoundIsThisGameFragment"
+  },
+  {
+    "id": "ngonngu_list_wordpuzzle",
+    "subject": "ngonngu",
+    "title": {
+      "vi": "Sắp xếp chữ",
+      "en": "Word puzzle"
+    },
+    "difficulty": "C",
+    "free": false,
+    "screen": "WordPuzzleGameFragment"
+  },
+  {
+    "id": "ngonngu_list_dauthanh",
+    "subject": "ngonngu",
+    "title": {
+      "vi": "Dấu thanh",
+      "en": "tone marks"
+    },
+    "difficulty": "C",
+    "free": false,
+    "screen": "DauThanhGameFragment"
+  }
+]

@@ -1,0 +1,314 @@
+[
+  {
+    "question": 1,
+    "answer": [
+      "Chào ạ",
+      "Nói trống không",
+      "Quay đi"
+    ]
+  },
+  {
+    "question": 2,
+    "answer": [
+      "Con cảm ơn",
+      "Im lặng",
+      "Đòi thêm"
+    ]
+  },
+  {
+    "question": 3,
+    "answer": [
+      "Xin lỗi bạn",
+      "Không phải con",
+      "Kệ đi"
+    ]
+  },
+  {
+    "question": 4,
+    "answer": [
+      "Cho mình mượn với",
+      "Đưa đây",
+      "Lấy luôn"
+    ]
+  },
+  {
+    "question": 5,
+    "answer": [
+      "Con xin phép",
+      "Con đi đây",
+      "Không nói gì"
+    ]
+  },
+  {
+    "question": 6,
+    "answer": [
+      "Xin lỗi nhé",
+      "Tại bạn",
+      "Kệ đi"
+    ]
+  },
+  {
+    "question": 7,
+    "answer": [
+      "Mình không chơi đâu",
+      "Mình ghét bạn",
+      "Bỏ đi"
+    ]
+  },
+  {
+    "question": 8,
+    "answer": [
+      "Bạn giỏi quá",
+      "Có gì đâu",
+      "Bình thường"
+    ]
+  },
+  {
+    "question": 9,
+    "answer": [
+      "Con nhờ cô với",
+      "Giúp con ngay",
+      "Con không cần"
+    ]
+  },
+  {
+    "question": 10,
+    "answer": [
+      "Xin lỗi bạn",
+      "Tại bạn đứng đó",
+      "Không sao đâu"
+    ]
+  },
+  {
+    "question": 11,
+    "answer": [
+      "Con cảm ơn",
+      "Cho con nữa",
+      "Im lặng"
+    ]
+  },
+  {
+    "question": 12,
+    "answer": [
+      "Con xin phép nói",
+      "Nói chen",
+      "La lớn"
+    ]
+  },
+  {
+    "question": 13,
+    "answer": [
+      "Con xin lỗi",
+      "Con không sai",
+      "Tại người khác"
+    ]
+  },
+  {
+    "question": 14,
+    "answer": [
+      "Con không đồng ý",
+      "Không thích",
+      "Cãi lại"
+    ]
+  },
+  {
+    "question": 15,
+    "answer": [
+      "Cho con đi nhờ",
+      "Con lên đây",
+      "Đi nhanh"
+    ]
+  },
+  {
+    "question": 16,
+    "answer": [
+      "Cảm ơn",
+      "Xin lỗi",
+      "Xin phép"
+    ]
+  },
+  {
+    "question": 17,
+    "answer": [
+      "Xin lỗi",
+      "Cảm ơn",
+      "Xin phép"
+    ]
+  },
+  {
+    "question": 18,
+    "answer": [
+      "Xin phép",
+      "Cảm ơn",
+      "Xin lỗi"
+    ]
+  },
+  {
+    "question": 19,
+    "answer": [
+      "Cảm ơn",
+      "Xin lỗi",
+      "Xin phép"
+    ]
+  },
+  {
+    "question": 20,
+    "answer": [
+      "Xin lỗi",
+      "Cảm ơn",
+      "Xin phép"
+    ]
+  },
+  {
+    "question": 21,
+    "answer": [
+      "Xin phép",
+      "Xin lỗi",
+      "Cảm ơn"
+    ]
+  },
+  {
+    "question": 22,
+    "answer": [
+      "Cảm ơn",
+      "Xin phép",
+      "Xin lỗi"
+    ]
+  },
+  {
+    "question": 23,
+    "answer": [
+      "Xin lỗi",
+      "Xin phép",
+      "Cảm ơn"
+    ]
+  },
+  {
+    "question": 24,
+    "answer": [
+      "Xin phép",
+      "Xin lỗi",
+      "Cảm ơn"
+    ]
+  },
+  {
+    "question": 25,
+    "answer": [
+      "Cảm ơn",
+      "Xin phép",
+      "Xin lỗi"
+    ]
+  },
+  {
+    "question": 26,
+    "answer": [
+      "Xin phép",
+      "Xin lỗi",
+      "Cảm ơn"
+    ]
+  },
+  {
+    "question": 27,
+    "answer": [
+      "Cảm ơn",
+      "Xin lỗi",
+      "Xin phép"
+    ]
+  },
+  {
+    "question": 28,
+    "answer": [
+      "Xin lỗi",
+      "Xin phép",
+      "Cảm ơn"
+    ]
+  },
+  {
+    "question": 29,
+    "answer": [
+      "Xin phép",
+      "Xin lỗi",
+      "Cảm ơn"
+    ]
+  },
+  {
+    "question": 30,
+    "answer": [
+      "Cảm ơn",
+      "Xin lỗi",
+      "Xin phép"
+    ]
+  },
+  {
+    "question": 31,
+    "answer": [
+      "Xin lỗi",
+      "Xin phép",
+      "Cảm ơn"
+    ]
+  },
+  {
+    "question": 32,
+    "answer": [
+      "Xin lỗi",
+      "Xin phép",
+      "Cảm ơn"
+    ]
+  },
+  {
+    "question": 33,
+    "answer": [
+      "Xin phép",
+      "Cảm ơn",
+      "Xin lỗi"
+    ]
+  },
+  {
+    "question": 34,
+    "answer": [
+      "Cảm ơn",
+      "Xin lỗi",
+      "Xin phép"
+    ]
+  },
+  {
+    "question": 35,
+    "answer": [
+      "Xin lỗi",
+      "Xin phép",
+      "Cảm ơn"
+    ]
+  },
+  {
+    "question": 36,
+    "answer": [
+      "Cảm ơn",
+      "Xin phép",
+      "Xin lỗi"
+    ]
+  },
+  {
+    "question": 37,
+    "answer": [
+      "Xin lỗi",
+      "Xin phép",
+      "Cảm ơn"
+    ]
+  },
+  {
+    "question": 38,
+    "answer": [
+      "Xin lỗi",
+      "Xin phép",
+      "Cảm ơn"
+    ]
+  },
+  {
+    "question": 39,
+    "answer": [
+      "Xin phép",
+      "Cảm ơn",
+      "Xin lỗi"
+    ]
+  }
+]

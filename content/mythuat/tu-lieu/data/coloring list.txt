@@ -1,0 +1,517 @@
+[
+  {
+    "name": "Dark red",
+    "code": "#8B0016",
+    "unlock": "false"
+  },
+  {
+    "name": "UE red",
+    "code": "#B2001F",
+    "unlock": "false"
+  },
+  {
+    "name": "Red cola",
+    "code": "#C50023",
+    "unlock": "false"
+  },
+  {
+    "name": "Red",
+    "code": "#DF0029",
+    "unlock": "true"
+  },
+  {
+    "name": "Carmine pink",
+    "code": "#E54646",
+    "unlock": "false"
+  },
+  {
+    "name": "Pink",
+    "code": "#EE7C6B",
+    "unlock": "true"
+  },
+  {
+    "name": "Pale pink",
+    "code": "#FCDAD5",
+    "unlock": "false"
+  },
+  {
+    "name": "Dark red",
+    "code": "#8E1E20",
+    "unlock": "false"
+  },
+  {
+    "name": "Firebrick",
+    "code": "#B6292B",
+    "unlock": "false"
+  },
+  {
+    "name": "Pure crimson",
+    "code": "#C82E31",
+    "unlock": "false"
+  },
+  {
+    "name": "Sprint red",
+    "code": "#E33539",
+    "unlock": "false"
+  },
+  {
+    "name": "Chinese orange",
+    "code": "#EB7153",
+    "unlock": "false"
+  },
+  {
+    "name": "Salmon",
+    "code": "#F19373",
+    "unlock": "false"
+  },
+  {
+    "name": "Light salmon",
+    "code": "#F6B297",
+    "unlock": "false"
+  },
+  {
+    "name": "Peach puff",
+    "code": "#FCD9C4",
+    "unlock": "false"
+  },
+  {
+    "name": "Saddle brown",
+    "code": "#945305",
+    "unlock": "false"
+  },
+  {
+    "name": "Light brown",
+    "code": "#BD6B09",
+    "unlock": "false"
+  },
+  {
+    "name": "Mustard brown",
+    "code": "#D0770B",
+    "unlock": "false"
+  },
+  {
+    "name": "Orange",
+    "code": "#EC870E",
+    "unlock": "true"
+  },
+  {
+    "name": "Neon Carrot",
+    "code": "#F09C42",
+    "unlock": "false"
+  },
+  {
+    "name": "Light orange",
+    "code": "#F5B16D",
+    "unlock": "false"
+  },
+  {
+    "name": "Deep peach",
+    "code": "#FACE9C",
+    "unlock": "false"
+  },
+  {
+    "name": "Pale orange",
+    "code": "#FDE2CA",
+    "unlock": "false"
+  },
+  {
+    "name": "Dark Goldenrod",
+    "code": "#976D00",
+    "unlock": "false"
+  },
+  {
+    "name": "Goldenrod",
+    "code": "#C18C00",
+    "unlock": "false"
+  },
+  {
+    "name": "Harvest gold",
+    "code": "#D59B00",
+    "unlock": "false"
+  },
+  {
+    "name": "Gold",
+    "code": "#F1AF00",
+    "unlock": "true"
+  },
+  {
+    "name": "Maize",
+    "code": "#F3C246",
+    "unlock": "false"
+  },
+  {
+    "name": "Chickadee",
+    "code": "#F9CC76",
+    "unlock": "false"
+  },
+  {
+    "name": "Antique white",
+    "code": "#FEEBD0",
+    "unlock": "false"
+  },
+  {
+    "name": "Dark yellow",
+    "code": "#9C9900",
+    "unlock": "false"
+  },
+  {
+    "name": "Durian yellow",
+    "code": "#C7C300",
+    "unlock": "false"
+  },
+  {
+    "name": "Safety yellow",
+    "code": "#DCD800",
+    "unlock": "false"
+  },
+  {
+    "name": "Yellow",
+    "code": "#F9F400",
+    "unlock": "true"
+  },
+  {
+    "name": "Dodie yellow",
+    "code": "#FCF54C",
+    "unlock": "false"
+  },
+  {
+    "name": "Pastel yellow",
+    "code": "#FEF889",
+    "unlock": "false"
+  },
+  {
+    "name": "Pale yellow",
+    "code": "#FFFAB3",
+    "unlock": "false"
+  },
+  {
+    "name": "Light yellow",
+    "code": "#FFFBD1",
+    "unlock": "false"
+  },
+  {
+    "name": "Metallic green",
+    "code": "#367517",
+    "unlock": "false"
+  },
+  {
+    "name": "Napier green",
+    "code": "#489620",
+    "unlock": "false"
+  },
+  {
+    "name": "Yellow green",
+    "code": "#50A625",
+    "unlock": "true"
+  },
+  {
+    "name": "Harlequin green",
+    "code": "#5BBD2B",
+    "unlock": "false"
+  },
+  {
+    "name": "Bud green",
+    "code": "#83C75D",
+    "unlock": "false"
+  },
+  {
+    "name": "Crayola",
+    "code": "#AFD788",
+    "unlock": "false"
+  },
+  {
+    "name": "Celadon",
+    "code": "#C8E2B1",
+    "unlock": "false"
+  },
+  {
+    "name": "Nyanza",
+    "code": "#E6F1D8",
+    "unlock": "false"
+  },
+  {
+    "name": "Castleton green",
+    "code": "#006241",
+    "unlock": "false"
+  },
+  {
+    "name": "Dark green",
+    "code": "#007F54",
+    "unlock": "false"
+  },
+  {
+    "name": "Sea green",
+    "code": "#008C5E",
+    "unlock": "false"
+  },
+  {
+    "name": "Green",
+    "code": "#00A06B",
+    "unlock": "true"
+  },
+  {
+    "name": "Jade",
+    "code": "#00AE72",
+    "unlock": "false"
+  },
+  {
+    "name": "Emerald",
+    "code": "#67BF7F",
+    "unlock": "false"
+  },
+  {
+    "name": "Pearl aqua",
+    "code": "#98D0B9",
+    "unlock": "false"
+  },
+  {
+    "name": "Magic mint",
+    "code": "#C9E4D6",
+    "unlock": "false"
+  },
+  {
+    "name": "Dark cyan",
+    "code": "#00676B",
+    "unlock": "false"
+  },
+  {
+    "name": "Teal",
+    "code": "#008489",
+    "unlock": "false"
+  },
+  {
+    "name": "Turquoise",
+    "code": "#009298",
+    "unlock": "false"
+  },
+  {
+    "name": "Boy red",
+    "code": "#00A6AD",
+    "unlock": "false"
+  },
+  {
+    "name": "Turquoise surf",
+    "code": "#00B2BF",
+    "unlock": "true"
+  },
+  {
+    "name": "Sea serpent",
+    "code": "#6EC3C9",
+    "unlock": "false"
+  },
+  {
+    "name": "Crystal",
+    "code": "#99D1D3",
+    "unlock": "false"
+  },
+  {
+    "name": "Water",
+    "code": "#CAE5E8",
+    "unlock": "false"
+  },
+  {
+    "name": "Cool black",
+    "code": "#103667",
+    "unlock": "false"
+  },
+  {
+    "name": "Royal blue",
+    "code": "#184785",
+    "unlock": "false"
+  },
+  {
+    "name": "Yale blue",
+    "code": "#1B4F93",
+    "unlock": "false"
+  },
+  {
+    "name": "Denim",
+    "code": "#205AA7",
+    "unlock": "true"
+  },
+  {
+    "name": "Navy blue",
+    "code": "#426EB4",
+    "unlock": "false"
+  },
+  {
+    "name": "Glaucous",
+    "code": "#7388C1",
+    "unlock": "false"
+  },
+  {
+    "name": "Vista blue",
+    "code": "#94AAD6",
+    "unlock": "false"
+  },
+  {
+    "name": "Pale blue",
+    "code": "#BFCAE6",
+    "unlock": "false"
+  },
+  {
+    "name": "Dark slate blue",
+    "code": "#211551",
+    "unlock": "false"
+  },
+  {
+    "name": "Slate blue",
+    "code": "#2D1E69",
+    "unlock": "false"
+  },
+  {
+    "name": "Persian indigo",
+    "code": "#322275",
+    "unlock": "false"
+  },
+  {
+    "name": "Pixie Powder",
+    "code": "#3A2885",
+    "unlock": "false"
+  },
+  {
+    "name": "Violet",
+    "code": "#511F90",
+    "unlock": "true"
+  },
+  {
+    "name": "Liberty",
+    "code": "#635BA2",
+    "unlock": "false"
+  },
+  {
+    "name": "Ube",
+    "code": "#8273B0",
+    "unlock": "false"
+  },
+  {
+    "name": "Blue bell",
+    "code": "#A095C4",
+    "unlock": "false"
+  },
+  {
+    "name": "Russian violet",
+    "code": "#38044B",
+    "unlock": "false"
+  },
+  {
+    "name": "Dark orchid",
+    "code": "#490761",
+    "unlock": "false"
+  },
+  {
+    "name": "Orchid",
+    "code": "#52096C",
+    "unlock": "false"
+  },
+  {
+    "name": "Purple",
+    "code": "#5D0C7B",
+    "unlock": "true"
+  },
+  {
+    "name": "Cadmium violet",
+    "code": "#79378B",
+    "unlock": "false"
+  },
+  {
+    "name": "Deep lilac",
+    "code": "#8C63A4",
+    "unlock": "false"
+  },
+  {
+    "name": "Lavender purple",
+    "code": "#AA87B8",
+    "unlock": "false"
+  },
+  {
+    "name": "Thistle",
+    "code": "#C9B5D4",
+    "unlock": "false"
+  },
+  {
+    "name": "Spanish purple",
+    "code": "#64004B",
+    "unlock": "false"
+  },
+  {
+    "name": "Midnight",
+    "code": "#780062",
+    "unlock": "false"
+  },
+  {
+    "name": "Magenta",
+    "code": "#8F006D",
+    "unlock": "false"
+  },
+  {
+    "name": "Flirt",
+    "code": "#A2007C",
+    "unlock": "true"
+  },
+  {
+    "name": "Fandango",
+    "code": "#AF4A92",
+    "unlock": "false"
+  },
+  {
+    "name": "Sky magenta",
+    "code": "#C57CAC",
+    "unlock": "false"
+  },
+  {
+    "name": "Light orchid",
+    "code": "#D2A6C7",
+    "unlock": "false"
+  },
+  {
+    "name": "Pink lace",
+    "code": "#E8D3E3",
+    "unlock": "false"
+  },
+  {
+    "name": "Bright gray",
+    "code": "#ECECEC",
+    "unlock": "false"
+  },
+  {
+    "name": "Light silver",
+    "code": "#D7D7D7",
+    "unlock": "false"
+  },
+  {
+    "name": "Gray",
+    "code": "#C2C2C2",
+    "unlock": "true"
+  },
+  {
+    "name": "Argent",
+    "code": "#B7B7B7",
+    "unlock": "false"
+  },
+  {
+    "name": "Silver",
+    "code": "#A0A0A0",
+    "unlock": "false"
+  },
+  {
+    "name": "Titanium",
+    "code": "#898989",
+    "unlock": "false"
+  },
+  {
+    "name": "Dim gray",
+    "code": "#707070",
+    "unlock": "false"
+  },
+  {
+    "name": "Granite gray",
+    "code": "#555555",
+    "unlock": "false"
+  },
+  {
+    "name": "Jet",
+    "code": "#363636",
+    "unlock": "false"
+  }
+]

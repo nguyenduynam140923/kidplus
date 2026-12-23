@@ -1,0 +1,321 @@
+[
+  {
+    "id": "amnhac_list_choidantudo",
+    "subject": "amnhac",
+    "title": {
+      "vi": "Chơi đàn tự do",
+      "en": "Play piano"
+    },
+    "difficulty": "C",
+    "free": false,
+    "screen": "ChoiDanTuDoGameFragment"
+  },
+  {
+    "id": "amnhac_list_connguoi",
+    "subject": "amnhac",
+    "title": {
+      "vi": "Con người",
+      "en": "Human sound"
+    },
+    "difficulty": "A",
+    "free": false,
+    "screen": "AmSacConNguoiGameFragment"
+  },
+  {
+    "id": "amnhac_list_dongvat",
+    "subject": "amnhac",
+    "title": {
+      "vi": "Động vật",
+      "en": "Animal sound"
+    },
+    "difficulty": "A",
+    "free": true,
+    "screen": "AmSacDongVatGameFragment"
+  },
+  {
+    "id": "amnhac_list_giaidieu",
+    "subject": "amnhac",
+    "title": {
+      "vi": "Giai điệu",
+      "en": "Melody"
+    },
+    "difficulty": "A",
+    "free": false,
+    "screen": "hub"
+  },
+  {
+    "id": "amnhac_list_gophachdannhip24",
+    "subject": "amnhac",
+    "title": {
+      "vi": "Gõ phách đàn nhịp 2/4",
+      "en": "Beat rhythm 2/4"
+    },
+    "difficulty": "D",
+    "free": false,
+    "screen": "GoPhachDanNhip24GameFragment"
+  },
+  {
+    "id": "amnhac_list_gophachdannhip34",
+    "subject": "amnhac",
+    "title": {
+      "vi": "Gõ phách đàn nhịp 3/4",
+      "en": "Beat rhythm 3/4"
+    },
+    "difficulty": "D",
+    "free": false,
+    "screen": "GoPhachDanNhip34GameFragment"
+  },
+  {
+    "id": "amnhac_list_gophachdannhip44",
+    "subject": "amnhac",
+    "title": {
+      "vi": "Gõ phách đàn nhịp 4/4",
+      "en": "Beat rhythm 4/4"
+    },
+    "difficulty": "D",
+    "free": false,
+    "screen": "GoPhachDanNhip44GameFragment"
+  },
+  {
+    "id": "amnhac_list_gophachnhip24",
+    "subject": "amnhac",
+    "title": {
+      "vi": "Gõ phách nhịp 2/4",
+      "en": "2/4 Time"
+    },
+    "difficulty": "D",
+    "free": false,
+    "screen": "GoPhachNhip24GameFragment"
+  },
+  {
+    "id": "amnhac_list_gophachnhip34",
+    "subject": "amnhac",
+    "title": {
+      "vi": "Gõ phách nhịp 3/4",
+      "en": "3/4 Time"
+    },
+    "difficulty": "D",
+    "free": false,
+    "screen": "GoPhachNhip34GameFragment"
+  },
+  {
+    "id": "amnhac_list_gophachnhip44",
+    "subject": "amnhac",
+    "title": {
+      "vi": "Gõ phách nhịp 4/4",
+      "en": "4/4 Time"
+    },
+    "difficulty": "D",
+    "free": false,
+    "screen": "GoPhachNhip44GameFragment"
+  },
+  {
+    "id": "amnhac_list_keonotnhacvaokhuong",
+    "subject": "amnhac",
+    "title": {
+      "vi": "Kéo nốt nhạc vào khuông",
+      "en": "Drag notes into staff"
+    },
+    "difficulty": "C",
+    "free": false,
+    "screen": "KeoNotNhacGameFragment"
+  },
+  {
+    "id": "amnhac_list_kyhieutrenphimdan",
+    "subject": "amnhac",
+    "title": {
+      "vi": "Ký hiệu trên phím đàn",
+      "en": "Symbols on piano keys"
+    },
+    "difficulty": "C",
+    "free": false,
+    "screen": "KyHieuPhimDanGameFragment"
+  },
+  {
+    "id": "amnhac_list_nhaccu",
+    "subject": "amnhac",
+    "title": {
+      "vi": "Nhạc cụ",
+      "en": "Musical instrument"
+    },
+    "difficulty": "B",
+    "free": false,
+    "screen": "AmSacNhacCuGameFragment"
+  },
+  {
+    "id": "amnhac_list_nhantao",
+    "subject": "amnhac",
+    "title": {
+      "vi": "Nhân tạo",
+      "en": "Artificial"
+    },
+    "difficulty": "B",
+    "free": false,
+    "screen": "AmSacNhanTaoGameFragment"
+  },
+  {
+    "id": "amnhac_list_nhipdieu24",
+    "subject": "amnhac",
+    "title": {
+      "vi": "Nhịp điệu 2/4",
+      "en": "Rhythm 2/4"
+    },
+    "difficulty": "D",
+    "free": false,
+    "screen": "NhipDieu24GameFragment"
+  },
+  {
+    "id": "amnhac_list_nhipdieu34",
+    "subject": "amnhac",
+    "title": {
+      "vi": "Nhịp điệu 3/4",
+      "en": "Rhythm 3/4"
+    },
+    "difficulty": "D",
+    "free": false,
+    "screen": "NhipDieu34GameFragment"
+  },
+  {
+    "id": "amnhac_list_nhipdieu44",
+    "subject": "amnhac",
+    "title": {
+      "vi": "Nhịp điệu 4/4",
+      "en": "Rhythm 4/4"
+    },
+    "difficulty": "D",
+    "free": false,
+    "screen": "NhipDieu44GameFragment"
+  },
+  {
+    "id": "amnhac_list_noinotnhac",
+    "subject": "amnhac",
+    "title": {
+      "vi": "Nối nốt nhạc",
+      "en": "Connect music notes"
+    },
+    "difficulty": "C",
+    "free": false,
+    "screen": "NoiNotNhacGameFragment"
+  },
+  {
+    "id": "amnhac_list_notnhactrenkhuong",
+    "subject": "amnhac",
+    "title": {
+      "vi": "Nốt nhạc trên khuông",
+      "en": "Notes on staff"
+    },
+    "difficulty": "C",
+    "free": true,
+    "screen": "NotNhacTrenKhuongGameFragment"
+  },
+  {
+    "id": "amnhac_list_notnhactrenphimdan",
+    "subject": "amnhac",
+    "title": {
+      "vi": "Nốt nhạc trên phím đàn",
+      "en": "Notes on piano keys"
+    },
+    "difficulty": "C",
+    "free": false,
+    "screen": "NotNhacPhimDanGameFragment"
+  },
+  {
+    "id": "amnhac_list_phachdaulang",
+    "subject": "amnhac",
+    "title": {
+      "vi": "Phách dấu lặng",
+      "en": "Beat rest"
+    },
+    "difficulty": "D",
+    "free": false,
+    "screen": "PhachDauLangGameFragment"
+  },
+  {
+    "id": "amnhac_list_phachnotnhac",
+    "subject": "amnhac",
+    "title": {
+      "vi": "Phách nốt nhạc",
+      "en": "Beat note"
+    },
+    "difficulty": "D",
+    "free": false,
+    "screen": "PhachNotNhacGameFragment"
+  },
+  {
+    "id": "amnhac_list_sapxepnottangdan",
+    "subject": "amnhac",
+    "title": {
+      "vi": "Sắp xếp nốt tăng dần",
+      "en": "Arrange notes in ascending order"
+    },
+    "difficulty": "D",
+    "free": false,
+    "screen": "SapXepNotNhacGameFragment"
+  },
+  {
+    "id": "amnhac_list_sochinhip",
+    "subject": "amnhac",
+    "title": {
+      "vi": "Số chỉ nhịp",
+      "en": "Beat number"
+    },
+    "difficulty": "D",
+    "free": false,
+    "screen": "SoChiNhipGameFragment"
+  },
+  {
+    "id": "amnhac_list_thiennhien",
+    "subject": "amnhac",
+    "title": {
+      "vi": "Thiên nhiên",
+      "en": "Nature"
+    },
+    "difficulty": "B",
+    "free": false,
+    "screen": "AmSacThienNhienGameFragment"
+  },
+  {
+    "id": "amnhac_list_timgiaidieu",
+    "subject": "amnhac",
+    "title": {
+      "vi": "Tìm giai điệu",
+      "en": "Find melody"
+    },
+    "difficulty": "D",
+    "free": false,
+    "screen": "TimGiaiDieuGameFragment"
+  },
+  {
+    "id": "amnhac_list_timnotnhac",
+    "subject": "amnhac",
+    "title": {
+      "vi": "Tìm nốt nhạc",
+      "en": "Find note"
+    },
+    "difficulty": "C",
+    "free": false,
+    "screen": "TimNotNhacGameFragment"
+  },
+  {
+    "id": "amnhac_list_truongdonotnhac",
+    "subject": "amnhac",
+    "title": {
+      "vi": "Trường độ nốt nhạc",
+      "en": "Duration of note"
+    },
+    "difficulty": "D",
+    "free": false,
+    "screen": "TruongDoNotNhacGameFragment"
+  },
+  {
+    "id": "amnhac_list_xuongamtrenphimdan",
+    "subject": "amnhac",
+    "title": {
+      "vi": "Xướng âm trên phím đàn",
+      "en": "Sight-singing on piano keys"
+    },
+    "difficulty": "C",
+    "free": false,
+    "screen": "XuongAmTrenDanGameFragment"
+  }
+]

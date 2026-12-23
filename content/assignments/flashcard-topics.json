@@ -1,0 +1,458 @@
+[
+  {
+    "folder": "Alphabet",
+    "title_vi": "Bảng chữ cái thường",
+    "title_en": "Alphabet",
+    "sample_count": 33,
+    "recognize": false,
+    "free": false
+  },
+  {
+    "folder": "Capital Alphabet",
+    "title_vi": "Bảng chữ cái hoa",
+    "title_en": "Capital Alphabet",
+    "sample_count": 33,
+    "recognize": false,
+    "free": false
+  },
+  {
+    "folder": "Dot Cards",
+    "title_vi": "Thẻ chấm",
+    "title_en": "Dot Cards",
+    "sample_count": 100,
+    "recognize": false,
+    "free": false
+  },
+  {
+    "folder": "Numbers",
+    "title_vi": "Số đếm",
+    "title_en": "Numbers",
+    "sample_count": 100,
+    "recognize": false,
+    "free": false
+  },
+  {
+    "folder": "2D Shapes",
+    "title_vi": "Hình 2D",
+    "title_en": "2D Shapes",
+    "sample_count": 18,
+    "recognize": false,
+    "free": false
+  },
+  {
+    "folder": "Clock",
+    "title_vi": "Đồng hồ",
+    "title_en": "Clock",
+    "sample_count": 24,
+    "recognize": false,
+    "free": false
+  },
+  {
+    "folder": "Digital Clock",
+    "title_vi": "Đồng hồ điện tử",
+    "title_en": "Digital Clock",
+    "sample_count": 24,
+    "recognize": false,
+    "free": false
+  },
+  {
+    "folder": "Colors",
+    "title_vi": "Màu sắc",
+    "title_en": "Colors",
+    "sample_count": 21,
+    "recognize": false,
+    "free": false
+  },
+  {
+    "folder": "Family",
+    "title_vi": "Gia đình",
+    "title_en": "Family",
+    "sample_count": 10,
+    "recognize": false,
+    "free": false
+  },
+  {
+    "folder": "Music Notes",
+    "title_vi": "Nốt nhạc",
+    "title_en": "Music Notes",
+    "sample_count": 8,
+    "recognize": false,
+    "free": false
+  },
+  {
+    "folder": "Weather",
+    "title_vi": "Thời tiết",
+    "title_en": "Weather",
+    "sample_count": 8,
+    "recognize": false,
+    "free": false
+  },
+  {
+    "folder": "Body Parts",
+    "title_vi": "Bộ phận cơ thể",
+    "title_en": "Body Parts",
+    "sample_count": 31,
+    "recognize": false,
+    "free": false
+  },
+  {
+    "folder": "Activities",
+    "title_vi": "Hoạt động",
+    "title_en": "Activities",
+    "sample_count": 95,
+    "recognize": false,
+    "free": false
+  },
+  {
+    "folder": "Emotions",
+    "title_vi": "Cảm xúc",
+    "title_en": "Emotions",
+    "sample_count": 22,
+    "recognize": false,
+    "free": false
+  },
+  {
+    "folder": "Farm Animals",
+    "title_vi": "Động vật nuôi",
+    "title_en": "Farm Animals",
+    "sample_count": 15,
+    "recognize": true,
+    "free": true
+  },
+  {
+    "folder": "Aquatic Animals",
+    "title_vi": "Động vật thủy sinh",
+    "title_en": "Aquatic Animals",
+    "sample_count": 24,
+    "recognize": true,
+    "free": true
+  },
+  {
+    "folder": "Flying Animals",
+    "title_vi": "Động vật có cánh",
+    "title_en": "Flying Animals",
+    "sample_count": 27,
+    "recognize": true,
+    "free": false
+  },
+  {
+    "folder": "Wild Animals",
+    "title_vi": "Động vật hoang dã",
+    "title_en": "Wild Animals",
+    "sample_count": 43,
+    "recognize": true,
+    "free": false
+  },
+  {
+    "folder": "Insects",
+    "title_vi": "Bọ & Côn trùng",
+    "title_en": "Bugs & Insects",
+    "sample_count": 26,
+    "recognize": true,
+    "free": false
+  },
+  {
+    "folder": "Toys",
+    "title_vi": "Đồ chơi",
+    "title_en": "Toys",
+    "sample_count": 46,
+    "recognize": true,
+    "free": false
+  },
+  {
+    "folder": "Foods",
+    "title_vi": "Thực phẩm",
+    "title_en": "Foods",
+    "sample_count": 50,
+    "recognize": true,
+    "free": false
+  },
+  {
+    "folder": "Fruits",
+    "title_vi": "Trái cây",
+    "title_en": "Fruits",
+    "sample_count": 34,
+    "recognize": true,
+    "free": false
+  },
+  {
+    "folder": "Vegetables",
+    "title_vi": "Rau củ",
+    "title_en": "Vegetables",
+    "sample_count": 37,
+    "recognize": true,
+    "free": false
+  },
+  {
+    "folder": "Occupation",
+    "title_vi": "Nghề nghiệp",
+    "title_en": "Occupation",
+    "sample_count": 31,
+    "recognize": true,
+    "free": false
+  },
+  {
+    "folder": "Living Room",
+    "title_vi": "Phòng khách",
+    "title_en": "Living Room",
+    "sample_count": 33,
+    "recognize": true,
+    "free": false
+  },
+  {
+    "folder": "Kitchen",
+    "title_vi": "Phòng bếp",
+    "title_en": "Kitchen",
+    "sample_count": 47,
+    "recognize": true,
+    "free": false
+  },
+  {
+    "folder": "Bath Room",
+    "title_vi": "Phòng tắm",
+    "title_en": "Bath Room",
+    "sample_count": 31,
+    "recognize": true,
+    "free": false
+  },
+  {
+    "folder": "Bedroom",
+    "title_vi": "Phòng ngủ",
+    "title_en": "Bedroom",
+    "sample_count": 23,
+    "recognize": true,
+    "free": false
+  },
+  {
+    "folder": "Clothes",
+    "title_vi": "Quần áo",
+    "title_en": "Clothes",
+    "sample_count": 52,
+    "recognize": true,
+    "free": false
+  },
+  {
+    "folder": "Flags",
+    "title_vi": "Cờ các nước Châu Á",
+    "title_en": "Flags of Asian countries",
+    "sample_count": 43,
+    "recognize": false,
+    "free": false
+  },
+  {
+    "folder": "Flags",
+    "title_vi": "Cờ các nước Châu Âu",
+    "title_en": "Flags of European countries",
+    "sample_count": 38,
+    "recognize": false,
+    "free": false
+  },
+  {
+    "folder": "Flags",
+    "title_vi": "Cờ các nước Châu Phi",
+    "title_en": "Flags of African countries",
+    "sample_count": 45,
+    "recognize": false,
+    "free": false
+  },
+  {
+    "folder": "Flags",
+    "title_vi": "Cờ các nước Bắc Mỹ",
+    "title_en": "Flags of North American countries",
+    "sample_count": 16,
+    "recognize": false,
+    "free": false
+  },
+  {
+    "folder": "Flags",
+    "title_vi": "Cờ các nước Nam Mỹ",
+    "title_en": "Flags of South American countries",
+    "sample_count": 13,
+    "recognize": false,
+    "free": false
+  },
+  {
+    "folder": "Flags",
+    "title_vi": "Cờ các nước Châu Đại Dương",
+    "title_en": "Flags of Oceania countries",
+    "sample_count": 13,
+    "recognize": false,
+    "free": false
+  },
+  {
+    "folder": "Places",
+    "title_vi": "Địa điểm",
+    "title_en": "Places",
+    "sample_count": 51,
+    "recognize": false,
+    "free": false
+  },
+  {
+    "folder": "Vehicles",
+    "title_vi": "Phương tiện giao thông",
+    "title_en": "Vehicles",
+    "sample_count": 23,
+    "recognize": true,
+    "free": false
+  },
+  {
+    "folder": "Specialized Vehicles",
+    "title_vi": "Các loại xe chuyên dụng",
+    "title_en": "Specialized Vehicles",
+    "sample_count": 18,
+    "recognize": true,
+    "free": false
+  },
+  {
+    "folder": "Marine Vehicles",
+    "title_vi": "Phương tiện dưới nước",
+    "title_en": "Marine Vehicles",
+    "sample_count": 10,
+    "recognize": true,
+    "free": false
+  },
+  {
+    "folder": "Construction Vehicles",
+    "title_vi": "Xe công trình",
+    "title_en": "Construction Vehicles",
+    "sample_count": 12,
+    "recognize": true,
+    "free": false
+  },
+  {
+    "folder": "Belongings",
+    "title_vi": "Đồ cá nhân",
+    "title_en": "Belongings",
+    "sample_count": 61,
+    "recognize": true,
+    "free": false
+  },
+  {
+    "folder": "Musical Instruments",
+    "title_vi": "Nhạc cụ",
+    "title_en": "Musical Instruments",
+    "sample_count": 24,
+    "recognize": true,
+    "free": false
+  },
+  {
+    "folder": "Sports",
+    "title_vi": "Môn thể thao",
+    "title_en": "Sports",
+    "sample_count": 21,
+    "recognize": true,
+    "free": false
+  },
+  {
+    "folder": "Sport Equipment",
+    "title_vi": "Dụng cụ thể thao",
+    "title_en": "Sport Equipment",
+    "sample_count": 44,
+    "recognize": true,
+    "free": false
+  },
+  {
+    "folder": "Study Tools",
+    "title_vi": "Công cụ học tập",
+    "title_en": "Study Tools",
+    "sample_count": 44,
+    "recognize": true,
+    "free": false
+  },
+  {
+    "folder": "Tools",
+    "title_vi": "Công cụ",
+    "title_en": "Tools",
+    "sample_count": 34,
+    "recognize": true,
+    "free": false
+  },
+  {
+    "folder": "Halloween",
+    "title_vi": "Ngày lễ Halloween",
+    "title_en": "Halloween",
+    "sample_count": 15,
+    "recognize": true,
+    "free": false
+  },
+  {
+    "folder": "Christmas",
+    "title_vi": "Giáng sinh",
+    "title_en": "Christmas",
+    "sample_count": 22,
+    "recognize": true,
+    "free": false
+  },
+  {
+    "folder": "Tet",
+    "title_vi": "Tết Nguyên Đán",
+    "title_en": "Tet",
+    "sample_count": 22,
+    "recognize": true,
+    "free": false
+  },
+  {
+    "folder": "Summer Holiday",
+    "title_vi": "Kỳ nghỉ hè",
+    "title_en": "Summer Holiday",
+    "sample_count": 26,
+    "recognize": true,
+    "free": false
+  },
+  {
+    "folder": "Camping",
+    "title_vi": "Cắm trại",
+    "title_en": "Camping",
+    "sample_count": 41,
+    "recognize": true,
+    "free": false
+  },
+  {
+    "folder": "Park",
+    "title_vi": "Công viên",
+    "title_en": "Park",
+    "sample_count": 17,
+    "recognize": true,
+    "free": false
+  },
+  {
+    "folder": "Universe",
+    "title_vi": "Vũ trụ",
+    "title_en": "Universe",
+    "sample_count": 27,
+    "recognize": false,
+    "free": false
+  },
+  {
+    "folder": "Natural Disasters",
+    "title_vi": "Thảm họa thiên nhiên",
+    "title_en": "Natural Disasters",
+    "sample_count": 16,
+    "recognize": false,
+    "free": false
+  },
+  {
+    "folder": "Construction Material",
+    "title_vi": "Vật liệu xây dựng",
+    "title_en": "Construction Material",
+    "sample_count": 18,
+    "recognize": false,
+    "free": false
+  },
+  {
+    "folder": "Famous Attractions",
+    "title_vi": "Các điểm tham quan nổi tiếng",
+    "title_en": "Famous Attractions",
+    "sample_count": 24,
+    "recognize": false,
+    "free": false
+  },
+  {
+    "folder": "Dinosaurs",
+    "title_vi": "Khủng long",
+    "title_en": "Dinosaurs",
+    "sample_count": 14,
+    "recognize": false,
+    "free": false
+  }
+]

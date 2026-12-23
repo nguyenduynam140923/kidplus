@@ -1,0 +1,860 @@
+[
+  {
+    "id": "toannangcao_list_12thang",
+    "subject": "toannangcao",
+    "title": {
+      "vi": "12 tháng",
+      "en": "12 months"
+    },
+    "difficulty": "D",
+    "free": false,
+    "screen": "MuoiHaiThangGameFragment"
+  },
+  {
+    "id": "toannangcao_list_banhrangxoay",
+    "subject": "toannangcao",
+    "title": {
+      "vi": "Bánh răng xoay",
+      "en": "Rotating gears"
+    },
+    "difficulty": "D",
+    "free": false,
+    "screen": "BanhRangXoayGameFragment"
+  },
+  {
+    "id": "toannangcao_list_banhxebian",
+    "subject": "toannangcao",
+    "title": {
+      "vi": "Bánh xe bí ẩn",
+      "en": "Number wheel puzzle"
+    },
+    "difficulty": "D",
+    "free": false,
+    "screen": "BanhXeBiAnGameFragment"
+  },
+  {
+    "id": "toannangcao_list_banhxemau",
+    "subject": "toannangcao",
+    "title": {
+      "vi": "Bánh xe màu",
+      "en": "Colored wheels"
+    },
+    "difficulty": "D",
+    "free": false,
+    "screen": "BanhXeMauGameFragment"
+  },
+  {
+    "id": "toannangcao_list_bothop",
+    "subject": "toannangcao",
+    "title": {
+      "vi": "Loại bỏ khối hộp",
+      "en": "Box removal puzzle"
+    },
+    "difficulty": "D",
+    "free": false,
+    "screen": "BotHopGameFragment"
+  },
+  {
+    "id": "toannangcao_list_botxu",
+    "subject": "toannangcao",
+    "title": {
+      "vi": "Bớt xu",
+      "en": "Coin removal puzzle"
+    },
+    "difficulty": "D",
+    "free": false,
+    "screen": "BotXuGameFragment"
+  },
+  {
+    "id": "toannangcao_list_cantui",
+    "subject": "toannangcao",
+    "title": {
+      "vi": "Cân túi",
+      "en": "Bag scale"
+    },
+    "difficulty": "D",
+    "free": false,
+    "screen": "CanTuiGameFragment"
+  },
+  {
+    "id": "toannangcao_list_chiakeo",
+    "subject": "toannangcao",
+    "title": {
+      "vi": "Chia kẹo",
+      "en": "Candy sharing"
+    },
+    "difficulty": "D",
+    "free": false,
+    "screen": "ChiaKeoGameFragment"
+  },
+  {
+    "id": "toannangcao_list_chiapizza",
+    "subject": "toannangcao",
+    "title": {
+      "vi": "Chia pizza",
+      "en": "Pizza sharing"
+    },
+    "difficulty": "D",
+    "free": false,
+    "screen": "ChiaPizzaGameFragment"
+  },
+  {
+    "id": "toannangcao_list_chokeo",
+    "subject": "toannangcao",
+    "title": {
+      "vi": "Cho kẹo",
+      "en": "Candy giving"
+    },
+    "difficulty": "D",
+    "free": false,
+    "screen": "ChoKeoGameFragment"
+  },
+  {
+    "id": "toannangcao_list_conghinh",
+    "subject": "toannangcao",
+    "title": {
+      "vi": "Cộng hình",
+      "en": "Shape addition"
+    },
+    "difficulty": "D",
+    "free": false,
+    "screen": "CongHinhGameFragment"
+  },
+  {
+    "id": "toannangcao_list_congtraicay",
+    "subject": "toannangcao",
+    "title": {
+      "vi": "Cộng trái cây",
+      "en": "Fruit addition"
+    },
+    "difficulty": "D",
+    "free": false,
+    "screen": "CongTraiCayGameFragment"
+  },
+  {
+    "id": "toannangcao_list_dayso",
+    "subject": "toannangcao",
+    "title": {
+      "vi": "Dãy số",
+      "en": "Number sequence"
+    },
+    "difficulty": "D",
+    "free": false,
+    "screen": "DaySoGameFragment"
+  },
+  {
+    "id": "toannangcao_list_dembantay",
+    "subject": "toannangcao",
+    "title": {
+      "vi": "Đếm bàn tay",
+      "en": "Count fingers"
+    },
+    "difficulty": "D",
+    "free": false,
+    "screen": "DemBanTayGameFragment"
+  },
+  {
+    "id": "toannangcao_list_demdoanday",
+    "subject": "toannangcao",
+    "title": {
+      "vi": "Đếm đoạn dây",
+      "en": "Count the wire"
+    },
+    "difficulty": "D",
+    "free": false,
+    "screen": "DemDoanDayGameFragment"
+  },
+  {
+    "id": "toannangcao_list_demdongvatnuoi",
+    "subject": "toannangcao",
+    "title": {
+      "vi": "Đếm động vật nuôi",
+      "en": "Count pets"
+    },
+    "difficulty": "D",
+    "free": false,
+    "screen": "DemDongVatNuoiGameFragment"
+  },
+  {
+    "id": "toannangcao_list_demgach",
+    "subject": "toannangcao",
+    "title": {
+      "vi": "Đếm gạch",
+      "en": "Count bricks"
+    },
+    "difficulty": "D",
+    "free": false,
+    "screen": "DemGachGameFragment"
+  },
+  {
+    "id": "toannangcao_list_demgachkhuyet",
+    "subject": "toannangcao",
+    "title": {
+      "vi": "Đếm gạch khuyết",
+      "en": "Count missing bricks"
+    },
+    "difficulty": "D",
+    "free": false,
+    "screen": "DemGachKhuyetGameFragment"
+  },
+  {
+    "id": "toannangcao_list_demhinh",
+    "subject": "toannangcao",
+    "title": {
+      "vi": "Đếm hình",
+      "en": "Count shapes"
+    },
+    "difficulty": "D",
+    "free": false,
+    "screen": "DemHinhGameFragment"
+  },
+  {
+    "id": "toannangcao_list_demhinhquyluat",
+    "subject": "toannangcao",
+    "title": {
+      "vi": "Đếm hình quy luật",
+      "en": "Count shapes with pattern"
+    },
+    "difficulty": "D",
+    "free": false,
+    "screen": "DemHinhQuyLuatGameFragment"
+  },
+  {
+    "id": "toannangcao_list_demtaytraiphai",
+    "subject": "toannangcao",
+    "title": {
+      "vi": "Đếm tay trái phải",
+      "en": "Count left and right hands"
+    },
+    "difficulty": "D",
+    "free": false,
+    "screen": "DemTayPhaiGameFragment"
+  },
+  {
+    "id": "toannangcao_list_demtiengga",
+    "subject": "toannangcao",
+    "title": {
+      "vi": "Đếm tiếng gà",
+      "en": "Count chicken crows"
+    },
+    "difficulty": "D",
+    "free": false,
+    "screen": "DemTiengGameFragment"
+  },
+  {
+    "id": "toannangcao_list_themquediem",
+    "subject": "toannangcao",
+    "title": {
+      "vi": "Thêm que diêm",
+      "en": "Add Matchsticks"
+    },
+    "difficulty": "D",
+    "free": false,
+    "screen": "BieuThucDiemThemDiemGameFragment"
+  },
+  {
+    "id": "toannangcao_list_botquediem",
+    "subject": "toannangcao",
+    "title": {
+      "vi": "Bớt que diêm",
+      "en": "Remove Matchsticks"
+    },
+    "difficulty": "D",
+    "free": false,
+    "screen": "BieuThucDiemBotDiemGameFragment"
+  },
+  {
+    "id": "toannangcao_list_dichuyenquediem",
+    "subject": "toannangcao",
+    "title": {
+      "vi": "Dịch chuyển que diêm",
+      "en": "Move Matchsticks"
+    },
+    "difficulty": "D",
+    "free": false,
+    "screen": "BieuThucDiemDiChuyenGameFragment"
+  },
+  {
+    "id": "toannangcao_list_dienhop",
+    "subject": "toannangcao",
+    "title": {
+      "vi": "Điền hộp",
+      "en": "Fill in boxes"
+    },
+    "difficulty": "D",
+    "free": false,
+    "screen": "DienHopGameFragment"
+  },
+  {
+    "id": "toannangcao_list_demvongtronchuabong",
+    "subject": "toannangcao",
+    "title": {
+      "vi": "Đếm vòng tròn chứa bóng",
+      "en": "Count the circles containing the ball"
+    },
+    "difficulty": "D",
+    "free": false,
+    "screen": "BongTrongHinhTronGameFragment"
+  },
+  {
+    "id": "toannangcao_list_doitien",
+    "subject": "toannangcao",
+    "title": {
+      "vi": "Đổi tiền",
+      "en": "Money exchange"
+    },
+    "difficulty": "D",
+    "free": false,
+    "screen": "DoiTienGameFragment"
+  },
+  {
+    "id": "toannangcao_list_doixu",
+    "subject": "toannangcao",
+    "title": {
+      "vi": "Đổi xu",
+      "en": "Coin exchange"
+    },
+    "difficulty": "D",
+    "free": false,
+    "screen": "DoiXuGameFragment"
+  },
+  {
+    "id": "toannangcao_list_dotonhen",
+    "subject": "toannangcao",
+    "title": {
+      "vi": "Đo tơ nhện",
+      "en": "Spider silk measurement"
+    },
+    "difficulty": "D",
+    "free": false,
+    "screen": "DoToNhenGameFragment"
+  },
+  {
+    "id": "toannangcao_list_duongongbay",
+    "subject": "toannangcao",
+    "title": {
+      "vi": "Đường ong bay",
+      "en": "Flying bee trail"
+    },
+    "difficulty": "D",
+    "free": false,
+    "screen": "DuongOngBayGameFragment"
+  },
+  {
+    "id": "toannangcao_list_hinhnangnhe",
+    "subject": "toannangcao",
+    "title": {
+      "vi": "Hình nặng nhẹ",
+      "en": "Heavy and light shapes"
+    },
+    "difficulty": "D",
+    "free": false,
+    "screen": "HopNangNheGameFragment"
+  },
+  {
+    "id": "toannangcao_list_lanhdiaong",
+    "subject": "toannangcao",
+    "title": {
+      "vi": "Lãnh địa ong",
+      "en": "Bee territory"
+    },
+    "difficulty": "D",
+    "free": false,
+    "screen": "LanhDiaOngGameFragment"
+  },
+  {
+    "id": "toannangcao_list_laphoptrong",
+    "subject": "toannangcao",
+    "title": {
+      "vi": "Lấp hộp trống",
+      "en": "Fill in the blank box"
+    },
+    "difficulty": "D",
+    "free": false,
+    "screen": "LapHopTrongGameFragment"
+  },
+  {
+    "id": "toannangcao_list_loaibohinh",
+    "subject": "toannangcao",
+    "title": {
+      "vi": "Loại bỏ hình",
+      "en": "Shape elimination"
+    },
+    "difficulty": "D",
+    "free": false,
+    "screen": "LoaiBoHinhGameFragment"
+  },
+  {
+    "id": "toannangcao_list_mahoacaesar",
+    "subject": "toannangcao",
+    "title": {
+      "vi": "Mã hóa Caesar",
+      "en": "Caesar cipher"
+    },
+    "difficulty": "D",
+    "free": false,
+    "screen": "MaHoaCaesarGameFragment"
+  },
+  {
+    "id": "toannangcao_list_ngaymai",
+    "subject": "toannangcao",
+    "title": {
+      "vi": "Ngày mai",
+      "en": "Tomorrow"
+    },
+    "difficulty": "D",
+    "free": false,
+    "screen": "NgayMaiGameFragment"
+  },
+  {
+    "id": "toannangcao_list_ngaythu",
+    "subject": "toannangcao",
+    "title": {
+      "vi": "Ngày thứ",
+      "en": "Day of week"
+    },
+    "difficulty": "D",
+    "free": false,
+    "screen": "NgayThuGameFragment"
+  },
+  {
+    "id": "toannangcao_list_tuansau",
+    "subject": "toannangcao",
+    "title": {
+      "vi": "Tuần sau",
+      "en": "Next week"
+    },
+    "difficulty": "D",
+    "free": false,
+    "screen": "TuanSauGameFragment"
+  },
+  {
+    "id": "toannangcao_list_nhadiem",
+    "subject": "toannangcao",
+    "title": {
+      "vi": "Nhà diêm",
+      "en": "Matchsticks House"
+    },
+    "difficulty": "D",
+    "free": false,
+    "screen": "NhaDiemGameFragment"
+  },
+  {
+    "id": "toannangcao_list_o5so",
+    "subject": "toannangcao",
+    "title": {
+      "vi": "Ô 5 số",
+      "en": "5 number cells"
+    },
+    "difficulty": "D",
+    "free": false,
+    "screen": "O5SoGameFragment"
+  },
+  {
+    "id": "toannangcao_list_quangduongchu",
+    "subject": "toannangcao",
+    "title": {
+      "vi": "Quãng đường chữ",
+      "en": "Letter path"
+    },
+    "difficulty": "D",
+    "free": false,
+    "screen": "QuangDuongChuGameFragment"
+  },
+  {
+    "id": "toannangcao_list_quyluatchu",
+    "subject": "toannangcao",
+    "title": {
+      "vi": "Quy luật chữ",
+      "en": "Letter pattern"
+    },
+    "difficulty": "D",
+    "free": false,
+    "screen": "QuyLuatChuGameFragment"
+  },
+  {
+    "id": "toannangcao_list_songaytuan",
+    "subject": "toannangcao",
+    "title": {
+      "vi": "Số ngày tuần",
+      "en": "Days of the week"
+    },
+    "difficulty": "D",
+    "free": false,
+    "screen": "SoNgayTuanGameFragment"
+  },
+  {
+    "id": "toannangcao_list_tamopsango",
+    "subject": "toannangcao",
+    "title": {
+      "vi": "Tấm ốp sàn gỗ",
+      "en": "Wood floor panels"
+    },
+    "difficulty": "D",
+    "free": false,
+    "screen": "GoOpSanGameFragment"
+  },
+  {
+    "id": "toannangcao_list_taopheptinhpv20",
+    "subject": "toannangcao",
+    "title": {
+      "vi": "Tạo phép tính phạm vi 20",
+      "en": "Create math operation within 20"
+    },
+    "difficulty": "D",
+    "free": false,
+    "screen": "TaoPhepTinhPhamVi20GameFragment"
+  },
+  {
+    "id": "toannangcao_list_taopheptinhpv50",
+    "subject": "toannangcao",
+    "title": {
+      "vi": "Tạo phép tính phạm vi 50",
+      "en": "Create math operation within 50"
+    },
+    "difficulty": "D",
+    "free": false,
+    "screen": "TaoPhepTinhPhamVi50GameFragment"
+  },
+  {
+    "id": "toannangcao_list_taopheptinhpv100",
+    "subject": "toannangcao",
+    "title": {
+      "vi": "Tạo phép tính phạm vi 100",
+      "en": "Create math operation within 100"
+    },
+    "difficulty": "D",
+    "free": false,
+    "screen": "TaoPhepTinhPhamVi100GameFragment"
+  },
+  {
+    "id": "toannangcao_list_thapvuongtron",
+    "subject": "toannangcao",
+    "title": {
+      "vi": "Tháp vuông tròn",
+      "en": "Square circle tower"
+    },
+    "difficulty": "D",
+    "free": false,
+    "screen": "ThapVuongTronGameFragment"
+  },
+  {
+    "id": "toannangcao_list_tinhgionhay",
+    "subject": "toannangcao",
+    "title": {
+      "vi": "Tính giờ nhảy",
+      "en": "Calculate jumping hours"
+    },
+    "difficulty": "D",
+    "free": false,
+    "screen": "TinhGioNhayGameFragment"
+  },
+  {
+    "id": "toannangcao_list_toanchuthappv10",
+    "subject": "toannangcao",
+    "title": {
+      "vi": "Toán chữ thập phạm vi 10",
+      "en": "Crossword math within 10"
+    },
+    "difficulty": "D",
+    "free": false,
+    "screen": "ChuThapGameFragment"
+  },
+  {
+    "id": "toannangcao_list_toanchuthappv20",
+    "subject": "toannangcao",
+    "title": {
+      "vi": "Toán chữ thập phạm vi 20",
+      "en": "Crossword math within 20"
+    },
+    "difficulty": "D",
+    "free": false,
+    "screen": "ChuThap19GameFragment"
+  },
+  {
+    "id": "toannangcao_list_toanchuthappv50",
+    "subject": "toannangcao",
+    "title": {
+      "vi": "Toán chữ thập phạm vi 50",
+      "en": "Crossword math within 50"
+    },
+    "difficulty": "D",
+    "free": false,
+    "screen": "ChuThap49GameFragment"
+  },
+  {
+    "id": "toannangcao_list_toanchuthappv100",
+    "subject": "toannangcao",
+    "title": {
+      "vi": "Toán chữ thập phạm vi 100",
+      "en": "Crossword math within 100"
+    },
+    "difficulty": "D",
+    "free": false,
+    "screen": "ChuThap99GameFragment"
+  },
+  {
+    "id": "toannangcao_list_tongcanhtamgiac",
+    "subject": "toannangcao",
+    "title": {
+      "vi": "Tổng cạnh tam giác",
+      "en": "Sum of triangle sides"
+    },
+    "difficulty": "D",
+    "free": false,
+    "screen": "TongCanhTamGiacGameFragment"
+  },
+  {
+    "id": "toannangcao_list_tuantruoc",
+    "subject": "toannangcao",
+    "title": {
+      "vi": "Tuần trước",
+      "en": "Last week"
+    },
+    "difficulty": "D",
+    "free": false,
+    "screen": "TuanTruocGameFragment"
+  },
+  {
+    "id": "toannangcao_list_xeppheptoan",
+    "subject": "toannangcao",
+    "title": {
+      "vi": "Xếp phép toán",
+      "en": "Arrange operations"
+    },
+    "difficulty": "D",
+    "free": false,
+    "screen": "PuzzleCalculationGameFragment"
+  },
+  {
+    "id": "toannangcao_list_xucxac",
+    "subject": "toannangcao",
+    "title": {
+      "vi": "Xúc xắc",
+      "en": "Dice"
+    },
+    "difficulty": "D",
+    "free": false,
+    "screen": "XucXacGameFragment"
+  },
+  {
+    "id": "toannangcao_list_sapxeptile",
+    "subject": "toannangcao",
+    "title": {
+      "vi": "Sắp xếp tỉ lệ",
+      "en": "Fraction Order"
+    },
+    "difficulty": "D",
+    "free": false,
+    "screen": "SapXepTyLeGameFragment"
+  },
+  {
+    "id": "toannangcao_list_mecungtho",
+    "subject": "toannangcao",
+    "title": {
+      "vi": "Mê cung thỏ",
+      "en": "Bunny Maze"
+    },
+    "difficulty": "D",
+    "free": false,
+    "screen": "MeCungThoGameFragment"
+  },
+  {
+    "id": "toannangcao_list_doitraicay",
+    "subject": "toannangcao",
+    "title": {
+      "vi": "Đổi trái cây",
+      "en": "Fruit Exchange"
+    },
+    "difficulty": "D",
+    "free": false,
+    "screen": "DoiTraiCayGameFragment"
+  },
+  {
+    "id": "toannangcao_list_kientimduong",
+    "subject": "toannangcao",
+    "title": {
+      "vi": "Kiến tìm đường",
+      "en": "Ant Path"
+    },
+    "difficulty": "D",
+    "free": false,
+    "screen": "KienTimDuongGameFragment"
+  },
+  {
+    "id": "toannangcao_list_taotonglonnhat",
+    "subject": "toannangcao",
+    "title": {
+      "vi": "Tạo tổng lớn nhất",
+      "en": "biggest sum"
+    },
+    "difficulty": "D",
+    "free": false,
+    "screen": "TaoTongLonNhatGameFragment"
+  },
+  {
+    "id": "toannangcao_list_chauchau",
+    "subject": "toannangcao",
+    "title": {
+      "vi": "Châu chấu",
+      "en": "Grasshopper jumping"
+    },
+    "difficulty": "D",
+    "free": false,
+    "screen": "ChauChauGameFragment"
+  },
+  {
+    "id": "toannangcao_list_vongduquay",
+    "subject": "toannangcao",
+    "title": {
+      "vi": "Vòng đu quay",
+      "en": "Ferris Wheel Rotation"
+    },
+    "difficulty": "D",
+    "free": false,
+    "screen": "VongDuQuayGameFragment"
+  },
+  {
+    "id": "toannangcao_list_borua",
+    "subject": "toannangcao",
+    "title": {
+      "vi": "Bọ rùa",
+      "en": "Ladybug Sum"
+    },
+    "difficulty": "D",
+    "free": false,
+    "screen": "BoRuaGameFragment"
+  },
+  {
+    "id": "toannangcao_list_2doantau",
+    "subject": "toannangcao",
+    "title": {
+      "vi": "2 đoàn tàu",
+      "en": "Symmetry Train"
+    },
+    "difficulty": "D",
+    "free": false,
+    "screen": "HaiDoanTauGameFragment"
+  },
+  {
+    "id": "toannangcao_list_themhoa",
+    "subject": "toannangcao",
+    "title": {
+      "vi": "Thêm hoa",
+      "en": "Make Two Pots Same"
+    },
+    "difficulty": "D",
+    "free": false,
+    "screen": "ThemHoaGameFragment"
+  },
+  {
+    "id": "toannangcao_list_timtutoado",
+    "subject": "toannangcao",
+    "title": {
+      "vi": "Tìm từ tọa độ",
+      "en": "Word Coordinates"
+    },
+    "difficulty": "D",
+    "free": false,
+    "screen": "TimTuToaDoGameFragment"
+  },
+  {
+    "id": "toannangcao_list_sotuongtrung",
+    "subject": "toannangcao",
+    "title": {
+      "vi": "Số tượng trưng",
+      "en": "Shape Number"
+    },
+    "difficulty": "D",
+    "free": false,
+    "screen": "SoTuongTrungGameFragment"
+  },
+  {
+    "id": "toannangcao_list_tonglonnhat",
+    "subject": "toannangcao",
+    "title": {
+      "vi": "Tổng lớn nhất",
+      "en": "Maximum Sum"
+    },
+    "difficulty": "D",
+    "free": false,
+    "screen": "TongLonNhatGameFragment"
+  },
+  {
+    "id": "toannangcao_list_buocnhay",
+    "subject": "toannangcao",
+    "title": {
+      "vi": "Bước nhảy",
+      "en": "Frog Jump Catch Grasshopper"
+    },
+    "difficulty": "D",
+    "free": false,
+    "screen": "BuocNhayGameFragment"
+  },
+  {
+    "id": "toannangcao_list_tao2tong",
+    "subject": "toannangcao",
+    "title": {
+      "vi": "Tạo 2 tổng",
+      "en": "Equal Sums"
+    },
+    "difficulty": "D",
+    "free": false,
+    "screen": "Tao2TongGameFragment"
+  },
+  {
+    "id": "toannangcao_list_phanso",
+    "subject": "toannangcao",
+    "title": {
+      "vi": "Phân số",
+      "en": "Fraction Match"
+    },
+    "difficulty": "D",
+    "free": false,
+    "screen": "PhanSoGameFragment"
+  },
+  {
+    "id": "toannangcao_list_dayxich",
+    "subject": "toannangcao",
+    "title": {
+      "vi": "Dây xích",
+      "en": "Measure the Chain"
+    },
+    "difficulty": "D",
+    "free": false,
+    "screen": "DayXichGameFragment"
+  },
+  {
+    "id": "toannangcao_list_bancung",
+    "subject": "toannangcao",
+    "title": {
+      "vi": "Bắn cung",
+      "en": "Archery Score"
+    },
+    "difficulty": "D",
+    "free": false,
+    "screen": "BanCungGameFragment"
+  },
+  {
+    "id": "toannangcao_list_hoandoithe",
+    "subject": "toannangcao",
+    "title": {
+      "vi": "Hoán đổi thẻ",
+      "en": "Swap Cards steps"
+    },
+    "difficulty": "D",
+    "free": false,
+    "screen": "HoanDoiTheGameFragment"
+  },
+  {
+    "id": "toannangcao_list_tongnhonhat",
+    "subject": "toannangcao",
+    "title": {
+      "vi": "Tổng nhỏ nhất",
+      "en": "Minimum Sum"
+    },
+    "difficulty": "D",
+    "free": false,
+    "screen": "TongNhoNhatGameFragment"
+  }
+]

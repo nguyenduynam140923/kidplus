@@ -1,0 +1,58 @@
+[
+  {
+    "id": "tapdoc_buoi_sang",
+    "title": "Buổi sáng của bé",
+    "original": true,
+    "sentences": [
+      "Bé thức dậy và gấp chăn gọn.",
+      "Bé đánh răng rồi đội nón.",
+      "Bé khoác cặp bước ra sân."
+    ],
+    "question": {
+      "ask": "Bé đội gì trên đầu trước khi ra sân?",
+      "answer": "nón"
+    }
+  },
+  {
+    "id": "tapdoc_vuon_rau",
+    "title": "Vườn rau cải",
+    "original": true,
+    "sentences": [
+      "Ông tưới nước cho luống rau cải.",
+      "Những lá rau cải xanh và thẳng hàng.",
+      "Bé nhặt lá vàng bỏ vào thúng."
+    ],
+    "question": {
+      "ask": "Ai tưới nước cho luống rau?",
+      "answer": "ông"
+    }
+  },
+  {
+    "id": "tapdoc_mua_tren_hien",
+    "title": "Mưa trên hiên",
+    "original": true,
+    "sentences": [
+      "Mưa rơi lộp độp trên mái hiên.",
+      "Mèo núp dưới ghế và rũ bộ lông.",
+      "Bé lấy khăn lau mặt bàn cho khô."
+    ],
+    "question": {
+      "ask": "Con mèo núp ở đâu?",
+      "answer": "dưới ghế"
+    }
+  },
+  {
+    "id": "tapdoc_gio_an_trua",
+    "title": "Giờ ăn trưa",
+    "original": true,
+    "sentences": [
+      "Cả lớp rửa tay trước khi ăn.",
+      "Cô múc canh rau vào từng cái bát.",
+      "Bé ăn hết suất rồi cất bát lên kệ."
+    ],
+    "question": {
+      "ask": "Bé làm gì trước khi ăn?",
+      "answer": "rửa tay"
+    }
+  }
+]

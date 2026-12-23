@@ -1,0 +1,1796 @@
+[
+  {
+    "id": "toannangcao_list_12thang",
+    "subject": "toannangcao",
+    "title": {
+      "vi": "12 tháng",
+      "en": "12 months"
+    },
+    "difficulty": "D",
+    "free": false,
+    "screen": "MuoiHaiThangGameFragment",
+    "mechanic": "sequence",
+    "objective_vi": "Xếp đủ 12 tháng trong năm theo đúng thứ tự.",
+    "practice": [
+      {
+        "prompt_vi": "Tháng đứng ngay sau tháng 3 là tháng nào?",
+        "answer": "tháng 4"
+      },
+      {
+        "prompt_vi": "Tháng đứng ngay trước tháng 12 là tháng nào?",
+        "answer": "tháng 11"
+      }
+    ]
+  },
+  {
+    "id": "toannangcao_list_banhrangxoay",
+    "subject": "toannangcao",
+    "title": {
+      "vi": "Bánh răng xoay",
+      "en": "Rotating gears"
+    },
+    "difficulty": "D",
+    "free": false,
+    "screen": "BanhRangXoayGameFragment",
+    "mechanic": "puzzle",
+    "objective_vi": "Nhìn bánh răng đang quay và chọn chiều quay của bánh răng khớp bên cạnh.",
+    "practice": [
+      {
+        "prompt_vi": "Hai bánh răng khớp nhau. Bánh này quay sang phải thì bánh kia quay ngược lại. Bánh kia quay sang nào?",
+        "answer": "trái"
+      },
+      {
+        "prompt_vi": "Ba bánh răng nối tiếp, bánh kề nhau quay ngược chiều. Bánh 1 quay sang phải thì bánh 3 quay sang nào?",
+        "answer": "phải"
+      }
+    ]
+  },
+  {
+    "id": "toannangcao_list_banhxebian",
+    "subject": "toannangcao",
+    "title": {
+      "vi": "Bánh xe bí ẩn",
+      "en": "Number wheel puzzle"
+    },
+    "difficulty": "D",
+    "free": false,
+    "screen": "BanhXeBiAnGameFragment",
+    "mechanic": "puzzle",
+    "objective_vi": "Tìm số còn thiếu trên bánh xe để các số đi đúng quy luật.",
+    "practice": [
+      {
+        "prompt_vi": "Bánh xe có các số 2, 4, 6 và một ô trống. Ô trống là số nào?",
+        "answer": "8"
+      },
+      {
+        "prompt_vi": "Bánh xe có các số 1, 3, 5 và một ô trống. Ô trống là số nào?",
+        "answer": "7"
+      }
+    ]
+  },
+  {
+    "id": "toannangcao_list_banhxemau",
+    "subject": "toannangcao",
+    "title": {
+      "vi": "Bánh xe màu",
+      "en": "Colored wheels"
+    },
+    "difficulty": "D",
+    "free": false,
+    "screen": "BanhXeMauGameFragment",
+    "mechanic": "sequence",
+    "objective_vi": "Nhìn dãy màu trên bánh xe và chọn màu đúng quy luật.",
+    "practice": [
+      {
+        "prompt_vi": "Dãy màu đỏ, vàng, đỏ, vàng. Màu tiếp theo là màu nào?",
+        "answer": "đỏ"
+      },
+      {
+        "prompt_vi": "Dãy màu xanh, xanh, vàng, xanh, xanh. Màu tiếp theo là màu nào?",
+        "answer": "vàng"
+      }
+    ]
+  },
+  {
+    "id": "toannangcao_list_bothop",
+    "subject": "toannangcao",
+    "title": {
+      "vi": "Loại bỏ khối hộp",
+      "en": "Box removal puzzle"
+    },
+    "difficulty": "D",
+    "free": false,
+    "screen": "BotHopGameFragment",
+    "mechanic": "puzzle",
+    "objective_vi": "Lấy bớt hộp ở chồng cao để hai chồng hộp cao bằng nhau.",
+    "practice": [
+      {
+        "prompt_vi": "Hai chồng hộp cao 5 và 3. Lấy bớt ở chồng cao để hai chồng bằng nhau thì lấy mấy hộp?",
+        "answer": "2"
+      },
+      {
+        "prompt_vi": "Hai chồng hộp cao 7 và 4. Lấy bớt ở chồng cao để hai chồng bằng nhau thì lấy mấy hộp?",
+        "answer": "3"
+      }
+    ]
+  },
+  {
+    "id": "toannangcao_list_botxu",
+    "subject": "toannangcao",
+    "title": {
+      "vi": "Bớt xu",
+      "en": "Coin removal puzzle"
+    },
+    "difficulty": "D",
+    "free": false,
+    "screen": "BotXuGameFragment",
+    "mechanic": "count",
+    "objective_vi": "Bớt đúng số xu để còn lại số xu được yêu cầu.",
+    "practice": [
+      {
+        "prompt_vi": "Có 8 xu, bớt để còn 5 xu. Phải bớt mấy xu?",
+        "answer": "3"
+      },
+      {
+        "prompt_vi": "Có 10 xu, bớt để còn 6 xu. Phải bớt mấy xu?",
+        "answer": "4"
+      }
+    ]
+  },
+  {
+    "id": "toannangcao_list_cantui",
+    "subject": "toannangcao",
+    "title": {
+      "vi": "Cân túi",
+      "en": "Bag scale"
+    },
+    "difficulty": "D",
+    "free": false,
+    "screen": "CanTuiGameFragment",
+    "mechanic": "count",
+    "objective_vi": "So sánh số quả trong hai túi và làm cho cân thăng bằng.",
+    "practice": [
+      {
+        "prompt_vi": "Túi 4 quả và túi 6 quả, mỗi quả nặng như nhau. Túi nào nặng hơn?",
+        "answer": "túi 6 quả"
+      },
+      {
+        "prompt_vi": "Túi trái có 3 quả. Túi phải cần nặng bằng túi trái. Túi phải cần mấy quả?",
+        "answer": "3"
+      }
+    ]
+  },
+  {
+    "id": "toannangcao_list_chiakeo",
+    "subject": "toannangcao",
+    "title": {
+      "vi": "Chia kẹo",
+      "en": "Candy sharing"
+    },
+    "difficulty": "D",
+    "free": false,
+    "screen": "ChiaKeoGameFragment",
+    "mechanic": "count",
+    "objective_vi": "Chia đều số kẹo cho các bạn và nói mỗi bạn được mấy cái.",
+    "practice": [
+      {
+        "prompt_vi": "6 cái kẹo chia đều cho 2 bạn. Mỗi bạn được mấy cái?",
+        "answer": "3"
+      },
+      {
+        "prompt_vi": "8 cái kẹo chia đều cho 4 bạn. Mỗi bạn được mấy cái?",
+        "answer": "2"
+      }
+    ]
+  },
+  {
+    "id": "toannangcao_list_chiapizza",
+    "subject": "toannangcao",
+    "title": {
+      "vi": "Chia pizza",
+      "en": "Pizza sharing"
+    },
+    "difficulty": "D",
+    "free": false,
+    "screen": "ChiaPizzaGameFragment",
+    "mechanic": "count",
+    "objective_vi": "Chia bánh thành các phần bằng nhau và nói mỗi người được mấy phần.",
+    "practice": [
+      {
+        "prompt_vi": "Một bánh cắt 2 phần bằng nhau cho 2 người. Mỗi người được mấy phần?",
+        "answer": "1"
+      },
+      {
+        "prompt_vi": "Một bánh cắt 4 phần bằng nhau cho 2 người. Mỗi người được mấy phần?",
+        "answer": "2"
+      }
+    ]
+  },
+  {
+    "id": "toannangcao_list_chokeo",
+    "subject": "toannangcao",
+    "title": {
+      "vi": "Cho kẹo",
+      "en": "Candy giving"
+    },
+    "difficulty": "D",
+    "free": false,
+    "screen": "ChoKeoGameFragment",
+    "mechanic": "count",
+    "objective_vi": "Tính số kẹo còn lại sau khi cho các bạn.",
+    "practice": [
+      {
+        "prompt_vi": "Có 7 cái kẹo, cho bạn 2 cái. Còn mấy cái?",
+        "answer": "5"
+      },
+      {
+        "prompt_vi": "Có 10 cái kẹo, cho 3 bạn, mỗi bạn 2 cái. Còn mấy cái?",
+        "answer": "4"
+      }
+    ]
+  },
+  {
+    "id": "toannangcao_list_conghinh",
+    "subject": "toannangcao",
+    "title": {
+      "vi": "Cộng hình",
+      "en": "Shape addition"
+    },
+    "difficulty": "D",
+    "free": false,
+    "screen": "CongHinhGameFragment",
+    "mechanic": "count",
+    "objective_vi": "Gộp hai nhóm hình rồi đếm tổng số hình.",
+    "practice": [
+      {
+        "prompt_vi": "3 hình tròn gộp với 2 hình tròn. Có tất cả mấy hình?",
+        "answer": "5"
+      },
+      {
+        "prompt_vi": "4 hình vuông gộp với 3 hình vuông. Có tất cả mấy hình?",
+        "answer": "7"
+      }
+    ]
+  },
+  {
+    "id": "toannangcao_list_congtraicay",
+    "subject": "toannangcao",
+    "title": {
+      "vi": "Cộng trái cây",
+      "en": "Fruit addition"
+    },
+    "difficulty": "D",
+    "free": false,
+    "screen": "CongTraiCayGameFragment",
+    "mechanic": "count",
+    "objective_vi": "Cộng số trái cây ở hai đĩa để ra tổng.",
+    "practice": [
+      {
+        "prompt_vi": "Rổ có 5 quả táo, thêm 3 quả. Có tất cả mấy quả?",
+        "answer": "8"
+      },
+      {
+        "prompt_vi": "Một đĩa 4 quả cam và một đĩa 6 quả cam. Có tất cả mấy quả?",
+        "answer": "10"
+      }
+    ]
+  },
+  {
+    "id": "toannangcao_list_dayso",
+    "subject": "toannangcao",
+    "title": {
+      "vi": "Dãy số",
+      "en": "Number sequence"
+    },
+    "difficulty": "D",
+    "free": false,
+    "screen": "DaySoGameFragment",
+    "mechanic": "sequence",
+    "objective_vi": "Tìm số tiếp theo trong dãy theo đúng quy luật.",
+    "practice": [
+      {
+        "prompt_vi": "Dãy 2, 4, 6, 8. Số tiếp theo là số nào?",
+        "answer": "10"
+      },
+      {
+        "prompt_vi": "Dãy 1, 3, 5, 7. Số tiếp theo là số nào?",
+        "answer": "9"
+      }
+    ]
+  },
+  {
+    "id": "toannangcao_list_dembantay",
+    "subject": "toannangcao",
+    "title": {
+      "vi": "Đếm bàn tay",
+      "en": "Count fingers"
+    },
+    "difficulty": "D",
+    "free": false,
+    "screen": "DemBanTayGameFragment",
+    "mechanic": "count",
+    "objective_vi": "Đếm số ngón tay đang giơ ở một hoặc hai bàn tay.",
+    "practice": [
+      {
+        "prompt_vi": "Một bàn tay giơ 4 ngón. Có mấy ngón?",
+        "answer": "4"
+      },
+      {
+        "prompt_vi": "Tay trái giơ 5 ngón, tay phải giơ 2 ngón. Có tất cả mấy ngón?",
+        "answer": "7"
+      }
+    ]
+  },
+  {
+    "id": "toannangcao_list_demdoanday",
+    "subject": "toannangcao",
+    "title": {
+      "vi": "Đếm đoạn dây",
+      "en": "Count the wire"
+    },
+    "difficulty": "D",
+    "free": false,
+    "screen": "DemDoanDayGameFragment",
+    "mechanic": "count",
+    "objective_vi": "Đếm số đoạn dây sau khi sợi dây thẳng bị cắt.",
+    "practice": [
+      {
+        "prompt_vi": "Cắt 2 nhát trên một sợi dây thẳng, các nhát không trùng. Được mấy đoạn?",
+        "answer": "3"
+      },
+      {
+        "prompt_vi": "Một sợi dây thẳng có 5 đoạn. Đã cắt mấy nhát?",
+        "answer": "4"
+      }
+    ]
+  },
+  {
+    "id": "toannangcao_list_demdongvatnuoi",
+    "subject": "toannangcao",
+    "title": {
+      "vi": "Đếm động vật nuôi",
+      "en": "Count pets"
+    },
+    "difficulty": "D",
+    "free": false,
+    "screen": "DemDongVatNuoiGameFragment",
+    "mechanic": "count",
+    "objective_vi": "Đếm số con vật nuôi đang có trong vườn.",
+    "practice": [
+      {
+        "prompt_vi": "Vườn có 3 chú gà và 2 chú vịt. Có tất cả mấy con?",
+        "answer": "5"
+      },
+      {
+        "prompt_vi": "Có 4 chú mèo, 1 chú chạy đi. Còn mấy chú?",
+        "answer": "3"
+      }
+    ]
+  },
+  {
+    "id": "toannangcao_list_demgach",
+    "subject": "toannangcao",
+    "title": {
+      "vi": "Đếm gạch",
+      "en": "Count bricks"
+    },
+    "difficulty": "D",
+    "free": false,
+    "screen": "DemGachGameFragment",
+    "mechanic": "count",
+    "objective_vi": "Đếm số viên gạch trên các hàng của bức tường.",
+    "practice": [
+      {
+        "prompt_vi": "Một hàng có 6 viên gạch. Có mấy viên?",
+        "answer": "6"
+      },
+      {
+        "prompt_vi": "Hai hàng, mỗi hàng 4 viên. Có tất cả mấy viên?",
+        "answer": "8"
+      }
+    ]
+  },
+  {
+    "id": "toannangcao_list_demgachkhuyet",
+    "subject": "toannangcao",
+    "title": {
+      "vi": "Đếm gạch khuyết",
+      "en": "Count missing bricks"
+    },
+    "difficulty": "D",
+    "free": false,
+    "screen": "DemGachKhuyetGameFragment",
+    "mechanic": "count",
+    "objective_vi": "Đếm số viên gạch còn thiếu để đủ hàng.",
+    "practice": [
+      {
+        "prompt_vi": "Hàng cần 9 viên, đã có 4 viên. Còn thiếu mấy viên?",
+        "answer": "5"
+      },
+      {
+        "prompt_vi": "Bức tường cần 10 viên, đã xếp 7 viên. Còn thiếu mấy viên?",
+        "answer": "3"
+      }
+    ]
+  },
+  {
+    "id": "toannangcao_list_demhinh",
+    "subject": "toannangcao",
+    "title": {
+      "vi": "Đếm hình",
+      "en": "Count shapes"
+    },
+    "difficulty": "D",
+    "free": false,
+    "screen": "DemHinhGameFragment",
+    "mechanic": "count",
+    "objective_vi": "Đếm số hình đang thấy, kể cả hình lớn ôm các hình nhỏ.",
+    "practice": [
+      {
+        "prompt_vi": "Có 4 hình tròn to và 2 hình tròn nhỏ. Có tất cả mấy hình tròn?",
+        "answer": "6"
+      },
+      {
+        "prompt_vi": "Một hình vuông chia thành 4 ô vuông nhỏ. Đếm cả ô nhỏ lẫn hình to thì có mấy hình vuông?",
+        "answer": "5"
+      }
+    ]
+  },
+  {
+    "id": "toannangcao_list_demhinhquyluat",
+    "subject": "toannangcao",
+    "title": {
+      "vi": "Đếm hình quy luật",
+      "en": "Count shapes with pattern"
+    },
+    "difficulty": "D",
+    "free": false,
+    "screen": "DemHinhQuyLuatGameFragment",
+    "mechanic": "sequence",
+    "objective_vi": "Nhìn quy luật của dãy hình và tìm hình hoặc số hình tiếp theo.",
+    "practice": [
+      {
+        "prompt_vi": "Dãy hình tròn, vuông, tròn, vuông. Hình tiếp theo là hình nào?",
+        "answer": "tròn"
+      },
+      {
+        "prompt_vi": "Quy luật mỗi bước thêm 1 ngôi sao: 1, rồi 2, rồi 3. Bước tiếp theo có mấy ngôi sao?",
+        "answer": "4"
+      }
+    ]
+  },
+  {
+    "id": "toannangcao_list_demtaytraiphai",
+    "subject": "toannangcao",
+    "title": {
+      "vi": "Đếm tay trái phải",
+      "en": "Count left and right hands"
+    },
+    "difficulty": "D",
+    "free": false,
+    "screen": "DemTayPhaiGameFragment",
+    "mechanic": "count",
+    "objective_vi": "Đếm ngón tay trái và tay phải rồi so sánh hai bên.",
+    "practice": [
+      {
+        "prompt_vi": "Tay trái giơ 3 ngón, tay phải giơ 5 ngón. Tay nào giơ nhiều hơn?",
+        "answer": "tay phải"
+      },
+      {
+        "prompt_vi": "Tay trái giơ 2 ngón, tay phải giơ 2 ngón. Hai tay có tất cả mấy ngón?",
+        "answer": "4"
+      }
+    ]
+  },
+  {
+    "id": "toannangcao_list_demtiengga",
+    "subject": "toannangcao",
+    "title": {
+      "vi": "Đếm tiếng gà",
+      "en": "Count chicken crows"
+    },
+    "difficulty": "D",
+    "free": false,
+    "screen": "DemTiengGameFragment",
+    "mechanic": "listen",
+    "objective_vi": "Nghe tiếng gà gáy rồi đếm xem có bao nhiêu tiếng.",
+    "practice": [
+      {
+        "prompt_vi": "Nghe ba tiếng: ò ó o, ò ó o, ò ó o. Có mấy tiếng gà?",
+        "answer": "3"
+      },
+      {
+        "prompt_vi": "Buổi sáng có 5 tiếng gà, thêm 1 tiếng nữa. Có tất cả mấy tiếng?",
+        "answer": "6"
+      }
+    ]
+  },
+  {
+    "id": "toannangcao_list_themquediem",
+    "subject": "toannangcao",
+    "title": {
+      "vi": "Thêm que diêm",
+      "en": "Add Matchsticks"
+    },
+    "difficulty": "D",
+    "free": false,
+    "screen": "BieuThucDiemThemDiemGameFragment",
+    "mechanic": "puzzle",
+    "objective_vi": "Thêm đủ que diêm để hình có đúng số que được yêu cầu.",
+    "practice": [
+      {
+        "prompt_vi": "Hình cần 6 que, đang có 4 que. Phải thêm mấy que?",
+        "answer": "2"
+      },
+      {
+        "prompt_vi": "Hình cần 8 que, đang có 5 que. Phải thêm mấy que?",
+        "answer": "3"
+      }
+    ]
+  },
+  {
+    "id": "toannangcao_list_botquediem",
+    "subject": "toannangcao",
+    "title": {
+      "vi": "Bớt que diêm",
+      "en": "Remove Matchsticks"
+    },
+    "difficulty": "D",
+    "free": false,
+    "screen": "BieuThucDiemBotDiemGameFragment",
+    "mechanic": "puzzle",
+    "objective_vi": "Bớt đúng số que diêm để còn lại số que được yêu cầu.",
+    "practice": [
+      {
+        "prompt_vi": "Một hình vuông có 4 que. Bớt 1 que thì còn mấy que?",
+        "answer": "3"
+      },
+      {
+        "prompt_vi": "Có 7 que. Bớt 2 que thì còn mấy que?",
+        "answer": "5"
+      }
+    ]
+  },
+  {
+    "id": "toannangcao_list_dichuyenquediem",
+    "subject": "toannangcao",
+    "title": {
+      "vi": "Dịch chuyển que diêm",
+      "en": "Move Matchsticks"
+    },
+    "difficulty": "D",
+    "free": false,
+    "screen": "BieuThucDiemDiChuyenGameFragment",
+    "mechanic": "drag",
+    "objective_vi": "Chuyển que diêm từ nhóm này sang nhóm kia để hai nhóm bằng nhau.",
+    "practice": [
+      {
+        "prompt_vi": "Nhóm trái 5 que, nhóm phải 3 que. Chuyển mấy que từ trái sang phải để hai nhóm bằng nhau?",
+        "answer": "1"
+      },
+      {
+        "prompt_vi": "Nhóm trái 6 que, nhóm phải 2 que. Chuyển mấy que từ trái sang phải để hai nhóm bằng nhau?",
+        "answer": "2"
+      }
+    ]
+  },
+  {
+    "id": "toannangcao_list_dienhop",
+    "subject": "toannangcao",
+    "title": {
+      "vi": "Điền hộp",
+      "en": "Fill in boxes"
+    },
+    "difficulty": "D",
+    "free": false,
+    "screen": "DienHopGameFragment",
+    "mechanic": "puzzle",
+    "objective_vi": "Điền số còn thiếu vào ô trống để mỗi số trong hàng chỉ xuất hiện một lần.",
+    "practice": [
+      {
+        "prompt_vi": "Hàng dùng mỗi số 1, 2, 3 đúng một lần. Đã có 1 và 3. Ô trống là số nào?",
+        "answer": "2"
+      },
+      {
+        "prompt_vi": "Hàng số liên tiếp kết thúc bằng 4, 5. Ô đầu đang trống là số mấy?",
+        "answer": "3"
+      }
+    ]
+  },
+  {
+    "id": "toannangcao_list_demvongtronchuabong",
+    "subject": "toannangcao",
+    "title": {
+      "vi": "Đếm vòng tròn chứa bóng",
+      "en": "Count the circles containing the ball"
+    },
+    "difficulty": "D",
+    "free": false,
+    "screen": "BongTrongHinhTronGameFragment",
+    "mechanic": "count",
+    "objective_vi": "Đếm số vòng tròn đang bao quanh quả bóng.",
+    "practice": [
+      {
+        "prompt_vi": "Quả bóng nằm trong 1 vòng nhỏ, vòng nhỏ nằm trong 1 vòng to. Có mấy vòng chứa bóng?",
+        "answer": "2"
+      },
+      {
+        "prompt_vi": "Quả bóng nằm trong 3 vòng lồng nhau. Có mấy vòng chứa bóng?",
+        "answer": "3"
+      }
+    ]
+  },
+  {
+    "id": "toannangcao_list_doitien",
+    "subject": "toannangcao",
+    "title": {
+      "vi": "Đổi tiền",
+      "en": "Money exchange"
+    },
+    "difficulty": "D",
+    "free": false,
+    "screen": "DoiTienGameFragment",
+    "mechanic": "count",
+    "objective_vi": "Đổi tờ tiền lớn thành các tờ nhỏ có cùng giá trị.",
+    "practice": [
+      {
+        "prompt_vi": "1 tờ 10 nghìn đổi ra các tờ 5 nghìn. Được mấy tờ?",
+        "answer": "2"
+      },
+      {
+        "prompt_vi": "1 tờ 10 nghìn đổi ra các tờ 2 nghìn. Được mấy tờ?",
+        "answer": "5"
+      }
+    ]
+  },
+  {
+    "id": "toannangcao_list_doixu",
+    "subject": "toannangcao",
+    "title": {
+      "vi": "Đổi xu",
+      "en": "Coin exchange"
+    },
+    "difficulty": "D",
+    "free": false,
+    "screen": "DoiXuGameFragment",
+    "mechanic": "count",
+    "objective_vi": "Đổi một xu lớn thành nhiều xu nhỏ cho đủ cùng số tiền.",
+    "practice": [
+      {
+        "prompt_vi": "1 xu trị giá 5 đổi ra các xu trị giá 1. Được mấy xu?",
+        "answer": "5"
+      },
+      {
+        "prompt_vi": "1 xu trị giá 10 đổi ra các xu trị giá 5. Được mấy xu?",
+        "answer": "2"
+      }
+    ]
+  },
+  {
+    "id": "toannangcao_list_dotonhen",
+    "subject": "toannangcao",
+    "title": {
+      "vi": "Đo tơ nhện",
+      "en": "Spider silk measurement"
+    },
+    "difficulty": "D",
+    "free": false,
+    "screen": "DoToNhenGameFragment",
+    "mechanic": "count",
+    "objective_vi": "Đo độ dài tơ nhện bằng cách đếm các đoạn bằng nhau.",
+    "practice": [
+      {
+        "prompt_vi": "Tơ nhện dài 3 đoạn. Tơ dài mấy đoạn?",
+        "answer": "3"
+      },
+      {
+        "prompt_vi": "Tơ ngắn dài 2 đoạn, tơ dài gấp đôi tơ ngắn. Tơ dài mấy đoạn?",
+        "answer": "4"
+      }
+    ]
+  },
+  {
+    "id": "toannangcao_list_duongongbay",
+    "subject": "toannangcao",
+    "title": {
+      "vi": "Đường ong bay",
+      "en": "Flying bee trail"
+    },
+    "difficulty": "D",
+    "free": false,
+    "screen": "DuongOngBayGameFragment",
+    "mechanic": "puzzle",
+    "objective_vi": "Tìm ô tiếp theo trên đường ong bay theo bước nhảy đều.",
+    "practice": [
+      {
+        "prompt_vi": "Ong bay theo số tăng thêm 2: 2, 4, 6. Số tiếp theo là số nào?",
+        "answer": "8"
+      },
+      {
+        "prompt_vi": "Ong ở ô 1, mỗi lần bay thêm 2 ô. Sau 2 lần bay thì đến ô số mấy?",
+        "answer": "5"
+      }
+    ]
+  },
+  {
+    "id": "toannangcao_list_hinhnangnhe",
+    "subject": "toannangcao",
+    "title": {
+      "vi": "Hình nặng nhẹ",
+      "en": "Heavy and light shapes"
+    },
+    "difficulty": "D",
+    "free": false,
+    "screen": "HopNangNheGameFragment",
+    "mechanic": "count",
+    "objective_vi": "So số khối của hai hình và chọn hình nặng hơn hoặc nhận ra hai hình bằng nhau.",
+    "practice": [
+      {
+        "prompt_vi": "Hình A có 2 khối, hình B có 5 khối. Hình nào nặng hơn?",
+        "answer": "hình B"
+      },
+      {
+        "prompt_vi": "Hình C và hình D đều có 4 khối. Hai hình nặng ra sao?",
+        "answer": "bằng nhau"
+      }
+    ]
+  },
+  {
+    "id": "toannangcao_list_lanhdiaong",
+    "subject": "toannangcao",
+    "title": {
+      "vi": "Lãnh địa ong",
+      "en": "Bee territory"
+    },
+    "difficulty": "D",
+    "free": false,
+    "screen": "LanhDiaOngGameFragment",
+    "mechanic": "puzzle",
+    "objective_vi": "Chia các ô vườn thành những vùng bằng nhau cho mỗi đàn ong.",
+    "practice": [
+      {
+        "prompt_vi": "Vườn có 8 ô, chia đều cho 2 đàn ong. Mỗi đàn được mấy ô?",
+        "answer": "4"
+      },
+      {
+        "prompt_vi": "Vườn có 9 ô, chia đều cho 3 đàn ong. Mỗi đàn được mấy ô?",
+        "answer": "3"
+      }
+    ]
+  },
+  {
+    "id": "toannangcao_list_laphoptrong",
+    "subject": "toannangcao",
+    "title": {
+      "vi": "Lấp hộp trống",
+      "en": "Fill in the blank box"
+    },
+    "difficulty": "D",
+    "free": false,
+    "screen": "LapHopTrongGameFragment",
+    "mechanic": "sequence",
+    "objective_vi": "Điền số đúng vào hộp trống để dãy số đi đúng quy luật.",
+    "practice": [
+      {
+        "prompt_vi": "Dãy 5, 10, 15, rồi đến hộp trống. Hộp trống là số nào?",
+        "answer": "20"
+      },
+      {
+        "prompt_vi": "Dãy 9, 8, 7, rồi đến hộp trống. Hộp trống là số nào?",
+        "answer": "6"
+      }
+    ]
+  },
+  {
+    "id": "toannangcao_list_loaibohinh",
+    "subject": "toannangcao",
+    "title": {
+      "vi": "Loại bỏ hình",
+      "en": "Shape elimination"
+    },
+    "difficulty": "D",
+    "free": false,
+    "screen": "LoaiBoHinhGameFragment",
+    "mechanic": "match",
+    "objective_vi": "Chọn hình hoặc số khác quy luật để loại ra khỏi nhóm.",
+    "practice": [
+      {
+        "prompt_vi": "Nhóm hình tròn, tròn, vuông, tròn. Hình nào cần loại?",
+        "answer": "vuông"
+      },
+      {
+        "prompt_vi": "Nhóm số 2, 4, 6, 9. Số nào khác quy luật cần loại?",
+        "answer": "9"
+      }
+    ]
+  },
+  {
+    "id": "toannangcao_list_mahoacaesar",
+    "subject": "toannangcao",
+    "title": {
+      "vi": "Mã hóa Caesar",
+      "en": "Caesar cipher"
+    },
+    "difficulty": "D",
+    "free": false,
+    "screen": "MaHoaCaesarGameFragment",
+    "mechanic": "sequence",
+    "objective_vi": "Đổi mỗi chữ thành chữ đứng ngay sau nó trong bảng chữ cái.",
+    "practice": [
+      {
+        "prompt_vi": "Quy luật lấy chữ liền sau. Chữ A đổi thành chữ nào?",
+        "answer": "B"
+      },
+      {
+        "prompt_vi": "Quy luật lấy chữ liền sau. Chữ M đổi thành chữ nào?",
+        "answer": "N"
+      }
+    ]
+  },
+  {
+    "id": "toannangcao_list_ngaymai",
+    "subject": "toannangcao",
+    "title": {
+      "vi": "Ngày mai",
+      "en": "Tomorrow"
+    },
+    "difficulty": "D",
+    "free": false,
+    "screen": "NgayMaiGameFragment",
+    "mechanic": "sequence",
+    "objective_vi": "Nói đúng tên ngày đứng ngay sau ngày hôm nay.",
+    "practice": [
+      {
+        "prompt_vi": "Hôm nay là thứ Hai. Ngày mai là thứ mấy?",
+        "answer": "thứ Ba"
+      },
+      {
+        "prompt_vi": "Hôm nay là thứ Sáu. Ngày mai là thứ mấy?",
+        "answer": "thứ Bảy"
+      }
+    ]
+  },
+  {
+    "id": "toannangcao_list_ngaythu",
+    "subject": "toannangcao",
+    "title": {
+      "vi": "Ngày thứ",
+      "en": "Day of week"
+    },
+    "difficulty": "D",
+    "free": false,
+    "screen": "NgayThuGameFragment",
+    "mechanic": "match",
+    "objective_vi": "Nhìn ngày trên lịch và chọn đúng thứ của ngày đó.",
+    "practice": [
+      {
+        "prompt_vi": "Nếu thứ Hai là ngày 1 thì ngày 2 là thứ mấy?",
+        "answer": "thứ Ba"
+      },
+      {
+        "prompt_vi": "Nếu Chủ nhật là ngày 7 thì ngày 6 là thứ mấy?",
+        "answer": "thứ Bảy"
+      }
+    ]
+  },
+  {
+    "id": "toannangcao_list_tuansau",
+    "subject": "toannangcao",
+    "title": {
+      "vi": "Tuần sau",
+      "en": "Next week"
+    },
+    "difficulty": "D",
+    "free": false,
+    "screen": "TuanSauGameFragment",
+    "mechanic": "sequence",
+    "objective_vi": "Tính ngày cùng thứ ở tuần kế tiếp.",
+    "practice": [
+      {
+        "prompt_vi": "Thứ Tư tuần này là ngày 3. Thứ Tư tuần sau là ngày mấy?",
+        "answer": "10"
+      },
+      {
+        "prompt_vi": "Ngày 12 là thứ Hai. Thứ Hai tuần sau là ngày mấy?",
+        "answer": "19"
+      }
+    ]
+  },
+  {
+    "id": "toannangcao_list_nhadiem",
+    "subject": "toannangcao",
+    "title": {
+      "vi": "Nhà diêm",
+      "en": "Matchsticks House"
+    },
+    "difficulty": "D",
+    "free": false,
+    "screen": "NhaDiemGameFragment",
+    "mechanic": "puzzle",
+    "objective_vi": "Đếm số que diêm cần để dựng các ngôi nhà theo mẫu.",
+    "practice": [
+      {
+        "prompt_vi": "Một nhà có 4 que tường. Thêm 2 que mái thì nhà đó có mấy que?",
+        "answer": "6"
+      },
+      {
+        "prompt_vi": "Hai nhà đứng riêng, mỗi nhà 6 que. Cần tất cả mấy que?",
+        "answer": "12"
+      }
+    ]
+  },
+  {
+    "id": "toannangcao_list_o5so",
+    "subject": "toannangcao",
+    "title": {
+      "vi": "Ô 5 số",
+      "en": "5 number cells"
+    },
+    "difficulty": "D",
+    "free": false,
+    "screen": "O5SoGameFragment",
+    "mechanic": "puzzle",
+    "objective_vi": "Điền các số từ 1 đến 5 vào năm ô, mỗi số chỉ dùng một lần.",
+    "practice": [
+      {
+        "prompt_vi": "Năm ô dùng 1, 2, 3, 4, 5 mỗi số một lần. Đã có 1, 2, 4, 5. Ô trống là số nào?",
+        "answer": "3"
+      },
+      {
+        "prompt_vi": "Tổng của 1 + 2 + 3 + 4 + 5 bằng bao nhiêu?",
+        "answer": "15"
+      }
+    ]
+  },
+  {
+    "id": "toannangcao_list_quangduongchu",
+    "subject": "toannangcao",
+    "title": {
+      "vi": "Quãng đường chữ",
+      "en": "Letter path"
+    },
+    "difficulty": "D",
+    "free": false,
+    "screen": "QuangDuongChuGameFragment",
+    "mechanic": "puzzle",
+    "objective_vi": "Đi theo các chữ cái và đếm số bước hoặc số chữ trên quãng đường.",
+    "practice": [
+      {
+        "prompt_vi": "Đường đi qua A, B, C, D. Từ A đến D có mấy bước?",
+        "answer": "3"
+      },
+      {
+        "prompt_vi": "Đếm các chữ từ A đến E, tính cả A và E. Có mấy chữ?",
+        "answer": "5"
+      }
+    ]
+  },
+  {
+    "id": "toannangcao_list_quyluatchu",
+    "subject": "toannangcao",
+    "title": {
+      "vi": "Quy luật chữ",
+      "en": "Letter pattern"
+    },
+    "difficulty": "D",
+    "free": false,
+    "screen": "QuyLuatChuGameFragment",
+    "mechanic": "sequence",
+    "objective_vi": "Tìm chữ tiếp theo trong dãy chữ theo đúng quy luật.",
+    "practice": [
+      {
+        "prompt_vi": "Dãy A, C, E, G. Chữ tiếp theo là chữ nào?",
+        "answer": "I"
+      },
+      {
+        "prompt_vi": "Dãy B, C, D, E. Chữ tiếp theo là chữ nào?",
+        "answer": "F"
+      }
+    ]
+  },
+  {
+    "id": "toannangcao_list_songaytuan",
+    "subject": "toannangcao",
+    "title": {
+      "vi": "Số ngày tuần",
+      "en": "Days of the week"
+    },
+    "difficulty": "D",
+    "free": false,
+    "screen": "SoNgayTuanGameFragment",
+    "mechanic": "count",
+    "objective_vi": "Đếm số ngày trong một tuần và trong vài tuần.",
+    "practice": [
+      {
+        "prompt_vi": "Một tuần có mấy ngày?",
+        "answer": "7"
+      },
+      {
+        "prompt_vi": "Hai tuần có tất cả mấy ngày?",
+        "answer": "14"
+      }
+    ]
+  },
+  {
+    "id": "toannangcao_list_tamopsango",
+    "subject": "toannangcao",
+    "title": {
+      "vi": "Tấm ốp sàn gỗ",
+      "en": "Wood floor panels"
+    },
+    "difficulty": "D",
+    "free": false,
+    "screen": "GoOpSanGameFragment",
+    "mechanic": "puzzle",
+    "objective_vi": "Tính số tấm gỗ cần để lát kín mặt sàn.",
+    "practice": [
+      {
+        "prompt_vi": "Sàn có 2 hàng, mỗi hàng 3 tấm. Cần mấy tấm để lát kín?",
+        "answer": "6"
+      },
+      {
+        "prompt_vi": "Sàn cần 8 tấm, đã lát 5 tấm. Còn thiếu mấy tấm?",
+        "answer": "3"
+      }
+    ]
+  },
+  {
+    "id": "toannangcao_list_taopheptinhpv20",
+    "subject": "toannangcao",
+    "title": {
+      "vi": "Tạo phép tính phạm vi 20",
+      "en": "Create math operation within 20"
+    },
+    "difficulty": "D",
+    "free": false,
+    "screen": "TaoPhepTinhPhamVi20GameFragment",
+    "mechanic": "puzzle",
+    "objective_vi": "Ghép các số trong phạm vi 20 thành một phép tính đúng.",
+    "practice": [
+      {
+        "prompt_vi": "Điền số vào chỗ trống: 7 + ? = 15. Số đó là số nào?",
+        "answer": "8"
+      },
+      {
+        "prompt_vi": "Điền số vào chỗ trống: 12 + 5 = ?. Kết quả là số nào?",
+        "answer": "17"
+      }
+    ]
+  },
+  {
+    "id": "toannangcao_list_taopheptinhpv50",
+    "subject": "toannangcao",
+    "title": {
+      "vi": "Tạo phép tính phạm vi 50",
+      "en": "Create math operation within 50"
+    },
+    "difficulty": "D",
+    "free": false,
+    "screen": "TaoPhepTinhPhamVi50GameFragment",
+    "mechanic": "puzzle",
+    "objective_vi": "Ghép các số trong phạm vi 50 thành một phép tính đúng.",
+    "practice": [
+      {
+        "prompt_vi": "Điền số vào chỗ trống: 20 + ? = 35. Số đó là số nào?",
+        "answer": "15"
+      },
+      {
+        "prompt_vi": "Điền số vào chỗ trống: 40 - 18 = ?. Kết quả là số nào?",
+        "answer": "22"
+      }
+    ]
+  },
+  {
+    "id": "toannangcao_list_taopheptinhpv100",
+    "subject": "toannangcao",
+    "title": {
+      "vi": "Tạo phép tính phạm vi 100",
+      "en": "Create math operation within 100"
+    },
+    "difficulty": "D",
+    "free": false,
+    "screen": "TaoPhepTinhPhamVi100GameFragment",
+    "mechanic": "puzzle",
+    "objective_vi": "Ghép các số trong phạm vi 100 thành một phép tính đúng.",
+    "practice": [
+      {
+        "prompt_vi": "Điền số vào chỗ trống: 60 + ? = 100. Số đó là số nào?",
+        "answer": "40"
+      },
+      {
+        "prompt_vi": "Điền số vào chỗ trống: 75 - 25 = ?. Kết quả là số nào?",
+        "answer": "50"
+      }
+    ]
+  },
+  {
+    "id": "toannangcao_list_thapvuongtron",
+    "subject": "toannangcao",
+    "title": {
+      "vi": "Tháp vuông tròn",
+      "en": "Square circle tower"
+    },
+    "difficulty": "D",
+    "free": false,
+    "screen": "ThapVuongTronGameFragment",
+    "mechanic": "sequence",
+    "objective_vi": "Xếp tầng tháp xen kẽ hình tròn và hình vuông đúng quy luật.",
+    "practice": [
+      {
+        "prompt_vi": "Tháp xếp tròn, vuông, tròn, vuông. Tầng tiếp theo là hình nào?",
+        "answer": "tròn"
+      },
+      {
+        "prompt_vi": "Tháp có 3 tầng vuông và 3 tầng tròn. Có tất cả mấy tầng?",
+        "answer": "6"
+      }
+    ]
+  },
+  {
+    "id": "toannangcao_list_tinhgionhay",
+    "subject": "toannangcao",
+    "title": {
+      "vi": "Tính giờ nhảy",
+      "en": "Calculate jumping hours"
+    },
+    "difficulty": "D",
+    "free": false,
+    "screen": "TinhGioNhayGameFragment",
+    "mechanic": "count",
+    "objective_vi": "Tính giờ mới sau khi kim giờ nhảy thêm vài giờ.",
+    "practice": [
+      {
+        "prompt_vi": "Bây giờ là 2 giờ, kim giờ nhảy thêm 3 giờ. Thành mấy giờ?",
+        "answer": "5"
+      },
+      {
+        "prompt_vi": "Bây giờ là 8 giờ, kim giờ nhảy thêm 4 giờ. Thành mấy giờ?",
+        "answer": "12"
+      }
+    ]
+  },
+  {
+    "id": "toannangcao_list_toanchuthappv10",
+    "subject": "toannangcao",
+    "title": {
+      "vi": "Toán chữ thập phạm vi 10",
+      "en": "Crossword math within 10"
+    },
+    "difficulty": "D",
+    "free": false,
+    "screen": "ChuThapGameFragment",
+    "mechanic": "puzzle",
+    "objective_vi": "Điền số trong phạm vi 10 để phép tính ngang và dọc đều đúng.",
+    "practice": [
+      {
+        "prompt_vi": "Hàng ngang: 2 + 3 = ?. Kết quả là số nào?",
+        "answer": "5"
+      },
+      {
+        "prompt_vi": "Cột dọc: 4 + 1 = ?. Kết quả là số nào?",
+        "answer": "5"
+      }
+    ]
+  },
+  {
+    "id": "toannangcao_list_toanchuthappv20",
+    "subject": "toannangcao",
+    "title": {
+      "vi": "Toán chữ thập phạm vi 20",
+      "en": "Crossword math within 20"
+    },
+    "difficulty": "D",
+    "free": false,
+    "screen": "ChuThap19GameFragment",
+    "mechanic": "puzzle",
+    "objective_vi": "Điền số trong phạm vi 20 để phép tính ngang và dọc đều đúng.",
+    "practice": [
+      {
+        "prompt_vi": "Hàng ngang: 8 + 7 = ?. Kết quả là số nào?",
+        "answer": "15"
+      },
+      {
+        "prompt_vi": "Cột dọc: 12 + 6 = ?. Kết quả là số nào?",
+        "answer": "18"
+      }
+    ]
+  },
+  {
+    "id": "toannangcao_list_toanchuthappv50",
+    "subject": "toannangcao",
+    "title": {
+      "vi": "Toán chữ thập phạm vi 50",
+      "en": "Crossword math within 50"
+    },
+    "difficulty": "D",
+    "free": false,
+    "screen": "ChuThap49GameFragment",
+    "mechanic": "puzzle",
+    "objective_vi": "Điền số trong phạm vi 50 để phép tính ngang và dọc đều đúng.",
+    "practice": [
+      {
+        "prompt_vi": "Hàng ngang: 20 + 15 = ?. Kết quả là số nào?",
+        "answer": "35"
+      },
+      {
+        "prompt_vi": "Cột dọc: 40 - 10 = ?. Kết quả là số nào?",
+        "answer": "30"
+      }
+    ]
+  },
+  {
+    "id": "toannangcao_list_toanchuthappv100",
+    "subject": "toannangcao",
+    "title": {
+      "vi": "Toán chữ thập phạm vi 100",
+      "en": "Crossword math within 100"
+    },
+    "difficulty": "D",
+    "free": false,
+    "screen": "ChuThap99GameFragment",
+    "mechanic": "puzzle",
+    "objective_vi": "Điền số trong phạm vi 100 để phép tính ngang và dọc đều đúng.",
+    "practice": [
+      {
+        "prompt_vi": "Hàng ngang: 45 + 25 = ?. Kết quả là số nào?",
+        "answer": "70"
+      },
+      {
+        "prompt_vi": "Cột dọc: 90 - 30 = ?. Kết quả là số nào?",
+        "answer": "60"
+      }
+    ]
+  },
+  {
+    "id": "toannangcao_list_tongcanhtamgiac",
+    "subject": "toannangcao",
+    "title": {
+      "vi": "Tổng cạnh tam giác",
+      "en": "Sum of triangle sides"
+    },
+    "difficulty": "D",
+    "free": false,
+    "screen": "TongCanhTamGiacGameFragment",
+    "mechanic": "puzzle",
+    "objective_vi": "Tính tổng các số trên một cạnh tam giác và tìm số còn thiếu.",
+    "practice": [
+      {
+        "prompt_vi": "Một cạnh có ba số 1, 2 và 3. Tổng cạnh đó là bao nhiêu?",
+        "answer": "6"
+      },
+      {
+        "prompt_vi": "Cạnh cần tổng 9, đã có 2 và 3. Số còn thiếu là số nào?",
+        "answer": "4"
+      }
+    ]
+  },
+  {
+    "id": "toannangcao_list_tuantruoc",
+    "subject": "toannangcao",
+    "title": {
+      "vi": "Tuần trước",
+      "en": "Last week"
+    },
+    "difficulty": "D",
+    "free": false,
+    "screen": "TuanTruocGameFragment",
+    "mechanic": "sequence",
+    "objective_vi": "Tính ngày cùng thứ ở tuần ngay trước.",
+    "practice": [
+      {
+        "prompt_vi": "Thứ Sáu tuần này là ngày 20. Thứ Sáu tuần trước là ngày mấy?",
+        "answer": "13"
+      },
+      {
+        "prompt_vi": "Ngày 15 là thứ Ba. Thứ Ba tuần trước là ngày mấy?",
+        "answer": "8"
+      }
+    ]
+  },
+  {
+    "id": "toannangcao_list_xeppheptoan",
+    "subject": "toannangcao",
+    "title": {
+      "vi": "Xếp phép toán",
+      "en": "Arrange operations"
+    },
+    "difficulty": "D",
+    "free": false,
+    "screen": "PuzzleCalculationGameFragment",
+    "mechanic": "sequence",
+    "objective_vi": "Làm các bước tính theo đúng thứ tự để ra kết quả cuối.",
+    "practice": [
+      {
+        "prompt_vi": "Làm 2 + 3 trước được 5, rồi cộng thêm 1. Kết quả cuối là bao nhiêu?",
+        "answer": "6"
+      },
+      {
+        "prompt_vi": "Làm 8 - 2 trước được 6, rồi bớt tiếp 1. Kết quả cuối là bao nhiêu?",
+        "answer": "5"
+      }
+    ]
+  },
+  {
+    "id": "toannangcao_list_xucxac",
+    "subject": "toannangcao",
+    "title": {
+      "vi": "Xúc xắc",
+      "en": "Dice"
+    },
+    "difficulty": "D",
+    "free": false,
+    "screen": "XucXacGameFragment",
+    "mechanic": "count",
+    "objective_vi": "Đếm chấm trên mặt xúc xắc và tính mặt đối diện.",
+    "practice": [
+      {
+        "prompt_vi": "Mặt này có 4 chấm, mặt kia có 3 chấm. Hai mặt có tất cả mấy chấm?",
+        "answer": "7"
+      },
+      {
+        "prompt_vi": "Mặt trên có 6 chấm. Hai mặt đối nhau cộng lại bằng 7. Mặt dưới có mấy chấm?",
+        "answer": "1"
+      }
+    ]
+  },
+  {
+    "id": "toannangcao_list_sapxeptile",
+    "subject": "toannangcao",
+    "title": {
+      "vi": "Sắp xếp tỉ lệ",
+      "en": "Fraction Order"
+    },
+    "difficulty": "D",
+    "free": false,
+    "screen": "SapXepTyLeGameFragment",
+    "mechanic": "sequence",
+    "objective_vi": "So sánh các phần bằng nhau và chọn phần lớn hơn.",
+    "practice": [
+      {
+        "prompt_vi": "1/2 và 1/4. Phần nào lớn hơn?",
+        "answer": "1/2"
+      },
+      {
+        "prompt_vi": "Trong 1/4, 2/4 và 3/4, phần lớn nhất là phần nào?",
+        "answer": "3/4"
+      }
+    ]
+  },
+  {
+    "id": "toannangcao_list_mecungtho",
+    "subject": "toannangcao",
+    "title": {
+      "vi": "Mê cung thỏ",
+      "en": "Bunny Maze"
+    },
+    "difficulty": "D",
+    "free": false,
+    "screen": "MeCungThoGameFragment",
+    "mechanic": "puzzle",
+    "objective_vi": "Chọn đường ngắn hơn để thỏ đi ra khỏi mê cung.",
+    "practice": [
+      {
+        "prompt_vi": "Đường A dài 4 ô, đường B dài 2 ô. Đường nào ngắn hơn?",
+        "answer": "đường B"
+      },
+      {
+        "prompt_vi": "Thỏ đi thẳng 3 ô rồi thêm 2 ô. Thỏ đi tất cả mấy ô?",
+        "answer": "5"
+      }
+    ]
+  },
+  {
+    "id": "toannangcao_list_doitraicay",
+    "subject": "toannangcao",
+    "title": {
+      "vi": "Đổi trái cây",
+      "en": "Fruit Exchange"
+    },
+    "difficulty": "D",
+    "free": false,
+    "screen": "DoiTraiCayGameFragment",
+    "mechanic": "match",
+    "objective_vi": "Đổi trái cây theo giá trị bằng nhau và tính số quả nhận được.",
+    "practice": [
+      {
+        "prompt_vi": "1 quả táo đổi được 2 quả cam. 2 quả táo đổi được mấy quả cam?",
+        "answer": "4"
+      },
+      {
+        "prompt_vi": "Rổ 6 quả lê chia thành các túi 3 quả. Được mấy túi?",
+        "answer": "2"
+      }
+    ]
+  },
+  {
+    "id": "toannangcao_list_kientimduong",
+    "subject": "toannangcao",
+    "title": {
+      "vi": "Kiến tìm đường",
+      "en": "Ant Path"
+    },
+    "difficulty": "D",
+    "free": false,
+    "screen": "KienTimDuongGameFragment",
+    "mechanic": "puzzle",
+    "objective_vi": "Chọn đường ngắn hơn để kiến về tổ.",
+    "practice": [
+      {
+        "prompt_vi": "Đường trái dài 5 bước, đường phải dài 3 bước. Đường nào ngắn hơn?",
+        "answer": "đường phải"
+      },
+      {
+        "prompt_vi": "Kiến đã đi 4 bước, còn 2 bước nữa về tổ. Cả quãng đường dài mấy bước?",
+        "answer": "6"
+      }
+    ]
+  },
+  {
+    "id": "toannangcao_list_taotonglonnhat",
+    "subject": "toannangcao",
+    "title": {
+      "vi": "Tạo tổng lớn nhất",
+      "en": "biggest sum"
+    },
+    "difficulty": "D",
+    "free": false,
+    "screen": "TaoTongLonNhatGameFragment",
+    "mechanic": "puzzle",
+    "objective_vi": "Xếp chữ số để được số hoặc tổng lớn nhất.",
+    "practice": [
+      {
+        "prompt_vi": "Dùng chữ số 2 và 9. Số có hai chữ số lớn nhất là số nào?",
+        "answer": "92"
+      },
+      {
+        "prompt_vi": "50 + 3 và 30 + 5. Phép nào có tổng lớn hơn?",
+        "answer": "50 + 3"
+      }
+    ]
+  },
+  {
+    "id": "toannangcao_list_chauchau",
+    "subject": "toannangcao",
+    "title": {
+      "vi": "Châu chấu",
+      "en": "Grasshopper jumping"
+    },
+    "difficulty": "D",
+    "free": false,
+    "screen": "ChauChauGameFragment",
+    "mechanic": "sequence",
+    "objective_vi": "Tính ô châu chấu đáp xuống sau vài bước nhảy đều.",
+    "practice": [
+      {
+        "prompt_vi": "Châu chấu ở ô 0, mỗi lần nhảy 2 ô. Sau 3 lần nhảy thì ở ô nào?",
+        "answer": "6"
+      },
+      {
+        "prompt_vi": "Châu chấu ở ô 1, mỗi lần nhảy 3 ô. Sau 2 lần nhảy thì ở ô nào?",
+        "answer": "7"
+      }
+    ]
+  },
+  {
+    "id": "toannangcao_list_vongduquay",
+    "subject": "toannangcao",
+    "title": {
+      "vi": "Vòng đu quay",
+      "en": "Ferris Wheel Rotation"
+    },
+    "difficulty": "D",
+    "free": false,
+    "screen": "VongDuQuayGameFragment",
+    "mechanic": "sequence",
+    "objective_vi": "Tính vị trí ghế sau khi đu quay xoay thêm.",
+    "practice": [
+      {
+        "prompt_vi": "Đu quay có 8 ghế. Xoay đúng 1 vòng thì ghế số 1 trở về ghế số mấy?",
+        "answer": "1"
+      },
+      {
+        "prompt_vi": "Ghế đang ở vị trí 2, xoay tới 1 ghế theo chiều tăng. Ghế đến vị trí mấy?",
+        "answer": "3"
+      }
+    ]
+  },
+  {
+    "id": "toannangcao_list_borua",
+    "subject": "toannangcao",
+    "title": {
+      "vi": "Bọ rùa",
+      "en": "Ladybug Sum"
+    },
+    "difficulty": "D",
+    "free": false,
+    "screen": "BoRuaGameFragment",
+    "mechanic": "count",
+    "objective_vi": "Cộng số chấm ở hai cánh bọ rùa để ra tổng.",
+    "practice": [
+      {
+        "prompt_vi": "Cánh trái 2 chấm, cánh phải 3 chấm. Có tất cả mấy chấm?",
+        "answer": "5"
+      },
+      {
+        "prompt_vi": "Cánh trái 4 chấm, cánh phải 4 chấm. Có tất cả mấy chấm?",
+        "answer": "8"
+      }
+    ]
+  },
+  {
+    "id": "toannangcao_list_2doantau",
+    "subject": "toannangcao",
+    "title": {
+      "vi": "2 đoàn tàu",
+      "en": "Symmetry Train"
+    },
+    "difficulty": "D",
+    "free": false,
+    "screen": "HaiDoanTauGameFragment",
+    "mechanic": "match",
+    "objective_vi": "Chọn toa tàu bên kia cho khớp với đoàn tàu đối xứng.",
+    "practice": [
+      {
+        "prompt_vi": "Đoàn trái có 3 toa. Đoàn đối xứng có mấy toa?",
+        "answer": "3"
+      },
+      {
+        "prompt_vi": "Toa giữa bên trái mang số 4. Toa giữa đối xứng bên phải mang số nào?",
+        "answer": "4"
+      }
+    ]
+  },
+  {
+    "id": "toannangcao_list_themhoa",
+    "subject": "toannangcao",
+    "title": {
+      "vi": "Thêm hoa",
+      "en": "Make Two Pots Same"
+    },
+    "difficulty": "D",
+    "free": false,
+    "screen": "ThemHoaGameFragment",
+    "mechanic": "count",
+    "objective_vi": "Thêm hoa vào chậu ít hơn để hai chậu có số hoa bằng nhau.",
+    "practice": [
+      {
+        "prompt_vi": "Chậu A có 5 bông, chậu B có 3 bông. Thêm mấy bông vào chậu B để hai chậu bằng nhau?",
+        "answer": "2"
+      },
+      {
+        "prompt_vi": "Chậu A có 6 bông, chậu B có 6 bông. Cần thêm mấy bông để hai chậu bằng nhau?",
+        "answer": "0"
+      }
+    ]
+  },
+  {
+    "id": "toannangcao_list_timtutoado",
+    "subject": "toannangcao",
+    "title": {
+      "vi": "Tìm từ tọa độ",
+      "en": "Word Coordinates"
+    },
+    "difficulty": "D",
+    "free": false,
+    "screen": "TimTuToaDoGameFragment",
+    "mechanic": "puzzle",
+    "objective_vi": "Tìm hàng và cột của ô trên lưới.",
+    "practice": [
+      {
+        "prompt_vi": "Từ ô hàng 1 cột 1 sang ô bên phải một bước. Cột mới là số mấy?",
+        "answer": "2"
+      },
+      {
+        "prompt_vi": "Ô hàng 2 cột 3 có số cột là mấy?",
+        "answer": "3"
+      }
+    ]
+  },
+  {
+    "id": "toannangcao_list_sotuongtrung",
+    "subject": "toannangcao",
+    "title": {
+      "vi": "Số tượng trưng",
+      "en": "Shape Number"
+    },
+    "difficulty": "D",
+    "free": false,
+    "screen": "SoTuongTrungGameFragment",
+    "mechanic": "puzzle",
+    "objective_vi": "Tìm số mà hình đang thay thế trong phép tính.",
+    "practice": [
+      {
+        "prompt_vi": "Hình sao bằng 4. Sao + 2 bằng mấy?",
+        "answer": "6"
+      },
+      {
+        "prompt_vi": "Hình vuông + 1 = 6. Hình vuông bằng mấy?",
+        "answer": "5"
+      }
+    ]
+  },
+  {
+    "id": "toannangcao_list_tonglonnhat",
+    "subject": "toannangcao",
+    "title": {
+      "vi": "Tổng lớn nhất",
+      "en": "Maximum Sum"
+    },
+    "difficulty": "D",
+    "free": false,
+    "screen": "TongLonNhatGameFragment",
+    "mechanic": "count",
+    "objective_vi": "So các phép cộng và chọn phép có tổng lớn nhất.",
+    "practice": [
+      {
+        "prompt_vi": "2 + 5 và 4 + 4. Phép nào có tổng lớn hơn?",
+        "answer": "4 + 4"
+      },
+      {
+        "prompt_vi": "6 + 3 và 5 + 5. Phép nào có tổng lớn hơn?",
+        "answer": "5 + 5"
+      }
+    ]
+  },
+  {
+    "id": "toannangcao_list_buocnhay",
+    "subject": "toannangcao",
+    "title": {
+      "vi": "Bước nhảy",
+      "en": "Frog Jump Catch Grasshopper"
+    },
+    "difficulty": "D",
+    "free": false,
+    "screen": "BuocNhayGameFragment",
+    "mechanic": "puzzle",
+    "objective_vi": "Tính số bước nhảy để ếch đến đúng ô của châu chấu.",
+    "practice": [
+      {
+        "prompt_vi": "Ếch ở ô 0, mỗi bước nhảy 2 ô, châu chấu ở ô 6. Ếch cần nhảy mấy lần?",
+        "answer": "3"
+      },
+      {
+        "prompt_vi": "Ếch ở ô 0, mỗi bước nhảy 3 ô, châu chấu ở ô 12. Ếch cần nhảy mấy lần?",
+        "answer": "4"
+      }
+    ]
+  },
+  {
+    "id": "toannangcao_list_tao2tong",
+    "subject": "toannangcao",
+    "title": {
+      "vi": "Tạo 2 tổng",
+      "en": "Equal Sums"
+    },
+    "difficulty": "D",
+    "free": false,
+    "screen": "Tao2TongGameFragment",
+    "mechanic": "puzzle",
+    "objective_vi": "Chia các số thành hai nhóm có tổng bằng nhau.",
+    "practice": [
+      {
+        "prompt_vi": "Hai nhóm cùng tổng 6. Một nhóm là 1 + 5. Nhóm kia là 2 + mấy?",
+        "answer": "4"
+      },
+      {
+        "prompt_vi": "Nhóm 1 + 2 và nhóm 3 có cùng tổng không?",
+        "answer": "có"
+      }
+    ]
+  },
+  {
+    "id": "toannangcao_list_phanso",
+    "subject": "toannangcao",
+    "title": {
+      "vi": "Phân số",
+      "en": "Fraction Match"
+    },
+    "difficulty": "D",
+    "free": false,
+    "screen": "PhanSoGameFragment",
+    "mechanic": "match",
+    "objective_vi": "Nối hình đã tô màu với phân số đúng.",
+    "practice": [
+      {
+        "prompt_vi": "Hình tròn chia 2 phần bằng nhau, tô 1 phần. Đó là phân số nào?",
+        "answer": "1/2"
+      },
+      {
+        "prompt_vi": "Hình vuông chia 4 phần bằng nhau, tô 1 phần. Đó là phân số nào?",
+        "answer": "1/4"
+      }
+    ]
+  },
+  {
+    "id": "toannangcao_list_dayxich",
+    "subject": "toannangcao",
+    "title": {
+      "vi": "Dây xích",
+      "en": "Measure the Chain"
+    },
+    "difficulty": "D",
+    "free": false,
+    "screen": "DayXichGameFragment",
+    "mechanic": "count",
+    "objective_vi": "Đếm số mắt xích để biết dây dài bao nhiêu.",
+    "practice": [
+      {
+        "prompt_vi": "Dây xích có 6 mắt. Dây dài mấy mắt?",
+        "answer": "6"
+      },
+      {
+        "prompt_vi": "Mỗi đoạn có 4 mắt, có 2 đoạn. Có tất cả mấy mắt?",
+        "answer": "8"
+      }
+    ]
+  },
+  {
+    "id": "toannangcao_list_bancung",
+    "subject": "toannangcao",
+    "title": {
+      "vi": "Bắn cung",
+      "en": "Archery Score"
+    },
+    "difficulty": "D",
+    "free": false,
+    "screen": "BanCungGameFragment",
+    "mechanic": "count",
+    "objective_vi": "Cộng điểm các mũi tên trúng bia để ra tổng điểm.",
+    "practice": [
+      {
+        "prompt_vi": "Một mũi trúng 4 điểm, một mũi trúng 3 điểm. Được mấy điểm?",
+        "answer": "7"
+      },
+      {
+        "prompt_vi": "Ba mũi tên, mỗi mũi 2 điểm. Được tất cả mấy điểm?",
+        "answer": "6"
+      }
+    ]
+  },
+  {
+    "id": "toannangcao_list_hoandoithe",
+    "subject": "toannangcao",
+    "title": {
+      "vi": "Hoán đổi thẻ",
+      "en": "Swap Cards steps"
+    },
+    "difficulty": "D",
+    "free": false,
+    "screen": "HoanDoiTheGameFragment",
+    "mechanic": "puzzle",
+    "objective_vi": "Đổi chỗ các thẻ để chúng đứng đúng thứ tự.",
+    "practice": [
+      {
+        "prompt_vi": "Hai thẻ đang xếp 2, 1. Đổi chỗ một lần thì thành dãy nào?",
+        "answer": "1, 2"
+      },
+      {
+        "prompt_vi": "Dãy đang là 1, 3, 2. Đổi hai thẻ sau cho đúng thứ tự 1, 2, 3. Thẻ ở giữa là số mấy?",
+        "answer": "2"
+      }
+    ]
+  },
+  {
+    "id": "toannangcao_list_tongnhonhat",
+    "subject": "toannangcao",
+    "title": {
+      "vi": "Tổng nhỏ nhất",
+      "en": "Minimum Sum"
+    },
+    "difficulty": "D",
+    "free": false,
+    "screen": "TongNhoNhatGameFragment",
+    "mechanic": "count",
+    "objective_vi": "So các phép cộng và chọn phép có tổng nhỏ nhất.",
+    "practice": [
+      {
+        "prompt_vi": "1 + 6 và 2 + 2. Phép nào có tổng nhỏ hơn?",
+        "answer": "2 + 2"
+      },
+      {
+        "prompt_vi": "5 + 1 và 3 + 2. Phép nào có tổng nhỏ hơn?",
+        "answer": "3 + 2"
+      }
+    ]
+  }
+]

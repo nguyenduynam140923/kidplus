@@ -1,0 +1,1994 @@
+[
+  {
+    "id": "taptrung_list_bimtocmau",
+    "subject": "taptrung",
+    "title": {
+      "vi": "Bím tóc màu",
+      "en": "Colored braids"
+    },
+    "difficulty": "C",
+    "free": false,
+    "screen": "BimTocGameFragment",
+    "mechanic": "match",
+    "objective_vi": "Nhìn mẫu màu rồi chọn đúng sợi tóc cho từng bím, làm hết một đầu.",
+    "practice": [
+      {
+        "prompt_vi": "Mẫu bím là màu đỏ. Chọn sợi tóc màu gì?",
+        "answer": "đỏ"
+      },
+      {
+        "prompt_vi": "Sợi xanh có đúng với mẫu đỏ không?",
+        "answer": "không"
+      }
+    ]
+  },
+  {
+    "id": "taptrung_list_caphinhdenhau",
+    "subject": "taptrung",
+    "title": {
+      "vi": "Cặp hình đè nhau",
+      "en": "Pair of overlapping images"
+    },
+    "difficulty": "C",
+    "free": false,
+    "screen": "HaiHinhDeNhauGameFragment",
+    "mechanic": "match",
+    "objective_vi": "Nhìn hai hình chồng lên nhau và chỉ ra hình đang nằm phía trước.",
+    "practice": [
+      {
+        "prompt_vi": "Hình con mèo đè lên quả bóng. Hình phía trước là gì?",
+        "answer": "con mèo"
+      },
+      {
+        "prompt_vi": "Phần bị che thì nhìn ở chỗ nào để nhận ra?",
+        "answer": "phần còn lộ"
+      }
+    ]
+  },
+  {
+    "id": "taptrung_list_chiecorucro",
+    "subject": "taptrung",
+    "title": {
+      "vi": "Chiếc ô rực rỡ",
+      "en": "Colorful umbrella"
+    },
+    "difficulty": "C",
+    "free": false,
+    "screen": "UmbrellaGameFragment",
+    "mechanic": "match",
+    "objective_vi": "Gắn đúng mảnh màu cho từng ô trên chiếc ô, không bỏ sót mảnh nào.",
+    "practice": [
+      {
+        "prompt_vi": "Ô trên đỉnh màu vàng. Gắn mảnh màu gì?",
+        "answer": "vàng"
+      },
+      {
+        "prompt_vi": "Chiếc ô có 4 ô trống. Cần gắn mấy mảnh cho kín?",
+        "answer": "4"
+      }
+    ]
+  },
+  {
+    "id": "taptrung_list_chonnhanpizza",
+    "subject": "taptrung",
+    "title": {
+      "vi": "Chọn nhân pizza",
+      "en": "Choose pizza toppings"
+    },
+    "difficulty": "B",
+    "free": false,
+    "screen": "PizzaGameFragment",
+    "mechanic": "match",
+    "objective_vi": "Nhìn yêu cầu rồi chọn đúng nhân bánh và đặt cho đủ số lát.",
+    "practice": [
+      {
+        "prompt_vi": "Yêu cầu nhân nấm. Chọn nhân gì?",
+        "answer": "nấm"
+      },
+      {
+        "prompt_vi": "Pizza cần 2 lát cà chua. Lấy mấy lát?",
+        "answer": "2"
+      }
+    ]
+  },
+  {
+    "id": "taptrung_list_demchim",
+    "subject": "taptrung",
+    "title": {
+      "vi": "Đếm chim",
+      "en": "Counting birds"
+    },
+    "difficulty": "B",
+    "free": false,
+    "screen": "DemChimGameFragment",
+    "mechanic": "count",
+    "objective_vi": "Đếm từng con chim một, chậm và rõ, rồi chọn đúng số vừa đếm.",
+    "practice": [
+      {
+        "prompt_vi": "Cành có 3 con chim. Đếm được mấy con?",
+        "answer": "3"
+      },
+      {
+        "prompt_vi": "Một con bay đi, còn 2 con. Bây giờ còn mấy con?",
+        "answer": "2"
+      }
+    ]
+  },
+  {
+    "id": "taptrung_list_doigiay",
+    "subject": "taptrung",
+    "title": {
+      "vi": "Đôi giày",
+      "en": "Pairs of shoes"
+    },
+    "difficulty": "B",
+    "free": false,
+    "screen": "ShoesGameFragment",
+    "mechanic": "match",
+    "objective_vi": "Tìm hai chiếc giày cùng màu, cùng kiểu và ghép thành một đôi.",
+    "practice": [
+      {
+        "prompt_vi": "Giày trái màu xanh đi với giày phải màu gì?",
+        "answer": "xanh"
+      },
+      {
+        "prompt_vi": "Một đôi giày có mấy chiếc?",
+        "answer": "2"
+      }
+    ]
+  },
+  {
+    "id": "taptrung_list_doitat",
+    "subject": "taptrung",
+    "title": {
+      "vi": "Đôi tất",
+      "en": "Pairs of socks"
+    },
+    "difficulty": "B",
+    "free": false,
+    "screen": "XepTatGameFragment",
+    "mechanic": "match",
+    "objective_vi": "Ghép hai chiếc tất cùng họa tiết thành một đôi và xếp gọn từng đôi.",
+    "practice": [
+      {
+        "prompt_vi": "Tất sọc đỏ ghép với tất nào?",
+        "answer": "tất sọc đỏ"
+      },
+      {
+        "prompt_vi": "Hai chiếc cùng họa tiết thành mấy đôi?",
+        "answer": "1"
+      }
+    ]
+  },
+  {
+    "id": "taptrung_list_duongchamdiem",
+    "subject": "taptrung",
+    "title": {
+      "vi": "Đường chạm điểm",
+      "en": "Line touch point"
+    },
+    "difficulty": "D",
+    "free": false,
+    "screen": "DuongChamDiemGameFragment",
+    "mechanic": "draw",
+    "objective_vi": "Kéo một nét liền từ điểm này sang điểm kia sao cho nét chạm đúng chấm.",
+    "practice": [
+      {
+        "prompt_vi": "Nét phải chạm chấm đỏ. Chấm đích màu gì?",
+        "answer": "đỏ"
+      },
+      {
+        "prompt_vi": "Đường đi từ chấm 1 tới chấm 2. Điểm bắt đầu là chấm số mấy?",
+        "answer": "1"
+      }
+    ]
+  },
+  {
+    "id": "tuduy_list_matsau",
+    "subject": "taptrung",
+    "title": {
+      "vi": "Mặt sau",
+      "en": "Back of the Weave"
+    },
+    "difficulty": "D",
+    "free": false,
+    "screen": "MatSauGameFragment",
+    "mechanic": "puzzle",
+    "objective_vi": "Nhìn mặt trước của tấm dệt rồi chọn mặt sau cho khớp các đường đan.",
+    "practice": [
+      {
+        "prompt_vi": "Mặt trước có sọc ngang. Mặt sau cần thấy đường sọc nào?",
+        "answer": "sọc ngang"
+      },
+      {
+        "prompt_vi": "Tấm dệt có 3 đường đan. Đếm được mấy đường?",
+        "answer": "3"
+      }
+    ]
+  },
+  {
+    "id": "taptrung_list_hinhchieuhop",
+    "subject": "taptrung",
+    "title": {
+      "vi": "Hình chiếu hộp",
+      "en": "Cube projection"
+    },
+    "difficulty": "D",
+    "free": false,
+    "screen": "ProjectionGameFragment",
+    "mechanic": "puzzle",
+    "objective_vi": "Nhìn khối hộp và chọn hình chiếu đúng với mặt đang quay về phía mình.",
+    "practice": [
+      {
+        "prompt_vi": "Mặt trước hộp là hình vuông. Hình chiếu mặt trước là gì?",
+        "answer": "hình vuông"
+      },
+      {
+        "prompt_vi": "Nhìn từ trên xuống, mặt hộp lập phương là hình gì?",
+        "answer": "hình vuông"
+      }
+    ]
+  },
+  {
+    "id": "taptrung_list_kimtuthap",
+    "subject": "taptrung",
+    "title": {
+      "vi": "Kim tự tháp",
+      "en": "Pyramid"
+    },
+    "difficulty": "C",
+    "free": false,
+    "screen": "KimTuThapGameFragment",
+    "mechanic": "puzzle",
+    "objective_vi": "Xếp từng tầng khối từ lớn đến nhỏ cho kim tự tháp đứng vững.",
+    "practice": [
+      {
+        "prompt_vi": "Tầng dưới cùng để khối to hay khối nhỏ?",
+        "answer": "khối to"
+      },
+      {
+        "prompt_vi": "Kim tự tháp có 3 tầng. Tầng trên cùng là tầng thứ mấy?",
+        "answer": "3"
+      }
+    ]
+  },
+  {
+    "id": "taptrung_list_kinhlup",
+    "subject": "taptrung",
+    "title": {
+      "vi": "Kính lúp",
+      "en": "Magnifying glass"
+    },
+    "difficulty": "A",
+    "free": false,
+    "screen": "MagnifyGameFragment",
+    "mechanic": "match",
+    "objective_vi": "Soi vùng được phóng to và chọn đồ vật bên ngoài khớp với hình trong kính.",
+    "practice": [
+      {
+        "prompt_vi": "Trong kính lúp là chiếc lá. Chọn vật gì ở ngoài?",
+        "answer": "chiếc lá"
+      },
+      {
+        "prompt_vi": "Vật đúng là vật giống hình trong kính hay vật khác?",
+        "answer": "vật giống"
+      }
+    ]
+  },
+  {
+    "id": "taptrung_list_lamkemocque",
+    "subject": "taptrung",
+    "title": {
+      "vi": "Làm kem ốc quế",
+      "en": "Making ice cream cone"
+    },
+    "difficulty": "B",
+    "free": true,
+    "screen": "KemGameFragment",
+    "mechanic": "drag",
+    "objective_vi": "Đặt lần lượt viên kem lên bánh ốc quế đúng chỗ để xong một cây kem.",
+    "practice": [
+      {
+        "prompt_vi": "Viên kem đặt trên bánh gì?",
+        "answer": "ốc quế"
+      },
+      {
+        "prompt_vi": "Cây kem có 2 viên. Đặt mấy viên?",
+        "answer": "2"
+      }
+    ]
+  },
+  {
+    "id": "taptrung_list_lanbi",
+    "subject": "taptrung",
+    "title": {
+      "vi": "Lăn bi",
+      "en": "Rolling marbles"
+    },
+    "difficulty": "C",
+    "free": false,
+    "screen": "MazeBallGameFragment",
+    "mechanic": "puzzle",
+    "objective_vi": "Lăn viên bi theo rãnh đến đích, không để bi rơi khỏi đường.",
+    "practice": [
+      {
+        "prompt_vi": "Bi cần lăn tới cốc. Đích là gì?",
+        "answer": "cốc"
+      },
+      {
+        "prompt_vi": "Rãnh bị đứt thì bi có đi tiếp được không?",
+        "answer": "không"
+      }
+    ]
+  },
+  {
+    "id": "taptrung_list_lat2thehinh",
+    "subject": "taptrung",
+    "title": {
+      "vi": "Lật thẻ hình",
+      "en": "card flipping"
+    },
+    "difficulty": "B",
+    "free": false,
+    "screen": "LatTheHinh2GameFragment",
+    "mechanic": "memory",
+    "objective_vi": "Lật hai thẻ, nhớ hình vừa thấy và tìm đúng cặp giống nhau.",
+    "practice": [
+      {
+        "prompt_vi": "Hai thẻ cùng hình ngôi sao là một cặp. Cặp đúng hình gì?",
+        "answer": "ngôi sao"
+      },
+      {
+        "prompt_vi": "Mỗi lượt lật mấy thẻ?",
+        "answer": "2"
+      }
+    ]
+  },
+  {
+    "id": "taptrung_list_lat3thehinh",
+    "subject": "taptrung",
+    "title": {
+      "vi": "Lật thẻ hình",
+      "en": "card flipping"
+    },
+    "difficulty": "C",
+    "free": false,
+    "screen": "LatTheHinh3GameFragment",
+    "mechanic": "memory",
+    "objective_vi": "Lật ba thẻ một lượt, nhớ cả ba hình rồi tìm bộ thẻ giống nhau.",
+    "practice": [
+      {
+        "prompt_vi": "Ba thẻ cùng hình cá là một bộ. Bộ đúng hình gì?",
+        "answer": "cá"
+      },
+      {
+        "prompt_vi": "Một lượt cần lật mấy thẻ?",
+        "answer": "3"
+      }
+    ]
+  },
+  {
+    "id": "taptrung_list_mecung",
+    "subject": "taptrung",
+    "title": {
+      "vi": "Mê cung",
+      "en": "Maze"
+    },
+    "difficulty": "B",
+    "free": false,
+    "screen": "CircleMazeGameFragment",
+    "mechanic": "puzzle",
+    "objective_vi": "Đi theo lối trống trong mê cung đến cửa ra, không đụng tường.",
+    "practice": [
+      {
+        "prompt_vi": "Muốn đi tiếp thì chọn lối mở hay lối bị chắn?",
+        "answer": "lối mở"
+      },
+      {
+        "prompt_vi": "Đụng tường thì có đi xuyên qua không?",
+        "answer": "không"
+      }
+    ]
+  },
+  {
+    "id": "taptrung_list_nhochuoihinh",
+    "subject": "taptrung",
+    "title": {
+      "vi": "Nhớ chuỗi hình",
+      "en": "Remember the sequence of images"
+    },
+    "difficulty": "C",
+    "free": false,
+    "screen": "NhoChuoiGameFragment",
+    "mechanic": "memory",
+    "objective_vi": "Nhìn chuỗi hình một lượt rồi nhắc lại đúng thứ tự khi hình đã tắt.",
+    "practice": [
+      {
+        "prompt_vi": "Chuỗi là mặt trời, mây, rồi sao. Hình đầu tiên là gì?",
+        "answer": "mặt trời"
+      },
+      {
+        "prompt_vi": "Hình cuối cùng trong chuỗi đó là gì?",
+        "answer": "sao"
+      }
+    ]
+  },
+  {
+    "id": "taptrung_list_noidaychun",
+    "subject": "taptrung",
+    "title": {
+      "vi": "Nối dây chun",
+      "en": "Connect the rubber band"
+    },
+    "difficulty": "C",
+    "free": false,
+    "screen": "DayChunGameFragment",
+    "mechanic": "drag",
+    "objective_vi": "Căng dây chun nối đúng hai chốt được chỉ, hai đầu không lệch chốt.",
+    "practice": [
+      {
+        "prompt_vi": "Dây nối chốt A với chốt B. Hai đầu dây gắn vào mấy chốt?",
+        "answer": "2"
+      },
+      {
+        "prompt_vi": "Chốt cần nối có khoanh đỏ. Nối vào chốt màu gì?",
+        "answer": "đỏ"
+      }
+    ]
+  },
+  {
+    "id": "taptrung_list_ongnhom",
+    "subject": "taptrung",
+    "title": {
+      "vi": "Ống nhòm",
+      "en": "Binoculars"
+    },
+    "difficulty": "C",
+    "free": false,
+    "screen": "BinocularsGameFragment",
+    "mechanic": "match",
+    "objective_vi": "Nhìn trong ống nhòm rồi chọn vật bên ngoài giống hệt vật vừa thấy.",
+    "practice": [
+      {
+        "prompt_vi": "Trong ống nhòm là con thỏ. Chọn con gì?",
+        "answer": "con thỏ"
+      },
+      {
+        "prompt_vi": "Vật trong ống và vật bên ngoài phải giống hay khác?",
+        "answer": "giống"
+      }
+    ]
+  },
+  {
+    "id": "taptrung_list_stickman",
+    "subject": "taptrung",
+    "title": {
+      "vi": "Người que",
+      "en": "Stickman"
+    },
+    "difficulty": "B",
+    "free": false,
+    "screen": "SkeletonGameFragment",
+    "mechanic": "drag",
+    "objective_vi": "Gắn đầu, thân, tay và chân vào đúng khớp để người que đứng ngay.",
+    "practice": [
+      {
+        "prompt_vi": "Bộ phận gắn phía trên thân là gì?",
+        "answer": "đầu"
+      },
+      {
+        "prompt_vi": "Người que có mấy tay?",
+        "answer": "2"
+      }
+    ]
+  },
+  {
+    "id": "taptrung_list_thapmau",
+    "subject": "taptrung",
+    "title": {
+      "vi": "Tháp màu",
+      "en": "Color tower"
+    },
+    "difficulty": "C",
+    "free": false,
+    "screen": "HinhChieuGameFragment",
+    "mechanic": "sequence",
+    "objective_vi": "Xếp các tầng màu đúng thứ tự mẫu, từ dưới lên đến đỉnh tháp.",
+    "practice": [
+      {
+        "prompt_vi": "Thứ tự từ dưới lên là đỏ, vàng, xanh. Tầng dưới cùng màu gì?",
+        "answer": "đỏ"
+      },
+      {
+        "prompt_vi": "Tầng trên cùng của dãy đó màu gì?",
+        "answer": "xanh"
+      }
+    ]
+  },
+  {
+    "id": "taptrung_list_thoibongbay",
+    "subject": "taptrung",
+    "title": {
+      "vi": "Thổi bóng bay",
+      "en": "Blowing balloons"
+    },
+    "difficulty": "A",
+    "free": false,
+    "screen": "ThoiBongGameFragment",
+    "mechanic": "drag",
+    "objective_vi": "Thổi bóng bay đi đúng hướng cho đến khi bóng vào giỏ.",
+    "practice": [
+      {
+        "prompt_vi": "Bóng cần bay vào đâu?",
+        "answer": "giỏ"
+      },
+      {
+        "prompt_vi": "Bóng đi lệch thì thổi về phía giỏ hay ra xa giỏ?",
+        "answer": "về phía giỏ"
+      }
+    ]
+  },
+  {
+    "id": "taptrung_list_thoibongxaphong",
+    "subject": "taptrung",
+    "title": {
+      "vi": "Thổi bóng xà phòng",
+      "en": "Blowing soap bubbles"
+    },
+    "difficulty": "A",
+    "free": false,
+    "screen": "ThoiBongXaPhongGameFragment",
+    "mechanic": "drag",
+    "objective_vi": "Thổi bong bóng tới đúng vòng tròn và giữ tay thật ổn.",
+    "practice": [
+      {
+        "prompt_vi": "Bong bóng cần chui qua gì?",
+        "answer": "vòng tròn"
+      },
+      {
+        "prompt_vi": "Có 1 vòng đích. Đưa bóng tới mấy vòng?",
+        "answer": "1"
+      }
+    ]
+  },
+  {
+    "id": "taptrung_list_thoichongchong",
+    "subject": "taptrung",
+    "title": {
+      "vi": "Thổi chong chóng",
+      "en": "Blowing pinwheel"
+    },
+    "difficulty": "A",
+    "free": true,
+    "screen": "ChongChongGameFragment",
+    "mechanic": "rhythm",
+    "objective_vi": "Thổi đều theo nhịp cho chong chóng quay, không thổi dồn một lúc.",
+    "practice": [
+      {
+        "prompt_vi": "Nhịp là một hơi, nghỉ, rồi một hơi. Sau hơi đầu làm gì?",
+        "answer": "nghỉ"
+      },
+      {
+        "prompt_vi": "Chong chóng quay đều khi thổi dồn hay thổi đều?",
+        "answer": "thổi đều"
+      }
+    ]
+  },
+  {
+    "id": "taptrung_list_thoithuyengiay",
+    "subject": "taptrung",
+    "title": {
+      "vi": "Thổi thuyền giấy",
+      "en": "Blowing paper boat"
+    },
+    "difficulty": "A",
+    "free": false,
+    "screen": "ThoiThuyenGiayGameFragment",
+    "mechanic": "drag",
+    "objective_vi": "Thổi thuyền giấy trôi đúng luồng nước cho đến bến.",
+    "practice": [
+      {
+        "prompt_vi": "Thuyền cần tới đâu?",
+        "answer": "bến"
+      },
+      {
+        "prompt_vi": "Thổi thuyền theo luồng nước hay thổi ngược luồng?",
+        "answer": "theo luồng nước"
+      }
+    ]
+  },
+  {
+    "id": "taptrung_list_timbongdongvat",
+    "subject": "taptrung",
+    "title": {
+      "vi": "Tìm bóng động vật",
+      "en": "Find animal shadows"
+    },
+    "difficulty": "A",
+    "free": false,
+    "screen": "TimBongGameFragment",
+    "mechanic": "match",
+    "objective_vi": "Nhìn con vật rồi chọn bóng đổ đúng hình của nó.",
+    "practice": [
+      {
+        "prompt_vi": "Bóng to và có vòi dài là bóng của con gì?",
+        "answer": "con voi"
+      },
+      {
+        "prompt_vi": "Bóng con gà có giống con cá không?",
+        "answer": "không"
+      }
+    ]
+  },
+  {
+    "id": "taptrung_list_timcaphinhgiongnhau",
+    "subject": "taptrung",
+    "title": {
+      "vi": "Tìm cặp hình giống nhau",
+      "en": "Find matching shapes"
+    },
+    "difficulty": "A",
+    "free": false,
+    "screen": "CapHinhGameFragment",
+    "mechanic": "match",
+    "objective_vi": "Tìm hai hình y hệt nhau trong đám hình trông gần giống.",
+    "practice": [
+      {
+        "prompt_vi": "Hai hình cùng là ngôi nhà đỏ. Đó có phải một cặp không?",
+        "answer": "có"
+      },
+      {
+        "prompt_vi": "Hình khác một chi tiết nhỏ thì có ghép cặp không?",
+        "answer": "không"
+      }
+    ]
+  },
+  {
+    "id": "taptrung_list_vedoixung",
+    "subject": "taptrung",
+    "title": {
+      "vi": "Vẽ đối xứng",
+      "en": "Symmetry drawing"
+    },
+    "difficulty": "D",
+    "free": false,
+    "screen": "HalfDrawingGameFragment",
+    "mechanic": "draw",
+    "objective_vi": "Nhìn một nửa hình và vẽ nửa kia cho hai bên giống nhau.",
+    "practice": [
+      {
+        "prompt_vi": "Bên trái có 1 cánh. Bên phải vẽ mấy cánh cho giống?",
+        "answer": "1"
+      },
+      {
+        "prompt_vi": "Hai bên giống nhau thì cách vẽ đó gọi là gì?",
+        "answer": "đối xứng"
+      }
+    ]
+  },
+  {
+    "id": "taptrung_list_veduongdi2",
+    "subject": "taptrung",
+    "title": {
+      "vi": "Vẽ đường đi",
+      "en": "Drawing path"
+    },
+    "difficulty": "B",
+    "free": false,
+    "screen": "TimDuong2GameFragment",
+    "mechanic": "draw",
+    "objective_vi": "Vẽ một nét liền từ chỗ xuất phát đến đích, đường không được đứt.",
+    "practice": [
+      {
+        "prompt_vi": "Đường đi từ nhà đến trường. Điểm cuối là đâu?",
+        "answer": "trường"
+      },
+      {
+        "prompt_vi": "Đường bị đứt thì có tới đích không?",
+        "answer": "không"
+      }
+    ]
+  },
+  {
+    "id": "taptrung_list_veduongdi",
+    "subject": "taptrung",
+    "title": {
+      "vi": "Vẽ đường đi",
+      "en": "Drawing path"
+    },
+    "difficulty": "C",
+    "free": false,
+    "screen": "TimDuongGameFragment",
+    "mechanic": "draw",
+    "objective_vi": "Vẽ đường xuyên qua các mốc đúng thứ tự, nét luôn nằm trong lối đi.",
+    "practice": [
+      {
+        "prompt_vi": "Đường qua mốc 1 rồi mốc 2. Mốc đi trước là số mấy?",
+        "answer": "1"
+      },
+      {
+        "prompt_vi": "Nét vẽ phải nằm trong lối hay được kéo ra ngoài?",
+        "answer": "trong lối"
+      }
+    ]
+  },
+  {
+    "id": "taptrung_list_vehaitay",
+    "subject": "taptrung",
+    "title": {
+      "vi": "Vẽ hai tay",
+      "en": "Draw with both hands"
+    },
+    "difficulty": "D",
+    "free": false,
+    "screen": "VeHaiTayGameFragment",
+    "mechanic": "draw",
+    "objective_vi": "Hai tay cùng rê một nét cho hai bên đi đều và khớp nhau.",
+    "practice": [
+      {
+        "prompt_vi": "Tay trái đi lên thì tay phải đi hướng nào cho hai bên giống?",
+        "answer": "đi lên"
+      },
+      {
+        "prompt_vi": "Bài này dùng mấy tay cùng lúc?",
+        "answer": "2"
+      }
+    ]
+  },
+  {
+    "id": "taptrung_list_xephinh4mieng",
+    "subject": "taptrung",
+    "title": {
+      "vi": "Xếp hình 4 miếng",
+      "en": "4 pieces puzzle"
+    },
+    "difficulty": "C",
+    "free": false,
+    "screen": "Puzzle4GameFragment",
+    "mechanic": "puzzle",
+    "objective_vi": "Xoay và đặt bốn mảnh vào đúng chỗ để ra một bức tranh.",
+    "practice": [
+      {
+        "prompt_vi": "Bức tranh gồm mấy mảnh?",
+        "answer": "4"
+      },
+      {
+        "prompt_vi": "Mảnh góc phải đặt vào góc nào?",
+        "answer": "góc phải"
+      }
+    ]
+  },
+  {
+    "id": "taptrung_list_xephinhgo",
+    "subject": "taptrung",
+    "title": {
+      "vi": "Xếp hình gỗ",
+      "en": "Wooden shape sorting"
+    },
+    "difficulty": "D",
+    "free": false,
+    "screen": "GridPuzzleGameFragment",
+    "mechanic": "puzzle",
+    "objective_vi": "Đặt mỗi miếng gỗ vào ô đúng hình cho miếng nào cũng khít ô.",
+    "practice": [
+      {
+        "prompt_vi": "Miếng tròn đặt vào ô nào?",
+        "answer": "ô tròn"
+      },
+      {
+        "prompt_vi": "Miếng không vừa ô thì có ép vào không?",
+        "answer": "không"
+      }
+    ]
+  },
+  {
+    "id": "taptrung_list_xephop",
+    "subject": "taptrung",
+    "title": {
+      "vi": "Xếp hộp",
+      "en": "Box sorting"
+    },
+    "difficulty": "B",
+    "free": true,
+    "screen": "BoxGameFragment",
+    "mechanic": "drag",
+    "objective_vi": "Kéo từng hộp vào đúng ngăn theo dấu trên nắp.",
+    "practice": [
+      {
+        "prompt_vi": "Hộp có dấu sao bỏ vào ngăn nào?",
+        "answer": "ngăn dấu sao"
+      },
+      {
+        "prompt_vi": "Hai hộp có nhét chung một ngăn không?",
+        "answer": "không"
+      }
+    ]
+  },
+  {
+    "id": "taptrung_list_xoayhinh",
+    "subject": "taptrung",
+    "title": {
+      "vi": "Xoay hình",
+      "en": "Shape rotation"
+    },
+    "difficulty": "C",
+    "free": false,
+    "screen": "RotationGameFragment",
+    "mechanic": "puzzle",
+    "objective_vi": "Xoay hình cho đến khi nó nằm đúng chiều với hình mẫu.",
+    "practice": [
+      {
+        "prompt_vi": "Mũi tên mẫu chỉ lên. Xoay mũi tên về hướng nào?",
+        "answer": "lên"
+      },
+      {
+        "prompt_vi": "Hình đã đúng chiều thì còn xoay thêm không?",
+        "answer": "không"
+      }
+    ]
+  },
+  {
+    "id": "taptrung_list_upcoc",
+    "subject": "taptrung",
+    "title": {
+      "vi": "Úp cốc",
+      "en": "Shell game"
+    },
+    "difficulty": "B",
+    "free": false,
+    "screen": "ShellGameFragment",
+    "mechanic": "memory",
+    "objective_vi": "Nhìn viên bi vào cốc nào và nhớ đúng cốc đó khi các cốc đổi chỗ.",
+    "practice": [
+      {
+        "prompt_vi": "Lúc đầu bi ở dưới cốc đỏ. Bi nằm ở cốc màu gì?",
+        "answer": "đỏ"
+      },
+      {
+        "prompt_vi": "Khi cốc đổi chỗ, tìm bi bằng cách nhớ cốc hay đoán bừa?",
+        "answer": "nhớ cốc"
+      }
+    ]
+  },
+  {
+    "id": "taptrung_list_thutu",
+    "subject": "taptrung",
+    "title": {
+      "vi": "Thứ tự",
+      "en": "Color Order"
+    },
+    "difficulty": "C",
+    "free": false,
+    "screen": "ThuTuGameFragment",
+    "mechanic": "sequence",
+    "objective_vi": "Sắp các màu đúng dãy mẫu, từ ô đầu đến ô cuối.",
+    "practice": [
+      {
+        "prompt_vi": "Dãy mẫu là xanh rồi đỏ. Ô thứ nhất màu gì?",
+        "answer": "xanh"
+      },
+      {
+        "prompt_vi": "Ô đứng sau màu xanh là màu gì?",
+        "answer": "đỏ"
+      }
+    ]
+  },
+  {
+    "id": "taptrung_list_ghepbuom",
+    "subject": "taptrung",
+    "title": {
+      "vi": "Ghép bướm",
+      "en": "Butterfly Pairing"
+    },
+    "difficulty": "B",
+    "free": false,
+    "screen": "GhepBuomGameFragment",
+    "mechanic": "match",
+    "objective_vi": "Ghép hai cánh cùng hoa văn để thành một con bướm.",
+    "practice": [
+      {
+        "prompt_vi": "Cánh chấm bi ghép với cánh nào?",
+        "answer": "cánh chấm bi"
+      },
+      {
+        "prompt_vi": "Một con bướm trong bài cần mấy cánh?",
+        "answer": "2"
+      }
+    ]
+  },
+  {
+    "id": "taptrung_list_ghepla",
+    "subject": "taptrung",
+    "title": {
+      "vi": "Ghép lá",
+      "en": "Leaf Pairing"
+    },
+    "difficulty": "B",
+    "free": false,
+    "screen": "GhepLaGameFragment",
+    "mechanic": "match",
+    "objective_vi": "Ghép hai nửa lá cùng gân, cùng màu thành một lá đủ.",
+    "practice": [
+      {
+        "prompt_vi": "Nửa lá xanh ghép với nửa lá màu gì?",
+        "answer": "xanh"
+      },
+      {
+        "prompt_vi": "Hai nửa lá đúng thì thành mấy lá?",
+        "answer": "1"
+      }
+    ]
+  },
+  {
+    "id": "taptrung_list_sandwich",
+    "subject": "taptrung",
+    "title": {
+      "vi": "Bánh sandwich",
+      "en": "Sandwich"
+    },
+    "difficulty": "C",
+    "free": false,
+    "screen": "SandwichGameFragment",
+    "mechanic": "sequence",
+    "objective_vi": "Xếp bánh mì, rau và nhân đúng thứ tự từ lớp dưới lên lớp trên.",
+    "practice": [
+      {
+        "prompt_vi": "Thứ tự từ dưới lên là bánh mì, rau, bánh mì. Lớp giữa là gì?",
+        "answer": "rau"
+      },
+      {
+        "prompt_vi": "Lớp trên cùng của ổ bánh đó là gì?",
+        "answer": "bánh mì"
+      }
+    ]
+  },
+  {
+    "id": "taptrung_list_khoixepchong",
+    "subject": "taptrung",
+    "title": {
+      "vi": "Khối xếp chồng",
+      "en": "Tower Block Builder"
+    },
+    "difficulty": "B",
+    "free": false,
+    "screen": "KhoiXepChongGameFragment",
+    "mechanic": "drag",
+    "objective_vi": "Đặt từng khối lên nhau cho tháp cao thêm mà không đổ.",
+    "practice": [
+      {
+        "prompt_vi": "Khối to đặt dưới hay đặt trên cho tháp khỏi đổ?",
+        "answer": "dưới"
+      },
+      {
+        "prompt_vi": "Đặt lệch mép thì tháp có vững không?",
+        "answer": "không"
+      }
+    ]
+  },
+  {
+    "id": "taptrung_list_xephinhgolucgiac",
+    "subject": "taptrung",
+    "title": {
+      "vi": "Xếp hình khối lục giác",
+      "en": "Hexagon Puzzle Builder"
+    },
+    "difficulty": "C",
+    "free": false,
+    "screen": "XepHinhGoLucGiacGameFragment",
+    "mechanic": "puzzle",
+    "objective_vi": "Ghép các miếng lục giác vào khung cho kín mặt, không chờm mép.",
+    "practice": [
+      {
+        "prompt_vi": "Miếng sáu cạnh gọi là hình gì?",
+        "answer": "lục giác"
+      },
+      {
+        "prompt_vi": "Mảnh chờm ra ngoài khung thì đã đặt đúng chưa?",
+        "answer": "chưa"
+      }
+    ]
+  },
+  {
+    "id": "taptrung_list_taptho",
+    "subject": "taptrung",
+    "title": {
+      "vi": "Tập thở",
+      "en": "Breathing Practice"
+    },
+    "difficulty": "C",
+    "free": false,
+    "screen": "hub",
+    "mechanic": "hub",
+    "objective_vi": "Mở nhóm bài thở và hít vào, thở ra chậm, đều từng vòng.",
+    "practice": []
+  },
+  {
+    "id": "taptrung_list_longthu",
+    "subject": "taptrung",
+    "title": {
+      "vi": "Lông thú",
+      "en": "Fur Animal Match"
+    },
+    "difficulty": "C",
+    "free": false,
+    "screen": "LongThuGameFragment",
+    "mechanic": "match",
+    "objective_vi": "Chọn tấm lông đúng màu, đúng vân với con vật được chỉ.",
+    "practice": [
+      {
+        "prompt_vi": "Mẫu là lông nâu. Chọn lông màu gì cho con gấu?",
+        "answer": "nâu"
+      },
+      {
+        "prompt_vi": "Lông vằn đen vàng hợp với con hổ hay con thỏ?",
+        "answer": "con hổ"
+      }
+    ]
+  },
+  {
+    "id": "taptrung_list_khoigo",
+    "subject": "taptrung",
+    "title": {
+      "vi": "Khối gỗ",
+      "en": "Shape Block Builder"
+    },
+    "difficulty": "B",
+    "free": false,
+    "screen": "KhoiGoGameFragment",
+    "mechanic": "puzzle",
+    "objective_vi": "Ghép các khối gỗ thành đúng hình mẫu trên bảng.",
+    "practice": [
+      {
+        "prompt_vi": "Mẫu là ngôi nhà. Ghép thành hình gì?",
+        "answer": "ngôi nhà"
+      },
+      {
+        "prompt_vi": "Khối không có trong mẫu thì có gắn thêm không?",
+        "answer": "không"
+      }
+    ]
+  },
+  {
+    "id": "taptrung_list_chondoan",
+    "subject": "taptrung",
+    "title": {
+      "vi": "Chọn đồ ăn",
+      "en": "Food Shape & Color Match"
+    },
+    "difficulty": "C",
+    "free": false,
+    "screen": "ChonDoanGameFragment",
+    "mechanic": "match",
+    "objective_vi": "Chọn món ăn đúng cả hình và màu với mẫu được yêu cầu.",
+    "practice": [
+      {
+        "prompt_vi": "Mẫu là cá màu cam. Chọn món màu gì?",
+        "answer": "cam"
+      },
+      {
+        "prompt_vi": "Mẫu là hình tròn. Món hình dài có đúng không?",
+        "answer": "không"
+      }
+    ]
+  },
+  {
+    "id": "taptrung_list_ghephinhdochoi",
+    "subject": "taptrung",
+    "title": {
+      "vi": "Ghép hình đồ chơi",
+      "en": "Wooden Toy Puzzle"
+    },
+    "difficulty": "B",
+    "free": false,
+    "screen": "GhepHinhDoChoiGameFragment",
+    "mechanic": "puzzle",
+    "objective_vi": "Ghép từng mảnh đồ chơi gỗ vào đúng vị trí trên khung.",
+    "practice": [
+      {
+        "prompt_vi": "Bánh xe gắn dưới thân xe. Bánh xe gắn ở đâu?",
+        "answer": "dưới thân xe"
+      },
+      {
+        "prompt_vi": "Bộ đồ chơi có 3 mảnh. Ghép mấy mảnh?",
+        "answer": "3"
+      }
+    ]
+  },
+  {
+    "id": "taptrung_list_nhomatkhau",
+    "subject": "taptrung",
+    "title": {
+      "vi": "Nhớ mật khẩu",
+      "en": "Password Memory"
+    },
+    "difficulty": "C",
+    "free": false,
+    "screen": "NhoMatKhauGameFragment",
+    "mechanic": "memory",
+    "objective_vi": "Nhìn dãy ký hiệu một lần rồi nhập lại đúng thứ tự.",
+    "practice": [
+      {
+        "prompt_vi": "Mật khẩu là sao, trăng, mây. Ký hiệu đầu là gì?",
+        "answer": "sao"
+      },
+      {
+        "prompt_vi": "Ký hiệu cuối của dãy đó là gì?",
+        "answer": "mây"
+      }
+    ]
+  },
+  {
+    "id": "taptrung_list_dongdinh",
+    "subject": "taptrung",
+    "title": {
+      "vi": "Đóng đinh",
+      "en": "Hammer Nail"
+    },
+    "difficulty": "C",
+    "free": false,
+    "screen": "DongDinhGameFragment",
+    "mechanic": "drag",
+    "objective_vi": "Đưa búa vào đúng chiếc đinh được đánh dấu và gõ cho đinh xuống.",
+    "practice": [
+      {
+        "prompt_vi": "Đinh có vòng đỏ là đinh cần gõ. Gõ đinh nào?",
+        "answer": "đinh vòng đỏ"
+      },
+      {
+        "prompt_vi": "Gõ trúng thì búa đập vào đâu?",
+        "answer": "đầu đinh"
+      }
+    ]
+  },
+  {
+    "id": "taptrung_list_thuocday",
+    "subject": "taptrung",
+    "title": {
+      "vi": "Thước dây",
+      "en": "Tape Measure"
+    },
+    "difficulty": "C",
+    "free": false,
+    "screen": "ThuocDayGameFragment",
+    "mechanic": "drag",
+    "objective_vi": "Kéo thước dây tới đúng vạch cho khớp với độ dài của vật.",
+    "practice": [
+      {
+        "prompt_vi": "Que dài tới vạch 4. Kéo thước tới số mấy?",
+        "answer": "4"
+      },
+      {
+        "prompt_vi": "Vật ngắn hơn thì số trên thước lớn hơn hay nhỏ hơn?",
+        "answer": "nhỏ hơn"
+      }
+    ]
+  },
+  {
+    "id": "taptrung_list_khoanlo",
+    "subject": "taptrung",
+    "title": {
+      "vi": "Khoan lỗ",
+      "en": "Drill the Hole"
+    },
+    "difficulty": "C",
+    "free": false,
+    "screen": "KhoanLoGameFragment",
+    "mechanic": "drag",
+    "objective_vi": "Đặt mũi khoan đúng chấm tròn và khoan cho đến khi lỗ xong.",
+    "practice": [
+      {
+        "prompt_vi": "Chấm khoan màu xanh. Đặt mũi khoan vào chấm màu gì?",
+        "answer": "xanh"
+      },
+      {
+        "prompt_vi": "Khoan lệch khỏi chấm thì lỗ có đúng chỗ không?",
+        "answer": "không"
+      }
+    ]
+  },
+  {
+    "id": "taptrung_list_camsac",
+    "subject": "taptrung",
+    "title": {
+      "vi": "Cắm sạc",
+      "en": "Phone Charging"
+    },
+    "difficulty": "C",
+    "free": false,
+    "screen": "CamSacGameFragment",
+    "mechanic": "drag",
+    "objective_vi": "Cắm đầu sạc đúng chiều vào cổng máy cho đến khi khít.",
+    "practice": [
+      {
+        "prompt_vi": "Đầu sạc cắm vào đâu trên máy?",
+        "answer": "cổng sạc"
+      },
+      {
+        "prompt_vi": "Cắm ngược chiều thì có khít không?",
+        "answer": "không"
+      }
+    ]
+  },
+  {
+    "id": "taptrung_list_camodien",
+    "subject": "taptrung",
+    "title": {
+      "vi": "Cắm ổ điện",
+      "en": "Plug the Socket"
+    },
+    "difficulty": "C",
+    "free": false,
+    "screen": "CamoDienGameFragment",
+    "mechanic": "drag",
+    "objective_vi": "Cắm phích đúng lỗ trên ổ điện, hai chân vào vừa khít.",
+    "practice": [
+      {
+        "prompt_vi": "Phích có 2 chân. Cắm vào ổ có mấy lỗ?",
+        "answer": "2"
+      },
+      {
+        "prompt_vi": "Cắm lệch lỗ thì phích có vào được không?",
+        "answer": "không"
+      }
+    ]
+  },
+  {
+    "id": "taptrung_list_kimchi",
+    "subject": "taptrung",
+    "title": {
+      "vi": "Kim chỉ",
+      "en": "Sewing Match"
+    },
+    "difficulty": "C",
+    "free": false,
+    "screen": "KimChiGameFragment",
+    "mechanic": "match",
+    "objective_vi": "Chọn sợi chỉ cùng màu với cây kim và với mũi khâu được chỉ.",
+    "practice": [
+      {
+        "prompt_vi": "Kim màu xanh cần chỉ màu gì?",
+        "answer": "xanh"
+      },
+      {
+        "prompt_vi": "Chỉ khác màu kim thì có phải cặp đúng không?",
+        "answer": "không"
+      }
+    ]
+  },
+  {
+    "id": "taptrung_list_bansung",
+    "subject": "taptrung",
+    "title": {
+      "vi": "Bắn súng",
+      "en": "Target Shooter"
+    },
+    "difficulty": "C",
+    "free": false,
+    "screen": "BanSungGameFragment",
+    "mechanic": "drag",
+    "objective_vi": "Nhắm vòng tròn màu trên bia và chạm đúng tâm vòng.",
+    "practice": [
+      {
+        "prompt_vi": "Tâm bia là vòng đỏ. Chạm vào vòng màu gì?",
+        "answer": "đỏ"
+      },
+      {
+        "prompt_vi": "Chạm trúng tâm thì tính là đúng hay trượt?",
+        "answer": "đúng"
+      }
+    ]
+  },
+  {
+    "id": "taptrung_list_ghinhoitthe",
+    "subject": "taptrung",
+    "title": {
+      "vi": "Ghi nhớ ít thẻ",
+      "en": "Card Memory"
+    },
+    "difficulty": "B",
+    "free": false,
+    "screen": "GhiNhoTheGameFragment",
+    "mechanic": "memory",
+    "objective_vi": "Nhìn vài thẻ, nhớ vị trí từng hình rồi lật đúng cặp giống nhau.",
+    "practice": [
+      {
+        "prompt_vi": "Có 4 thẻ. Vậy có mấy cặp?",
+        "answer": "2"
+      },
+      {
+        "prompt_vi": "Thẻ con chó ở ô trái. Muốn tìm cặp thì nhớ ô nào?",
+        "answer": "ô trái"
+      }
+    ]
+  },
+  {
+    "id": "taptrung_list_ghinhonhieuthe",
+    "subject": "taptrung",
+    "title": {
+      "vi": "Ghi nhớ nhiều thẻ",
+      "en": "Card Memory hard"
+    },
+    "difficulty": "D",
+    "free": false,
+    "screen": "GhiNhoNhieuTheGameFragment",
+    "mechanic": "memory",
+    "objective_vi": "Nhớ vị trí nhiều thẻ và lật từng cặp giống nhau cho đến hết bàn.",
+    "practice": [
+      {
+        "prompt_vi": "Có 8 thẻ. Vậy có mấy cặp?",
+        "answer": "4"
+      },
+      {
+        "prompt_vi": "Chưa nhớ hết thì lật đại hay nhìn lại vị trí đã thấy?",
+        "answer": "nhìn lại"
+      }
+    ]
+  },
+  {
+    "id": "taptrung_list_xoaynapcong",
+    "subject": "taptrung",
+    "title": {
+      "vi": "Xoay nắp cống",
+      "en": "Rotate the Manhole Cover"
+    },
+    "difficulty": "B",
+    "free": false,
+    "screen": "XoayNapCongGameFragment",
+    "mechanic": "puzzle",
+    "objective_vi": "Xoay nắp cho các vạch thẳng hàng rồi đặt nắp khít miệng cống.",
+    "practice": [
+      {
+        "prompt_vi": "Vạch trên nắp và vạch trên miệng cống cần như thế nào?",
+        "answer": "thẳng hàng"
+      },
+      {
+        "prompt_vi": "Nắp còn lệch thì đã đậy xong chưa?",
+        "answer": "chưa"
+      }
+    ]
+  },
+  {
+    "id": "taptrung_list_khoavoinuoc",
+    "subject": "taptrung",
+    "title": {
+      "vi": "Khóa vòi nước",
+      "en": "Turn Off the Faucet"
+    },
+    "difficulty": "B",
+    "free": false,
+    "screen": "KhoaVoiNuocGameFragment",
+    "mechanic": "drag",
+    "objective_vi": "Vặn tay vòi đúng chiều cho đến khi nước ngừng chảy.",
+    "practice": [
+      {
+        "prompt_vi": "Nước đang chảy. Vặn vòi để nước thế nào?",
+        "answer": "ngừng chảy"
+      },
+      {
+        "prompt_vi": "Vặn đúng chiều xong thì nước còn chảy không?",
+        "answer": "không"
+      }
+    ]
+  },
+  {
+    "id": "taptrung_list_tapta",
+    "subject": "taptrung",
+    "title": {
+      "vi": "Tập tạ",
+      "en": "Lift Weights"
+    },
+    "difficulty": "B",
+    "free": false,
+    "screen": "TapTaGameFragment",
+    "mechanic": "drag",
+    "objective_vi": "Nâng thanh tạ lên đúng vạch rồi hạ xuống nhẹ nhàng.",
+    "practice": [
+      {
+        "prompt_vi": "Tạ cần lên tới vạch xanh. Vạch đích màu gì?",
+        "answer": "xanh"
+      },
+      {
+        "prompt_vi": "Hạ tạ xuống thì hạ mạnh hay hạ nhẹ?",
+        "answer": "nhẹ"
+      }
+    ]
+  },
+  {
+    "id": "taptrung_list_keokhoa",
+    "subject": "taptrung",
+    "title": {
+      "vi": "Kéo khóa",
+      "en": "Zip Up"
+    },
+    "difficulty": "B",
+    "free": false,
+    "screen": "KeoKhoaGameFragment",
+    "mechanic": "drag",
+    "objective_vi": "Kéo đầu khóa đi thẳng một đường đến hết mép áo.",
+    "practice": [
+      {
+        "prompt_vi": "Khóa kéo từ dưới lên. Điểm cuối là đâu?",
+        "answer": "hết mép áo"
+      },
+      {
+        "prompt_vi": "Kéo lệch đường thì khóa có chạy tiếp không?",
+        "answer": "không"
+      }
+    ]
+  },
+  {
+    "id": "taptrung_list_bocbanggac",
+    "subject": "taptrung",
+    "title": {
+      "vi": "Bóc băng gạc",
+      "en": "Peel off bandage"
+    },
+    "difficulty": "B",
+    "free": false,
+    "screen": "BocBangGacGameFragment",
+    "mechanic": "drag",
+    "objective_vi": "Bóc từ mép băng gạc và kéo nhẹ cho băng rời ra hết.",
+    "practice": [
+      {
+        "prompt_vi": "Bắt đầu kéo băng từ đâu?",
+        "answer": "mép băng"
+      },
+      {
+        "prompt_vi": "Kéo giật mạnh hay kéo nhẹ?",
+        "answer": "kéo nhẹ"
+      }
+    ]
+  },
+  {
+    "id": "taptrung_list_daptrung",
+    "subject": "taptrung",
+    "title": {
+      "vi": "Đập trứng khủng long",
+      "en": "Crack a Dinosaur Egg"
+    },
+    "difficulty": "B",
+    "free": false,
+    "screen": "DapTrungGameFragment",
+    "mechanic": "drag",
+    "objective_vi": "Gõ nhẹ vỏ trứng khủng long và bóc từng mảnh cho đến khi trứng mở.",
+    "practice": [
+      {
+        "prompt_vi": "Gỡ hết vỏ thì trứng thế nào?",
+        "answer": "mở ra"
+      },
+      {
+        "prompt_vi": "Gõ thật mạnh một cái hay gõ nhẹ nhiều lần?",
+        "answer": "gõ nhẹ"
+      }
+    ]
+  },
+  {
+    "id": "taptrung_list_bomxe",
+    "subject": "taptrung",
+    "title": {
+      "vi": "Bơm xe ô tô",
+      "en": "Inflate a Car Tire"
+    },
+    "difficulty": "C",
+    "free": false,
+    "screen": "BomXeGameFragment",
+    "mechanic": "rhythm",
+    "objective_vi": "Bơm đều từng nhịp cho bánh xe căng vừa đủ, không bơm dồn.",
+    "practice": [
+      {
+        "prompt_vi": "Một vòng có 3 nhịp. Bơm mấy cái?",
+        "answer": "3"
+      },
+      {
+        "prompt_vi": "Bánh đã căng vừa thì còn bơm thêm không?",
+        "answer": "không"
+      }
+    ]
+  },
+  {
+    "id": "taptrung_list_thapnen",
+    "subject": "taptrung",
+    "title": {
+      "vi": "Quẹt diêm thắp nến",
+      "en": "Light Candles with a Match"
+    },
+    "difficulty": "C",
+    "free": false,
+    "screen": "ThapNenGameFragment",
+    "mechanic": "sequence",
+    "objective_vi": "Thắp lần lượt từng ngọn nến đúng thứ tự được chỉ trên màn hình.",
+    "practice": [
+      {
+        "prompt_vi": "Thắp nến 1, rồi nến 2, rồi nến 3. Nến thắp trước là số mấy?",
+        "answer": "1"
+      },
+      {
+        "prompt_vi": "Nến thắp sau cùng trong dãy đó là số mấy?",
+        "answer": "3"
+      }
+    ]
+  },
+  {
+    "id": "taptrung_list_xodep",
+    "subject": "taptrung",
+    "title": {
+      "vi": "Xỏ dép",
+      "en": "Put on Slippers"
+    },
+    "difficulty": "C",
+    "free": false,
+    "screen": "XoDepGameFragment",
+    "mechanic": "drag",
+    "objective_vi": "Đưa bàn chân vào đúng chiếc dép cùng bên cho gót chạm hết đế.",
+    "practice": [
+      {
+        "prompt_vi": "Chân trái đi vào dép nào?",
+        "answer": "dép trái"
+      },
+      {
+        "prompt_vi": "Một đôi dép có mấy chiếc?",
+        "answer": "2"
+      }
+    ]
+  },
+  {
+    "id": "taptrung_list_nhathatdua",
+    "subject": "taptrung",
+    "title": {
+      "vi": "Nhặt hạt dưa",
+      "en": "Pick Up Watermelon Seeds"
+    },
+    "difficulty": "C",
+    "free": false,
+    "screen": "NhatHatDuaGameFragment",
+    "mechanic": "drag",
+    "objective_vi": "Nhặt từng hạt dưa một, bỏ vào chén, không sót hạt trên khay.",
+    "practice": [
+      {
+        "prompt_vi": "Khay có 5 hạt. Nhặt hết thì nhặt mấy hạt?",
+        "answer": "5"
+      },
+      {
+        "prompt_vi": "Nhặt xong bỏ hạt vào đâu?",
+        "answer": "chén"
+      }
+    ]
+  },
+  {
+    "id": "taptrung_list_banhhamburger",
+    "subject": "taptrung",
+    "title": {
+      "vi": "Bánh hamburger",
+      "en": "Arrange the Hamburger Ingredients"
+    },
+    "difficulty": "C",
+    "free": false,
+    "screen": "BanhHamburgerGameFragment",
+    "mechanic": "sequence",
+    "objective_vi": "Xếp bánh, thịt, rau và phô mai đúng thứ tự của một chiếc hamburger.",
+    "practice": [
+      {
+        "prompt_vi": "Thứ tự từ dưới lên là bánh, thịt, rau, bánh. Lớp thứ hai là gì?",
+        "answer": "thịt"
+      },
+      {
+        "prompt_vi": "Lớp trên cùng của chiếc bánh đó là gì?",
+        "answer": "bánh"
+      }
+    ]
+  },
+  {
+    "id": "taptrung_list_laao",
+    "subject": "taptrung",
+    "title": {
+      "vi": "Là áo",
+      "en": "Iron Clothes"
+    },
+    "difficulty": "C",
+    "free": false,
+    "screen": "LaAoGameFragment",
+    "mechanic": "drag",
+    "objective_vi": "Đưa bàn là đi chậm trên mặt áo cho hết vùng còn nhăn.",
+    "practice": [
+      {
+        "prompt_vi": "Là xong thì vùng nhăn trở nên thế nào?",
+        "answer": "hết nhăn"
+      },
+      {
+        "prompt_vi": "Bàn là đi nhanh giật cục hay đi chậm?",
+        "answer": "đi chậm"
+      }
+    ]
+  },
+  {
+    "id": "taptrung_list_batden",
+    "subject": "taptrung",
+    "title": {
+      "vi": "Bật đèn",
+      "en": "Install a Light Bulb"
+    },
+    "difficulty": "C",
+    "free": false,
+    "screen": "BatDenGameFragment",
+    "mechanic": "drag",
+    "objective_vi": "Vặn bóng đèn vào đui đúng chiều cho đến khi đèn sáng.",
+    "practice": [
+      {
+        "prompt_vi": "Vặn bóng vào đui xong thì đèn thế nào?",
+        "answer": "sáng"
+      },
+      {
+        "prompt_vi": "Vặn ngược chiều thì bóng có vào đui không?",
+        "answer": "không"
+      }
+    ]
+  },
+  {
+    "id": "taptrung_list_dembong",
+    "subject": "taptrung",
+    "title": {
+      "vi": "Đếm bóng động vật",
+      "en": "Count Animal Shadows"
+    },
+    "difficulty": "C",
+    "free": false,
+    "screen": "DemBongGameFragment",
+    "mechanic": "count",
+    "objective_vi": "Đếm từng bóng con vật, chậm rãi, rồi chọn đúng số bóng.",
+    "practice": [
+      {
+        "prompt_vi": "Có 4 bóng con vật. Đếm được mấy bóng?",
+        "answer": "4"
+      },
+      {
+        "prompt_vi": "Thêm 1 bóng nữa. Tất cả có mấy bóng?",
+        "answer": "5"
+      }
+    ]
+  },
+  {
+    "id": "taptrung_list_caorau",
+    "subject": "taptrung",
+    "title": {
+      "vi": "Cạo râu",
+      "en": "Shave a Beard"
+    },
+    "difficulty": "C",
+    "free": false,
+    "screen": "CaoRauGameFragment",
+    "mechanic": "drag",
+    "objective_vi": "Kéo sạch lớp bọt trắng trên mặt cho đến khi hết bọt.",
+    "practice": [
+      {
+        "prompt_vi": "Kéo xong thì mặt còn bọt hay hết bọt?",
+        "answer": "hết bọt"
+      },
+      {
+        "prompt_vi": "Kéo trên vùng đã sạch hay vùng còn bọt?",
+        "answer": "vùng còn bọt"
+      }
+    ]
+  },
+  {
+    "id": "taptrung_list_sonmoi",
+    "subject": "taptrung",
+    "title": {
+      "vi": "Son môi",
+      "en": "Apply Lipstick"
+    },
+    "difficulty": "C",
+    "free": false,
+    "screen": "SonMoiGameFragment",
+    "mechanic": "draw",
+    "objective_vi": "Tô màu vừa khít hai môi, không tô ra ngoài viền.",
+    "practice": [
+      {
+        "prompt_vi": "Có tô màu ra ngoài viền môi không?",
+        "answer": "không"
+      },
+      {
+        "prompt_vi": "Cần tô mấy môi?",
+        "answer": "2"
+      }
+    ]
+  },
+  {
+    "id": "taptrung_list_sonmongtay",
+    "subject": "taptrung",
+    "title": {
+      "vi": "Sơn móng tay",
+      "en": "paint nails"
+    },
+    "difficulty": "C",
+    "free": false,
+    "screen": "SonMongTayGameFragment",
+    "mechanic": "draw",
+    "objective_vi": "Tô từng móng một đúng màu mẫu, móng nào cũng được phủ kín.",
+    "practice": [
+      {
+        "prompt_vi": "Mẫu móng màu hồng. Tô màu gì?",
+        "answer": "hồng"
+      },
+      {
+        "prompt_vi": "Một bàn tay có 5 móng. Tô mấy móng?",
+        "answer": "5"
+      }
+    ]
+  },
+  {
+    "id": "taptrung_list_vanvit",
+    "subject": "taptrung",
+    "title": {
+      "vi": "Vặn vít",
+      "en": "Tighten a Screw"
+    },
+    "difficulty": "C",
+    "free": false,
+    "screen": "VanVitGameFragment",
+    "mechanic": "drag",
+    "objective_vi": "Xoay vít đúng chiều cho đến khi đầu vít bằng mặt gỗ.",
+    "practice": [
+      {
+        "prompt_vi": "Vít còn lồi lên mặt gỗ thì đã xong chưa?",
+        "answer": "chưa"
+      },
+      {
+        "prompt_vi": "Xoay đúng chiều thì vít chặt hơn hay lỏng hơn?",
+        "answer": "chặt hơn"
+      }
+    ]
+  },
+  {
+    "id": "taptrung_list_bocbapcai",
+    "subject": "taptrung",
+    "title": {
+      "vi": "Bóc bắp cải",
+      "en": "Peel a Cabbage"
+    },
+    "difficulty": "C",
+    "free": false,
+    "screen": "BocBapCaiGameFragment",
+    "mechanic": "drag",
+    "objective_vi": "Bóc từng lá bắp cải từ ngoài vào trong, lá nào cũng gỡ hết.",
+    "practice": [
+      {
+        "prompt_vi": "Lá bóc đầu tiên là lá nào?",
+        "answer": "lá ngoài"
+      },
+      {
+        "prompt_vi": "Còn một lá bám thân thì đã bóc xong chưa?",
+        "answer": "chưa"
+      }
+    ]
+  },
+  {
+    "id": "taptrung_list_dantemthu",
+    "subject": "taptrung",
+    "title": {
+      "vi": "Dán tem thư",
+      "en": "Stamp"
+    },
+    "difficulty": "C",
+    "free": false,
+    "screen": "DanTemThuGameFragment",
+    "mechanic": "drag",
+    "objective_vi": "Dán tem đúng góc phong bì, tem nằm thẳng và không lệch mép.",
+    "practice": [
+      {
+        "prompt_vi": "Tem dán ở đâu trên phong bì?",
+        "answer": "góc trên"
+      },
+      {
+        "prompt_vi": "Tem bị nghiêng thì đã dán thẳng chưa?",
+        "answer": "chưa"
+      }
+    ]
+  },
+  {
+    "id": "taptrung_list_mockhoa",
+    "subject": "taptrung",
+    "title": {
+      "vi": "Móc khóa",
+      "en": "Keychain"
+    },
+    "difficulty": "C",
+    "free": false,
+    "screen": "MocKhoaGameFragment",
+    "mechanic": "drag",
+    "objective_vi": "Xâu chiếc khóa vào vòng móc cho khóa nằm trong vòng, không tuột.",
+    "practice": [
+      {
+        "prompt_vi": "Khóa nằm ở đâu thì mới đúng?",
+        "answer": "trong vòng"
+      },
+      {
+        "prompt_vi": "Khóa chưa vào vòng thì có tuột không?",
+        "answer": "có"
+      }
+    ]
+  },
+  {
+    "id": "taptrung_list_catbongbay",
+    "subject": "taptrung",
+    "title": {
+      "vi": "Cắt bóng bay",
+      "en": "Cut the Balloon String"
+    },
+    "difficulty": "C",
+    "free": false,
+    "screen": "CatBongBayGameFragment",
+    "mechanic": "drag",
+    "objective_vi": "Cắt đúng sợi dây được đánh dấu để bóng bay lên.",
+    "practice": [
+      {
+        "prompt_vi": "Cắt dây nào?",
+        "answer": "dây có dấu"
+      },
+      {
+        "prompt_vi": "Cắt đúng dây thì bóng thế nào?",
+        "answer": "bay lên"
+      }
+    ]
+  },
+  {
+    "id": "taptrung_list_deonhancuoi",
+    "subject": "taptrung",
+    "title": {
+      "vi": "Đeo nhẫn cưới",
+      "en": "Put on a Wedding Ring"
+    },
+    "difficulty": "C",
+    "free": false,
+    "screen": "DeoNhanCuoiGameFragment",
+    "mechanic": "drag",
+    "objective_vi": "Luồn nhẫn vào đúng ngón được chỉ cho nhẫn trượt tới gốc ngón.",
+    "practice": [
+      {
+        "prompt_vi": "Nhẫn đeo vào ngón nào?",
+        "answer": "ngón được khoanh"
+      },
+      {
+        "prompt_vi": "Nhẫn dừng ở gốc ngón hay ở đầu ngón?",
+        "answer": "gốc ngón"
+      }
+    ]
+  },
+  {
+    "id": "taptrung_list_gotrong",
+    "subject": "taptrung",
+    "title": {
+      "vi": "Gõ trống",
+      "en": "Play the Drum"
+    },
+    "difficulty": "D",
+    "free": false,
+    "screen": "GoTrongGameFragment",
+    "mechanic": "rhythm",
+    "objective_vi": "Gõ trống đúng nhịp mạnh nhẹ, mỗi nhịp một tiếng, không gõ dồn.",
+    "practice": [
+      {
+        "prompt_vi": "Nhịp là mạnh, nhẹ, mạnh. Tiếng thứ hai mạnh hay nhẹ?",
+        "answer": "nhẹ"
+      },
+      {
+        "prompt_vi": "Gõ hai tiếng một lúc có đúng nhịp không?",
+        "answer": "không"
+      }
+    ]
+  },
+  {
+    "id": "taptrung_list_xepngoisao",
+    "subject": "taptrung",
+    "title": {
+      "vi": "Xếp ngôi sao từ 5 bàn tay",
+      "en": "Make a Star with Five Hands"
+    },
+    "difficulty": "D",
+    "free": false,
+    "screen": "XepNgoiSaoGameFragment",
+    "mechanic": "puzzle",
+    "objective_vi": "Xếp năm bàn tay cho các đầu ngón chụm thành một ngôi sao.",
+    "practice": [
+      {
+        "prompt_vi": "Ngôi sao xếp từ mấy bàn tay?",
+        "answer": "5"
+      },
+      {
+        "prompt_vi": "Các đầu ngón chụm vào đâu?",
+        "answer": "giữa ngôi sao"
+      }
+    ]
+  },
+  {
+    "id": "taptrung_list_hacanh",
+    "subject": "taptrung",
+    "title": {
+      "vi": "Hạ cánh tàu vũ trụ",
+      "en": "Spacecraft Landing"
+    },
+    "difficulty": "D",
+    "free": false,
+    "screen": "HaCanhGameFragment",
+    "mechanic": "drag",
+    "objective_vi": "Hạ tàu vũ trụ chậm xuống đúng bệ, thân tàu nằm giữa vòng đáp.",
+    "practice": [
+      {
+        "prompt_vi": "Tàu nằm ở đâu trên bệ thì mới đúng?",
+        "answer": "giữa bệ"
+      },
+      {
+        "prompt_vi": "Hạ thật nhanh hay hạ chậm?",
+        "answer": "hạ chậm"
+      }
+    ]
+  },
+  {
+    "id": "taptrung_list_chayvuotrao",
+    "subject": "taptrung",
+    "title": {
+      "vi": "Chạy vượt rào",
+      "en": "Hurdle race"
+    },
+    "difficulty": "D",
+    "free": false,
+    "screen": "ChayVuotRaoGameFragment",
+    "mechanic": "rhythm",
+    "objective_vi": "Chạy tới rào rồi nhảy đúng nhịp, không đụng thanh rào.",
+    "practice": [
+      {
+        "prompt_vi": "Tới rào thì nhảy hay chạy xuyên qua rào?",
+        "answer": "nhảy"
+      },
+      {
+        "prompt_vi": "Nhảy sớm quá thì có đụng rào không?",
+        "answer": "có"
+      }
+    ]
+  },
+  {
+    "id": "taptrung_list_duascooter",
+    "subject": "taptrung",
+    "title": {
+      "vi": "Đua scooter",
+      "en": "Scooter Racing"
+    },
+    "difficulty": "D",
+    "free": false,
+    "screen": "DuaScooterGameFragment",
+    "mechanic": "drag",
+    "objective_vi": "Giữ tay lái cho xe scooter đi đúng làn đến vạch đích.",
+    "practice": [
+      {
+        "prompt_vi": "Xe đi trong làn có vạch hay chạy ra ngoài làn?",
+        "answer": "làn có vạch"
+      },
+      {
+        "prompt_vi": "Dừng khi xe tới đâu?",
+        "answer": "vạch đích"
+      }
+    ]
+  },
+  {
+    "id": "taptrung_list_dutlon",
+    "subject": "taptrung",
+    "title": {
+      "vi": "Đút lợn",
+      "en": "Piggy Bank"
+    },
+    "difficulty": "D",
+    "free": false,
+    "screen": "DutLonGameFragment",
+    "mechanic": "drag",
+    "objective_vi": "Đưa đồng xu vào đúng khe heo đất cho xu rơi vào trong.",
+    "practice": [
+      {
+        "prompt_vi": "Xu đưa vào đâu?",
+        "answer": "khe heo"
+      },
+      {
+        "prompt_vi": "Một lần đút mấy xu vào khe?",
+        "answer": "1"
+      }
+    ]
+  }
+]

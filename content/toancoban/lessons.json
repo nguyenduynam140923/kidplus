@@ -1,0 +1,2408 @@
+[
+  {
+    "id": "toancoban_list_5canhhoa",
+    "subject": "toancoban",
+    "title": {
+      "vi": "5 cánh hoa",
+      "en": "5 petals"
+    },
+    "difficulty": "B",
+    "free": false,
+    "screen": "NamCanhHoaGameFragment",
+    "mechanic": "count",
+    "objective_vi": "Đếm số cánh hoa và tìm bông có đúng 5 cánh.",
+    "practice": [
+      {
+        "prompt_vi": "Bông có 2 cánh đỏ và 3 cánh vàng. Tất cả mấy cánh?",
+        "answer": "5"
+      },
+      {
+        "prompt_vi": "Bông 5 cánh và bông 4 cánh. Bông nào đủ 5 cánh?",
+        "answer": "bông 5 cánh"
+      }
+    ]
+  },
+  {
+    "id": "toancoban_list_5toatau",
+    "subject": "toancoban",
+    "title": {
+      "vi": "5 toa tàu",
+      "en": "5 train cars"
+    },
+    "difficulty": "B",
+    "free": false,
+    "screen": "NamToaTauGameFragment",
+    "mechanic": "count",
+    "objective_vi": "Đếm các toa tàu để ghép thành đoàn tàu đủ 5 toa.",
+    "practice": [
+      {
+        "prompt_vi": "Đoàn tàu có 2 toa, cần đủ 5 toa. Phải nối thêm mấy toa?",
+        "answer": "3"
+      },
+      {
+        "prompt_vi": "Đoàn tàu A có 5 toa, đoàn tàu B có 1 toa. Đoàn tàu nào đủ 5 toa?",
+        "answer": "đoàn tàu A"
+      }
+    ]
+  },
+  {
+    "id": "toancoban_list_7saccauvong",
+    "subject": "toancoban",
+    "title": {
+      "vi": "7 sắc cầu vồng",
+      "en": "7 colors of the rainbow"
+    },
+    "difficulty": "B",
+    "free": false,
+    "screen": "BaySacCauVongGameFragment",
+    "mechanic": "count",
+    "objective_vi": "Đếm đủ 7 dải màu trên cầu vồng.",
+    "practice": [
+      {
+        "prompt_vi": "Cầu vồng đủ sắc có mấy dải màu?",
+        "answer": "7"
+      },
+      {
+        "prompt_vi": "Đã có 4 dải, cần đủ 7. Còn thiếu mấy dải?",
+        "answer": "3"
+      }
+    ]
+  },
+  {
+    "id": "toancoban_list_8xuctu",
+    "subject": "toancoban",
+    "title": {
+      "vi": "8 xúc tu",
+      "en": "8 tentacles"
+    },
+    "difficulty": "B",
+    "free": false,
+    "screen": "TamXucTuGameFragment",
+    "mechanic": "count",
+    "objective_vi": "Đếm xúc tu và tìm bạch tuộc có đủ 8 xúc tu.",
+    "practice": [
+      {
+        "prompt_vi": "5 xúc tu giơ lên và 3 xúc tu cuộn lại. Tất cả mấy xúc tu?",
+        "answer": "8"
+      },
+      {
+        "prompt_vi": "Con A có 8 xúc tu, con B có 6 xúc tu. Con nào đủ 8?",
+        "answer": "con A"
+      }
+    ]
+  },
+  {
+    "id": "toancoban_list_9bacthang",
+    "subject": "toancoban",
+    "title": {
+      "vi": "9 bậc thang",
+      "en": "9 steps"
+    },
+    "difficulty": "B",
+    "free": false,
+    "screen": "ChinBacThangGameFragment",
+    "mechanic": "count",
+    "objective_vi": "Đếm số bậc và chọn cầu thang có đúng 9 bậc.",
+    "practice": [
+      {
+        "prompt_vi": "Cầu thang có 6 bậc dưới và 3 bậc trên. Tất cả mấy bậc?",
+        "answer": "9"
+      },
+      {
+        "prompt_vi": "Cầu A có 9 bậc, cầu B có 7 bậc. Cầu nào đủ 9 bậc?",
+        "answer": "cầu A"
+      }
+    ]
+  },
+  {
+    "id": "toancoban_list_congbacthang",
+    "subject": "toancoban",
+    "title": {
+      "vi": "cộng bậc thang",
+      "en": "plus steps"
+    },
+    "difficulty": "C",
+    "free": false,
+    "screen": "CongBacThangGameFragment",
+    "mechanic": "count",
+    "objective_vi": "Cộng các bậc đã bước để biết cả chặng thang.",
+    "practice": [
+      {
+        "prompt_vi": "Bước 2 bậc rồi bước thêm 4 bậc. Tất cả mấy bậc?",
+        "answer": "6"
+      },
+      {
+        "prompt_vi": "3 bậc cộng 5 bậc bằng mấy bậc?",
+        "answer": "8"
+      }
+    ]
+  },
+  {
+    "id": "toancoban_list_capbophan",
+    "subject": "toancoban",
+    "title": {
+      "vi": "Cặp bộ phận",
+      "en": "Body parts matching"
+    },
+    "difficulty": "B",
+    "free": false,
+    "screen": "HeadGameFragment",
+    "mechanic": "match",
+    "objective_vi": "Nối mỗi bộ phận cơ thể với đúng vị trí của nó.",
+    "practice": [
+      {
+        "prompt_vi": "Đôi mắt dùng để nhìn hay để nghe?",
+        "answer": "nhìn"
+      },
+      {
+        "prompt_vi": "Tai đi với việc nghe. Mũi đi với việc gì?",
+        "answer": "ngửi"
+      }
+    ]
+  },
+  {
+    "id": "toancoban_list_caycaothap",
+    "subject": "toancoban",
+    "title": {
+      "vi": "Cây cao thấp",
+      "en": "Tall and short trees"
+    },
+    "difficulty": "B",
+    "free": false,
+    "screen": "CayCaoThapGameFragment",
+    "mechanic": "match",
+    "objective_vi": "Chọn cây cao hơn hoặc cây thấp hơn.",
+    "practice": [
+      {
+        "prompt_vi": "Cây thông cao 6 ô, bụi hoa cao 2 ô. Cái nào cao hơn?",
+        "answer": "cây thông"
+      },
+      {
+        "prompt_vi": "Cây A cao 1 ô, cây B cao 4 ô. Cây nào thấp hơn?",
+        "answer": "cây A"
+      }
+    ]
+  },
+  {
+    "id": "toancoban_list_chauhoa",
+    "subject": "toancoban",
+    "title": {
+      "vi": "Chậu hoa",
+      "en": "Flower pot"
+    },
+    "difficulty": "B",
+    "free": true,
+    "screen": "HoaGameFragment",
+    "mechanic": "count",
+    "objective_vi": "Đếm hoa trong từng chậu rồi chọn chậu khớp với số cho sẵn.",
+    "practice": [
+      {
+        "prompt_vi": "Chậu đỏ có 4 bông, chậu vàng có 1 bông. Chậu nào nhiều hoa hơn?",
+        "answer": "chậu đỏ"
+      },
+      {
+        "prompt_vi": "Một chậu có 2 bông hồng và 2 bông cúc. Tất cả mấy bông?",
+        "answer": "4"
+      }
+    ]
+  },
+  {
+    "id": "toancoban_list_chinhgio",
+    "subject": "toancoban",
+    "title": {
+      "vi": "Chỉnh giờ",
+      "en": "Set time clock"
+    },
+    "difficulty": "D",
+    "free": false,
+    "screen": "ChinhGioGameFragment",
+    "mechanic": "drag",
+    "objective_vi": "Kéo kim đồng hồ đến đúng giờ cần đặt.",
+    "practice": [
+      {
+        "prompt_vi": "Kim giờ chỉ số 8, kim phút chỉ số 12. Mấy giờ?",
+        "answer": "8 giờ"
+      },
+      {
+        "prompt_vi": "Đặt đồng hồ lúc 1 giờ đúng. Kim phút chỉ số nào?",
+        "answer": "12"
+      }
+    ]
+  },
+  {
+    "id": "toancoban_list_chonpheptoan",
+    "subject": "toancoban",
+    "title": {
+      "vi": "Chọn phép toán",
+      "en": "Choose operation"
+    },
+    "difficulty": "C",
+    "free": false,
+    "screen": "ChonPhepToanGameFragment",
+    "mechanic": "match",
+    "objective_vi": "Chọn dấu cộng hoặc dấu trừ cho đúng câu chuyện.",
+    "practice": [
+      {
+        "prompt_vi": "Có 3 bi, được cho thêm 2 bi. Dùng dấu cộng hay dấu trừ?",
+        "answer": "cộng"
+      },
+      {
+        "prompt_vi": "Có 6 kẹo, ăn mất 1 kẹo. Dùng dấu cộng hay dấu trừ?",
+        "answer": "trừ"
+      }
+    ]
+  },
+  {
+    "id": "toancoban_list_congchamtron",
+    "subject": "toancoban",
+    "title": {
+      "vi": "Cộng chấm tròn",
+      "en": "Addition dots"
+    },
+    "difficulty": "C",
+    "free": false,
+    "screen": "CongChamTronGameFragment",
+    "mechanic": "count",
+    "objective_vi": "Đếm chấm ở hai nhóm rồi cộng thành một số.",
+    "practice": [
+      {
+        "prompt_vi": "3 chấm cộng 2 chấm bằng mấy?",
+        "answer": "5"
+      },
+      {
+        "prompt_vi": "1 chấm cộng 4 chấm bằng mấy?",
+        "answer": "5"
+      }
+    ]
+  },
+  {
+    "id": "toancoban_list_congmatong",
+    "subject": "toancoban",
+    "title": {
+      "vi": "Cộng mật ong",
+      "en": "Addition honey bee"
+    },
+    "difficulty": "C",
+    "free": false,
+    "screen": "CongMatOngGameFragment",
+    "mechanic": "count",
+    "objective_vi": "Cộng số giọt mật ong đã lấy được.",
+    "practice": [
+      {
+        "prompt_vi": "Ong lấy 2 giọt rồi lấy thêm 3 giọt. Tất cả mấy giọt?",
+        "answer": "5"
+      },
+      {
+        "prompt_vi": "4 giọt cộng 4 giọt bằng mấy?",
+        "answer": "8"
+      }
+    ]
+  },
+  {
+    "id": "toancoban_list_congngontay",
+    "subject": "toancoban",
+    "title": {
+      "vi": "Cộng ngón tay",
+      "en": "Addition fingers"
+    },
+    "difficulty": "C",
+    "free": false,
+    "screen": "CongNgonTayGameFragment",
+    "mechanic": "count",
+    "objective_vi": "Cộng số ngón tay giơ ở hai bàn tay.",
+    "practice": [
+      {
+        "prompt_vi": "Tay trái giơ 1 ngón, tay phải giơ 3 ngón. Tất cả mấy ngón?",
+        "answer": "4"
+      },
+      {
+        "prompt_vi": "2 ngón cộng 3 ngón bằng mấy?",
+        "answer": "5"
+      }
+    ]
+  },
+  {
+    "id": "toancoban_list_congtruphamvi5",
+    "subject": "toancoban",
+    "title": {
+      "vi": "Cộng trừ phạm vi 5",
+      "en": "Add and subtract within 5"
+    },
+    "difficulty": "C",
+    "free": true,
+    "screen": "CongTruPhamVi5GameFragment",
+    "mechanic": "count",
+    "objective_vi": "Cộng và trừ các số trong phạm vi 5.",
+    "practice": [
+      {
+        "prompt_vi": "2 cộng 2 bằng mấy?",
+        "answer": "4"
+      },
+      {
+        "prompt_vi": "5 trừ 3 bằng mấy?",
+        "answer": "2"
+      }
+    ]
+  },
+  {
+    "id": "toancoban_list_chuoisosanh",
+    "subject": "toancoban",
+    "title": {
+      "vi": "Chuỗi so sánh",
+      "en": "Comparison chain"
+    },
+    "difficulty": "C",
+    "free": false,
+    "screen": "ChuoiSoSanhGameFragment",
+    "mechanic": "sequence",
+    "objective_vi": "Xếp các số thành chuỗi so sánh từ bé đến lớn.",
+    "practice": [
+      {
+        "prompt_vi": "Xếp 2, 5, 4 thành chuỗi từ nhỏ đến lớn.",
+        "answer": "2, 4, 5"
+      },
+      {
+        "prompt_vi": "Trong chuỗi 1 < 3 < ?, số đúng để lớn hơn 3 là 6 hay 2?",
+        "answer": "6"
+      }
+    ]
+  },
+  {
+    "id": "toancoban_list_congtru3so",
+    "subject": "toancoban",
+    "title": {
+      "vi": "Cộng trừ 3 số",
+      "en": "Add and subtract 3 numbers"
+    },
+    "difficulty": "D",
+    "free": false,
+    "screen": "CongTruBaSoGameFragment",
+    "mechanic": "count",
+    "objective_vi": "Tính lần lượt với ba số bằng cộng hoặc trừ.",
+    "practice": [
+      {
+        "prompt_vi": "4 cộng 3 cộng 2 bằng mấy?",
+        "answer": "9"
+      },
+      {
+        "prompt_vi": "10 trừ 2 trừ 1 bằng mấy?",
+        "answer": "7"
+      }
+    ]
+  },
+  {
+    "id": "toancoban_list_congtruphamvi20",
+    "subject": "toancoban",
+    "title": {
+      "vi": "Cộng trừ phạm vi 20",
+      "en": "Add and subtract within 20"
+    },
+    "difficulty": "C",
+    "free": false,
+    "screen": "CongTruPhamVi20GameFragment",
+    "mechanic": "count",
+    "objective_vi": "Cộng và trừ các số trong phạm vi 20.",
+    "practice": [
+      {
+        "prompt_vi": "9 cộng 7 bằng mấy?",
+        "answer": "16"
+      },
+      {
+        "prompt_vi": "20 trừ 6 bằng mấy?",
+        "answer": "14"
+      }
+    ]
+  },
+  {
+    "id": "toancoban_list_congtruphamvi100",
+    "subject": "toancoban",
+    "title": {
+      "vi": "Cộng trừ phạm vi 100",
+      "en": "Add and subtract within 100"
+    },
+    "difficulty": "C",
+    "free": false,
+    "screen": "CongTruPhamVi100GameFragment",
+    "mechanic": "count",
+    "objective_vi": "Cộng và trừ các số trong phạm vi 100.",
+    "practice": [
+      {
+        "prompt_vi": "45 cộng 15 bằng mấy?",
+        "answer": "60"
+      },
+      {
+        "prompt_vi": "70 trừ 25 bằng mấy?",
+        "answer": "45"
+      }
+    ]
+  },
+  {
+    "id": "toancoban_list_congtrutronchuc",
+    "subject": "toancoban",
+    "title": {
+      "vi": "Cộng trừ tròn chục",
+      "en": "Addition and subtraction round tens"
+    },
+    "difficulty": "C",
+    "free": false,
+    "screen": "CongTruTronChucGameFragment",
+    "mechanic": "count",
+    "objective_vi": "Cộng và trừ các số tròn chục.",
+    "practice": [
+      {
+        "prompt_vi": "30 cộng 40 bằng mấy?",
+        "answer": "70"
+      },
+      {
+        "prompt_vi": "90 trừ 50 bằng mấy?",
+        "answer": "40"
+      }
+    ]
+  },
+  {
+    "id": "toancoban_list_datcotdoc",
+    "subject": "toancoban",
+    "title": {
+      "vi": "Đặt cột dọc",
+      "en": "Vertical column placement"
+    },
+    "difficulty": "C",
+    "free": false,
+    "screen": "DatCotDocGameFragment",
+    "mechanic": "drag",
+    "objective_vi": "Kéo từng chữ số vào đúng cột chục và cột đơn vị.",
+    "practice": [
+      {
+        "prompt_vi": "Số 27 có mấy chục và mấy đơn vị?",
+        "answer": "2 chục 7 đơn vị"
+      },
+      {
+        "prompt_vi": "3 chục và 5 đơn vị là số nào?",
+        "answer": "35"
+      }
+    ]
+  },
+  {
+    "id": "toancoban_list_datcotdoc2",
+    "subject": "toancoban",
+    "title": {
+      "vi": "Đặt cột dọc 2",
+      "en": "Vertical column placement 2"
+    },
+    "difficulty": "D",
+    "free": false,
+    "screen": "DatCotDoc2GameFragment",
+    "mechanic": "drag",
+    "objective_vi": "Đặt số vào cột dọc rồi tính kết quả.",
+    "practice": [
+      {
+        "prompt_vi": "Đặt 16 cộng 13 theo cột dọc. Kết quả là mấy?",
+        "answer": "29"
+      },
+      {
+        "prompt_vi": "Đặt 48 trừ 20 theo cột dọc. Kết quả là mấy?",
+        "answer": "28"
+      }
+    ]
+  },
+  {
+    "id": "toancoban_list_daysotangdan",
+    "subject": "toancoban",
+    "title": {
+      "vi": "Dãy số tăng dần",
+      "en": "Ascending number sequence"
+    },
+    "difficulty": "B",
+    "free": true,
+    "screen": "DaySoTangDanGameFragment",
+    "mechanic": "sequence",
+    "objective_vi": "Xếp các số thành dãy tăng dần.",
+    "practice": [
+      {
+        "prompt_vi": "Số đứng ngay sau 6 trong dãy tăng dần là số mấy?",
+        "answer": "7"
+      },
+      {
+        "prompt_vi": "Sắp 5, 2, 4 thành dãy tăng dần.",
+        "answer": "2, 4, 5"
+      }
+    ]
+  },
+  {
+    "id": "toancoban_list_demcanhdagiac",
+    "subject": "toancoban",
+    "title": {
+      "vi": "Đếm cạnh đa giác",
+      "en": "Count polygon sides"
+    },
+    "difficulty": "C",
+    "free": false,
+    "screen": "DemCanhDaGiacGameFragment",
+    "mechanic": "count",
+    "objective_vi": "Đếm cạnh của đa giác và nhận ra hình.",
+    "practice": [
+      {
+        "prompt_vi": "Hình ngũ giác có mấy cạnh?",
+        "answer": "5"
+      },
+      {
+        "prompt_vi": "Hình lục giác hơn hình tam giác mấy cạnh?",
+        "answer": "3"
+      }
+    ]
+  },
+  {
+    "id": "toancoban_list_demcanhhinh",
+    "subject": "toancoban",
+    "title": {
+      "vi": "Đếm cạnh hình",
+      "en": "Count shape sides"
+    },
+    "difficulty": "B",
+    "free": false,
+    "screen": "DemCanhHinhGameFragment",
+    "mechanic": "count",
+    "objective_vi": "Đếm số cạnh của các hình quen thuộc.",
+    "practice": [
+      {
+        "prompt_vi": "Hình vuông có mấy cạnh?",
+        "answer": "4"
+      },
+      {
+        "prompt_vi": "Hình tròn có mấy cạnh?",
+        "answer": "0"
+      }
+    ]
+  },
+  {
+    "id": "toancoban_list_demchan",
+    "subject": "toancoban",
+    "title": {
+      "vi": "Đếm chân",
+      "en": "Count legs"
+    },
+    "difficulty": "C",
+    "free": false,
+    "screen": "DemChanGameFragment",
+    "mechanic": "count",
+    "objective_vi": "Đếm số chân của con vật trong tranh.",
+    "practice": [
+      {
+        "prompt_vi": "Một con chó có mấy chân?",
+        "answer": "4"
+      },
+      {
+        "prompt_vi": "2 con gà, mỗi con 2 chân. Tất cả mấy chân?",
+        "answer": "4"
+      }
+    ]
+  },
+  {
+    "id": "toancoban_list_demchim",
+    "subject": "toancoban",
+    "title": {
+      "vi": "Đếm chim",
+      "en": "Counting birds"
+    },
+    "difficulty": "B",
+    "free": false,
+    "screen": "DemChimGameFragment",
+    "mechanic": "count",
+    "objective_vi": "Đếm số con chim đậu hoặc đang bay.",
+    "practice": [
+      {
+        "prompt_vi": "Cành có 3 chim, bãi cỏ có 2 chim. Tất cả mấy chim?",
+        "answer": "5"
+      },
+      {
+        "prompt_vi": "1 chim mẹ và 3 chim con. Có mấy chim?",
+        "answer": "4"
+      }
+    ]
+  },
+  {
+    "id": "toancoban_list_demcuaso",
+    "subject": "toancoban",
+    "title": {
+      "vi": "Đếm cửa sổ",
+      "en": "Count windows"
+    },
+    "difficulty": "B",
+    "free": false,
+    "screen": "CuaSoGameFragment",
+    "mechanic": "count",
+    "objective_vi": "Đếm số cửa sổ trên mỗi ngôi nhà.",
+    "practice": [
+      {
+        "prompt_vi": "Tầng 1 có 2 cửa sổ, tầng 2 có 3 cửa sổ. Tất cả mấy cửa?",
+        "answer": "5"
+      },
+      {
+        "prompt_vi": "Nhà A có 4 cửa sổ, nhà B có 2 cửa sổ. Nhà nào nhiều cửa hơn?",
+        "answer": "nhà A"
+      }
+    ]
+  },
+  {
+    "id": "toancoban_list_demhop",
+    "subject": "toancoban",
+    "title": {
+      "vi": "Đếm hộp",
+      "en": "Count boxes"
+    },
+    "difficulty": "B",
+    "free": false,
+    "screen": "DemHopGameFragment",
+    "mechanic": "count",
+    "objective_vi": "Đếm số hộp trong mỗi chồng.",
+    "practice": [
+      {
+        "prompt_vi": "Chồng có 3 hộp đỏ và 2 hộp xanh. Tất cả mấy hộp?",
+        "answer": "5"
+      },
+      {
+        "prompt_vi": "4 hộp nhỏ và 1 hộp lớn. Có mấy hộp?",
+        "answer": "5"
+      }
+    ]
+  },
+  {
+    "id": "toancoban_list_demngontay",
+    "subject": "toancoban",
+    "title": {
+      "vi": "Đếm ngón tay",
+      "en": "Count fingers"
+    },
+    "difficulty": "B",
+    "free": false,
+    "screen": "DemNgonTayGameFragment",
+    "mechanic": "count",
+    "objective_vi": "Đếm số ngón tay đang giơ lên.",
+    "practice": [
+      {
+        "prompt_vi": "Một bàn tay có mấy ngón?",
+        "answer": "5"
+      },
+      {
+        "prompt_vi": "Giơ 3 ngón rồi giơ thêm 2 ngón. Tất cả mấy ngón?",
+        "answer": "5"
+      }
+    ]
+  },
+  {
+    "id": "toancoban_list_demphanloai",
+    "subject": "toancoban",
+    "title": {
+      "vi": "Đếm phân loại",
+      "en": "Categorized counting"
+    },
+    "difficulty": "B",
+    "free": false,
+    "screen": "DemPhanLoaiGameFragment",
+    "mechanic": "count",
+    "objective_vi": "Đếm riêng từng loại đồ rồi nói số lượng mỗi loại.",
+    "practice": [
+      {
+        "prompt_vi": "Khay có 4 xe và 2 búp bê. Có mấy chiếc xe?",
+        "answer": "4"
+      },
+      {
+        "prompt_vi": "Cùng khay đó có mấy búp bê?",
+        "answer": "2"
+      }
+    ]
+  },
+  {
+    "id": "toancoban_list_demsao",
+    "subject": "toancoban",
+    "title": {
+      "vi": "Đếm sao",
+      "en": "Counting stars"
+    },
+    "difficulty": "B",
+    "free": false,
+    "screen": "DemCanhSaoGameFragment",
+    "mechanic": "count",
+    "objective_vi": "Đếm số cánh của ngôi sao.",
+    "practice": [
+      {
+        "prompt_vi": "Ngôi sao thường có mấy cánh?",
+        "answer": "5"
+      },
+      {
+        "prompt_vi": "Ngôi sao 6 cánh hơn ngôi sao 4 cánh mấy cánh?",
+        "answer": "2"
+      }
+    ]
+  },
+  {
+    "id": "toancoban_list_demtienxu",
+    "subject": "toancoban",
+    "title": {
+      "vi": "Đếm tiền xu",
+      "en": "Count coins"
+    },
+    "difficulty": "C",
+    "free": false,
+    "screen": "DemTienGameFragment",
+    "mechanic": "count",
+    "objective_vi": "Đếm đồng xu và tính số tiền.",
+    "practice": [
+      {
+        "prompt_vi": "4 đồng xu, mỗi xu 1 đồng. Có bao nhiêu đồng?",
+        "answer": "4"
+      },
+      {
+        "prompt_vi": "2 đồng xu, mỗi xu 5 đồng. Có bao nhiêu đồng?",
+        "answer": "10"
+      }
+    ]
+  },
+  {
+    "id": "toancoban_list_tratienxu",
+    "subject": "toancoban",
+    "title": {
+      "vi": "Trả tiền xu",
+      "en": "Pay in coins"
+    },
+    "difficulty": "C",
+    "free": false,
+    "screen": "TraTienGameFragment",
+    "mechanic": "drag",
+    "objective_vi": "Kéo vừa đủ đồng xu để trả đúng giá.",
+    "practice": [
+      {
+        "prompt_vi": "Món quà giá 3 đồng. Cần mấy xu loại 1 đồng?",
+        "answer": "3"
+      },
+      {
+        "prompt_vi": "Giá 6 đồng, đã đưa 4 đồng. Còn thiếu mấy đồng?",
+        "answer": "2"
+      }
+    ]
+  },
+  {
+    "id": "toancoban_list_demtraicay",
+    "subject": "toancoban",
+    "title": {
+      "vi": "Đếm trái cây",
+      "en": "Count fruits"
+    },
+    "difficulty": "B",
+    "free": false,
+    "screen": "DemQuaGameFragment",
+    "mechanic": "count",
+    "objective_vi": "Đếm số trái cây trong rổ.",
+    "practice": [
+      {
+        "prompt_vi": "Rổ có 3 táo và 3 lê. Tất cả mấy quả?",
+        "answer": "6"
+      },
+      {
+        "prompt_vi": "5 quả dâu và 1 quả nho. Tất cả mấy quả?",
+        "answer": "6"
+      }
+    ]
+  },
+  {
+    "id": "toancoban_list_demtrung",
+    "subject": "toancoban",
+    "title": {
+      "vi": "Đếm trứng",
+      "en": "Count eggs"
+    },
+    "difficulty": "B",
+    "free": false,
+    "screen": "EggsGameFragment",
+    "mechanic": "count",
+    "objective_vi": "Đếm số quả trứng trong khay.",
+    "practice": [
+      {
+        "prompt_vi": "Khay 2 hàng, mỗi hàng 4 trứng. Có mấy trứng?",
+        "answer": "8"
+      },
+      {
+        "prompt_vi": "3 trứng gà và 2 trứng vịt. Tất cả mấy trứng?",
+        "answer": "5"
+      }
+    ]
+  },
+  {
+    "id": "toancoban_list_diendau",
+    "subject": "toancoban",
+    "title": {
+      "vi": "Điền dấu so sánh",
+      "en": "Fill in comparison sign"
+    },
+    "difficulty": "D",
+    "free": false,
+    "screen": "DienDauGameFragment",
+    "mechanic": "match",
+    "objective_vi": "Điền dấu lớn hơn, bé hơn hoặc bằng giữa hai số.",
+    "practice": [
+      {
+        "prompt_vi": "Điền dấu cho 6 ... 2.",
+        "answer": ">"
+      },
+      {
+        "prompt_vi": "Điền dấu cho 8 ... 8.",
+        "answer": "="
+      }
+    ]
+  },
+  {
+    "id": "toancoban_list_dienso",
+    "subject": "toancoban",
+    "title": {
+      "vi": "Điền số",
+      "en": "Fill in numbers"
+    },
+    "difficulty": "D",
+    "free": false,
+    "screen": "DienSoGameFragment",
+    "mechanic": "count",
+    "objective_vi": "Điền số còn thiếu cho phép tính đúng.",
+    "practice": [
+      {
+        "prompt_vi": "6 cộng mấy thì bằng 10?",
+        "answer": "4"
+      },
+      {
+        "prompt_vi": "9 trừ mấy thì còn 7?",
+        "answer": "2"
+      }
+    ]
+  },
+  {
+    "id": "toancoban_list_dobutchi",
+    "subject": "toancoban",
+    "title": {
+      "vi": "Đo bút chì",
+      "en": "Pencil Measurement"
+    },
+    "difficulty": "C",
+    "free": false,
+    "screen": "DoButChiGameFragment",
+    "mechanic": "count",
+    "objective_vi": "Đo độ dài bút chì bằng số ô.",
+    "practice": [
+      {
+        "prompt_vi": "Bút chì dài từ vạch 0 đến vạch 7. Dài mấy ô?",
+        "answer": "7"
+      },
+      {
+        "prompt_vi": "Bút ngắn dài 2 ô, nối thêm 2 ô nữa thì dài mấy ô?",
+        "answer": "4"
+      }
+    ]
+  },
+  {
+    "id": "toancoban_list_doidua",
+    "subject": "toancoban",
+    "title": {
+      "vi": "Đôi đũa",
+      "en": "Pairs of Chopsticks"
+    },
+    "difficulty": "B",
+    "free": false,
+    "screen": "DuaGameFragment",
+    "mechanic": "match",
+    "objective_vi": "Ghép đũa thành từng đôi.",
+    "practice": [
+      {
+        "prompt_vi": "6 chiếc đũa ghép được mấy đôi?",
+        "answer": "3"
+      },
+      {
+        "prompt_vi": "Một đôi đũa có mấy chiếc?",
+        "answer": "2"
+      }
+    ]
+  },
+  {
+    "id": "toancoban_list_doigiay",
+    "subject": "toancoban",
+    "title": {
+      "vi": "Đôi giày",
+      "en": "Pairs of shoes"
+    },
+    "difficulty": "B",
+    "free": false,
+    "screen": "ShoesGameFragment",
+    "mechanic": "match",
+    "objective_vi": "Ghép giày trái với giày phải thành một đôi.",
+    "practice": [
+      {
+        "prompt_vi": "2 đôi giày có mấy chiếc?",
+        "answer": "4"
+      },
+      {
+        "prompt_vi": "Chiếc giày bên trái cần chiếc nào để thành đôi?",
+        "answer": "chiếc phải"
+      }
+    ]
+  },
+  {
+    "id": "toancoban_list_doitat",
+    "subject": "toancoban",
+    "title": {
+      "vi": "Đôi tất",
+      "en": "Pairs of socks"
+    },
+    "difficulty": "B",
+    "free": false,
+    "screen": "XepTatGameFragment",
+    "mechanic": "match",
+    "objective_vi": "Xếp tất cùng màu thành từng đôi.",
+    "practice": [
+      {
+        "prompt_vi": "4 chiếc tất xanh ghép được mấy đôi?",
+        "answer": "2"
+      },
+      {
+        "prompt_vi": "1 đôi tất đỏ có mấy chiếc?",
+        "answer": "2"
+      }
+    ]
+  },
+  {
+    "id": "toancoban_list_dongvatcaothap",
+    "subject": "toancoban",
+    "title": {
+      "vi": "Động vật cao thấp",
+      "en": "Tall and short animals"
+    },
+    "difficulty": "B",
+    "free": false,
+    "screen": "ConVatCaoThapGameFragment",
+    "mechanic": "match",
+    "objective_vi": "Chọn con vật cao hơn hoặc thấp hơn.",
+    "practice": [
+      {
+        "prompt_vi": "Hươu cao 8 ô, nhím cao 2 ô. Con nào cao hơn?",
+        "answer": "hươu"
+      },
+      {
+        "prompt_vi": "Vịt cao 3 ô, gà cao 3 ô. Hai con có cao bằng nhau không?",
+        "answer": "có"
+      }
+    ]
+  },
+  {
+    "id": "toancoban_list_dovat4chan",
+    "subject": "toancoban",
+    "title": {
+      "vi": "Đồ vật 4 chân",
+      "en": "4-legged objects"
+    },
+    "difficulty": "B",
+    "free": false,
+    "screen": "ChanDoVatGameFragment",
+    "mechanic": "count",
+    "objective_vi": "Đếm đồ vật có đúng 4 chân.",
+    "practice": [
+      {
+        "prompt_vi": "Cái bàn có mấy chân?",
+        "answer": "4"
+      },
+      {
+        "prompt_vi": "Ghế 3 chân có phải đồ vật 4 chân không?",
+        "answer": "không"
+      }
+    ]
+  },
+  {
+    "id": "toancoban_list_giohoatdong",
+    "subject": "toancoban",
+    "title": {
+      "vi": "Giờ hoạt động",
+      "en": "Activity time"
+    },
+    "difficulty": "D",
+    "free": false,
+    "screen": "GioHoatDongGameFragment",
+    "mechanic": "match",
+    "objective_vi": "Nối việc trong ngày với giờ phù hợp.",
+    "practice": [
+      {
+        "prompt_vi": "Ngủ trưa thường vào buổi trưa hay buổi sáng sớm?",
+        "answer": "buổi trưa"
+      },
+      {
+        "prompt_vi": "Ăn sáng gần 7 giờ sáng hay 7 giờ tối?",
+        "answer": "7 giờ sáng"
+      }
+    ]
+  },
+  {
+    "id": "toancoban_list_goidienthoai",
+    "subject": "toancoban",
+    "title": {
+      "vi": "Gọi điện thoại",
+      "en": "Phone call"
+    },
+    "difficulty": "C",
+    "free": false,
+    "screen": "GoiDienThoaiGameFragment",
+    "mechanic": "sequence",
+    "objective_vi": "Bấm số điện thoại theo đúng thứ tự.",
+    "practice": [
+      {
+        "prompt_vi": "Số máy 4-0-2. Số đứng đầu là số mấy?",
+        "answer": "4"
+      },
+      {
+        "prompt_vi": "Số máy 3-8-1. Số cuối là số mấy?",
+        "answer": "1"
+      }
+    ]
+  },
+  {
+    "id": "toancoban_list_keosovaodongho",
+    "subject": "toancoban",
+    "title": {
+      "vi": "Kéo số vào đồng hồ",
+      "en": "Drag numbers to clock"
+    },
+    "difficulty": "B",
+    "free": true,
+    "screen": "KeoSoDongHoGameFragment",
+    "mechanic": "drag",
+    "objective_vi": "Kéo số vào đúng chỗ trên mặt đồng hồ.",
+    "practice": [
+      {
+        "prompt_vi": "Số nào nằm trên đỉnh đồng hồ?",
+        "answer": "12"
+      },
+      {
+        "prompt_vi": "Số 9 nằm bên trái. Số đối diện bên phải là số mấy?",
+        "answer": "3"
+      }
+    ]
+  },
+  {
+    "id": "toancoban_list_kiemtrapheptoan",
+    "subject": "toancoban",
+    "title": {
+      "vi": "Kiểm tra phép toán",
+      "en": "Operation checking"
+    },
+    "difficulty": "D",
+    "free": false,
+    "screen": "KiemTraSoSanhGameFragment",
+    "mechanic": "match",
+    "objective_vi": "Xem một phép so sánh rồi chọn đúng hoặc sai.",
+    "practice": [
+      {
+        "prompt_vi": "4 < 9. Đúng hay sai?",
+        "answer": "đúng"
+      },
+      {
+        "prompt_vi": "7 = 5. Đúng hay sai?",
+        "answer": "sai"
+      }
+    ]
+  },
+  {
+    "id": "toancoban_list_loaivat4chan",
+    "subject": "toancoban",
+    "title": {
+      "vi": "Loài vật 4 chân",
+      "en": "4-legged creatures"
+    },
+    "difficulty": "B",
+    "free": false,
+    "screen": "ChanDongVatGameFragment",
+    "mechanic": "count",
+    "objective_vi": "Đếm loài vật có đúng 4 chân.",
+    "practice": [
+      {
+        "prompt_vi": "Con voi có mấy chân?",
+        "answer": "4"
+      },
+      {
+        "prompt_vi": "Con cá có 4 chân không?",
+        "answer": "không"
+      }
+    ]
+  },
+  {
+    "id": "toancoban_list_ngonnen",
+    "subject": "toancoban",
+    "title": {
+      "vi": "Ngọn nến",
+      "en": "Candle"
+    },
+    "difficulty": "B",
+    "free": false,
+    "screen": "NenGameFragment",
+    "mechanic": "count",
+    "objective_vi": "Đếm số ngọn nến trên bánh.",
+    "practice": [
+      {
+        "prompt_vi": "Bánh có 2 nến, cắm thêm 2 nến. Tất cả mấy nến?",
+        "answer": "4"
+      },
+      {
+        "prompt_vi": "Bé lên 5 tuổi thì cắm mấy nến?",
+        "answer": "5"
+      }
+    ]
+  },
+  {
+    "id": "toancoban_list_nhomso",
+    "subject": "toancoban",
+    "title": {
+      "vi": "Nhóm số",
+      "en": "Number grouping"
+    },
+    "difficulty": "C",
+    "free": false,
+    "screen": "NhomSoGameFragment",
+    "mechanic": "drag",
+    "objective_vi": "Kéo các số vào cùng nhóm theo quy luật.",
+    "practice": [
+      {
+        "prompt_vi": "10, 20, 40 là nhóm tròn chục. Số 20 có trong nhóm không?",
+        "answer": "có"
+      },
+      {
+        "prompt_vi": "Số 3 có thuộc nhóm số chẵn không?",
+        "answer": "không"
+      }
+    ]
+  },
+  {
+    "id": "toancoban_list_noichanle",
+    "subject": "toancoban",
+    "title": {
+      "vi": "Nối chẵn lẻ",
+      "en": "Connect even and odd"
+    },
+    "difficulty": "C",
+    "free": false,
+    "screen": "NoiChanLeGameFragment",
+    "mechanic": "match",
+    "objective_vi": "Nối mỗi số với nhóm chẵn hoặc nhóm lẻ.",
+    "practice": [
+      {
+        "prompt_vi": "Số 8 là chẵn hay lẻ?",
+        "answer": "chẵn"
+      },
+      {
+        "prompt_vi": "Số 9 là chẵn hay lẻ?",
+        "answer": "lẻ"
+      }
+    ]
+  },
+  {
+    "id": "toancoban_list_noicungsoqua",
+    "subject": "toancoban",
+    "title": {
+      "vi": "Nối cùng số quả",
+      "en": "Connect same number of fruits"
+    },
+    "difficulty": "B",
+    "free": false,
+    "screen": "NoiCungSoQuaGameFragment",
+    "mechanic": "match",
+    "objective_vi": "Nối hai nhóm trái cây có cùng số quả.",
+    "practice": [
+      {
+        "prompt_vi": "Đĩa 5 táo nối với đĩa nào: 5 lê hay 3 lê?",
+        "answer": "5 lê"
+      },
+      {
+        "prompt_vi": "2 chuối và 2 xoài có cùng số quả không?",
+        "answer": "có"
+      }
+    ]
+  },
+  {
+    "id": "toancoban_list_noipheptinh",
+    "subject": "toancoban",
+    "title": {
+      "vi": "Nối phép tính",
+      "en": "Connect operations"
+    },
+    "difficulty": "C",
+    "free": false,
+    "screen": "NoiPhepTinhGameFragment",
+    "mechanic": "match",
+    "objective_vi": "Nối phép tính với kết quả đúng.",
+    "practice": [
+      {
+        "prompt_vi": "5 cộng 3 nối với số nào: 8 hay 9?",
+        "answer": "8"
+      },
+      {
+        "prompt_vi": "10 trừ 4 nối với số nào: 6 hay 14?",
+        "answer": "6"
+      }
+    ]
+  },
+  {
+    "id": "toancoban_list_ongroito",
+    "subject": "toancoban",
+    "title": {
+      "vi": "Ong rời tổ",
+      "en": "Bees leave the nest"
+    },
+    "difficulty": "D",
+    "free": false,
+    "screen": "OngRoiToGameFragment",
+    "mechanic": "count",
+    "objective_vi": "Đếm số ong còn lại khi vài con rời tổ.",
+    "practice": [
+      {
+        "prompt_vi": "Tổ có 9 ong, 4 con bay đi. Còn mấy con?",
+        "answer": "5"
+      },
+      {
+        "prompt_vi": "Còn 2 ong, đã bay đi 3 con. Lúc đầu có mấy ong?",
+        "answer": "5"
+      }
+    ]
+  },
+  {
+    "id": "toancoban_list_ongtimmat",
+    "subject": "toancoban",
+    "title": {
+      "vi": "Ong tìm mật",
+      "en": "Bee find honey"
+    },
+    "difficulty": "B",
+    "free": false,
+    "screen": "OngTimMatGameFragment",
+    "mechanic": "count",
+    "objective_vi": "Đếm giọt mật và tìm bông đúng số mật.",
+    "practice": [
+      {
+        "prompt_vi": "Bông cần 5 giọt, đã có 2 giọt. Còn thiếu mấy giọt?",
+        "answer": "3"
+      },
+      {
+        "prompt_vi": "Bông A có 6 giọt, bông B có 1 giọt. Bông nào nhiều mật hơn?",
+        "answer": "bông A"
+      }
+    ]
+  },
+  {
+    "id": "toancoban_list_pheptinhbongbay",
+    "subject": "toancoban",
+    "title": {
+      "vi": "Phép tính bóng bay",
+      "en": "Balloon math"
+    },
+    "difficulty": "D",
+    "free": false,
+    "screen": "PhepTinhBongBay20GameFragment",
+    "mechanic": "count",
+    "objective_vi": "Làm phép tính trong phạm vi 20 với bóng bay.",
+    "practice": [
+      {
+        "prompt_vi": "11 bóng cộng 6 bóng bằng mấy?",
+        "answer": "17"
+      },
+      {
+        "prompt_vi": "18 bóng, bay mất 8 bóng. Còn mấy bóng?",
+        "answer": "10"
+      }
+    ]
+  },
+  {
+    "id": "toancoban_list_pheptinhchanle",
+    "subject": "toancoban",
+    "title": {
+      "vi": "Phép tính chẵn lẻ",
+      "en": "Even and odd math"
+    },
+    "difficulty": "C",
+    "free": false,
+    "screen": "PhepTinhChanLeGameFragment",
+    "mechanic": "count",
+    "objective_vi": "Tính kết quả rồi cho biết số đó chẵn hay lẻ.",
+    "practice": [
+      {
+        "prompt_vi": "4 cộng 2 bằng 6. Kết quả là chẵn hay lẻ?",
+        "answer": "chẵn"
+      },
+      {
+        "prompt_vi": "5 cộng 2 bằng 7. Kết quả là chẵn hay lẻ?",
+        "answer": "lẻ"
+      }
+    ]
+  },
+  {
+    "id": "toancoban_list_pheptinhchanlechu",
+    "subject": "toancoban",
+    "title": {
+      "vi": "Phép tính chẵn lẻ chữ",
+      "en": "Even and odd math with letters"
+    },
+    "difficulty": "D",
+    "free": false,
+    "screen": "PhepTinhChanLeChuGameFragment",
+    "mechanic": "count",
+    "objective_vi": "Đổi chữ thành số, tính kết quả rồi xác định chẵn hay lẻ.",
+    "practice": [
+      {
+        "prompt_vi": "Cho P = 3 và Q = 4. P cộng Q bằng mấy?",
+        "answer": "7"
+      },
+      {
+        "prompt_vi": "Tổng vừa tính là chẵn hay lẻ?",
+        "answer": "lẻ"
+      }
+    ]
+  },
+  {
+    "id": "toancoban_list_pheptinhtaorung",
+    "subject": "toancoban",
+    "title": {
+      "vi": "Phép tính táo rụng",
+      "en": "Apple Fall Calculation"
+    },
+    "difficulty": "D",
+    "free": false,
+    "screen": "PhepTinhTaoRung20GameFragment",
+    "mechanic": "count",
+    "objective_vi": "Tính số táo còn lại khi vài quả rụng xuống.",
+    "practice": [
+      {
+        "prompt_vi": "Cây có 16 táo, rụng 7 quả. Còn mấy quả?",
+        "answer": "9"
+      },
+      {
+        "prompt_vi": "20 táo, rụng 5 quả. Còn mấy quả?",
+        "answer": "15"
+      }
+    ]
+  },
+  {
+    "id": "toancoban_list_pheptinhtraicay",
+    "subject": "toancoban",
+    "title": {
+      "vi": "Phép tính trái cây",
+      "en": "Fruit math"
+    },
+    "difficulty": "C",
+    "free": false,
+    "screen": "PhepTinhTraiCayGameFragment",
+    "mechanic": "count",
+    "objective_vi": "Cộng hoặc trừ số trái cây của hai nhóm.",
+    "practice": [
+      {
+        "prompt_vi": "6 dâu cộng 3 dâu bằng mấy?",
+        "answer": "9"
+      },
+      {
+        "prompt_vi": "8 cam trừ 2 cam bằng mấy?",
+        "answer": "6"
+      }
+    ]
+  },
+  {
+    "id": "toancoban_list_pheptoanongroito",
+    "subject": "toancoban",
+    "title": {
+      "vi": "Phép toán ong rời tổ",
+      "en": "Bees leave the nest"
+    },
+    "difficulty": "D",
+    "free": false,
+    "screen": "PhepTinhOngRoiTo10GameFragment",
+    "mechanic": "count",
+    "objective_vi": "Làm phép trừ trong phạm vi 10 khi ong rời tổ.",
+    "practice": [
+      {
+        "prompt_vi": "Tổ 10 ong, 6 con rời tổ. Còn mấy con?",
+        "answer": "4"
+      },
+      {
+        "prompt_vi": "8 ong, bay đi 3 con. Còn mấy con?",
+        "answer": "5"
+      }
+    ]
+  },
+  {
+    "id": "toancoban_list_quachanle",
+    "subject": "toancoban",
+    "title": {
+      "vi": "Quả chẵn lẻ",
+      "en": "Even and odd fruits"
+    },
+    "difficulty": "C",
+    "free": false,
+    "screen": "QuaChanLeGameFragment",
+    "mechanic": "match",
+    "objective_vi": "Xếp nhóm quả vào chẵn hoặc lẻ theo số lượng.",
+    "practice": [
+      {
+        "prompt_vi": "Nhóm 6 quả là chẵn hay lẻ?",
+        "answer": "chẵn"
+      },
+      {
+        "prompt_vi": "Nhóm 3 quả là chẵn hay lẻ?",
+        "answer": "lẻ"
+      }
+    ]
+  },
+  {
+    "id": "toancoban_list_solientruoc",
+    "subject": "toancoban",
+    "title": {
+      "vi": "Số liền trước",
+      "en": "Previous number"
+    },
+    "difficulty": "C",
+    "free": false,
+    "screen": "SoLienTruocGameFragment",
+    "mechanic": "sequence",
+    "objective_vi": "Nói số đứng liền trước một số cho sẵn.",
+    "practice": [
+      {
+        "prompt_vi": "Số liền trước của 8 là số mấy?",
+        "answer": "7"
+      },
+      {
+        "prompt_vi": "Số liền trước của 20 là số mấy?",
+        "answer": "19"
+      }
+    ]
+  },
+  {
+    "id": "toancoban_list_solonnhat",
+    "subject": "toancoban",
+    "title": {
+      "vi": "Số lớn nhất",
+      "en": "Largest number"
+    },
+    "difficulty": "C",
+    "free": false,
+    "screen": "SoLonNhatGameFragment",
+    "mechanic": "count",
+    "objective_vi": "So sánh các số và chọn số lớn nhất.",
+    "practice": [
+      {
+        "prompt_vi": "Trong 4, 9, 6, số nào lớn nhất?",
+        "answer": "9"
+      },
+      {
+        "prompt_vi": "Trong 15 và 12, số nào lớn hơn?",
+        "answer": "15"
+      }
+    ]
+  },
+  {
+    "id": "toancoban_list_sonha",
+    "subject": "toancoban",
+    "title": {
+      "vi": "Số nhà",
+      "en": "House number"
+    },
+    "difficulty": "B",
+    "free": false,
+    "screen": "SoNhaChanLeGameFragment",
+    "mechanic": "match",
+    "objective_vi": "Xem số nhà rồi chọn chẵn hoặc lẻ.",
+    "practice": [
+      {
+        "prompt_vi": "Nhà số 10 là chẵn hay lẻ?",
+        "answer": "chẵn"
+      },
+      {
+        "prompt_vi": "Nhà số 17 là chẵn hay lẻ?",
+        "answer": "lẻ"
+      }
+    ]
+  },
+  {
+    "id": "toancoban_list_sosanhbutchi",
+    "subject": "toancoban",
+    "title": {
+      "vi": "So sánh bút chì",
+      "en": "Pencil comparison"
+    },
+    "difficulty": "B",
+    "free": false,
+    "screen": "ButGameFragment",
+    "mechanic": "match",
+    "objective_vi": "Chọn cây bút dài hơn hoặc ngắn hơn.",
+    "practice": [
+      {
+        "prompt_vi": "Bút đỏ dài 9 ô, bút xanh dài 4 ô. Bút nào dài hơn?",
+        "answer": "bút đỏ"
+      },
+      {
+        "prompt_vi": "Hai bút đều dài 5 ô. Chúng có bằng nhau không?",
+        "answer": "có"
+      }
+    ]
+  },
+  {
+    "id": "toancoban_list_sosanhcaothap",
+    "subject": "toancoban",
+    "title": {
+      "vi": "So sánh cao thấp",
+      "en": "Tall and short comparison"
+    },
+    "difficulty": "B",
+    "free": false,
+    "screen": "DiaDanhCaoThapGameFragment",
+    "mechanic": "match",
+    "objective_vi": "Chọn nơi cao hơn hoặc thấp hơn.",
+    "practice": [
+      {
+        "prompt_vi": "Tháp cao 10 ô, nhà cao 3 ô. Cái nào cao hơn?",
+        "answer": "tháp"
+      },
+      {
+        "prompt_vi": "Ghế cao 2 ô, bàn cao 4 ô. Cái nào thấp hơn?",
+        "answer": "ghế"
+      }
+    ]
+  },
+  {
+    "id": "toancoban_list_sosanhdaingan",
+    "subject": "toancoban",
+    "title": {
+      "vi": "So sánh dài ngắn",
+      "en": "Long and short comparison"
+    },
+    "difficulty": "C",
+    "free": false,
+    "screen": "HinhDaiNhatGameFragment",
+    "mechanic": "match",
+    "objective_vi": "Chọn hình dài nhất hoặc ngắn nhất.",
+    "practice": [
+      {
+        "prompt_vi": "Dây A dài 7 ô, dây B dài 3 ô. Dây nào dài hơn?",
+        "answer": "dây A"
+      },
+      {
+        "prompt_vi": "Thanh 1 ô và thanh 6 ô. Thanh nào ngắn hơn?",
+        "answer": "thanh 1 ô"
+      }
+    ]
+  },
+  {
+    "id": "toancoban_list_sosanhdomino",
+    "subject": "toancoban",
+    "title": {
+      "vi": "So sánh domino",
+      "en": "Domino comparison"
+    },
+    "difficulty": "C",
+    "free": false,
+    "screen": "SoSanhDominoGameFragment",
+    "mechanic": "count",
+    "objective_vi": "Đếm chấm trên quân domino rồi chọn quân nhiều hơn.",
+    "practice": [
+      {
+        "prompt_vi": "Quân A có 5 chấm, quân B có 2 chấm. Quân nào nhiều chấm hơn?",
+        "answer": "quân A"
+      },
+      {
+        "prompt_vi": "Hai quân đều 4 chấm. Chúng có bằng nhau không?",
+        "answer": "có"
+      }
+    ]
+  },
+  {
+    "id": "toancoban_list_sosanhganxa",
+    "subject": "toancoban",
+    "title": {
+      "vi": "So sánh gần xa",
+      "en": "Near and far comparison"
+    },
+    "difficulty": "B",
+    "free": false,
+    "screen": "ChoGanXaGameFragment",
+    "mechanic": "match",
+    "objective_vi": "Chọn vật ở gần hơn hoặc ở xa hơn.",
+    "practice": [
+      {
+        "prompt_vi": "Mèo cách 2 bước, chim cách 7 bước. Con nào gần hơn?",
+        "answer": "mèo"
+      },
+      {
+        "prompt_vi": "Cửa cách 1 bước, cổng cách 9 bước. Cái nào xa hơn?",
+        "answer": "cổng"
+      }
+    ]
+  },
+  {
+    "id": "toancoban_list_sosanhkeo",
+    "subject": "toancoban",
+    "title": {
+      "vi": "So sánh kẹo",
+      "en": "Candy comparison"
+    },
+    "difficulty": "C",
+    "free": false,
+    "screen": "SoSanhKeoGameFragment",
+    "mechanic": "count",
+    "objective_vi": "So sánh số kẹo trong các túi.",
+    "practice": [
+      {
+        "prompt_vi": "Túi đỏ 6 kẹo, túi xanh 3 kẹo. Túi nào nhiều hơn?",
+        "answer": "túi đỏ"
+      },
+      {
+        "prompt_vi": "Hai túi đều 4 kẹo. Chúng có bằng nhau không?",
+        "answer": "có"
+      }
+    ]
+  },
+  {
+    "id": "toancoban_list_sosanhluongdovat",
+    "subject": "toancoban",
+    "title": {
+      "vi": "So sánh lượng đồ vật",
+      "en": "Object quantity comparison"
+    },
+    "difficulty": "C",
+    "free": false,
+    "screen": "SoSanhDoGameFragment",
+    "mechanic": "count",
+    "objective_vi": "So sánh số lượng của hai nhóm đồ vật.",
+    "practice": [
+      {
+        "prompt_vi": "8 cốc và 5 đĩa. Cái nào nhiều hơn?",
+        "answer": "cốc"
+      },
+      {
+        "prompt_vi": "2 nón và 7 nón. Nhóm nào ít hơn?",
+        "answer": "2 nón"
+      }
+    ]
+  },
+  {
+    "id": "toancoban_list_sosanhtraicay",
+    "subject": "toancoban",
+    "title": {
+      "vi": "So sánh trái cây",
+      "en": "Fruit comparison"
+    },
+    "difficulty": "C",
+    "free": false,
+    "screen": "SoSanhQuaGameFragment",
+    "mechanic": "count",
+    "objective_vi": "So sánh số trái cây giữa hai đĩa.",
+    "practice": [
+      {
+        "prompt_vi": "9 nho và 4 táo. Loại nào nhiều quả hơn?",
+        "answer": "nho"
+      },
+      {
+        "prompt_vi": "1 xoài và 6 xoài. Nhóm nào ít hơn?",
+        "answer": "1 xoài"
+      }
+    ]
+  },
+  {
+    "id": "toancoban_list_sosanhtuoi",
+    "subject": "toancoban",
+    "title": {
+      "vi": "So sánh tuổi",
+      "en": "Age comparison"
+    },
+    "difficulty": "D",
+    "free": true,
+    "screen": "SoSanhTuoiGameFragment",
+    "mechanic": "count",
+    "objective_vi": "So sánh tuổi và chọn bạn lớn hơn hoặc nhỏ hơn.",
+    "practice": [
+      {
+        "prompt_vi": "Bạn M 7 tuổi, bạn K 4 tuổi. Bạn nào lớn tuổi hơn?",
+        "answer": "bạn M"
+      },
+      {
+        "prompt_vi": "Hai bạn đều 8 tuổi. Hai bạn có bằng tuổi không?",
+        "answer": "có"
+      }
+    ]
+  },
+  {
+    "id": "toancoban_list_sotrongguong",
+    "subject": "toancoban",
+    "title": {
+      "vi": "Số trong gương",
+      "en": "Number in mirror"
+    },
+    "difficulty": "C",
+    "free": false,
+    "screen": "SoTrongGuongGameFragment",
+    "mechanic": "puzzle",
+    "objective_vi": "Nhìn số trong gương và tìm số thật.",
+    "practice": [
+      {
+        "prompt_vi": "Số 8 soi gương vẫn là số mấy?",
+        "answer": "8"
+      },
+      {
+        "prompt_vi": "Số 0 soi gương vẫn là số mấy?",
+        "answer": "0"
+      }
+    ]
+  },
+  {
+    "id": "toancoban_list_sovietsai",
+    "subject": "toancoban",
+    "title": {
+      "vi": "Số viết sai",
+      "en": "Incorrect number writing"
+    },
+    "difficulty": "B",
+    "free": false,
+    "screen": "SoVietSaiGameFragment",
+    "mechanic": "match",
+    "objective_vi": "Tìm số bị viết sai nét.",
+    "practice": [
+      {
+        "prompt_vi": "Số 8 đúng phải có mấy vòng?",
+        "answer": "2"
+      },
+      {
+        "prompt_vi": "Viết số 7 bằng một vòng tròn thì đúng hay sai?",
+        "answer": "sai"
+      }
+    ]
+  },
+  {
+    "id": "toancoban_list_taochunhat",
+    "subject": "toancoban",
+    "title": {
+      "vi": "Tạo chữ nhật",
+      "en": "Create rectangle"
+    },
+    "difficulty": "C",
+    "free": false,
+    "screen": "TaoChuNhatGameFragment",
+    "mechanic": "puzzle",
+    "objective_vi": "Ghép các mảnh thành một hình chữ nhật.",
+    "practice": [
+      {
+        "prompt_vi": "Hình chữ nhật có mấy góc?",
+        "answer": "4"
+      },
+      {
+        "prompt_vi": "Ghép 2 hình vuông bằng nhau theo một cạnh được hình gì?",
+        "answer": "hình chữ nhật"
+      }
+    ]
+  },
+  {
+    "id": "toancoban_list_taopheptinhpv10",
+    "subject": "toancoban",
+    "title": {
+      "vi": "Tạo phép tính phạm vi 10",
+      "en": "Create math operation within 10"
+    },
+    "difficulty": "C",
+    "free": false,
+    "screen": "TaoPhepTinhPhamVi10GameFragment",
+    "mechanic": "drag",
+    "objective_vi": "Kéo số và dấu để tạo phép tính đúng trong phạm vi 10.",
+    "practice": [
+      {
+        "prompt_vi": "Ghép 2 cộng 6. Kết quả là mấy?",
+        "answer": "8"
+      },
+      {
+        "prompt_vi": "Phép nào bằng 9: 5 cộng 4 hay 5 cộng 3?",
+        "answer": "5 cộng 4"
+      }
+    ]
+  },
+  {
+    "id": "toancoban_list_taosomaxmin",
+    "subject": "toancoban",
+    "title": {
+      "vi": "Tạo số max min",
+      "en": "Create max min number"
+    },
+    "difficulty": "C",
+    "free": false,
+    "screen": "TaoSoMaxMinGameFragment",
+    "mechanic": "drag",
+    "objective_vi": "Sắp chữ số để tạo số lớn nhất hoặc nhỏ nhất.",
+    "practice": [
+      {
+        "prompt_vi": "Với hai chữ số 2 và 7, số lớn nhất là số nào?",
+        "answer": "72"
+      },
+      {
+        "prompt_vi": "Với hai chữ số 1 và 5, số nhỏ nhất là số nào?",
+        "answer": "15"
+      }
+    ]
+  },
+  {
+    "id": "toancoban_list_thuocke",
+    "subject": "toancoban",
+    "title": {
+      "vi": "Thước kẻ",
+      "en": "Ruler"
+    },
+    "difficulty": "B",
+    "free": false,
+    "screen": "ThuocKeGameFragment",
+    "mechanic": "count",
+    "objective_vi": "Đọc độ dài trên thước kẻ theo số ô.",
+    "practice": [
+      {
+        "prompt_vi": "Sợi chỉ kéo từ vạch 0 đến vạch 8. Dài mấy ô?",
+        "answer": "8"
+      },
+      {
+        "prompt_vi": "Cục gôm từ vạch 0 đến vạch 3. Dài mấy ô?",
+        "answer": "3"
+      }
+    ]
+  },
+  {
+    "id": "toancoban_list_timso",
+    "subject": "toancoban",
+    "title": {
+      "vi": "Tìm số",
+      "en": "Find number"
+    },
+    "difficulty": "C",
+    "free": false,
+    "screen": "TimSoGameFragment",
+    "mechanic": "match",
+    "objective_vi": "Tìm đúng số được yêu cầu trong các số cho sẵn.",
+    "practice": [
+      {
+        "prompt_vi": "Trong 2, 5, 9, số cần tìm là số 5. Đáp án là số mấy?",
+        "answer": "5"
+      },
+      {
+        "prompt_vi": "Trong 4, 0, 2, số nào là số 0?",
+        "answer": "0"
+      }
+    ]
+  },
+  {
+    "id": "toancoban_list_timsomaxmin",
+    "subject": "toancoban",
+    "title": {
+      "vi": "Tìm số max min",
+      "en": "Find max min number"
+    },
+    "difficulty": "B",
+    "free": true,
+    "screen": "TimSoMaxMinPhamVi10GameFragment",
+    "mechanic": "count",
+    "objective_vi": "Tìm số lớn nhất và số nhỏ nhất trong phạm vi 10.",
+    "practice": [
+      {
+        "prompt_vi": "Trong 2, 10, 7, số lớn nhất là số nào?",
+        "answer": "10"
+      },
+      {
+        "prompt_vi": "Trong 8, 1, 5, số nhỏ nhất là số nào?",
+        "answer": "1"
+      }
+    ]
+  },
+  {
+    "id": "toancoban_list_timsomaxminpv100",
+    "subject": "toancoban",
+    "title": {
+      "vi": "Tìm số max min phạm vi 100",
+      "en": "Find max min number within 100"
+    },
+    "difficulty": "C",
+    "free": false,
+    "screen": "TimSoMaxMinPhamVi100GameFragment",
+    "mechanic": "count",
+    "objective_vi": "Tìm số lớn nhất và số nhỏ nhất trong phạm vi 100.",
+    "practice": [
+      {
+        "prompt_vi": "Trong 25, 90, 40, số lớn nhất là số nào?",
+        "answer": "90"
+      },
+      {
+        "prompt_vi": "Trong 18, 60, 11, số nhỏ nhất là số nào?",
+        "answer": "11"
+      }
+    ]
+  },
+  {
+    "id": "toancoban_list_timsothieu",
+    "subject": "toancoban",
+    "title": {
+      "vi": "Tìm số thiếu",
+      "en": "Find missing number"
+    },
+    "difficulty": "B",
+    "free": false,
+    "screen": "SoThieuGameFragment",
+    "mechanic": "sequence",
+    "objective_vi": "Tìm số còn thiếu trong dãy có quy luật.",
+    "practice": [
+      {
+        "prompt_vi": "Dãy 2, 3, ..., 5. Số thiếu là mấy?",
+        "answer": "4"
+      },
+      {
+        "prompt_vi": "Dãy 10, 9, 8, .... Số tiếp theo là mấy?",
+        "answer": "7"
+      }
+    ]
+  },
+  {
+    "id": "toancoban_list_toanchuthap",
+    "subject": "toancoban",
+    "title": {
+      "vi": "Toán chữ thập",
+      "en": "Crossword math"
+    },
+    "difficulty": "C",
+    "free": false,
+    "screen": "ChuThap5x5GameFragment",
+    "mechanic": "puzzle",
+    "objective_vi": "Điền số vào ô chữ thập để mỗi phép tính đều đúng.",
+    "practice": [
+      {
+        "prompt_vi": "Ô ngang: 3 cộng 2 bằng mấy?",
+        "answer": "5"
+      },
+      {
+        "prompt_vi": "Ô dọc: 6 trừ 2 bằng mấy?",
+        "answer": "4"
+      }
+    ]
+  },
+  {
+    "id": "toancoban_list_toanchuthap2",
+    "subject": "toancoban",
+    "title": {
+      "vi": "Toán chữ thập 2",
+      "en": "Crossword math 2"
+    },
+    "difficulty": "D",
+    "free": false,
+    "screen": "ChuThap7x5GameFragment",
+    "mechanic": "puzzle",
+    "objective_vi": "Giải ô chữ thập toán với các phép tính vừa sức.",
+    "practice": [
+      {
+        "prompt_vi": "Ô ngang: 12 cộng 6 bằng mấy?",
+        "answer": "18"
+      },
+      {
+        "prompt_vi": "Ô dọc: 15 trừ 7 bằng mấy?",
+        "answer": "8"
+      }
+    ]
+  },
+  {
+    "id": "toancoban_list_tomautheoso",
+    "subject": "toancoban",
+    "title": {
+      "vi": "Tô màu theo số",
+      "en": "Coloring by number"
+    },
+    "difficulty": "B",
+    "free": false,
+    "screen": "ToMauTheoSoGameFragment",
+    "mechanic": "draw",
+    "objective_vi": "Tô mỗi vùng theo đúng số màu được ghi.",
+    "practice": [
+      {
+        "prompt_vi": "Quy ước số 1 là màu xanh, số 2 là màu đỏ. Vùng số 1 tô màu gì?",
+        "answer": "xanh"
+      },
+      {
+        "prompt_vi": "Có 4 vùng ghi số 2. Cần tô mấy vùng màu đỏ?",
+        "answer": "4"
+      }
+    ]
+  },
+  {
+    "id": "toancoban_list_vedoanthang",
+    "subject": "toancoban",
+    "title": {
+      "vi": "Vẽ đoạn thẳng",
+      "en": "Draw line segment"
+    },
+    "difficulty": "C",
+    "free": false,
+    "screen": "VeDoanThangGameFragment",
+    "mechanic": "draw",
+    "objective_vi": "Vẽ đoạn thẳng nối hai điểm cho đúng yêu cầu.",
+    "practice": [
+      {
+        "prompt_vi": "Nối điểm A với điểm B được mấy đoạn thẳng?",
+        "answer": "1"
+      },
+      {
+        "prompt_vi": "Hình tam giác được tạo bởi mấy đoạn thẳng?",
+        "answer": "3"
+      }
+    ]
+  },
+  {
+    "id": "toancoban_list_xemgiochan",
+    "subject": "toancoban",
+    "title": {
+      "vi": "Xem giờ chẵn",
+      "en": "Read time"
+    },
+    "difficulty": "C",
+    "free": false,
+    "screen": "XemGioChanGameFragment",
+    "mechanic": "match",
+    "objective_vi": "Đọc giờ đúng khi kim phút chỉ số 12.",
+    "practice": [
+      {
+        "prompt_vi": "Kim giờ chỉ 6, kim phút chỉ 12. Mấy giờ?",
+        "answer": "6 giờ"
+      },
+      {
+        "prompt_vi": "Kim giờ chỉ 10, kim phút chỉ 12. Mấy giờ?",
+        "answer": "10 giờ"
+      }
+    ]
+  },
+  {
+    "id": "toancoban_list_xemgiophut",
+    "subject": "toancoban",
+    "title": {
+      "vi": "Xem giờ phút",
+      "en": "Read hour and minute"
+    },
+    "difficulty": "D",
+    "free": false,
+    "screen": "ChinhGioTheoMauGameFragment",
+    "mechanic": "drag",
+    "objective_vi": "Chỉnh kim đồng hồ cho khớp giờ và phút cho sẵn.",
+    "practice": [
+      {
+        "prompt_vi": "Lúc 5 giờ 30 phút, kim phút chỉ số nào?",
+        "answer": "6"
+      },
+      {
+        "prompt_vi": "Kim phút chỉ số 9 là mấy phút?",
+        "answer": "45"
+      }
+    ]
+  },
+  {
+    "id": "toancoban_list_xemphut",
+    "subject": "toancoban",
+    "title": {
+      "vi": "Xem phút",
+      "en": "Read minutes"
+    },
+    "difficulty": "D",
+    "free": false,
+    "screen": "XemPhutGameFragment",
+    "mechanic": "match",
+    "objective_vi": "Đọc số phút khi kim phút chỉ vào một số.",
+    "practice": [
+      {
+        "prompt_vi": "Kim phút chỉ số 4 là mấy phút?",
+        "answer": "20"
+      },
+      {
+        "prompt_vi": "Kim phút chỉ số 6 là mấy phút?",
+        "answer": "30"
+      }
+    ]
+  },
+  {
+    "id": "toancoban_list_xephang",
+    "subject": "toancoban",
+    "title": {
+      "vi": "Xếp hàng",
+      "en": "Line up"
+    },
+    "difficulty": "B",
+    "free": false,
+    "screen": "XepHangGameFragment",
+    "mechanic": "sequence",
+    "objective_vi": "Xếp người hoặc số thành hàng đúng thứ tự.",
+    "practice": [
+      {
+        "prompt_vi": "Xếp số 3, 1, 4 thành hàng nhỏ đến lớn.",
+        "answer": "1, 3, 4"
+      },
+      {
+        "prompt_vi": "Hàng 5 bạn. Bạn đứng cuối là thứ mấy?",
+        "answer": "thứ 5"
+      }
+    ]
+  },
+  {
+    "id": "toancoban_list_xepquediem",
+    "subject": "toancoban",
+    "title": {
+      "vi": "Xếp que diêm",
+      "en": "Matchsticks"
+    },
+    "difficulty": "B",
+    "free": false,
+    "screen": "XepDiemGameFragment",
+    "mechanic": "puzzle",
+    "objective_vi": "Xếp que diêm thành hình hoặc số đúng yêu cầu.",
+    "practice": [
+      {
+        "prompt_vi": "Xếp một hình tam giác khép kín cần mấy que?",
+        "answer": "3"
+      },
+      {
+        "prompt_vi": "Xếp một hình vuông khép kín cần mấy que?",
+        "answer": "4"
+      }
+    ]
+  },
+  {
+    "id": "toancoban_list_dodo",
+    "subject": "toancoban",
+    "title": {
+      "vi": "Đo độ",
+      "en": "Angle Measure"
+    },
+    "difficulty": "D",
+    "free": false,
+    "screen": "DoDoGameFragment",
+    "mechanic": "count",
+    "objective_vi": "Đọc số đo góc và nhận ra góc vuông.",
+    "practice": [
+      {
+        "prompt_vi": "Góc vuông bằng bao nhiêu độ?",
+        "answer": "90"
+      },
+      {
+        "prompt_vi": "Góc nhỏ hơn 90 độ gọi là góc nhọn hay góc tù?",
+        "answer": "góc nhọn"
+      }
+    ]
+  },
+  {
+    "id": "toancoban_list_chaythi",
+    "subject": "toancoban",
+    "title": {
+      "vi": "Chạy thi",
+      "en": "Distance Race"
+    },
+    "difficulty": "B",
+    "free": false,
+    "screen": "ChayThiGameFragment",
+    "mechanic": "count",
+    "objective_vi": "Đếm quãng đường mỗi bạn chạy rồi xem ai xa hơn.",
+    "practice": [
+      {
+        "prompt_vi": "Bạn T chạy 6 mét, bạn L chạy 9 mét. Ai chạy xa hơn?",
+        "answer": "bạn L"
+      },
+      {
+        "prompt_vi": "4 mét thêm 4 mét thành mấy mét?",
+        "answer": "8"
+      }
+    ]
+  },
+  {
+    "id": "toancoban_list_dochieucao",
+    "subject": "toancoban",
+    "title": {
+      "vi": "Đo chiều cao con vật",
+      "en": "Animal Height Measure"
+    },
+    "difficulty": "C",
+    "free": false,
+    "screen": "DoChieuCaoGameFragment",
+    "mechanic": "count",
+    "objective_vi": "Đo chiều cao con vật bằng số ô.",
+    "practice": [
+      {
+        "prompt_vi": "Ngựa cao 6 ô, mèo cao 2 ô. Ngựa cao hơn mèo mấy ô?",
+        "answer": "4"
+      },
+      {
+        "prompt_vi": "Thỏ cao 3 ô. Số đo chiều cao là mấy?",
+        "answer": "3"
+      }
+    ]
+  },
+  {
+    "id": "toancoban_list_xepthunghang",
+    "subject": "toancoban",
+    "title": {
+      "vi": "Xếp thùng hàng",
+      "en": "Cargo Box Stacking"
+    },
+    "difficulty": "C",
+    "free": false,
+    "screen": "XepThuHangGameFragment",
+    "mechanic": "drag",
+    "objective_vi": "Kéo thùng vào chồng cho đúng số lượng.",
+    "practice": [
+      {
+        "prompt_vi": "Chồng cần 5 thùng, đã đặt 2 thùng. Cần thêm mấy thùng?",
+        "answer": "3"
+      },
+      {
+        "prompt_vi": "3 chồng, mỗi chồng 2 thùng. Tất cả mấy thùng?",
+        "answer": "6"
+      }
+    ]
+  },
+  {
+    "id": "toancoban_list_demchannguoi",
+    "subject": "toancoban",
+    "title": {
+      "vi": "Đếm số chân đoán người sau rèm",
+      "en": "counting legs"
+    },
+    "difficulty": "C",
+    "free": false,
+    "screen": "DemChanNguoiGameFragment",
+    "mechanic": "count",
+    "objective_vi": "Đếm số chân dưới rèm rồi đoán có mấy người.",
+    "practice": [
+      {
+        "prompt_vi": "Dưới rèm có 2 chân. Có mấy người?",
+        "answer": "1"
+      },
+      {
+        "prompt_vi": "Dưới rèm có 8 chân. Mỗi người 2 chân. Có mấy người?",
+        "answer": "4"
+      }
+    ]
+  },
+  {
+    "id": "toancoban_list_demdinhcanh",
+    "subject": "toancoban",
+    "title": {
+      "vi": "Đếm đỉnh và đếm cạnh hình",
+      "en": "Count Vertices & Edges"
+    },
+    "difficulty": "C",
+    "free": false,
+    "screen": "DemDinhCanhGameFragment",
+    "mechanic": "count",
+    "objective_vi": "Đếm số đỉnh và số cạnh của một hình.",
+    "practice": [
+      {
+        "prompt_vi": "Hình tam giác có mấy đỉnh?",
+        "answer": "3"
+      },
+      {
+        "prompt_vi": "Hình chữ nhật có mấy cạnh?",
+        "answer": "4"
+      }
+    ]
+  },
+  {
+    "id": "toancoban_list_demdinhcanh2",
+    "subject": "toancoban",
+    "title": {
+      "vi": "Đếm đỉnh và đếm cạnh hình",
+      "en": "Count Vertices & Edges"
+    },
+    "difficulty": "C",
+    "free": false,
+    "screen": "hub",
+    "mechanic": "hub",
+    "objective_vi": "Chọn bài đếm đỉnh hoặc đếm cạnh để bắt đầu luyện.",
+    "practice": []
+  },
+  {
+    "id": "toancoban_list_demhat",
+    "subject": "toancoban",
+    "title": {
+      "vi": "Đếm hạt",
+      "en": "Counting"
+    },
+    "difficulty": "C",
+    "free": false,
+    "screen": "DemHatGameFragment",
+    "mechanic": "count",
+    "objective_vi": "Đếm số hạt trên mỗi que tính.",
+    "practice": [
+      {
+        "prompt_vi": "Que đỏ 3 hạt, que xanh 4 hạt. Tất cả mấy hạt?",
+        "answer": "7"
+      },
+      {
+        "prompt_vi": "2 que, mỗi que 5 hạt. Tất cả mấy hạt?",
+        "answer": "10"
+      }
+    ]
+  },
+  {
+    "id": "toancoban_list_bangdemhat",
+    "subject": "toancoban",
+    "title": {
+      "vi": "cộng trừ hạt đếm",
+      "en": "Add & Subtract Counters"
+    },
+    "difficulty": "C",
+    "free": false,
+    "screen": "BangDemHatGameFragment",
+    "mechanic": "count",
+    "objective_vi": "Dùng hạt đếm để cộng hoặc trừ.",
+    "practice": [
+      {
+        "prompt_vi": "7 hạt thêm 2 hạt bằng mấy?",
+        "answer": "9"
+      },
+      {
+        "prompt_vi": "8 hạt bớt 5 hạt còn mấy?",
+        "answer": "3"
+      }
+    ]
+  },
+  {
+    "id": "toancoban_list_demtraiphai",
+    "subject": "toancoban",
+    "title": {
+      "vi": "Đếm số trái phải",
+      "en": "Left Right Count"
+    },
+    "difficulty": "C",
+    "free": false,
+    "screen": "DemTraiPhaiGameFragment",
+    "mechanic": "count",
+    "objective_vi": "Đếm đồ vật bên trái và bên phải rồi so sánh.",
+    "practice": [
+      {
+        "prompt_vi": "Bên trái 4 bướm, bên phải 2 bướm. Bên nào nhiều hơn?",
+        "answer": "bên trái"
+      },
+      {
+        "prompt_vi": "Bên trái 3 hoa, bên phải 3 hoa. Hai bên có bằng nhau không?",
+        "answer": "có"
+      }
+    ]
+  },
+  {
+    "id": "toancoban_list_xepso",
+    "subject": "toancoban",
+    "title": {
+      "vi": "xếp số tăng giảm",
+      "en": "number ordering"
+    },
+    "difficulty": "C",
+    "free": false,
+    "screen": "XepSoGameFragment",
+    "mechanic": "sequence",
+    "objective_vi": "Xếp các số theo thứ tự tăng dần hoặc giảm dần.",
+    "practice": [
+      {
+        "prompt_vi": "Xếp 8, 3, 5 theo thứ tự tăng dần.",
+        "answer": "3, 5, 8"
+      },
+      {
+        "prompt_vi": "Xếp 1, 4, 2 theo thứ tự giảm dần.",
+        "answer": "4, 2, 1"
+      }
+    ]
+  }
+]

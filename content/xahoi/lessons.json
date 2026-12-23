@@ -1,0 +1,1093 @@
+[
+  {
+    "id": "xahoi_list_nhuongghe",
+    "subject": "xahoi",
+    "title": {
+      "vi": "Nhường ghế",
+      "en": "Offer seat"
+    },
+    "difficulty": "C",
+    "free": false,
+    "screen": "NhuongGheGameFragment",
+    "mechanic": "match",
+    "objective_vi": "Bé biết nhường ghế trên xe cho người già, người mang thai hoặc người đang khó đứng.",
+    "practice": [
+      {
+        "prompt_vi": "Trên xe buýt, thấy cụ già đang đứng, bé nên làm gì?",
+        "answer": "nhường ghế"
+      },
+      {
+        "prompt_vi": "Khi mời cụ ngồi, bé nói lời nào cho lịch sự?",
+        "answer": "xin mời cụ ngồi"
+      }
+    ]
+  },
+  {
+    "id": "xahoi_list_quaduong",
+    "subject": "xahoi",
+    "title": {
+      "vi": "Qua đường",
+      "en": "Cross the Street"
+    },
+    "difficulty": "C",
+    "free": false,
+    "screen": "QuaDuongGameFragment",
+    "mechanic": "sequence",
+    "objective_vi": "Bé biết nắm tay người lớn, nhìn hai phía và đi trên vạch kẻ khi đèn người đi bộ màu xanh.",
+    "practice": [
+      {
+        "prompt_vi": "Đèn người đi bộ màu gì thì được qua đường?",
+        "answer": "xanh"
+      },
+      {
+        "prompt_vi": "Trước khi bước xuống đường, bé cần nhìn những hướng nào?",
+        "answer": "trái và phải"
+      }
+    ]
+  },
+  {
+    "id": "xahoi_list_phanloairac",
+    "subject": "xahoi",
+    "title": {
+      "vi": "Phân loại rác",
+      "en": "Sort Waste"
+    },
+    "difficulty": "C",
+    "free": false,
+    "screen": "PhanLoaiRacGameFragment",
+    "mechanic": "drag",
+    "objective_vi": "Bé bỏ vỏ trái cây vào rác hữu cơ và chai nhựa sạch vào rác tái chế.",
+    "practice": [
+      {
+        "prompt_vi": "Vỏ chuối nên bỏ vào thùng rác nào?",
+        "answer": "rác hữu cơ"
+      },
+      {
+        "prompt_vi": "Chai nhựa sạch nên bỏ vào thùng nào?",
+        "answer": "rác tái chế"
+      }
+    ]
+  },
+  {
+    "id": "xahoi_list_taicherac",
+    "subject": "xahoi",
+    "title": {
+      "vi": "Tái chế rác",
+      "en": "Recycling"
+    },
+    "difficulty": "C",
+    "free": false,
+    "screen": "TaiCheRacGameFragment",
+    "mechanic": "drag",
+    "objective_vi": "Bé biết giấy, chai nhựa và lon kim loại có thể được tái chế thành đồ dùng mới.",
+    "practice": [
+      {
+        "prompt_vi": "Giấy loại và chai nhựa sạch có thể đem đi làm gì?",
+        "answer": "tái chế"
+      },
+      {
+        "prompt_vi": "Pin hỏng có phải đồ bé tự bỏ chung vào rác thường không?",
+        "answer": "không"
+      }
+    ]
+  },
+  {
+    "id": "xahoi_list_donrac",
+    "subject": "xahoi",
+    "title": {
+      "vi": "Dọn rác",
+      "en": "Clean Up Trash"
+    },
+    "difficulty": "C",
+    "free": false,
+    "screen": "DonRacGameFragment",
+    "mechanic": "drag",
+    "objective_vi": "Bé nhặt rác bỏ vào thùng, không vứt rác xuống đường, và rửa tay sau khi dọn.",
+    "practice": [
+      {
+        "prompt_vi": "Rác trên sân nên bỏ vào đâu?",
+        "answer": "thùng rác"
+      },
+      {
+        "prompt_vi": "Dọn rác xong, hai tay bé cần làm gì?",
+        "answer": "rửa tay"
+      }
+    ]
+  },
+  {
+    "id": "xahoi_list_chonbieucam",
+    "subject": "xahoi",
+    "title": {
+      "vi": "Chọn biểu cảm",
+      "en": "Choose the Right Emotion"
+    },
+    "difficulty": "C",
+    "free": false,
+    "screen": "ChonBieuCamGameFragment",
+    "mechanic": "match",
+    "objective_vi": "Bé nhìn miệng và mắt để nhận ra mặt vui, mặt buồn và mặt giận.",
+    "practice": [
+      {
+        "prompt_vi": "Miệng cười, mắt hiền hòa là mặt đang thế nào?",
+        "answer": "vui"
+      },
+      {
+        "prompt_vi": "Nước mắt chảy, khóe miệng sụp xuống là mặt đang thế nào?",
+        "answer": "buồn"
+      }
+    ]
+  },
+  {
+    "id": "xahoi_list_bophanbieucam",
+    "subject": "xahoi",
+    "title": {
+      "vi": "Bộ phận biểu cảm",
+      "en": "Match the Facial Halves"
+    },
+    "difficulty": "C",
+    "free": false,
+    "screen": "BoPhanBieuCamGameFragment",
+    "mechanic": "puzzle",
+    "objective_vi": "Bé ghép hai nửa khuôn mặt cùng một cảm xúc, không trộn nửa mặt cười với nửa mặt khóc.",
+    "practice": [
+      {
+        "prompt_vi": "Nửa mặt đang cười cần ghép với nửa mặt nào?",
+        "answer": "nửa mặt cười"
+      },
+      {
+        "prompt_vi": "Lông mày cau, miệng mím chặt thường là mặt đang gì?",
+        "answer": "giận"
+      }
+    ]
+  },
+  {
+    "id": "xahoi_list_ghepbieucam",
+    "subject": "xahoi",
+    "title": {
+      "vi": "Ghép biểu cảm",
+      "en": "Match Facial Expressions"
+    },
+    "difficulty": "C",
+    "free": false,
+    "screen": "GhepBieuCamGameFragment",
+    "mechanic": "match",
+    "objective_vi": "Bé nối tên cảm xúc với khuôn mặt: miệng cười là vui, mắt mở to và miệng há là ngạc nhiên.",
+    "practice": [
+      {
+        "prompt_vi": "Mặt mỉm cười đang thể hiện điều gì?",
+        "answer": "vui"
+      },
+      {
+        "prompt_vi": "Mắt mở to, miệng há tròn thường là đang gì?",
+        "answer": "ngạc nhiên"
+      }
+    ]
+  },
+  {
+    "id": "xahoi_list_bieucamtinhhuong",
+    "subject": "xahoi",
+    "title": {
+      "vi": "Biểu cảm tình huống",
+      "en": "Express Emotions in Situations"
+    },
+    "difficulty": "C",
+    "free": false,
+    "screen": "BieuCamTinhHuongGameFragment",
+    "mechanic": "match",
+    "objective_vi": "Bé chọn cảm xúc hợp với chuyện đang xảy ra, như vui khi được tặng quà và lo khi lạc người thân.",
+    "practice": [
+      {
+        "prompt_vi": "Bạn tặng bé một món quà, bé thường cảm thấy thế nào?",
+        "answer": "vui"
+      },
+      {
+        "prompt_vi": "Lạc mất bố mẹ trong chợ, bé có thể cảm thấy thế nào?",
+        "answer": "lo"
+      }
+    ]
+  },
+  {
+    "id": "xahoi_list_dongcam",
+    "subject": "xahoi",
+    "title": {
+      "vi": "Đồng cảm",
+      "en": "Show Empathy"
+    },
+    "difficulty": "C",
+    "free": false,
+    "screen": "DongCamGameFragment",
+    "mechanic": "match",
+    "objective_vi": "Bé biết hỏi thăm và gọi người lớn khi bạn ngã đau, không cười chế nhạo bạn đang khóc.",
+    "practice": [
+      {
+        "prompt_vi": "Bạn ngã khóc, bé nên gọi ai?",
+        "answer": "người lớn"
+      },
+      {
+        "prompt_vi": "Khi bạn đang buồn, bé có nên trêu chọc bạn không?",
+        "answer": "không"
+      }
+    ]
+  },
+  {
+    "id": "xahoi_list_noiloilichsu",
+    "subject": "xahoi",
+    "title": {
+      "vi": "Nói lời lịch sự",
+      "en": "Use Polite Words"
+    },
+    "difficulty": "C",
+    "free": false,
+    "screen": "NoiLoiLichSuGameFragment",
+    "mechanic": "speak",
+    "objective_vi": "Bé nói cảm ơn khi được giúp, xin lỗi khi làm bạn đau và xin phép trước khi lấy đồ của người khác.",
+    "practice": [
+      {
+        "prompt_vi": "Bạn cho mượn bút, bé nói lời gì?",
+        "answer": "cảm ơn"
+      },
+      {
+        "prompt_vi": "Lỡ làm bạn đau, bé nói lời gì?",
+        "answer": "xin lỗi"
+      }
+    ]
+  },
+  {
+    "id": "xahoi_list_buachinh",
+    "subject": "xahoi",
+    "title": {
+      "vi": "Bữa chính",
+      "en": "Main Meal"
+    },
+    "difficulty": "C",
+    "free": false,
+    "screen": "BuaChinhGameFragment",
+    "mechanic": "match",
+    "objective_vi": "Bé biết một ngày có bữa sáng, bữa trưa và bữa tối, không thay cả bữa ăn bằng kẹo.",
+    "practice": [
+      {
+        "prompt_vi": "Bữa ăn vào buổi sáng gọi là gì?",
+        "answer": "bữa sáng"
+      },
+      {
+        "prompt_vi": "Ngoài bữa sáng và bữa trưa, bữa chính buổi tối gọi là gì?",
+        "answer": "bữa tối"
+      }
+    ]
+  },
+  {
+    "id": "xahoi_list_monlanhmanh",
+    "subject": "xahoi",
+    "title": {
+      "vi": "Món lành mạnh",
+      "en": "Healthy Food"
+    },
+    "difficulty": "C",
+    "free": false,
+    "screen": "MonLanhManhGameFragment",
+    "mechanic": "match",
+    "objective_vi": "Bé chọn cơm, rau, trứng, cá và trái cây cho bữa ăn, còn kẹo chỉ ăn ít.",
+    "practice": [
+      {
+        "prompt_vi": "Rau và trái cây có nên có trong bữa ăn hằng ngày không?",
+        "answer": "có"
+      },
+      {
+        "prompt_vi": "Kẹo có nên ăn thật nhiều mỗi ngày không?",
+        "answer": "không"
+      }
+    ]
+  },
+  {
+    "id": "xahoi_list_cachan",
+    "subject": "xahoi",
+    "title": {
+      "vi": "Cách ăn",
+      "en": "Use Eating Utensils"
+    },
+    "difficulty": "C",
+    "free": false,
+    "screen": "CaChanGameFragment",
+    "mechanic": "drag",
+    "objective_vi": "Bé biết dùng thìa để ăn canh, đũa hoặc nĩa để gắp thức ăn và nhai với miệng khép.",
+    "practice": [
+      {
+        "prompt_vi": "Ăn canh, bé thường dùng dụng cụ nào?",
+        "answer": "thìa"
+      },
+      {
+        "prompt_vi": "Khi nhai cơm, bé nên ngậm miệng hay há miệng?",
+        "answer": "ngậm miệng"
+      }
+    ]
+  },
+  {
+    "id": "xahoi_list_douong",
+    "subject": "xahoi",
+    "title": {
+      "vi": "Đồ uống",
+      "en": "Choose Drinkable Items"
+    },
+    "difficulty": "C",
+    "free": false,
+    "screen": "DoUongGameFragment",
+    "mechanic": "match",
+    "objective_vi": "Bé chọn nước lọc hoặc sữa để uống, và không uống xà phòng, nước rửa bát hay hóa chất.",
+    "practice": [
+      {
+        "prompt_vi": "Đồ uống tốt để bé dùng mỗi ngày là gì?",
+        "answer": "nước lọc"
+      },
+      {
+        "prompt_vi": "Nước rửa bát có được uống không?",
+        "answer": "không"
+      }
+    ]
+  },
+  {
+    "id": "xahoi_list_phanloaitrangphuc",
+    "subject": "xahoi",
+    "title": {
+      "vi": "Phân loại trang phục",
+      "en": "Sort Clothes"
+    },
+    "difficulty": "C",
+    "free": false,
+    "screen": "PhanLoaiTrangPhucGameFragment",
+    "mechanic": "drag",
+    "objective_vi": "Bé tách áo, quần, tất và mũ thành từng nhóm trước khi cất vào tủ.",
+    "practice": [
+      {
+        "prompt_vi": "Chiếc áo được xếp cùng nhóm đồ nào?",
+        "answer": "áo"
+      },
+      {
+        "prompt_vi": "Đôi tất được xếp cùng nhóm đồ nào?",
+        "answer": "tất"
+      }
+    ]
+  },
+  {
+    "id": "xahoi_list_dondochoi",
+    "subject": "xahoi",
+    "title": {
+      "vi": "Dọn đồ chơi",
+      "en": "Clean Up Toys"
+    },
+    "difficulty": "C",
+    "free": false,
+    "screen": "DonDoChoiGameFragment",
+    "mechanic": "drag",
+    "objective_vi": "Bé cất đồ chơi vào hộp sau khi chơi để nhà gọn và không ai vấp phải.",
+    "practice": [
+      {
+        "prompt_vi": "Chơi xong, bé cất đồ chơi vào đâu?",
+        "answer": "hộp đồ chơi"
+      },
+      {
+        "prompt_vi": "Để đồ chơi giữa lối đi có dễ làm người nhà vấp không?",
+        "answer": "có"
+      }
+    ]
+  },
+  {
+    "id": "xahoi_list_donquanao",
+    "subject": "xahoi",
+    "title": {
+      "vi": "Dọn quần áo",
+      "en": "Put Away Clothes"
+    },
+    "difficulty": "C",
+    "free": false,
+    "screen": "DonQuanAoGameFragment",
+    "mechanic": "drag",
+    "objective_vi": "Bé gấp quần áo sạch cất vào tủ và bỏ quần áo bẩn vào giỏ đồ bẩn.",
+    "practice": [
+      {
+        "prompt_vi": "Áo sạch đã gấp nên cất vào đâu?",
+        "answer": "tủ quần áo"
+      },
+      {
+        "prompt_vi": "Áo đã mặc bẩn bỏ vào đâu?",
+        "answer": "giỏ đồ bẩn"
+      }
+    ]
+  },
+  {
+    "id": "xahoi_list_trangphuctheomua",
+    "subject": "xahoi",
+    "title": {
+      "vi": "Trang phục theo mùa",
+      "en": "Seasonal Clothing"
+    },
+    "difficulty": "C",
+    "free": false,
+    "screen": "TrangPhucTheoMuaGameFragment",
+    "mechanic": "match",
+    "objective_vi": "Bé mặc áo mỏng khi trời nóng, áo ấm khi trời lạnh và áo mưa khi trời mưa.",
+    "practice": [
+      {
+        "prompt_vi": "Trời nắng nóng, bé chọn áo dày hay áo mỏng?",
+        "answer": "áo mỏng"
+      },
+      {
+        "prompt_vi": "Trời mưa to, ra ngoài bé mặc thêm gì?",
+        "answer": "áo mưa"
+      }
+    ]
+  },
+  {
+    "id": "xahoi_list_xechonguoi",
+    "subject": "xahoi",
+    "title": {
+      "vi": "Xe chở người",
+      "en": "Passenger Vehicles"
+    },
+    "difficulty": "C",
+    "free": false,
+    "screen": "XeChoNguoiGameFragment",
+    "mechanic": "match",
+    "objective_vi": "Bé nhận xe buýt, ô tô, tàu hỏa và máy bay là những phương tiện dùng để chở người.",
+    "practice": [
+      {
+        "prompt_vi": "Xe buýt dùng để chở gì?",
+        "answer": "người"
+      },
+      {
+        "prompt_vi": "Máy bay chở khách bay ở đâu?",
+        "answer": "trên trời"
+      }
+    ]
+  },
+  {
+    "id": "xahoi_list_xechuyendung",
+    "subject": "xahoi",
+    "title": {
+      "vi": "Xe chuyên dụng",
+      "en": "Special-Purpose Vehicles"
+    },
+    "difficulty": "B",
+    "free": false,
+    "screen": "XeChuyenDungGameFragment",
+    "mechanic": "match",
+    "objective_vi": "Bé biết xe cấp cứu chở người bị thương, xe cứu hỏa đi dập lửa và xe công an hỗ trợ giữ an toàn.",
+    "practice": [
+      {
+        "prompt_vi": "Xe nào đưa người bị thương đến bệnh viện?",
+        "answer": "xe cấp cứu"
+      },
+      {
+        "prompt_vi": "Khi có đám cháy, xe nào được gọi đến?",
+        "answer": "xe cứu hỏa"
+      }
+    ]
+  },
+  {
+    "id": "xahoi_list_tauthuyen",
+    "subject": "xahoi",
+    "title": {
+      "vi": "Tàu thuyền",
+      "en": "Boats and Ships"
+    },
+    "difficulty": "B",
+    "free": false,
+    "screen": "TauThuyenGameFragment",
+    "mechanic": "match",
+    "objective_vi": "Bé biết thuyền và tàu thủy đi trên sông hoặc biển, khác với xe chạy trên đường bộ.",
+    "practice": [
+      {
+        "prompt_vi": "Thuyền đi trên mặt gì?",
+        "answer": "nước"
+      },
+      {
+        "prompt_vi": "Tàu thủy có phải xe chạy trên đường nhựa không?",
+        "answer": "không"
+      }
+    ]
+  },
+  {
+    "id": "xahoi_list_xecongtrinh",
+    "subject": "xahoi",
+    "title": {
+      "vi": "Xe công trình",
+      "en": "Construction Vehicles"
+    },
+    "difficulty": "B",
+    "free": false,
+    "screen": "XeCongTrinhGameFragment",
+    "mechanic": "match",
+    "objective_vi": "Bé nhận máy xúc dùng để đào đất và xe cẩu dùng để nâng vật nặng ở công trường.",
+    "practice": [
+      {
+        "prompt_vi": "Máy nào có gàu để đào đất?",
+        "answer": "máy xúc"
+      },
+      {
+        "prompt_vi": "Xe cẩu dùng để làm gì với vật nặng?",
+        "answer": "nâng lên"
+      }
+    ]
+  },
+  {
+    "id": "xahoi_list_phuongtien",
+    "subject": "xahoi",
+    "title": {
+      "vi": "Phương tiện",
+      "en": "Transportation"
+    },
+    "difficulty": "B",
+    "free": false,
+    "screen": "PhuongTienGameFragment",
+    "mechanic": "match",
+    "objective_vi": "Bé phân biệt phương tiện đi trên bộ, đi trên nước và bay trên không.",
+    "practice": [
+      {
+        "prompt_vi": "Tàu hỏa chạy trên loại đường nào?",
+        "answer": "đường ray"
+      },
+      {
+        "prompt_vi": "Máy bay di chuyển chủ yếu ở đâu?",
+        "answer": "trên không"
+      }
+    ]
+  },
+  {
+    "id": "xahoi_list_cachdichuyen",
+    "subject": "xahoi",
+    "title": {
+      "vi": "Cách di chuyển",
+      "en": "Modes of Transportation"
+    },
+    "difficulty": "B",
+    "free": false,
+    "screen": "CachDiChuyenGameFragment",
+    "mechanic": "match",
+    "objective_vi": "Bé biết đi bộ bằng hai chân, đi xe đạp bằng cách đạp bàn đạp và đi thật xa có thể bằng máy bay.",
+    "practice": [
+      {
+        "prompt_vi": "Di chuyển bằng hai chân, không dùng xe, gọi là gì?",
+        "answer": "đi bộ"
+      },
+      {
+        "prompt_vi": "Xe hai bánh mà bé đạp chân để chạy là xe gì?",
+        "answer": "xe đạp"
+      }
+    ]
+  },
+  {
+    "id": "xahoi_list_dungcuhoctap",
+    "subject": "xahoi",
+    "title": {
+      "vi": "Dụng cụ học tập",
+      "en": "School Supplies"
+    },
+    "difficulty": "B",
+    "free": false,
+    "screen": "DungCuHocTapGameFragment",
+    "mechanic": "match",
+    "objective_vi": "Bé chọn bút chì để viết, cục tẩy để xóa nét chì và thước để kẻ đường thẳng.",
+    "practice": [
+      {
+        "prompt_vi": "Muốn viết chữ trên giấy, bé dùng gì?",
+        "answer": "bút chì"
+      },
+      {
+        "prompt_vi": "Muốn xóa nét bút chì viết sai, bé dùng gì?",
+        "answer": "cục tẩy"
+      }
+    ]
+  },
+  {
+    "id": "xahoi_list_congcu",
+    "subject": "xahoi",
+    "title": {
+      "vi": "Công cụ",
+      "en": "Tools"
+    },
+    "difficulty": "B",
+    "free": false,
+    "screen": "CongCuGameFragment",
+    "mechanic": "match",
+    "objective_vi": "Bé biết búa dùng để đóng đinh, kéo dùng để cắt, và chỉ được dùng khi người lớn cho phép.",
+    "practice": [
+      {
+        "prompt_vi": "Người lớn đóng đinh vào gỗ bằng gì?",
+        "answer": "búa"
+      },
+      {
+        "prompt_vi": "Bé có được tự lấy dao hoặc búa ra chơi không?",
+        "answer": "không"
+      }
+    ]
+  },
+  {
+    "id": "xahoi_list_dophongngu",
+    "subject": "xahoi",
+    "title": {
+      "vi": "Đồ phòng ngủ",
+      "en": "Bedroom Items"
+    },
+    "difficulty": "C",
+    "free": false,
+    "screen": "DoPhongNguGameFragment",
+    "mechanic": "drag",
+    "objective_vi": "Bé biết giường để ngủ, gối để kê đầu, chăn để đắp và giữ giường ngủ cho gọn.",
+    "practice": [
+      {
+        "prompt_vi": "Ban đêm bé nằm ngủ trên gì?",
+        "answer": "giường"
+      },
+      {
+        "prompt_vi": "Cái bé kê dưới đầu khi ngủ gọi là gì?",
+        "answer": "gối"
+      }
+    ]
+  },
+  {
+    "id": "xahoi_list_docanhan",
+    "subject": "xahoi",
+    "title": {
+      "vi": "Đồ cá nhân",
+      "en": "Personal Belongings"
+    },
+    "difficulty": "C",
+    "free": false,
+    "screen": "DoCaNhanGameFragment",
+    "mechanic": "match",
+    "objective_vi": "Bé giữ đồ dùng riêng như bàn chải răng, khăn mặt và ly, không dùng chung bàn chải với bạn.",
+    "practice": [
+      {
+        "prompt_vi": "Bàn chải răng của bé có nên đưa bạn dùng chung không?",
+        "answer": "không"
+      },
+      {
+        "prompt_vi": "Khăn lau mặt chỉ của riêng bé thuộc loại đồ gì?",
+        "answer": "đồ cá nhân"
+      }
+    ]
+  },
+  {
+    "id": "xahoi_list_dophongtam",
+    "subject": "xahoi",
+    "title": {
+      "vi": "Đồ phòng tắm",
+      "en": "Bathroom Items"
+    },
+    "difficulty": "B",
+    "free": false,
+    "screen": "DoPhongTamGameFragment",
+    "mechanic": "match",
+    "objective_vi": "Bé nhận xà phòng để rửa, khăn để lau khô, bàn chải và kem đánh răng là đồ trong phòng tắm.",
+    "practice": [
+      {
+        "prompt_vi": "Rửa tay tạo bọt bằng gì?",
+        "answer": "xà phòng"
+      },
+      {
+        "prompt_vi": "Lau khô tay sau khi rửa bằng gì?",
+        "answer": "khăn"
+      }
+    ]
+  },
+  {
+    "id": "xahoi_list_dophongkhach",
+    "subject": "xahoi",
+    "title": {
+      "vi": "Đồ phòng khách",
+      "en": "Living Room Items"
+    },
+    "difficulty": "B",
+    "free": false,
+    "screen": "DoPhongKhachGameFragment",
+    "mechanic": "match",
+    "objective_vi": "Bé biết ghế sofa để ngồi, bàn để đặt đồ, và ngồi nhẹ nhàng chứ không nhảy lên ghế.",
+    "practice": [
+      {
+        "prompt_vi": "Cả nhà ngồi tiếp khách thường trên ghế gì?",
+        "answer": "ghế sofa"
+      },
+      {
+        "prompt_vi": "Bé có nên nhảy lên ghế sofa không?",
+        "answer": "không"
+      }
+    ]
+  },
+  {
+    "id": "xahoi_list_donhabep",
+    "subject": "xahoi",
+    "title": {
+      "vi": "Đồ nhà bếp",
+      "en": "Kitchen Items"
+    },
+    "difficulty": "B",
+    "free": false,
+    "screen": "DoNhaBepGameFragment",
+    "mechanic": "match",
+    "objective_vi": "Bé biết nồi để nấu, tủ lạnh để giữ thức ăn mát, và không tự bật bếp khi chưa có người lớn.",
+    "practice": [
+      {
+        "prompt_vi": "Người lớn nấu canh trong đồ dùng nào?",
+        "answer": "nồi"
+      },
+      {
+        "prompt_vi": "Bé có được tự bật bếp gas hoặc bếp điện không?",
+        "answer": "không"
+      }
+    ]
+  },
+  {
+    "id": "xahoi_list_dodevo",
+    "subject": "xahoi",
+    "title": {
+      "vi": "Đồ dễ vỡ",
+      "en": "Fragile Items"
+    },
+    "difficulty": "C",
+    "free": false,
+    "screen": "DoDeVoGameFragment",
+    "mechanic": "match",
+    "objective_vi": "Bé nhận cốc thủy tinh và bát sứ dễ vỡ, nên cầm bằng hai tay và nhờ người lớn khi cần.",
+    "practice": [
+      {
+        "prompt_vi": "Cốc thủy tinh rơi xuống nền cứng dễ bị thế nào?",
+        "answer": "vỡ"
+      },
+      {
+        "prompt_vi": "Cầm bát sứ cho chắc, bé nên dùng mấy tay?",
+        "answer": "hai tay"
+      }
+    ]
+  },
+  {
+    "id": "xahoi_list_diadiem",
+    "subject": "xahoi",
+    "title": {
+      "vi": "Địa điểm",
+      "en": "Places"
+    },
+    "difficulty": "C",
+    "free": false,
+    "screen": "DiaDiemGameFragment",
+    "mechanic": "match",
+    "objective_vi": "Bé nhận trường là nơi học, bệnh viện là nơi khám bệnh và chợ là nơi mua thức ăn.",
+    "practice": [
+      {
+        "prompt_vi": "Bé đến lớp để học ở đâu?",
+        "answer": "trường"
+      },
+      {
+        "prompt_vi": "Khi cần bác sĩ khám bệnh, người lớn đưa bé đến đâu?",
+        "answer": "bệnh viện"
+      }
+    ]
+  },
+  {
+    "id": "xahoi_list_nhavesinh",
+    "subject": "xahoi",
+    "title": {
+      "vi": "Nhà vệ sinh",
+      "en": "Restroom Signs"
+    },
+    "difficulty": "C",
+    "free": false,
+    "screen": "NhaVeSinhGameFragment",
+    "mechanic": "match",
+    "objective_vi": "Bé nhìn biển nhà vệ sinh để vào đúng cửa, gõ cửa trước khi vào và đóng cửa khi đang dùng.",
+    "practice": [
+      {
+        "prompt_vi": "Thấy cửa nhà vệ sinh đang đóng, trước khi vào bé nên làm gì?",
+        "answer": "gõ cửa"
+      },
+      {
+        "prompt_vi": "Khi đang dùng nhà vệ sinh, bé nên để cửa thế nào?",
+        "answer": "đóng"
+      }
+    ]
+  },
+  {
+    "id": "xahoi_list_chairang",
+    "subject": "xahoi",
+    "title": {
+      "vi": "Chải răng",
+      "en": "Brush Your Teeth"
+    },
+    "difficulty": "C",
+    "free": false,
+    "screen": "ChaiRangGameFragment",
+    "mechanic": "sequence",
+    "objective_vi": "Bé chải răng buổi sáng và buổi tối bằng bàn chải với một chấm kem nhỏ, rồi nhổ kem, không nuốt.",
+    "practice": [
+      {
+        "prompt_vi": "Trong ngày, bé chải răng vào hai lúc nào?",
+        "answer": "sáng và tối"
+      },
+      {
+        "prompt_vi": "Kem đánh răng sau khi chải có được nuốt không?",
+        "answer": "không"
+      }
+    ]
+  },
+  {
+    "id": "xahoi_list_ruatay",
+    "subject": "xahoi",
+    "title": {
+      "vi": "Rửa tay",
+      "en": "Wash Your Hands"
+    },
+    "difficulty": "C",
+    "free": false,
+    "screen": "RuaTayGameFragment",
+    "mechanic": "sequence",
+    "objective_vi": "Bé rửa tay bằng nước và xà phòng trước khi ăn, sau khi đi vệ sinh và sau khi chơi bẩn.",
+    "practice": [
+      {
+        "prompt_vi": "Rửa tay sạch cần có nước và thêm gì?",
+        "answer": "xà phòng"
+      },
+      {
+        "prompt_vi": "Trước khi ăn cơm, bé có cần rửa tay không?",
+        "answer": "có"
+      }
+    ]
+  },
+  {
+    "id": "xahoi_list_ghepcongcu",
+    "subject": "xahoi",
+    "title": {
+      "vi": "Ghép công cụ",
+      "en": "Match Tools to Jobs"
+    },
+    "difficulty": "C",
+    "free": false,
+    "screen": "GhepCongCuGameFragment",
+    "mechanic": "match",
+    "objective_vi": "Bé nối đúng dụng cụ với nghề: ống nghe với bác sĩ, chảo với đầu bếp và cuốc với bác nông dân.",
+    "practice": [
+      {
+        "prompt_vi": "Bác sĩ nghe nhịp tim bằng dụng cụ nào?",
+        "answer": "ống nghe"
+      },
+      {
+        "prompt_vi": "Bác nông dân xới đất bằng gì?",
+        "answer": "cuốc"
+      }
+    ]
+  },
+  {
+    "id": "xahoi_list_nghenghiep",
+    "subject": "xahoi",
+    "title": {
+      "vi": "Nghề nghiệp",
+      "en": "Occupations"
+    },
+    "difficulty": "C",
+    "free": false,
+    "screen": "NgheNghiepGameFragment",
+    "mechanic": "match",
+    "objective_vi": "Bé biết việc chính của vài nghề: giáo viên dạy học, bác sĩ khám bệnh và lính cứu hỏa dập lửa.",
+    "practice": [
+      {
+        "prompt_vi": "Người đứng lớp dạy bé học gọi là nghề gì?",
+        "answer": "giáo viên"
+      },
+      {
+        "prompt_vi": "Người khám bệnh cho người ốm gọi là nghề gì?",
+        "answer": "bác sĩ"
+      }
+    ]
+  },
+  {
+    "id": "xahoi_list_phuongtiennghe",
+    "subject": "xahoi",
+    "title": {
+      "vi": "Phương tiện nghề",
+      "en": "Work Vehicles"
+    },
+    "difficulty": "C",
+    "free": false,
+    "screen": "PhuongTienNgheGameFragment",
+    "mechanic": "match",
+    "objective_vi": "Bé nối xe làm việc với đúng nghề, như xe cứu hỏa với lính cứu hỏa và xe cấp cứu với việc chở người bệnh.",
+    "practice": [
+      {
+        "prompt_vi": "Lính cứu hỏa đi làm trên xe nào?",
+        "answer": "xe cứu hỏa"
+      },
+      {
+        "prompt_vi": "Xe cấp cứu dùng để chở ai cần được giúp gấp?",
+        "answer": "người bệnh"
+      }
+    ]
+  },
+  {
+    "id": "xahoi_list_congcunghe",
+    "subject": "xahoi",
+    "title": {
+      "vi": "Công cụ nghề",
+      "en": "Work Tools"
+    },
+    "difficulty": "C",
+    "free": false,
+    "screen": "CongCungHeGameFragment",
+    "mechanic": "match",
+    "objective_vi": "Bé chọn dụng cụ đúng nghề: vòi rồng cho lính cứu hỏa, ống nghe cho bác sĩ và chảo cho đầu bếp.",
+    "practice": [
+      {
+        "prompt_vi": "Lính cứu hỏa phun nước để dập lửa bằng gì?",
+        "answer": "vòi rồng"
+      },
+      {
+        "prompt_vi": "Đầu bếp xào rau trên bếp bằng gì?",
+        "answer": "chảo"
+      }
+    ]
+  },
+  {
+    "id": "xahoi_list_hoatdongnguyhiem",
+    "subject": "xahoi",
+    "title": {
+      "vi": "Hoạt động nguy hiểm",
+      "en": "Dangerous Activities"
+    },
+    "difficulty": "C",
+    "free": false,
+    "screen": "HoatDongNguyHiemGameFragment",
+    "mechanic": "match",
+    "objective_vi": "Bé biết không chơi dao, không chọc vào ổ điện và không tự ý đi theo người lạ.",
+    "practice": [
+      {
+        "prompt_vi": "Bé có được cầm dao sắc để chơi không?",
+        "answer": "không"
+      },
+      {
+        "prompt_vi": "Bé có được lấy que chọc vào ổ điện không?",
+        "answer": "không"
+      }
+    ]
+  },
+  {
+    "id": "xahoi_list_sokhancap",
+    "subject": "xahoi",
+    "title": {
+      "vi": "Số khẩn cấp",
+      "en": "Emergency Numbers"
+    },
+    "difficulty": "C",
+    "free": false,
+    "screen": "SoKhanCapGameFragment",
+    "mechanic": "match",
+    "objective_vi": "Bé nhớ ở Việt Nam số 113 là công an, 114 là cứu hỏa, 115 là cấp cứu, và chỉ gọi khi thật sự cần.",
+    "practice": [
+      {
+        "prompt_vi": "Có đám cháy, người lớn gọi số nào?",
+        "answer": "114"
+      },
+      {
+        "prompt_vi": "Cần xe cấp cứu, người lớn gọi số nào?",
+        "answer": "115"
+      }
+    ]
+  },
+  {
+    "id": "xahoi_list_dungthangmay",
+    "subject": "xahoi",
+    "title": {
+      "vi": "Dùng thang máy",
+      "en": "Elevator"
+    },
+    "difficulty": "C",
+    "free": false,
+    "screen": "DungThangMayGameFragment",
+    "mechanic": "sequence",
+    "objective_vi": "Bé đứng cùng người lớn, chờ cửa thang máy mở hết mới vào, không thò tay và không nhảy bên trong.",
+    "practice": [
+      {
+        "prompt_vi": "Cửa thang máy đang đóng, bé có được thò tay vào khe cửa không?",
+        "answer": "không"
+      },
+      {
+        "prompt_vi": "Đi thang máy, bé nên đi cùng ai?",
+        "answer": "người lớn"
+      }
+    ]
+  },
+  {
+    "id": "xahoi_list_tinhhuongruatay",
+    "subject": "xahoi",
+    "title": {
+      "vi": "Tình huống rửa tay",
+      "en": "Handwashing Situations"
+    },
+    "difficulty": "C",
+    "free": false,
+    "screen": "hub",
+    "mechanic": "hub",
+    "objective_vi": "Bé nhận ra các lúc cần rửa tay, như trước bữa ăn, sau khi đi vệ sinh và sau khi chơi ngoài sân.",
+    "practice": []
+  },
+  {
+    "id": "xahoi_list_divesinh",
+    "subject": "xahoi",
+    "title": {
+      "vi": "Đi vệ sinh",
+      "en": "Use the Toilet"
+    },
+    "difficulty": "C",
+    "free": false,
+    "screen": "DiVeSinhGameFragment",
+    "mechanic": "sequence",
+    "objective_vi": "Bé nói với người lớn khi muốn đi vệ sinh, xả nước sau khi xong rồi rửa tay bằng xà phòng.",
+    "practice": [
+      {
+        "prompt_vi": "Đi vệ sinh xong, bé cần làm gì với bồn cầu?",
+        "answer": "xả nước"
+      },
+      {
+        "prompt_vi": "Sau khi xả nước, bé cần làm gì với hai tay?",
+        "answer": "rửa bằng xà phòng"
+      }
+    ]
+  },
+  {
+    "id": "xahoi_list_catmongtay",
+    "subject": "xahoi",
+    "title": {
+      "vi": "Cắt móng tay",
+      "en": "Trim Your Nails"
+    },
+    "difficulty": "C",
+    "free": false,
+    "screen": "hub",
+    "mechanic": "hub",
+    "objective_vi": "Bé nhờ người lớn cắt móng tay, không cắn móng và không tự cắt sát đến mức gây đau.",
+    "practice": []
+  },
+  {
+    "id": "xahoi_list_goidau",
+    "subject": "xahoi",
+    "title": {
+      "vi": "Gội đầu",
+      "en": "Wash Your Hair"
+    },
+    "difficulty": "C",
+    "free": false,
+    "screen": "hub",
+    "mechanic": "hub",
+    "objective_vi": "Bé biết làm ướt tóc, gội bằng dầu gội, xả sạch bọt rồi lau khô khi có người lớn ở bên.",
+    "practice": []
+  },
+  {
+    "id": "xahoi_list_tam",
+    "subject": "xahoi",
+    "title": {
+      "vi": "Tắm",
+      "en": "Take a Shower"
+    },
+    "difficulty": "C",
+    "free": false,
+    "screen": "hub",
+    "mechanic": "hub",
+    "objective_vi": "Bé biết tắm bằng nước và xà phòng, kỳ người cho sạch rồi lau khô bằng khăn, với người lớn ở gần.",
+    "practice": []
+  }
+]

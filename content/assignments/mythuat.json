@@ -1,0 +1,376 @@
+[
+  {
+    "id": "mythuat_list_7saccauvong",
+    "subject": "mythuat",
+    "title": {
+      "vi": "7 sắc cầu vồng",
+      "en": "7 colors of the rainbow"
+    },
+    "difficulty": "B",
+    "free": false,
+    "screen": "BaySacCauVongGameFragment"
+  },
+  {
+    "id": "mythuat_list_maubongbay",
+    "subject": "mythuat",
+    "title": {
+      "vi": "Màu bóng bay",
+      "en": "Balloon colors"
+    },
+    "difficulty": "B",
+    "free": true,
+    "screen": "BongMauGameFragment"
+  },
+  {
+    "id": "mythuat_list_ghepmatna",
+    "subject": "mythuat",
+    "title": {
+      "vi": "Ghép mặt nạ",
+      "en": "Mask matching"
+    },
+    "difficulty": "B",
+    "free": false,
+    "screen": "GhepMatNaGameFragment"
+  },
+  {
+    "id": "mythuat_list_hoatronmaucoban",
+    "subject": "mythuat",
+    "title": {
+      "vi": "Hòa trộn màu cơ bản",
+      "en": "Mix basic color"
+    },
+    "difficulty": "C",
+    "free": false,
+    "screen": "TronMauCoBanGameFragment"
+  },
+  {
+    "id": "mythuat_list_hoatronmaunangcao",
+    "subject": "mythuat",
+    "title": {
+      "vi": "Hòa trộn màu nâng cao",
+      "en": "Mix Advanced color"
+    },
+    "difficulty": "D",
+    "free": false,
+    "screen": "TronMauNangCaoGameFragment"
+  },
+  {
+    "id": "mythuat_list_hopmau",
+    "subject": "mythuat",
+    "title": {
+      "vi": "Hộp màu",
+      "en": "Color pencil box"
+    },
+    "difficulty": "A",
+    "free": false,
+    "screen": "hub"
+  },
+  {
+    "id": "mythuat_list_lat2thehinh",
+    "subject": "mythuat",
+    "title": {
+      "vi": "Lật thẻ hình",
+      "en": "Shape card flipping"
+    },
+    "difficulty": "C",
+    "free": false,
+    "screen": "LatTheHinh2GameFragment"
+  },
+  {
+    "id": "mythuat_list_lat3thehinh",
+    "subject": "mythuat",
+    "title": {
+      "vi": "Lật thẻ hình",
+      "en": "Shape card flipping"
+    },
+    "difficulty": "C",
+    "free": false,
+    "screen": "LatTheHinh3GameFragment"
+  },
+  {
+    "id": "mythuat_list_lat2themau",
+    "subject": "mythuat",
+    "title": {
+      "vi": "Lật thẻ màu",
+      "en": "Color card flipping"
+    },
+    "difficulty": "B",
+    "free": false,
+    "screen": "LatTheMau2GameFragment"
+  },
+  {
+    "id": "mythuat_list_lat3themau",
+    "subject": "mythuat",
+    "title": {
+      "vi": "Lật thẻ màu",
+      "en": "Color card flipping"
+    },
+    "difficulty": "B",
+    "free": false,
+    "screen": "LatTheMau3GameFragment"
+  },
+  {
+    "id": "mythuat_list_mauoto",
+    "subject": "mythuat",
+    "title": {
+      "vi": "Màu ô tô",
+      "en": "Car color"
+    },
+    "difficulty": "B",
+    "free": false,
+    "screen": "MauOToGameFragment"
+  },
+  {
+    "id": "mythuat_list_hinhbanhquy",
+    "subject": "mythuat",
+    "title": {
+      "vi": "Hình bánh quy",
+      "en": "Cookie shape"
+    },
+    "difficulty": "B",
+    "free": false,
+    "screen": "HinhBanhQuyGameFragment"
+  },
+  {
+    "id": "mythuat_list_noihinhvoimau",
+    "subject": "mythuat",
+    "title": {
+      "vi": "Nối hình với màu",
+      "en": "Match picture with color"
+    },
+    "difficulty": "B",
+    "free": false,
+    "screen": "NoiHinhVoiMauGameFragment"
+  },
+  {
+    "id": "mythuat_list_phanbiethinhcoban",
+    "subject": "mythuat",
+    "title": {
+      "vi": "Phân biệt hình cơ bản",
+      "en": "Distinguish basic shapes"
+    },
+    "difficulty": "B",
+    "free": false,
+    "screen": "PhanBietHinhCoBanGameFragment"
+  },
+  {
+    "id": "mythuat_list_phanbiethinhnangcao",
+    "subject": "mythuat",
+    "title": {
+      "vi": "Phân biệt hình nâng cao",
+      "en": "Distinguish advanced shapes"
+    },
+    "difficulty": "C",
+    "free": false,
+    "screen": "PhanBietHinhNangCaoGameFragment"
+  },
+  {
+    "id": "mythuat_list_phanbietmaucoban",
+    "subject": "mythuat",
+    "title": {
+      "vi": "Phân biệt màu cơ bản",
+      "en": "Distinguish basic colors"
+    },
+    "difficulty": "B",
+    "free": false,
+    "screen": "PhanBietMauCoBanGameFragment"
+  },
+  {
+    "id": "mythuat_list_phanbietmaunangcao",
+    "subject": "mythuat",
+    "title": {
+      "vi": "Phân biệt màu nâng cao",
+      "en": "Distinguish advanced colors"
+    },
+    "difficulty": "C",
+    "free": false,
+    "screen": "PhanBietMauNangCaoGameFragment"
+  },
+  {
+    "id": "mythuat_list_timcaphinhgiongnhau",
+    "subject": "mythuat",
+    "title": {
+      "vi": "Tìm cặp hình giống nhau",
+      "en": "Find matching shapes"
+    },
+    "difficulty": "B",
+    "free": false,
+    "screen": "CapHinhGameFragment"
+  },
+  {
+    "id": "mythuat_list_tranhtomau",
+    "subject": "mythuat",
+    "title": {
+      "vi": "Tranh tô màu",
+      "en": "Coloring picture"
+    },
+    "difficulty": "A",
+    "free": false,
+    "screen": "hub"
+  },
+  {
+    "id": "mythuat_list_vedoixung",
+    "subject": "mythuat",
+    "title": {
+      "vi": "Vẽ đối xứng",
+      "en": "Symmetry drawing"
+    },
+    "difficulty": "D",
+    "free": false,
+    "screen": "HalfDrawingGameFragment"
+  },
+  {
+    "id": "mythuat_list_veduongvien",
+    "subject": "mythuat",
+    "title": {
+      "vi": "Vẽ đường viền",
+      "en": "Draw shape outlines"
+    },
+    "difficulty": "C",
+    "free": false,
+    "screen": "TracingGameFragment"
+  },
+  {
+    "id": "mythuat_list_vehaitay",
+    "subject": "mythuat",
+    "title": {
+      "vi": "Vẽ hai tay",
+      "en": "Draw with both hands"
+    },
+    "difficulty": "D",
+    "free": false,
+    "screen": "VeHaiTayGameFragment"
+  },
+  {
+    "id": "mythuat_list_vehinhcoban",
+    "subject": "mythuat",
+    "title": {
+      "vi": "Vẽ hình cơ bản",
+      "en": "Draw basic shapes"
+    },
+    "difficulty": "B",
+    "free": true,
+    "screen": "HinhCoBanGameFragment"
+  },
+  {
+    "id": "mythuat_list_vetudo",
+    "subject": "mythuat",
+    "title": {
+      "vi": "Vẽ tự do",
+      "en": "Free drawing"
+    },
+    "difficulty": "A",
+    "free": false,
+    "screen": "VeTuDoGameFragment"
+  },
+  {
+    "id": "mythuat_list_vetungnet",
+    "subject": "mythuat",
+    "title": {
+      "vi": "Vẽ từng nét",
+      "en": "Draw stroke by stroke"
+    },
+    "difficulty": "C",
+    "free": false,
+    "screen": "VeTungNetGameFragment"
+  },
+  {
+    "id": "mythuat_list_daimau",
+    "subject": "mythuat",
+    "title": {
+      "vi": "Dải màu",
+      "en": "Color Band"
+    },
+    "difficulty": "C",
+    "free": false,
+    "screen": "DaiMauGameFragment"
+  },
+  {
+    "id": "mythuat_list_mauhoa",
+    "subject": "mythuat",
+    "title": {
+      "vi": "Màu hoa",
+      "en": "Petal Colors"
+    },
+    "difficulty": "C",
+    "free": false,
+    "screen": "MauHoaGameFragment"
+  },
+  {
+    "id": "mythuat_list_rotrung",
+    "subject": "mythuat",
+    "title": {
+      "vi": "Rổ trứng",
+      "en": "Color Egg Drop"
+    },
+    "difficulty": "C",
+    "free": false,
+    "screen": "RoTrungGameFragment"
+  },
+  {
+    "id": "mythuat_list_xepbutmau",
+    "subject": "mythuat",
+    "title": {
+      "vi": "Xếp bút màu",
+      "en": "Sort the Pencils"
+    },
+    "difficulty": "C",
+    "free": false,
+    "screen": "XepButMauGameFragment"
+  },
+  {
+    "id": "mythuat_list_tomauchohinh",
+    "subject": "mythuat",
+    "title": {
+      "vi": "Tô màu cho hình",
+      "en": "One Color Paint"
+    },
+    "difficulty": "C",
+    "free": false,
+    "screen": "ToMauChoHinhGameFragment"
+  },
+  {
+    "id": "mythuat_list_tomaudoixungxoay",
+    "subject": "mythuat",
+    "title": {
+      "vi": "Tô màu đối xứng xoay",
+      "en": "Color the Rotationally Symmetric Shape"
+    },
+    "difficulty": "D",
+    "free": false,
+    "screen": "ToMauDoiXungXoayGameFragment"
+  },
+  {
+    "id": "mythuat_list_totranhmautron",
+    "subject": "mythuat",
+    "title": {
+      "vi": "Tô tranh màu trộn",
+      "en": "Mix and Color"
+    },
+    "difficulty": "D",
+    "free": false,
+    "screen": "ToTranhMauTronGameFragment"
+  },
+  {
+    "id": "mythuat_list_tomauluoi",
+    "subject": "mythuat",
+    "title": {
+      "vi": "Tô màu tranh lưới",
+      "en": "Grid Coloring"
+    },
+    "difficulty": "D",
+    "free": false,
+    "screen": "ToMauLuoiGameFragment"
+  },
+  {
+    "id": "mythuat_list_xepthunghang",
+    "subject": "mythuat",
+    "title": {
+      "vi": "Xếp thùng hàng",
+      "en": "Cargo Box Stacking"
+    },
+    "difficulty": "D",
+    "free": false,
+    "screen": "XepThuHangGameFragment"
+  }
+]

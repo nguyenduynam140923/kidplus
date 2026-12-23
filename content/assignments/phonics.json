@@ -1,0 +1,332 @@
+[
+  {
+    "id": "phonics_list_balloon",
+    "subject": "phonics",
+    "title": {
+      "vi": "Bóng bay",
+      "en": "Balloon"
+    },
+    "difficulty": "B",
+    "free": false,
+    "screen": "BalloonGameFragment"
+  },
+  {
+    "id": "phonics_list_basketball",
+    "subject": "phonics",
+    "title": {
+      "vi": "Bóng rổ",
+      "en": "Basketball"
+    },
+    "difficulty": "B",
+    "free": false,
+    "screen": "BasketBallGameFragment"
+  },
+  {
+    "id": "phonics_list_bee",
+    "subject": "phonics",
+    "title": {
+      "vi": "Ong mật",
+      "en": "Bee"
+    },
+    "difficulty": "B",
+    "free": false,
+    "screen": "BeeGameFragment"
+  },
+  {
+    "id": "phonics_list_beginningsound",
+    "subject": "phonics",
+    "title": {
+      "vi": "Âm đầu",
+      "en": "Beginning sound"
+    },
+    "difficulty": "B",
+    "free": false,
+    "screen": "BeginningSoundGameFragment"
+  },
+  {
+    "id": "phonics_list_crab",
+    "subject": "phonics",
+    "title": {
+      "vi": "Cua",
+      "en": "Crab"
+    },
+    "difficulty": "B",
+    "free": false,
+    "screen": "CrabGameFragment"
+  },
+  {
+    "id": "phonics_list_canyouhear",
+    "subject": "phonics",
+    "title": {
+      "vi": "Bé có nghe",
+      "en": "Can you hear"
+    },
+    "difficulty": "D",
+    "free": false,
+    "screen": "CanYouHearGameFragment"
+  },
+  {
+    "id": "phonics_list_chant",
+    "subject": "phonics",
+    "title": {
+      "vi": "Vè luyện từ",
+      "en": "Chant word"
+    },
+    "difficulty": "C",
+    "free": false,
+    "screen": "ChantGameFragment"
+  },
+  {
+    "id": "phonics_list_chantbeat1",
+    "subject": "phonics",
+    "title": {
+      "vi": "Vè luyện âm",
+      "en": "Chant sound"
+    },
+    "difficulty": "B",
+    "free": false,
+    "screen": "ChantBeat1GameFragment"
+  },
+  {
+    "id": "phonics_list_letterandsound",
+    "subject": "phonics",
+    "title": {
+      "vi": "Chữ và âm",
+      "en": "Letter and sound"
+    },
+    "difficulty": "B",
+    "free": false,
+    "screen": "LetterAndSoundGameFragment"
+  },
+  {
+    "id": "phonics_list_listenandcheck",
+    "subject": "phonics",
+    "title": {
+      "vi": "Lắng nghe và chọn",
+      "en": "Listen and check"
+    },
+    "difficulty": "C",
+    "free": false,
+    "screen": "ListenAndCheckGameFragment"
+  },
+  {
+    "id": "phonics_list_listenfor1",
+    "subject": "phonics",
+    "title": {
+      "vi": "Lắng nghe và chọn âm",
+      "en": "Listen and check (1)"
+    },
+    "difficulty": "C",
+    "free": false,
+    "screen": "ListenFor1GameFragment"
+  },
+  {
+    "id": "phonics_list_listenfor2",
+    "subject": "phonics",
+    "title": {
+      "vi": "Lắng nghe và chọn từ",
+      "en": "Listen and check (2)"
+    },
+    "difficulty": "D",
+    "free": false,
+    "screen": "ListenFor2GameFragment"
+  },
+  {
+    "id": "phonics_list_listening",
+    "subject": "phonics",
+    "title": {
+      "vi": "Lắng nghe câu",
+      "en": "Sentence Listening"
+    },
+    "difficulty": "D",
+    "free": false,
+    "screen": "ListeningGameFragment"
+  },
+  {
+    "id": "phonics_list_memory",
+    "subject": "phonics",
+    "title": {
+      "vi": "Ghi nhớ thẻ",
+      "en": "Memory cards"
+    },
+    "difficulty": "B",
+    "free": false,
+    "screen": "MemoryGameFragment"
+  },
+  {
+    "id": "phonics_list_missingletter",
+    "subject": "phonics",
+    "title": {
+      "vi": "Chữ bị thiếu",
+      "en": "Missing letter"
+    },
+    "difficulty": "D",
+    "free": false,
+    "screen": "MissingLetterGameFragment"
+  },
+  {
+    "id": "phonics_list_read",
+    "subject": "phonics",
+    "title": {
+      "vi": "Đọc từ",
+      "en": "Reading"
+    },
+    "difficulty": "D",
+    "free": false,
+    "screen": "ReadGameFragment"
+  },
+  {
+    "id": "phonics_list_readtheword",
+    "subject": "phonics",
+    "title": {
+      "vi": "Tập đọc từ",
+      "en": "Read the word"
+    },
+    "difficulty": "D",
+    "free": false,
+    "screen": "ReadTheWordGameFragment"
+  },
+  {
+    "id": "phonics_list_reading2",
+    "subject": "phonics",
+    "title": {
+      "vi": "Tập đọc từ",
+      "en": "Read the word"
+    },
+    "difficulty": "D",
+    "free": false,
+    "screen": "DanhVan4GameFragment"
+  },
+  {
+    "id": "phonics_list_rhyme",
+    "subject": "phonics",
+    "title": {
+      "vi": "từ cùng vần",
+      "en": "Rhyme"
+    },
+    "difficulty": "D",
+    "free": false,
+    "screen": "RhymeGameFragment"
+  },
+  {
+    "id": "phonics_list_samerhyme",
+    "subject": "phonics",
+    "title": {
+      "vi": "từ cùng vần",
+      "en": "Same Rhyme"
+    },
+    "difficulty": "D",
+    "free": false,
+    "screen": "SameRhymeGameFragment"
+  },
+  {
+    "id": "phonics_list_spelltheword",
+    "subject": "phonics",
+    "title": {
+      "vi": "Đánh vần từ",
+      "en": "Spell the word"
+    },
+    "difficulty": "D",
+    "free": false,
+    "screen": "SpellTheWordGameFragment"
+  },
+  {
+    "id": "phonics_list_samebeginningsound",
+    "subject": "phonics",
+    "title": {
+      "vi": "Từ có cùng âm đầu",
+      "en": "Same beginning sound"
+    },
+    "difficulty": "C",
+    "free": false,
+    "screen": "SameBeginningSoundGameFragment"
+  },
+  {
+    "id": "phonics_list_readandcheck",
+    "subject": "phonics",
+    "title": {
+      "vi": "Đọc và chọn từ",
+      "en": "Read and check"
+    },
+    "difficulty": "C",
+    "free": false,
+    "screen": "ReadAndCheckGameFragment"
+  },
+  {
+    "id": "phonics_list_stickers",
+    "subject": "phonics",
+    "title": {
+      "vi": "Dán nhãn sticker",
+      "en": "Stickers"
+    },
+    "difficulty": "C",
+    "free": false,
+    "screen": "StickersGameFragment"
+  },
+  {
+    "id": "phonics_list_unscramble",
+    "subject": "phonics",
+    "title": {
+      "vi": "Giải mã từ",
+      "en": "Unscramble"
+    },
+    "difficulty": "C",
+    "free": false,
+    "screen": "UnscrambleGameFragment"
+  },
+  {
+    "id": "phonics_list_whatletteristhis",
+    "subject": "phonics",
+    "title": {
+      "vi": "Nối chữ hoa chữ thường",
+      "en": "Connect Uppercase Lowercase"
+    },
+    "difficulty": "B",
+    "free": false,
+    "screen": "WhatLetterIsThisGameFragment"
+  },
+  {
+    "id": "phonics_list_whatsoundisthis",
+    "subject": "phonics",
+    "title": {
+      "vi": "Chọn chữ hoa chữ thường",
+      "en": "Uppercase Lowercase"
+    },
+    "difficulty": "B",
+    "free": false,
+    "screen": "WhatSoundIsThisGameFragment"
+  },
+  {
+    "id": "phonics_list_wordpuzzle",
+    "subject": "phonics",
+    "title": {
+      "vi": "Sắp xếp chữ",
+      "en": "Word puzzle"
+    },
+    "difficulty": "B",
+    "free": false,
+    "screen": "WordPuzzleGameFragment"
+  },
+  {
+    "id": "phonics_list_writing",
+    "subject": "phonics",
+    "title": {
+      "vi": "Tập viết chữ hoa chữ thường",
+      "en": "Writing Uppercase Lowercase"
+    },
+    "difficulty": "B",
+    "free": false,
+    "screen": "WritingGameFragment"
+  },
+  {
+    "id": "phonics_list_main",
+    "subject": "phonics",
+    "title": {
+      "vi": "Đánh vần tiếng Anh",
+      "en": "English Phonics"
+    },
+    "difficulty": "B",
+    "free": false,
+    "screen": "hub"
+  }
+]

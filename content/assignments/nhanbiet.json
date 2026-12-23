@@ -1,0 +1,431 @@
+[
+  {
+    "id": "nhanbiet_list_bongbay",
+    "subject": "nhanbiet",
+    "title": {
+      "vi": "Đập bóng bay",
+      "en": "tap balloon"
+    },
+    "difficulty": "A",
+    "free": false,
+    "screen": "BalloonGameFragment"
+  },
+  {
+    "id": "nhanbiet_list_bongnuoc",
+    "subject": "nhanbiet",
+    "title": {
+      "vi": "Bóng nước",
+      "en": "bubble"
+    },
+    "difficulty": "A",
+    "free": false,
+    "screen": "BubbleGameFragment"
+  },
+  {
+    "id": "nhanbiet_list_ghephinhten",
+    "subject": "nhanbiet",
+    "title": {
+      "vi": "Ghép tên hình",
+      "en": "picture name combination"
+    },
+    "difficulty": "B",
+    "free": false,
+    "screen": "Puzzle2GameFragment"
+  },
+  {
+    "id": "nhanbiet_list_kinhlup",
+    "subject": "nhanbiet",
+    "title": {
+      "vi": "Kính lúp",
+      "en": "magnifying glass"
+    },
+    "difficulty": "A",
+    "free": false,
+    "screen": "MagnifyGameFragment"
+  },
+  {
+    "id": "nhanbiet_list_hinhvabong",
+    "subject": "nhanbiet",
+    "title": {
+      "vi": "Hình và bóng",
+      "en": "picture and shadow"
+    },
+    "difficulty": "C",
+    "free": false,
+    "screen": "ShadowGameFragment"
+  },
+  {
+    "id": "nhanbiet_list_ghephinhngang",
+    "subject": "nhanbiet",
+    "title": {
+      "vi": "Ghép hình ngang",
+      "en": "horizontal puzzle"
+    },
+    "difficulty": "B",
+    "free": false,
+    "screen": "Scroll3GameFragment"
+  },
+  {
+    "id": "nhanbiet_list_xepthanhngang",
+    "subject": "nhanbiet",
+    "title": {
+      "vi": "Xếp thanh ngang",
+      "en": "horizontal bar puzzle"
+    },
+    "difficulty": "C",
+    "free": false,
+    "screen": "BarHorizontalGameFragment"
+  },
+  {
+    "id": "nhanbiet_list_xepthanhdoc",
+    "subject": "nhanbiet",
+    "title": {
+      "vi": "Xếp thanh dọc",
+      "en": "vertical bar puzzle"
+    },
+    "difficulty": "C",
+    "free": false,
+    "screen": "BarVerticalGameFragment"
+  },
+  {
+    "id": "nhanbiet_list_remdoc",
+    "subject": "nhanbiet",
+    "title": {
+      "vi": "Rèm dọc",
+      "en": "vertical curtain"
+    },
+    "difficulty": "A",
+    "free": false,
+    "screen": "Curtain1GameFragment"
+  },
+  {
+    "id": "nhanbiet_list_remngang",
+    "subject": "nhanbiet",
+    "title": {
+      "vi": "Rèm ngang",
+      "en": "horizontal curtain"
+    },
+    "difficulty": "A",
+    "free": false,
+    "screen": "Curtain2GameFragment"
+  },
+  {
+    "id": "nhanbiet_list_phanbiet",
+    "subject": "nhanbiet",
+    "title": {
+      "vi": "Phân biệt",
+      "en": "recognition"
+    },
+    "difficulty": "A",
+    "free": false,
+    "screen": "PhanBietGameFragment"
+  },
+  {
+    "id": "nhanbiet_list_canhcua",
+    "subject": "nhanbiet",
+    "title": {
+      "vi": "Cánh cửa",
+      "en": "door"
+    },
+    "difficulty": "B",
+    "free": false,
+    "screen": "DoorGameFragment"
+  },
+  {
+    "id": "nhanbiet_list_xoayhinh",
+    "subject": "nhanbiet",
+    "title": {
+      "vi": "Xoay hình",
+      "en": "Shape rotation"
+    },
+    "difficulty": "C",
+    "free": false,
+    "screen": "RotationGameFragment"
+  },
+  {
+    "id": "nhanbiet_list_phoido",
+    "subject": "nhanbiet",
+    "title": {
+      "vi": "Phơi đồ",
+      "en": "hang clothes"
+    },
+    "difficulty": "C",
+    "free": false,
+    "screen": "DryGameFragment"
+  },
+  {
+    "id": "nhanbiet_list_ruottraicay",
+    "subject": "nhanbiet",
+    "title": {
+      "vi": "Ruột trái cây",
+      "en": "fruit pulp"
+    },
+    "difficulty": "B",
+    "free": false,
+    "screen": "InsideGameFragment"
+  },
+  {
+    "id": "nhanbiet_list_tudo",
+    "subject": "nhanbiet",
+    "title": {
+      "vi": "Tủ đồ",
+      "en": "wardrobe"
+    },
+    "difficulty": "B",
+    "free": false,
+    "screen": "StorageGameFragment"
+  },
+  {
+    "id": "nhanbiet_list_upcoc",
+    "subject": "nhanbiet",
+    "title": {
+      "vi": "Úp cốc",
+      "en": "Shell game"
+    },
+    "difficulty": "B",
+    "free": false,
+    "screen": "ShellGameFragment"
+  },
+  {
+    "id": "nhanbiet_list_ongnhom",
+    "subject": "nhanbiet",
+    "title": {
+      "vi": "Ống nhòm",
+      "en": "binoculars"
+    },
+    "difficulty": "C",
+    "free": false,
+    "screen": "BinocularsGameFragment"
+  },
+  {
+    "id": "nhanbiet_list_veduongvien",
+    "subject": "nhanbiet",
+    "title": {
+      "vi": "Vẽ đường viền",
+      "en": "draw outline"
+    },
+    "difficulty": "C",
+    "free": false,
+    "screen": "TracingGameFragment"
+  },
+  {
+    "id": "nhanbiet_list_xephinh4mieng",
+    "subject": "nhanbiet",
+    "title": {
+      "vi": "Xếp hình 4 miếng",
+      "en": "4 pieces puzzle"
+    },
+    "difficulty": "C",
+    "free": false,
+    "screen": "Puzzle4GameFragment"
+  },
+  {
+    "id": "nhanbiet_list_latthehinh",
+    "subject": "nhanbiet",
+    "title": {
+      "vi": "Lật thẻ hình",
+      "en": "flip card"
+    },
+    "difficulty": "A",
+    "free": false,
+    "screen": "CardGameFragment"
+  },
+  {
+    "id": "taptrung_list_bongbay",
+    "subject": "nhanbiet",
+    "title": {
+      "vi": "Đập bóng bay",
+      "en": "tap balloon"
+    },
+    "difficulty": "A",
+    "free": false,
+    "screen": "BalloonGameFragment"
+  },
+  {
+    "id": "taptrung_list_bongnuoc",
+    "subject": "nhanbiet",
+    "title": {
+      "vi": "Bóng nước",
+      "en": "bubble"
+    },
+    "difficulty": "A",
+    "free": false,
+    "screen": "BubbleGameFragment"
+  },
+  {
+    "id": "taptrung_list_ghephinhten",
+    "subject": "nhanbiet",
+    "title": {
+      "vi": "Ghép tên hình",
+      "en": "picture name combination"
+    },
+    "difficulty": "B",
+    "free": false,
+    "screen": "Puzzle2GameFragment"
+  },
+  {
+    "id": "taptrung_list_hinhvabong",
+    "subject": "nhanbiet",
+    "title": {
+      "vi": "Hình và bóng",
+      "en": "picture and shadow"
+    },
+    "difficulty": "C",
+    "free": false,
+    "screen": "Shadow2GameFragment"
+  },
+  {
+    "id": "taptrung_list_ghephinhngang",
+    "subject": "nhanbiet",
+    "title": {
+      "vi": "Ghép hình ngang",
+      "en": "horizontal puzzle"
+    },
+    "difficulty": "B",
+    "free": false,
+    "screen": "Scroll3GameFragment"
+  },
+  {
+    "id": "taptrung_list_xepthanhngang",
+    "subject": "nhanbiet",
+    "title": {
+      "vi": "Xếp thanh ngang",
+      "en": "horizontal bar puzzle"
+    },
+    "difficulty": "C",
+    "free": false,
+    "screen": "BarHorizontalGameFragment"
+  },
+  {
+    "id": "taptrung_list_xepthanhdoc",
+    "subject": "nhanbiet",
+    "title": {
+      "vi": "Xếp thanh dọc",
+      "en": "vertical bar puzzle"
+    },
+    "difficulty": "C",
+    "free": false,
+    "screen": "BarVerticalGameFragment"
+  },
+  {
+    "id": "taptrung_list_remdoc",
+    "subject": "nhanbiet",
+    "title": {
+      "vi": "Rèm dọc",
+      "en": "vertical curtain"
+    },
+    "difficulty": "A",
+    "free": false,
+    "screen": "Curtain1GameFragment"
+  },
+  {
+    "id": "taptrung_list_remngang",
+    "subject": "nhanbiet",
+    "title": {
+      "vi": "Rèm ngang",
+      "en": "horizontal curtain"
+    },
+    "difficulty": "A",
+    "free": false,
+    "screen": "Curtain2GameFragment"
+  },
+  {
+    "id": "taptrung_list_phanbiet",
+    "subject": "nhanbiet",
+    "title": {
+      "vi": "Phân biệt",
+      "en": "recognition"
+    },
+    "difficulty": "A",
+    "free": false,
+    "screen": "PhanBietGameFragment"
+  },
+  {
+    "id": "taptrung_list_canhcua",
+    "subject": "nhanbiet",
+    "title": {
+      "vi": "Cánh cửa",
+      "en": "door"
+    },
+    "difficulty": "B",
+    "free": false,
+    "screen": "DoorGameFragment"
+  },
+  {
+    "id": "taptrung_list_phoido",
+    "subject": "nhanbiet",
+    "title": {
+      "vi": "Phơi đồ",
+      "en": "hang clothes"
+    },
+    "difficulty": "C",
+    "free": false,
+    "screen": "DryGameFragment"
+  },
+  {
+    "id": "taptrung_list_ruottraicay",
+    "subject": "nhanbiet",
+    "title": {
+      "vi": "Ruột trái cây",
+      "en": "fruit pulp"
+    },
+    "difficulty": "B",
+    "free": false,
+    "screen": "InsideGameFragment"
+  },
+  {
+    "id": "taptrung_list_tudo",
+    "subject": "nhanbiet",
+    "title": {
+      "vi": "Tủ đồ",
+      "en": "wardrobe"
+    },
+    "difficulty": "B",
+    "free": false,
+    "screen": "StorageGameFragment"
+  },
+  {
+    "id": "taptrung_list_veduongvien",
+    "subject": "nhanbiet",
+    "title": {
+      "vi": "Vẽ đường viền",
+      "en": "draw outline"
+    },
+    "difficulty": "C",
+    "free": false,
+    "screen": "TracingGameFragment"
+  },
+  {
+    "id": "taptrung_list_xoay4hinh",
+    "subject": "nhanbiet",
+    "title": {
+      "vi": "Xoay 4 hình",
+      "en": "rotate 4 pieces"
+    },
+    "difficulty": "B",
+    "free": false,
+    "screen": "Xoay4HinhGameFragment"
+  },
+  {
+    "id": "nhanbiet_list_timbong",
+    "subject": "nhanbiet",
+    "title": {
+      "vi": "Tìm bóng",
+      "en": "Find animal shadows"
+    },
+    "difficulty": "A",
+    "free": false,
+    "screen": "TimBongGameFragment"
+  },
+  {
+    "id": "nhanbiet_list_ghinhothe",
+    "subject": "nhanbiet",
+    "title": {
+      "vi": "Ghi nhớ thẻ",
+      "en": "Card Memory"
+    },
+    "difficulty": "A",
+    "free": false,
+    "screen": "GhiNhoTheGameFragment"
+  }
+]

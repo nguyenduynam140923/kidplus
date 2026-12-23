@@ -1,0 +1,136 @@
+{
+  "tho": [
+    {
+      "id": "tho_gio_rau_buoi_sang",
+      "title": "Giỏ rau buổi sáng",
+      "original": true,
+      "lines": [
+        "Sáng nay em ra vườn nhỏ",
+        "Hái rau muống bỏ vào giỏ",
+        "Lá xanh còn vương hạt sương",
+        "Em bê giỏ vào bếp ấm",
+        "Mẹ cười và gật đầu khen",
+        "Em phụ mẹ nhặt rau sạch"
+      ]
+    },
+    {
+      "id": "tho_den_vang_goc_ban",
+      "title": "Đèn vàng góc bàn",
+      "original": true,
+      "lines": [
+        "Đèn vàng sáng góc bàn học",
+        "Sách mở trang có con cá",
+        "Bé chỉ cá rồi đọc chậm",
+        "Từng tiếng một, rõ và to",
+        "Bố ngồi nghe bên cạnh bé",
+        "Gật đầu khi bé đọc xong"
+      ]
+    }
+  ],
+  "dongdao": [
+    {
+      "id": "dongdao_vo_tay_nam_nhip",
+      "title": "Vỗ tay năm nhịp",
+      "original": true,
+      "lines": [
+        "Vỗ một cái, vỗ hai cái",
+        "Nhún một cái, nhún hai cái",
+        "Quay sang trái, quay sang phải",
+        "Giơ tay cao, hạ tay xuống",
+        "Một vòng tròn, hai vòng tròn",
+        "Ngồi xuống hết, cùng cười vang"
+      ]
+    },
+    {
+      "id": "dongdao_dua_ro_qua",
+      "title": "Đưa rổ quả",
+      "original": true,
+      "lines": [
+        "Rổ thì tròn, quả thì tròn",
+        "Cam thì ngọt, ổi thì giòn",
+        "Bé đưa cam cho bạn bên",
+        "Bạn đưa ổi cho bé cầm",
+        "Đưa một quả, nhận một quả",
+        "Nói cảm ơn, nói xin mời",
+        "Rổ quay đều quanh vòng lớp",
+        "Hết quả rồi, vỗ tay nào"
+      ]
+    }
+  ],
+  "caudo": [
+    {
+      "id": "caudo_do_trong_bep",
+      "title": "Đố đồ trong bếp",
+      "original": true,
+      "riddles": [
+        {
+          "ask": "Cái gì miệng tròn, bụng sâu, sáng nào cũng đựng cháo?",
+          "answer": "cái bát"
+        },
+        {
+          "ask": "Cái gì có nhiều lỗ, vo gạo thì nước chảy đi?",
+          "answer": "cái rổ"
+        },
+        {
+          "ask": "Cái gì cán dài, đầu tròn, dùng để quấy canh?",
+          "answer": "cái vá"
+        },
+        {
+          "ask": "Cái gì có nắp, đựng nước nóng cho cả nhà?",
+          "answer": "cái ấm"
+        }
+      ]
+    },
+    {
+      "id": "caudo_do_trong_lop",
+      "title": "Đố đồ trong lớp",
+      "original": true,
+      "riddles": [
+        {
+          "ask": "Cái gì mở ra là thấy hình và chữ?",
+          "answer": "quyển sách"
+        },
+        {
+          "ask": "Cái gì có nhiều màu, bé cầm để tô tranh?",
+          "answer": "bút màu"
+        },
+        {
+          "ask": "Cái gì có bốn chân, bé ngồi lên khi học?",
+          "answer": "cái ghế"
+        },
+        {
+          "ask": "Cái gì treo trên tường, cho biết ngày hôm nay?",
+          "answer": "tờ lịch"
+        }
+      ]
+    }
+  ],
+  "truyen": [
+    {
+      "id": "truyen_khan_do_cua_soc",
+      "title": "Khăn đỏ của Sóc",
+      "original": true,
+      "lines": [
+        "Sóc để quên khăn đỏ trên ghế đá.",
+        "Gió thổi khăn bay vào bụi hoa mười giờ.",
+        "Thỏ trông thấy khăn và nhặt lên.",
+        "Thỏ chạy theo Sóc đến gốc đa.",
+        "Sóc nhận khăn và nói cảm ơn bạn.",
+        "Hai bạn ngồi ăn bắp rang bên nhau."
+      ]
+    },
+    {
+      "id": "truyen_hop_mau_duoi_ban",
+      "title": "Hộp màu dưới bàn",
+      "original": true,
+      "lines": [
+        "Na làm rơi hộp màu xuống gầm bàn.",
+        "Bút xanh lăn ra, bút vàng nằm im.",
+        "Min cúi xuống và nhặt từng chiếc bút.",
+        "Na lau bút rồi xếp lại vào hộp.",
+        "Na vẽ một mặt trời tặng bạn Min.",
+        "Min dán bức vẽ lên cánh cửa tủ."
+      ]
+    }
+  ]
+}

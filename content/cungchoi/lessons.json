@@ -1,0 +1,370 @@
+[
+  {
+    "id": "cungchoi_list_cocaro",
+    "subject": "cungchoi",
+    "title": {
+      "vi": "cờ ca rô",
+      "en": "Tic Tac Toe"
+    },
+    "difficulty": "A",
+    "free": true,
+    "screen": "CoCaRoGameFragment",
+    "mechanic": "two-player",
+    "objective_vi": "Hai bạn lần lượt đánh một dấu vào ô trống để có ba dấu thẳng hàng.",
+    "practice": [
+      {
+        "prompt_vi": "Bạn vừa đánh xong. Lượt tiếp theo là ai?",
+        "answer": "Bạn kia"
+      },
+      {
+        "prompt_vi": "Hàng đã có hai dấu của mình và một ô trống. Nên đánh vào đâu?",
+        "answer": "Ô trống còn lại"
+      }
+    ]
+  },
+  {
+    "id": "cungchoi_list_covua",
+    "subject": "cungchoi",
+    "title": {
+      "vi": "cờ vua",
+      "en": "Chess"
+    },
+    "difficulty": "A",
+    "free": true,
+    "screen": "CoVuaGameFragment",
+    "mechanic": "two-player",
+    "objective_vi": "Hai bạn lần lượt đi một quân và không đi vào ô đang có quân của mình.",
+    "practice": [
+      {
+        "prompt_vi": "Ô phía trước quân tốt đang trống. Quân tốt đi tới ô đó được không?",
+        "answer": "Có"
+      },
+      {
+        "prompt_vi": "Đến lượt bạn. Có được đi hai quân cùng một lượt không?",
+        "answer": "Không"
+      }
+    ]
+  },
+  {
+    "id": "cungchoi_list_colienxichdaychun",
+    "subject": "cungchoi",
+    "title": {
+      "vi": "Cờ liên xích dây chun",
+      "en": "Rubber Band Chain Chess"
+    },
+    "difficulty": "A",
+    "free": true,
+    "screen": "LienXichDayChungTriangChainGameFragment",
+    "mechanic": "two-player",
+    "objective_vi": "Hai bạn lần lượt căng một dây chun giữa hai đinh kề nhau.",
+    "practice": [
+      {
+        "prompt_vi": "Dây chun chỉ căng giữa hai đinh kề nhau. Có kéo tới đinh ở xa không?",
+        "answer": "Không"
+      },
+      {
+        "prompt_vi": "Bạn vừa căng xong một dây. Lượt sau là ai?",
+        "answer": "Bạn kia"
+      }
+    ]
+  },
+  {
+    "id": "cungchoi_list_buakeobao",
+    "subject": "cungchoi",
+    "title": {
+      "vi": "búa kéo bao",
+      "en": "rock paper scissors"
+    },
+    "difficulty": "A",
+    "free": true,
+    "screen": "BuaKeoBaoGameFragment",
+    "mechanic": "two-player",
+    "objective_vi": "Hai bạn cùng ra búa, kéo hoặc bao rồi xác định người thắng.",
+    "practice": [
+      {
+        "prompt_vi": "Bạn ra kéo, bạn kia ra bao. Ai thắng?",
+        "answer": "Bạn ra kéo"
+      },
+      {
+        "prompt_vi": "Hai bạn cùng ra búa. Ván này thế nào?",
+        "answer": "Hòa"
+      }
+    ]
+  },
+  {
+    "id": "cungchoi_list_banhpizza",
+    "subject": "cungchoi",
+    "title": {
+      "vi": "Nhân bánh pizza",
+      "en": "Pizza Topping Picker"
+    },
+    "difficulty": "A",
+    "free": true,
+    "screen": "LamBanhPizzaGameFragment",
+    "mechanic": "two-player",
+    "objective_vi": "Hai bạn lần lượt chọn một nhân để hoàn thành chiếc pizza.",
+    "practice": [
+      {
+        "prompt_vi": "Mỗi người chọn một nhân khác nhau. Bạn đã chọn phô mai. Bạn kia chọn lại phô mai được không?",
+        "answer": "Không"
+      },
+      {
+        "prompt_vi": "Pizza cần 2 loại nhân và mới có 1. Còn thiếu mấy loại?",
+        "answer": "1"
+      }
+    ]
+  },
+  {
+    "id": "cungchoi_list_lumberjack",
+    "subject": "cungchoi",
+    "title": {
+      "vi": "Tiều phu",
+      "en": "Lumberjack"
+    },
+    "difficulty": "A",
+    "free": true,
+    "screen": "LumberJackGameFragment",
+    "mechanic": "two-player",
+    "objective_vi": "Hai bạn lần lượt đốn một nhát và người làm cây đổ thì thắng.",
+    "practice": [
+      {
+        "prompt_vi": "Cây cần 4 nhát, mỗi bạn đã đốn 1. Còn mấy nhát?",
+        "answer": "2"
+      },
+      {
+        "prompt_vi": "Mỗi lượt được đốn mấy nhát?",
+        "answer": "1"
+      }
+    ]
+  },
+  {
+    "id": "cungchoi_list_dobong",
+    "subject": "cungchoi",
+    "title": {
+      "vi": "đẩy bóng bằng ván",
+      "en": "Paddle Ball Duel"
+    },
+    "difficulty": "A",
+    "free": true,
+    "screen": "DoBongGameFragment",
+    "mechanic": "two-player",
+    "objective_vi": "Hai bạn dùng ván đẩy bóng và ghi điểm khi bóng đi qua ván kia.",
+    "practice": [
+      {
+        "prompt_vi": "Bóng bay về phía ván của bạn. Bạn đẩy bóng về phía nào?",
+        "answer": "Phía bạn kia"
+      },
+      {
+        "prompt_vi": "Bóng chạm ván rồi bật lại. Ván chơi dừng ngay không?",
+        "answer": "Không"
+      }
+    ]
+  },
+  {
+    "id": "cungchoi_list_phongdao",
+    "subject": "cungchoi",
+    "title": {
+      "vi": "Phóng dao",
+      "en": "Knife Throw Spin"
+    },
+    "difficulty": "A",
+    "free": true,
+    "screen": "PhongDaoGameFragment",
+    "mechanic": "two-player",
+    "objective_vi": "Hai bạn lần lượt nhắm vào khoảng trống trên bảng xoay.",
+    "practice": [
+      {
+        "prompt_vi": "Giữa hai vạch còn khoảng trống. Nên nhắm vào đâu?",
+        "answer": "Khoảng trống"
+      },
+      {
+        "prompt_vi": "Chỗ đã có một mũi cắm. Có nhắm trùng chỗ đó không?",
+        "answer": "Không"
+      }
+    ]
+  },
+  {
+    "id": "cungchoi_list_frogjumping",
+    "subject": "cungchoi",
+    "title": {
+      "vi": "Ếch nhảy",
+      "en": "Frog Leap Feast"
+    },
+    "difficulty": "A",
+    "free": true,
+    "screen": "FrogJumppingGameFragment",
+    "mechanic": "two-player",
+    "objective_vi": "Hai bạn lần lượt cho ếch nhảy sang lá trống phía trước.",
+    "practice": [
+      {
+        "prompt_vi": "Lá kế bên đang trống. Ếch nhảy sang được không?",
+        "answer": "Có"
+      },
+      {
+        "prompt_vi": "Bạn đã cho ếch nhảy một lần. Lượt sau là ai?",
+        "answer": "Bạn kia"
+      }
+    ]
+  },
+  {
+    "id": "cungchoi_list_bancung",
+    "subject": "cungchoi",
+    "title": {
+      "vi": "Bắn cung",
+      "en": "Apple Archery"
+    },
+    "difficulty": "A",
+    "free": true,
+    "screen": "BanCungGameFragment",
+    "mechanic": "two-player",
+    "objective_vi": "Hai bạn lần lượt bắn một mũi vào quả táo và so số táo trúng.",
+    "practice": [
+      {
+        "prompt_vi": "Bạn trúng 1 táo, bạn kia trúng 2 táo. Ai nhiều táo hơn?",
+        "answer": "Bạn kia"
+      },
+      {
+        "prompt_vi": "Mỗi lượt được bắn mấy mũi?",
+        "answer": "1"
+      }
+    ]
+  },
+  {
+    "id": "cungchoi_list_keoco",
+    "subject": "cungchoi",
+    "title": {
+      "vi": "Kéo co",
+      "en": "Tug of war"
+    },
+    "difficulty": "A",
+    "free": true,
+    "screen": "KeoCoGameFragment",
+    "mechanic": "two-player",
+    "objective_vi": "Hai bạn kéo hai đầu dây và người kéo dấu về phía mình thì thắng.",
+    "practice": [
+      {
+        "prompt_vi": "Dấu vẫn ở giữa dây. Đang hòa hay đã có người thắng?",
+        "answer": "Hòa"
+      },
+      {
+        "prompt_vi": "Dấu bị kéo về phía bạn. Ai đang hơn?",
+        "answer": "Bạn"
+      }
+    ]
+  },
+  {
+    "id": "cungchoi_list_codamcheckers",
+    "subject": "cungchoi",
+    "title": {
+      "vi": "Cờ đam",
+      "en": "Checkers Game"
+    },
+    "difficulty": "A",
+    "free": true,
+    "screen": "CoDamCheckersGameFragment",
+    "mechanic": "two-player",
+    "objective_vi": "Hai bạn lần lượt đi quân chéo một ô hoặc nhảy qua quân đối thủ.",
+    "practice": [
+      {
+        "prompt_vi": "Quân đối thủ đứng chéo phía trước và ô sau lưng nó trống. Đi nước nào?",
+        "answer": "Nhảy qua"
+      },
+      {
+        "prompt_vi": "Một lượt thường đi mấy quân?",
+        "answer": "1"
+      }
+    ]
+  },
+  {
+    "id": "cungchoi_list_noidiem",
+    "subject": "cungchoi",
+    "title": {
+      "vi": "Nối điểm",
+      "en": "Dots and Boxes"
+    },
+    "difficulty": "A",
+    "free": true,
+    "screen": "DotsAndBoxesGameFragment",
+    "mechanic": "two-player",
+    "objective_vi": "Hai bạn lần lượt nối hai điểm kề nhau và nhận ô vừa khép kín.",
+    "practice": [
+      {
+        "prompt_vi": "Ô đã có ba cạnh, còn một cạnh trống. Ai nối cạnh đó thì được gì?",
+        "answer": "Được ô"
+      },
+      {
+        "prompt_vi": "Bạn vừa khép kín một ô. Có được đi thêm một cạnh không?",
+        "answer": "Có"
+      }
+    ]
+  },
+  {
+    "id": "cungchoi_list_chickjumping",
+    "subject": "cungchoi",
+    "title": {
+      "vi": "Gà nhảy",
+      "en": "Chick Jump"
+    },
+    "difficulty": "A",
+    "free": true,
+    "screen": "ChickJumpingGameFragment",
+    "mechanic": "two-player",
+    "objective_vi": "Hai bạn lần lượt cho gà nhảy lên bệ trống gần hơn tới đích.",
+    "practice": [
+      {
+        "prompt_vi": "Bệ phía trước ở gần và đang trống. Gà nhảy sang được không?",
+        "answer": "Có"
+      },
+      {
+        "prompt_vi": "Bạn nhảy xong. Lượt tiếp theo là ai?",
+        "answer": "Bạn kia"
+      }
+    ]
+  },
+  {
+    "id": "cungchoi_list_colat",
+    "subject": "cungchoi",
+    "title": {
+      "vi": "Cờ lật",
+      "en": "Othello"
+    },
+    "difficulty": "A",
+    "free": true,
+    "screen": "CoLatGameFragment",
+    "mechanic": "two-player",
+    "objective_vi": "Hai bạn lần lượt đặt một quân và lật quân đối thủ bị kẹp giữa.",
+    "practice": [
+      {
+        "prompt_vi": "Quân bạn kẹp quân đối thủ ở giữa. Quân giữa đổi thành quân của ai?",
+        "answer": "Của bạn"
+      },
+      {
+        "prompt_vi": "Ô không kẹp được quân nào. Có được đặt vào ô đó không?",
+        "answer": "Không"
+      }
+    ]
+  },
+  {
+    "id": "cungchoi_list_tinhnhanh",
+    "subject": "cungchoi",
+    "title": {
+      "vi": "Tính nhanh",
+      "en": "Quick Math"
+    },
+    "difficulty": "A",
+    "free": true,
+    "screen": "TinhNhanhGameFragment",
+    "mechanic": "two-player",
+    "objective_vi": "Hai bạn đua nói kết quả phép tính và người đúng trước được điểm.",
+    "practice": [
+      {
+        "prompt_vi": "Phép 2 cộng 1 bằng mấy?",
+        "answer": "3"
+      },
+      {
+        "prompt_vi": "Bạn nói đúng trước. Điểm cộng cho ai?",
+        "answer": "Bạn"
+      }
+    ]
+  }
+]

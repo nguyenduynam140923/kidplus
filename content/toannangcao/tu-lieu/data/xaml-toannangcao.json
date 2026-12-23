@@ -1,0 +1,63 @@
+[
+	  {
+		"name": "Giới thiệu về ngày",
+		"thumb": "toancoban_list_lythuyet_gioithieuvengay",
+		"intro": [
+		  {
+			"animations": [
+			  {
+				"name": "game",
+				"game": "intro_xaml",
+				"value_xaml": "gioi_thieu_ngay",
+				"text": "gioi_thieu_ngay"
+			  }
+			]
+		  },
+		  {
+			"animations": [
+			  {
+				"name": "game",
+				"game": "intro_xaml",
+				"value_xaml": "gioi_thieu_buoi",
+				"scale_xaml": true,
+				"text": "gioi_thieu_buoi"
+			  }
+			]
+		  }
+		]
+	  },
+	  {
+		"name": "Giới thiệu về tuần",
+		"thumb": "toancoban_list_lythuyet_gioithieuvetuan",
+		"intro": [
+		  {
+			"animations": [
+			  {
+				"name": "game",
+				"game": "intro_xaml",
+				"value_xaml": "gioi_thieu_tuan",
+				"scale_xaml": true,
+				"text": "gioi_thieu_tuan"
+			  }
+			]
+		  }
+		]
+	  },
+	  {
+		"name": "Giới thiệu về tháng",
+		"thumb": "toancoban_list_lythuyet_gioithieuvethang",
+		"intro": [
+		  {
+			"animations": [
+			  {
+				"name": "game",
+				"game": "intro_xaml",
+				"value_xaml": "gioi_thieu_thang",
+				"scale_xaml": true,
+				"text": "gioi_thieu_thang"
+			  }
+			]
+		  }
+		]
+	  }
+]

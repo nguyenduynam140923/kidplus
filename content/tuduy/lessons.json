@@ -1,0 +1,1387 @@
+[
+  {
+    "id": "tuduy_list_kimtuthap",
+    "subject": "tuduy",
+    "title": {
+      "vi": "Kim tự tháp",
+      "en": "Pyramid"
+    },
+    "difficulty": "C",
+    "free": false,
+    "screen": "KimTuThapGameFragment",
+    "mechanic": "puzzle",
+    "objective_vi": "Xếp các tầng từ lớn đến nhỏ để dựng kim tự tháp đúng hình.",
+    "practice": [
+      {
+        "prompt_vi": "Tầng dưới cùng nên đặt khối nào?",
+        "answer": "Khối lớn nhất"
+      },
+      {
+        "prompt_vi": "Đỉnh kim tự tháp đặt mấy khối?",
+        "answer": "1"
+      }
+    ]
+  },
+  {
+    "id": "tuduy_list_2manhghep",
+    "subject": "tuduy",
+    "title": {
+      "vi": "2 mảnh ghép",
+      "en": "2 puzzle pieces"
+    },
+    "difficulty": "C",
+    "free": false,
+    "screen": "XepHaiMiengGhepGameFragment",
+    "mechanic": "puzzle",
+    "objective_vi": "Ghép hai mảnh vào đúng chỗ để thành một hình hoàn chỉnh.",
+    "practice": [
+      {
+        "prompt_vi": "Hai nửa quả táo ghép lại thành hình gì?",
+        "answer": "Quả táo"
+      },
+      {
+        "prompt_vi": "Mảnh đã có là nửa hình tròn. Mảnh còn lại là gì?",
+        "answer": "Nửa hình tròn"
+      }
+    ]
+  },
+  {
+    "id": "tuduy_list_2viengach",
+    "subject": "tuduy",
+    "title": {
+      "vi": "2 viên gạch",
+      "en": "2 bricks"
+    },
+    "difficulty": "C",
+    "free": false,
+    "screen": "HaiVienGachGameFragment",
+    "mechanic": "drag",
+    "objective_vi": "Kéo hai viên gạch vào hai chỗ trống cho hàng gạch khít.",
+    "practice": [
+      {
+        "prompt_vi": "Chỗ trống hình vuông. Cần viên gạch hình gì?",
+        "answer": "Vuông"
+      },
+      {
+        "prompt_vi": "Hàng còn hai chỗ trống. Cần kéo mấy viên?",
+        "answer": "2"
+      }
+    ]
+  },
+  {
+    "id": "tuduy_list_bongthuyen",
+    "subject": "tuduy",
+    "title": {
+      "vi": "Bóng thuyền",
+      "en": "Boat Reflection"
+    },
+    "difficulty": "C",
+    "free": false,
+    "screen": "hub",
+    "mechanic": "hub",
+    "objective_vi": "Mở nhóm bài bóng thuyền để so hình với bóng phản chiếu trên mặt nước.",
+    "practice": []
+  },
+  {
+    "id": "tuduy_list_catgiay",
+    "subject": "tuduy",
+    "title": {
+      "vi": "Cắt giấy",
+      "en": "Paper cutting"
+    },
+    "difficulty": "C",
+    "free": false,
+    "screen": "PaperGameFragment",
+    "mechanic": "puzzle",
+    "objective_vi": "Nhìn nếp gấp và đường cắt rồi chọn hình giấy khi mở ra.",
+    "practice": [
+      {
+        "prompt_vi": "Gấp giấy một lần rồi cắt một bông hoa không chạm nếp gấp. Mở ra được mấy bông?",
+        "answer": "2"
+      },
+      {
+        "prompt_vi": "Muốn đường cắt nằm đúng giữa tờ, nên cắt ở đâu khi giấy đang gấp đôi?",
+        "answer": "Nếp gấp"
+      }
+    ]
+  },
+  {
+    "id": "tuduy_list_chonggiaymau",
+    "subject": "tuduy",
+    "title": {
+      "vi": "Chồng giấy màu",
+      "en": "Colored paper stacking"
+    },
+    "difficulty": "C",
+    "free": false,
+    "screen": "XepChongGiayGameFragment",
+    "mechanic": "sequence",
+    "objective_vi": "Xếp các tờ giấy màu đúng thứ tự từ dưới lên trên.",
+    "practice": [
+      {
+        "prompt_vi": "Đặt đỏ trước, vàng sau, xanh cuối. Tờ nào ở dưới cùng?",
+        "answer": "Đỏ"
+      },
+      {
+        "prompt_vi": "Tờ đặt sau cùng nằm ở đâu?",
+        "answer": "Trên cùng"
+      }
+    ]
+  },
+  {
+    "id": "tuduy_list_thekhoetlo",
+    "subject": "tuduy",
+    "title": {
+      "vi": "Thẻ khoét lỗ",
+      "en": "Hole punched card"
+    },
+    "difficulty": "C",
+    "free": false,
+    "screen": "TheKhoetLoGameFragment",
+    "mechanic": "puzzle",
+    "objective_vi": "Chồng các thẻ khoét lỗ rồi tìm chỗ ánh sáng xuyên qua.",
+    "practice": [
+      {
+        "prompt_vi": "Hai thẻ đều thủng lỗ giữa. Chồng lên thì ánh sáng lọt ở đâu?",
+        "answer": "Ở giữa"
+      },
+      {
+        "prompt_vi": "Thẻ trên bịt kín lỗ của thẻ dưới. Còn thấy lỗ không?",
+        "answer": "Không"
+      }
+    ]
+  },
+  {
+    "id": "tuduy_list_chuechxanh",
+    "subject": "tuduy",
+    "title": {
+      "vi": "Chú ếch xanh",
+      "en": "Green frog"
+    },
+    "difficulty": "C",
+    "free": false,
+    "screen": "TrinhTuGameFragment",
+    "mechanic": "sequence",
+    "objective_vi": "Sắp các bước chú ếch nhảy đúng trình tự qua các lá.",
+    "practice": [
+      {
+        "prompt_vi": "Ếch đứng trên lá, lá kế bên trống. Bước tiếp theo là gì?",
+        "answer": "Nhảy"
+      },
+      {
+        "prompt_vi": "Phải qua 3 lá mới về nhà. Ếch nhảy mấy lần?",
+        "answer": "3"
+      }
+    ]
+  },
+  {
+    "id": "tuduy_list_diemxuyenchonggiay",
+    "subject": "tuduy",
+    "title": {
+      "vi": "Điểm xuyên chồng giấy",
+      "en": "Pierce through paper layers"
+    },
+    "difficulty": "C",
+    "free": false,
+    "screen": "DiemXuyenChongGiayGameFragment",
+    "mechanic": "puzzle",
+    "objective_vi": "Chọn điểm đâm kim xuyên đúng số lớp giấy đang chồng.",
+    "practice": [
+      {
+        "prompt_vi": "Ba tờ chồng kín, kim đâm một điểm. Kim đi qua mấy tờ?",
+        "answer": "3"
+      },
+      {
+        "prompt_vi": "Tờ trên đã thủng sẵn, hai tờ dưới kín. Kim xuyên mấy tờ kín?",
+        "answer": "2"
+      }
+    ]
+  },
+  {
+    "id": "tuduy_list_dieukhienoto",
+    "subject": "tuduy",
+    "title": {
+      "vi": "Điều khiển ô tô",
+      "en": "Car control"
+    },
+    "difficulty": "C",
+    "free": false,
+    "screen": "CarGameFragment",
+    "mechanic": "puzzle",
+    "objective_vi": "Chọn hướng rẽ để ô tô tới đích và tránh vật cản.",
+    "practice": [
+      {
+        "prompt_vi": "Phía trước có tường, đường mở bên phải. Rẽ hướng nào?",
+        "answer": "Phải"
+      },
+      {
+        "prompt_vi": "Đường trước mặt thông tới nhà. Có cần rẽ không?",
+        "answer": "Không"
+      }
+    ]
+  },
+  {
+    "id": "tuduy_list_domino",
+    "subject": "tuduy",
+    "title": {
+      "vi": "Domino",
+      "en": "Domino"
+    },
+    "difficulty": "C",
+    "free": false,
+    "screen": "DominoGameFragment",
+    "mechanic": "sequence",
+    "objective_vi": "Nối quân domino sao cho hai đầu chạm nhau có cùng số chấm.",
+    "practice": [
+      {
+        "prompt_vi": "Đầu đang chờ có 3 chấm. Đầu nối tiếp cần mấy chấm?",
+        "answer": "3"
+      },
+      {
+        "prompt_vi": "Đầu 5 chấm nối được với đầu mấy chấm?",
+        "answer": "5"
+      }
+    ]
+  },
+  {
+    "id": "tuduy_list_dovatlan",
+    "subject": "tuduy",
+    "title": {
+      "vi": "Đồ vật lăn",
+      "en": "Rolling objects"
+    },
+    "difficulty": "B",
+    "free": false,
+    "screen": "LanDoVatGameFragment",
+    "mechanic": "puzzle",
+    "objective_vi": "Chọn đồ vật tròn có thể lăn và để đồ không lăn sang bên.",
+    "practice": [
+      {
+        "prompt_vi": "Quả bóng và hộp vuông. Cái nào lăn được?",
+        "answer": "Quả bóng"
+      },
+      {
+        "prompt_vi": "Viên bi có lăn được không?",
+        "answer": "Có"
+      }
+    ]
+  },
+  {
+    "id": "tuduy_list_dovatnoi",
+    "subject": "tuduy",
+    "title": {
+      "vi": "Đồ vật nổi",
+      "en": "Floating objects"
+    },
+    "difficulty": "B",
+    "free": false,
+    "screen": "DoVatNoiGameFragment",
+    "mechanic": "puzzle",
+    "objective_vi": "Chọn đồ vật nổi trên mặt nước.",
+    "practice": [
+      {
+        "prompt_vi": "Quả bóng nhựa và hòn sỏi. Cái nào nổi?",
+        "answer": "Quả bóng nhựa"
+      },
+      {
+        "prompt_vi": "Thuyền giấy thả xuống nước sẽ nổi hay chìm?",
+        "answer": "Nổi"
+      }
+    ]
+  },
+  {
+    "id": "tuduy_list_gapkhoihop",
+    "subject": "tuduy",
+    "title": {
+      "vi": "Gấp khối hộp",
+      "en": "Fold cube"
+    },
+    "difficulty": "D",
+    "free": false,
+    "screen": "GapKhoiHopGameFragment",
+    "mechanic": "puzzle",
+    "objective_vi": "Chọn hình trải nào gấp lại thành khối hộp.",
+    "practice": [
+      {
+        "prompt_vi": "Khối hộp có mấy mặt?",
+        "answer": "6"
+      },
+      {
+        "prompt_vi": "Hình trải chữ thập 6 ô vuông gấp khít thành khối gì?",
+        "answer": "Khối lập phương"
+      }
+    ]
+  },
+  {
+    "id": "tuduy_list_hatmau",
+    "subject": "tuduy",
+    "title": {
+      "vi": "Hạt màu",
+      "en": "Colored beads"
+    },
+    "difficulty": "C",
+    "free": false,
+    "screen": "Ghep4MauGameFragment",
+    "mechanic": "drag",
+    "objective_vi": "Kéo mỗi hạt vào nhóm cùng màu.",
+    "practice": [
+      {
+        "prompt_vi": "Hạt đỏ kéo vào nhóm nào?",
+        "answer": "Nhóm đỏ"
+      },
+      {
+        "prompt_vi": "Có 2 hạt xanh. Nhóm xanh nhận mấy hạt?",
+        "answer": "2"
+      }
+    ]
+  },
+  {
+    "id": "tuduy_list_hophoavan",
+    "subject": "tuduy",
+    "title": {
+      "vi": "Hộp hoa văn",
+      "en": "Patterned box"
+    },
+    "difficulty": "D",
+    "free": false,
+    "screen": "HopHoaVanGameFragment",
+    "mechanic": "puzzle",
+    "objective_vi": "Xoay các mặt hộp để hoa văn khớp với mặt bên cạnh.",
+    "practice": [
+      {
+        "prompt_vi": "Mặt trước là sọc ngang. Mặt khớp phải có họa tiết gì?",
+        "answer": "Sọc ngang"
+      },
+      {
+        "prompt_vi": "Hai mặt cùng ngôi sao. Hoa văn có khớp không?",
+        "answer": "Có"
+      }
+    ]
+  },
+  {
+    "id": "tuduy_list_khobaudaiduong",
+    "subject": "tuduy",
+    "title": {
+      "vi": "Kho báu đại dương",
+      "en": "Ocean treasure"
+    },
+    "difficulty": "C",
+    "free": false,
+    "screen": "KhoBauGameFragment",
+    "mechanic": "puzzle",
+    "objective_vi": "Tìm đường dưới biển tới rương kho báu và tránh vật chắn.",
+    "practice": [
+      {
+        "prompt_vi": "Rương ở cuối đường bên trái. Đi hướng nào?",
+        "answer": "Trái"
+      },
+      {
+        "prompt_vi": "San hô chặn đường. Có đi xuyên qua không?",
+        "answer": "Không"
+      }
+    ]
+  },
+  {
+    "id": "tuduy_list_khoigachmau",
+    "subject": "tuduy",
+    "title": {
+      "vi": "Khối gạch màu",
+      "en": "Colored brick blocks"
+    },
+    "difficulty": "C",
+    "free": false,
+    "screen": "KhoiGachMauGameFragment",
+    "mechanic": "drag",
+    "objective_vi": "Kéo khối gạch màu vào ô cùng màu trên bảng.",
+    "practice": [
+      {
+        "prompt_vi": "Ô vàng còn trống. Kéo khối màu gì?",
+        "answer": "Vàng"
+      },
+      {
+        "prompt_vi": "Hàng đã đủ khối. Còn kéo thêm không?",
+        "answer": "Không"
+      }
+    ]
+  },
+  {
+    "id": "tuduy_list_khoikhongian",
+    "subject": "tuduy",
+    "title": {
+      "vi": "Khối không gian",
+      "en": "Spatial blocks"
+    },
+    "difficulty": "D",
+    "free": false,
+    "screen": "hub",
+    "mechanic": "hub",
+    "objective_vi": "Mở nhóm bài khối không gian để tập nhìn và ghép hình khối.",
+    "practice": []
+  },
+  {
+    "id": "tuduy_list_manhghep",
+    "subject": "tuduy",
+    "title": {
+      "vi": "Mảnh ghép",
+      "en": "Puzzle pieces"
+    },
+    "difficulty": "B",
+    "free": false,
+    "screen": "ManhGhepGameFragment",
+    "mechanic": "puzzle",
+    "objective_vi": "Xếp các mảnh vào đúng vị trí để hoàn thành bức tranh.",
+    "practice": [
+      {
+        "prompt_vi": "Mảnh vẽ mái nhà đặt ở phần nào của tranh?",
+        "answer": "Phía trên"
+      },
+      {
+        "prompt_vi": "Thiếu mảnh ở góc. Đặt mảnh vào đâu?",
+        "answer": "Góc trống"
+      }
+    ]
+  },
+  {
+    "id": "tuduy_list_manhtamgiac",
+    "subject": "tuduy",
+    "title": {
+      "vi": "Mảnh tam giác",
+      "en": "Triangle pieces"
+    },
+    "difficulty": "C",
+    "free": false,
+    "screen": "TamGiac3ChamGameFragment",
+    "mechanic": "puzzle",
+    "objective_vi": "Ghép các mảnh tam giác thành hình lớn đúng mẫu.",
+    "practice": [
+      {
+        "prompt_vi": "Chỗ trống hình tam giác. Cần mảnh hình gì?",
+        "answer": "Tam giác"
+      },
+      {
+        "prompt_vi": "Hai mảnh tam giác đã kín mẫu. Còn thiếu mảnh không?",
+        "answer": "Không"
+      }
+    ]
+  },
+  {
+    "id": "tuduy_list_mattrang",
+    "subject": "tuduy",
+    "title": {
+      "vi": "Mặt trăng",
+      "en": "Moon"
+    },
+    "difficulty": "C",
+    "free": false,
+    "screen": "MatTrangGameFragment",
+    "mechanic": "sequence",
+    "objective_vi": "Sắp các hình mặt trăng từ lưỡi liềm đến trăng tròn.",
+    "practice": [
+      {
+        "prompt_vi": "Sau lưỡi liềm mỏng, vành trăng trở nên thế nào?",
+        "answer": "Dày hơn"
+      },
+      {
+        "prompt_vi": "Dãy khuyết lớn dần kết thúc bằng hình nào?",
+        "answer": "Trăng tròn"
+      }
+    ]
+  },
+  {
+    "id": "tuduy_list_noidaydenmau",
+    "subject": "tuduy",
+    "title": {
+      "vi": "Nối dây đèn màu",
+      "en": "Colored light wire"
+    },
+    "difficulty": "C",
+    "free": true,
+    "screen": "NoiDayDienGameFragment",
+    "mechanic": "puzzle",
+    "objective_vi": "Nối mỗi dây với bóng đèn cùng màu và không để dây cắt nhau.",
+    "practice": [
+      {
+        "prompt_vi": "Bóng đỏ nối với dây màu gì?",
+        "answer": "Đỏ"
+      },
+      {
+        "prompt_vi": "Dây xanh đã nối xong. Còn nối dây xanh vào bóng đỏ không?",
+        "answer": "Không"
+      }
+    ]
+  },
+  {
+    "id": "tuduy_list_ongnuoc",
+    "subject": "tuduy",
+    "title": {
+      "vi": "Ống nước",
+      "en": "Water pipes"
+    },
+    "difficulty": "C",
+    "free": false,
+    "screen": "PipeGameFragment",
+    "mechanic": "puzzle",
+    "objective_vi": "Xoay các đoạn ống để nước chảy liền từ vòi đến xô.",
+    "practice": [
+      {
+        "prompt_vi": "Chỗ gãy ở góc cần đoạn ống nào?",
+        "answer": "Ống góc"
+      },
+      {
+        "prompt_vi": "Nước cần chảy tới đâu?",
+        "answer": "Cái xô"
+      }
+    ]
+  },
+  {
+    "id": "tuduy_list_phanbuchunhat",
+    "subject": "tuduy",
+    "title": {
+      "vi": "Phần bù chữ nhật",
+      "en": "Rectangular Complement"
+    },
+    "difficulty": "C",
+    "free": false,
+    "screen": "PhanBuGameFragment",
+    "mechanic": "puzzle",
+    "objective_vi": "Chọn mảnh vừa khít chỗ khuyết của hình chữ nhật.",
+    "practice": [
+      {
+        "prompt_vi": "Chỗ khuyết là ô vuông. Mảnh bù là hình gì?",
+        "answer": "Hình vuông"
+      },
+      {
+        "prompt_vi": "Ghép đúng mảnh bù xong được hình gì?",
+        "answer": "Hình chữ nhật"
+      }
+    ]
+  },
+  {
+    "id": "tuduy_list_quyluathinh",
+    "subject": "tuduy",
+    "title": {
+      "vi": "Quy luật hình",
+      "en": "Shape pattern"
+    },
+    "difficulty": "D",
+    "free": false,
+    "screen": "QuyLuat3GameFragment",
+    "mechanic": "sequence",
+    "objective_vi": "Chọn hình tiếp theo đúng quy luật của dãy hình.",
+    "practice": [
+      {
+        "prompt_vi": "Dãy tròn, vuông, tròn, vuông. Hình kế tiếp là gì?",
+        "answer": "Tròn"
+      },
+      {
+        "prompt_vi": "Nhóm lặp tam giác, tam giác, tròn. Sau hai tam giác là hình gì?",
+        "answer": "Tròn"
+      }
+    ]
+  },
+  {
+    "id": "tuduy_list_quyluathinhmau",
+    "subject": "tuduy",
+    "title": {
+      "vi": "Quy luật hình màu",
+      "en": "Color shape pattern"
+    },
+    "difficulty": "D",
+    "free": false,
+    "screen": "Pattern9GameFragment",
+    "mechanic": "sequence",
+    "objective_vi": "Chọn hình đúng cả dạng và màu theo quy luật đang lặp.",
+    "practice": [
+      {
+        "prompt_vi": "Dãy đỏ, xanh, đỏ, xanh. Ô tiếp theo màu gì?",
+        "answer": "Đỏ"
+      },
+      {
+        "prompt_vi": "Sau vuông vàng là tròn đỏ, rồi lặp. Sau vuông vàng là hình gì?",
+        "answer": "Tròn đỏ"
+      }
+    ]
+  },
+  {
+    "id": "tuduy_list_quyluattron",
+    "subject": "tuduy",
+    "title": {
+      "vi": "Quy luật tròn",
+      "en": "Circle pattern"
+    },
+    "difficulty": "D",
+    "free": false,
+    "screen": "QuyLuatTronGameFragment",
+    "mechanic": "sequence",
+    "objective_vi": "Chọn vòng tròn có phần tô đúng quy luật tăng dần.",
+    "practice": [
+      {
+        "prompt_vi": "Vòng tô một phần tư, rồi một nửa. Phần tô đang tăng hay giảm?",
+        "answer": "Tăng"
+      },
+      {
+        "prompt_vi": "Vòng trước tô nửa vòng, vòng sau tô kín. Vòng sau tô thế nào?",
+        "answer": "Cả vòng"
+      }
+    ]
+  },
+  {
+    "id": "tuduy_list_robothutbui",
+    "subject": "tuduy",
+    "title": {
+      "vi": "Robot hút bụi",
+      "en": "Robot vacuum"
+    },
+    "difficulty": "C",
+    "free": false,
+    "screen": "VacuumGameFragment",
+    "mechanic": "puzzle",
+    "objective_vi": "Chọn đường robot đi qua mọi ô bụi và không đụng tường.",
+    "practice": [
+      {
+        "prompt_vi": "Ô bụi nằm bên phải robot. Bước đầu đi hướng nào?",
+        "answer": "Phải"
+      },
+      {
+        "prompt_vi": "Ô đã sạch. Robot có cần đi lại ô đó không?",
+        "answer": "Không"
+      }
+    ]
+  },
+  {
+    "id": "tuduy_list_rotnuoc",
+    "subject": "tuduy",
+    "title": {
+      "vi": "Rót nước",
+      "en": "Pouring water"
+    },
+    "difficulty": "C",
+    "free": true,
+    "screen": "RotNuocGameFragment",
+    "mechanic": "puzzle",
+    "objective_vi": "Rót nước giữa các cốc để được đúng mực nước yêu cầu.",
+    "practice": [
+      {
+        "prompt_vi": "Cốc A đầy, cốc B trống và to bằng A. Rót hết A sang B thì B thế nào?",
+        "answer": "Đầy"
+      },
+      {
+        "prompt_vi": "Cốc đầy và cốc vơi cùng cỡ. Cốc nào nhiều nước hơn?",
+        "answer": "Cốc đầy"
+      }
+    ]
+  },
+  {
+    "id": "tuduy_list_tangram",
+    "subject": "tuduy",
+    "title": {
+      "vi": "Tangram",
+      "en": "Tangram"
+    },
+    "difficulty": "B",
+    "free": false,
+    "screen": "TangramGameFragment",
+    "mechanic": "puzzle",
+    "objective_vi": "Xếp các mảnh tangram vừa khít trong hình mẫu.",
+    "practice": [
+      {
+        "prompt_vi": "Mảnh lớn nhất trong bộ tangram là hình gì?",
+        "answer": "Tam giác"
+      },
+      {
+        "prompt_vi": "Mảnh nằm thừa ra ngoài khung. Đã đúng chưa?",
+        "answer": "Chưa"
+      }
+    ]
+  },
+  {
+    "id": "tuduy_list_tetris",
+    "subject": "tuduy",
+    "title": {
+      "vi": "Tetris",
+      "en": "Tetris"
+    },
+    "difficulty": "B",
+    "free": true,
+    "screen": "Tetris2GameFragment",
+    "mechanic": "puzzle",
+    "objective_vi": "Xếp khối rơi vào chỗ trống để lấp kín một hàng.",
+    "practice": [
+      {
+        "prompt_vi": "Hàng còn một ô trống. Cần khối rộng mấy ô?",
+        "answer": "1"
+      },
+      {
+        "prompt_vi": "Khối thẳng 4 ô nằm ngang lấp được mấy ô trống liền?",
+        "answer": "4"
+      }
+    ]
+  },
+  {
+    "id": "tuduy_list_thaphanoi",
+    "subject": "tuduy",
+    "title": {
+      "vi": "Tháp Hà Nội",
+      "en": "Tower of Hanoi"
+    },
+    "difficulty": "C",
+    "free": false,
+    "screen": "ThapHanoiGameFragment",
+    "mechanic": "puzzle",
+    "objective_vi": "Chuyển cả chồng đĩa sang cột đích, mỗi lần một đĩa, không đặt đĩa lớn lên đĩa nhỏ.",
+    "practice": [
+      {
+        "prompt_vi": "Chồng còn nguyên. Đĩa nào được chuyển trước?",
+        "answer": "Đĩa nhỏ nhất"
+      },
+      {
+        "prompt_vi": "Có được đặt đĩa lớn lên đĩa nhỏ không?",
+        "answer": "Không"
+      }
+    ]
+  },
+  {
+    "id": "tuduy_list_thaybongden",
+    "subject": "tuduy",
+    "title": {
+      "vi": "Thay bóng đèn",
+      "en": "Replacing light bulb"
+    },
+    "difficulty": "C",
+    "free": false,
+    "screen": "PatternGameFragment",
+    "mechanic": "sequence",
+    "objective_vi": "Chọn bóng đèn đúng màu để nối tiếp dãy đèn đang lặp.",
+    "practice": [
+      {
+        "prompt_vi": "Dãy đỏ, vàng, đỏ, vàng. Bóng tiếp theo màu gì?",
+        "answer": "Đỏ"
+      },
+      {
+        "prompt_vi": "Vị trí cháy là bóng xanh. Thay bằng màu gì?",
+        "answer": "Xanh"
+      }
+    ]
+  },
+  {
+    "id": "tuduy_list_thaybongden2",
+    "subject": "tuduy",
+    "title": {
+      "vi": "Thay bóng đèn",
+      "en": "Replacing light bulb"
+    },
+    "difficulty": "D",
+    "free": false,
+    "screen": "Pattern2GameFragment",
+    "mechanic": "sequence",
+    "objective_vi": "Tìm bóng còn thiếu trong quy luật đếm màu.",
+    "practice": [
+      {
+        "prompt_vi": "Nhóm xanh, xanh, đỏ rồi lặp. Sau hai đèn xanh là màu gì?",
+        "answer": "Đỏ"
+      },
+      {
+        "prompt_vi": "Quy luật một đỏ rồi hai vàng. Sau đèn đỏ cần mấy đèn vàng?",
+        "answer": "2"
+      }
+    ]
+  },
+  {
+    "id": "tuduy_list_timnha",
+    "subject": "tuduy",
+    "title": {
+      "vi": "Tìm nhà",
+      "en": "Find house"
+    },
+    "difficulty": "D",
+    "free": false,
+    "screen": "TimNhaGameFragment",
+    "mechanic": "puzzle",
+    "objective_vi": "Chọn lối đi đưa bé về đúng ngôi nhà.",
+    "practice": [
+      {
+        "prompt_vi": "Nhà mái đỏ ở cuối đường bên trái. Rẽ hướng nào?",
+        "answer": "Trái"
+      },
+      {
+        "prompt_vi": "Biển chỉ ngôi nhà bên phải. Đi hướng nào?",
+        "answer": "Phải"
+      }
+    ]
+  },
+  {
+    "id": "tuduy_list_xauhatmau",
+    "subject": "tuduy",
+    "title": {
+      "vi": "Xâu hạt màu",
+      "en": "Stringing colored beads"
+    },
+    "difficulty": "D",
+    "free": false,
+    "screen": "XauHatGameFragment",
+    "mechanic": "sequence",
+    "objective_vi": "Xâu hạt đúng dãy màu cho sẵn từ trái sang phải.",
+    "practice": [
+      {
+        "prompt_vi": "Dãy đỏ, vàng, đỏ, vàng. Hạt thứ năm màu gì?",
+        "answer": "Đỏ"
+      },
+      {
+        "prompt_vi": "Mẫu xanh, xanh, trắng. Sau hai hạt xanh là màu gì?",
+        "answer": "Trắng"
+      }
+    ]
+  },
+  {
+    "id": "tuduy_list_xepgach",
+    "subject": "tuduy",
+    "title": {
+      "vi": "Xếp gạch",
+      "en": "Brick laying"
+    },
+    "difficulty": "C",
+    "free": true,
+    "screen": "TetrisGameFragment",
+    "mechanic": "puzzle",
+    "objective_vi": "Xếp viên gạch vào hàng cho hết ô trống.",
+    "practice": [
+      {
+        "prompt_vi": "Hàng trống 2 ô liền. Viên gạch dài mấy ô thì vừa?",
+        "answer": "2"
+      },
+      {
+        "prompt_vi": "Hàng đã kín. Còn đặt thêm gạch không?",
+        "answer": "Không"
+      }
+    ]
+  },
+  {
+    "id": "tuduy_list_xepkimcuong",
+    "subject": "tuduy",
+    "title": {
+      "vi": "Xếp kim cương",
+      "en": "Diamond sorting"
+    },
+    "difficulty": "C",
+    "free": false,
+    "screen": "DiamondGameFragment",
+    "mechanic": "drag",
+    "objective_vi": "Kéo từng viên kim cương vào ô cùng màu.",
+    "practice": [
+      {
+        "prompt_vi": "Ô viền xanh còn trống. Kéo viên màu gì?",
+        "answer": "Xanh"
+      },
+      {
+        "prompt_vi": "Viên đỏ khác màu ô vàng. Có đặt vào ô đó không?",
+        "answer": "Không"
+      }
+    ]
+  },
+  {
+    "id": "tuduy_list_xeptamgiac",
+    "subject": "tuduy",
+    "title": {
+      "vi": "Xếp tam giác",
+      "en": "Triangle sorting"
+    },
+    "difficulty": "C",
+    "free": false,
+    "screen": "XepChongTamGiacGameFragment",
+    "mechanic": "puzzle",
+    "objective_vi": "Xếp các mảnh tam giác úp ngửa cho khớp hình mẫu.",
+    "practice": [
+      {
+        "prompt_vi": "Chỗ trống là tam giác úp. Mảnh cần hướng nào?",
+        "answer": "Úp"
+      },
+      {
+        "prompt_vi": "Đỉnh mảnh chỉ sang trái. Hướng của mảnh là hướng nào?",
+        "answer": "Trái"
+      }
+    ]
+  },
+  {
+    "id": "tuduy_list_ve1net",
+    "subject": "tuduy",
+    "title": {
+      "vi": "Vẽ 1 nét",
+      "en": "One Line Draw"
+    },
+    "difficulty": "D",
+    "free": false,
+    "screen": "Ve1NetGameFragment",
+    "mechanic": "puzzle",
+    "objective_vi": "Tìm nét đi qua mỗi đoạn đúng một lần.",
+    "practice": [
+      {
+        "prompt_vi": "Đoạn đã đi qua rồi. Có được đi lại đoạn đó không?",
+        "answer": "Không"
+      },
+      {
+        "prompt_vi": "Hình còn một đoạn chưa có nét. Đã vẽ xong chưa?",
+        "answer": "Chưa"
+      }
+    ]
+  },
+  {
+    "id": "tuduy_list_giaithoatmuiten",
+    "subject": "tuduy",
+    "title": {
+      "vi": "Giải thoát mũi tên",
+      "en": "Arrow Escape"
+    },
+    "difficulty": "D",
+    "free": false,
+    "screen": "GiaiThoatMuiTenGameFragment",
+    "mechanic": "puzzle",
+    "objective_vi": "Chọn mũi tên có lối ra trống để đưa ra trước.",
+    "practice": [
+      {
+        "prompt_vi": "Mũi tên chỉ thẳng ra ô trống. Lấy ra được không?",
+        "answer": "Có"
+      },
+      {
+        "prompt_vi": "Phía trước mũi tên bị mũi khác chặn. Lấy ra ngay được không?",
+        "answer": "Không"
+      }
+    ]
+  },
+  {
+    "id": "tuduy_list_phanxaguong",
+    "subject": "tuduy",
+    "title": {
+      "vi": "Phản xạ gương",
+      "en": "Mirror Reflex"
+    },
+    "difficulty": "D",
+    "free": false,
+    "screen": "PhanXaGuongGameFragment",
+    "mechanic": "puzzle",
+    "objective_vi": "Chọn hình khớp ảnh trong gương sau khi đổi trái và phải.",
+    "practice": [
+      {
+        "prompt_vi": "Mẫu có chấm bên trái. Ảnh gương có chấm bên nào?",
+        "answer": "Bên phải"
+      },
+      {
+        "prompt_vi": "Ngôi sao nằm đúng giữa. Ảnh gương còn thấy ngôi sao ở giữa không?",
+        "answer": "Có"
+      }
+    ]
+  },
+  {
+    "id": "tuduy_list_xepchunhat",
+    "subject": "tuduy",
+    "title": {
+      "vi": "Xếp chữ nhật",
+      "en": "Rectangle Stack"
+    },
+    "difficulty": "D",
+    "free": false,
+    "screen": "XepChuNhatGameFragment",
+    "mechanic": "puzzle",
+    "objective_vi": "Xếp các hình chữ nhật kín khung và không chồng lên nhau.",
+    "practice": [
+      {
+        "prompt_vi": "Khung còn một ô dài. Cần hình gì?",
+        "answer": "Hình chữ nhật"
+      },
+      {
+        "prompt_vi": "Hai hình đè lên nhau. Đã xếp đúng chưa?",
+        "answer": "Chưa"
+      }
+    ]
+  },
+  {
+    "id": "tuduy_list_9manhghep",
+    "subject": "tuduy",
+    "title": {
+      "vi": "9 mảnh ghép",
+      "en": "9 Piece Puzzle"
+    },
+    "difficulty": "D",
+    "free": false,
+    "screen": "ChinManhGhepGameFragment",
+    "mechanic": "puzzle",
+    "objective_vi": "Xếp chín mảnh vào lưới đúng như tranh mẫu.",
+    "practice": [
+      {
+        "prompt_vi": "Mảnh góc trên trái của mẫu đặt vào ô nào?",
+        "answer": "Góc trên trái"
+      },
+      {
+        "prompt_vi": "Lưới 3 mảnh mỗi hàng. Có mấy hàng để đủ 9 mảnh?",
+        "answer": "3"
+      }
+    ]
+  },
+  {
+    "id": "tuduy_list_tetris3d",
+    "subject": "tuduy",
+    "title": {
+      "vi": "Xếp khối Tetris 3D",
+      "en": "3D Tetris"
+    },
+    "difficulty": "D",
+    "free": false,
+    "screen": "Tetris3dGameFragment",
+    "mechanic": "puzzle",
+    "objective_vi": "Xếp khối vào hộp cho đầy và không nhô ra ngoài.",
+    "practice": [
+      {
+        "prompt_vi": "Hộp còn một lỗ khối vuông. Cần khối gì?",
+        "answer": "Khối vuông"
+      },
+      {
+        "prompt_vi": "Khối nhô ra ngoài hộp. Đã xếp vừa chưa?",
+        "answer": "Chưa"
+      }
+    ]
+  },
+  {
+    "id": "tuduy_list_timquyluat",
+    "subject": "tuduy",
+    "title": {
+      "vi": "Tìm quy luật",
+      "en": "Pattern Finder"
+    },
+    "difficulty": "C",
+    "free": false,
+    "screen": "TimQuyLuatGameFragment",
+    "mechanic": "sequence",
+    "objective_vi": "Chọn hình đúng quy luật đang lặp trong dãy.",
+    "practice": [
+      {
+        "prompt_vi": "Dãy sao, tròn, sao, tròn. Hình kế tiếp là gì?",
+        "answer": "Sao"
+      },
+      {
+        "prompt_vi": "Hình 1 chấm rồi hình 2 chấm, mỗi hình thêm một chấm. Hình tiếp có mấy chấm?",
+        "answer": "3"
+      }
+    ]
+  },
+  {
+    "id": "tuduy_list_timkhoighep",
+    "subject": "tuduy",
+    "title": {
+      "vi": "Tìm khối ghép",
+      "en": "Block Match Puzzle"
+    },
+    "difficulty": "D",
+    "free": false,
+    "screen": "TimKhoiGhepGameFragment",
+    "mechanic": "puzzle",
+    "objective_vi": "Tìm khối có mặt vừa với chỗ lõm còn thiếu.",
+    "practice": [
+      {
+        "prompt_vi": "Chỗ lõm hình tròn. Khối ghép cần mặt gì?",
+        "answer": "Mặt tròn"
+      },
+      {
+        "prompt_vi": "Khối to hơn lỗ. Có vừa không?",
+        "answer": "Không"
+      }
+    ]
+  },
+  {
+    "id": "tuduy_list_hinhchieukhoi3d",
+    "subject": "tuduy",
+    "title": {
+      "vi": "Hình chiếu khối 3D",
+      "en": "3D projection"
+    },
+    "difficulty": "C",
+    "free": false,
+    "screen": "HinhChieuKhoi3dGameFragment",
+    "mechanic": "puzzle",
+    "objective_vi": "Chọn hình thấy được khi nhìn khối từ phía trước.",
+    "practice": [
+      {
+        "prompt_vi": "Nhìn khối lập phương từ phía trước thấy hình gì?",
+        "answer": "Hình vuông"
+      },
+      {
+        "prompt_vi": "Hai khối xếp ngang. Nhìn trước thấy mấy mặt liền nhau?",
+        "answer": "2"
+      }
+    ]
+  },
+  {
+    "id": "tuduy_list_noimau",
+    "subject": "tuduy",
+    "title": {
+      "vi": "Nối màu theo số",
+      "en": "Color by Number Connect"
+    },
+    "difficulty": "C",
+    "free": false,
+    "screen": "NoiMauGameFragment",
+    "mechanic": "match",
+    "objective_vi": "Nối mỗi số với đúng màu trong bảng màu.",
+    "practice": [
+      {
+        "prompt_vi": "Số 1 ứng với màu đỏ. Vùng số 1 tô màu gì?",
+        "answer": "Đỏ"
+      },
+      {
+        "prompt_vi": "Số 2 ứng với màu vàng. Vùng số 2 tô màu gì?",
+        "answer": "Vàng"
+      }
+    ]
+  },
+  {
+    "id": "tuduy_list_lanson",
+    "subject": "tuduy",
+    "title": {
+      "vi": "Lăn sơn",
+      "en": "Paint Roller"
+    },
+    "difficulty": "D",
+    "free": false,
+    "screen": "LanSonGameFragment",
+    "mechanic": "drag",
+    "objective_vi": "Kéo con lăn sơn qua đúng các ô cần tô.",
+    "practice": [
+      {
+        "prompt_vi": "Ô cần sơn xanh. Con lăn dùng màu gì?",
+        "answer": "Xanh"
+      },
+      {
+        "prompt_vi": "Ô đã có sơn. Có lăn đè lại không?",
+        "answer": "Không"
+      }
+    ]
+  },
+  {
+    "id": "tuduy_list_chondochoi",
+    "subject": "tuduy",
+    "title": {
+      "vi": "Dọn đồ chơi",
+      "en": "Toy Cleanup"
+    },
+    "difficulty": "C",
+    "free": false,
+    "screen": "ChonDoChoiGameFragment",
+    "mechanic": "drag",
+    "objective_vi": "Kéo mỗi đồ chơi vào thùng cùng loại.",
+    "practice": [
+      {
+        "prompt_vi": "Quả bóng kéo vào thùng nào?",
+        "answer": "Thùng bóng"
+      },
+      {
+        "prompt_vi": "Quyển sách lẫn trong đống xe. Sách vào thùng nào?",
+        "answer": "Thùng sách"
+      }
+    ]
+  },
+  {
+    "id": "tuduy_list_xepmattrang",
+    "subject": "tuduy",
+    "title": {
+      "vi": "Xếp hình mặt trăng",
+      "en": "Moon Shape Puzzle"
+    },
+    "difficulty": "C",
+    "free": false,
+    "screen": "XepMatTrangGameFragment",
+    "mechanic": "puzzle",
+    "objective_vi": "Ghép các mảnh thành hình mặt trăng đúng mẫu.",
+    "practice": [
+      {
+        "prompt_vi": "Mảnh vành sáng đặt quanh phần nào?",
+        "answer": "Mặt trăng"
+      },
+      {
+        "prompt_vi": "Còn một mảnh nằm ngoài hình. Đã ghép xong chưa?",
+        "answer": "Chưa"
+      }
+    ]
+  },
+  {
+    "id": "tuduy_list_taochuoi",
+    "subject": "tuduy",
+    "title": {
+      "vi": "Phù thủy táo chuối",
+      "en": "Apple Banana Wizard"
+    },
+    "difficulty": "D",
+    "free": false,
+    "screen": "TaoChuoiGameFragment",
+    "mechanic": "puzzle",
+    "objective_vi": "Đổi táo và chuối theo quy tắc để được đúng quả yêu cầu.",
+    "practice": [
+      {
+        "prompt_vi": "Quy tắc đổi táo thành chuối. Một quả táo thành quả gì?",
+        "answer": "Chuối"
+      },
+      {
+        "prompt_vi": "Cần một quả táo nhưng đĩa chỉ có chuối. Đổi chuối thành gì?",
+        "answer": "Táo"
+      }
+    ]
+  },
+  {
+    "id": "tuduy_list_manhghepthua",
+    "subject": "tuduy",
+    "title": {
+      "vi": "Tìm mảnh ghép thừa",
+      "en": "Extra Tile Puzzle"
+    },
+    "difficulty": "D",
+    "free": false,
+    "screen": "ManhGhepThuaGameFragment",
+    "mechanic": "puzzle",
+    "objective_vi": "Tìm mảnh không thuộc tranh và bỏ mảnh đó ra.",
+    "practice": [
+      {
+        "prompt_vi": "Tranh toàn mảnh xanh, lẫn một mảnh đỏ. Mảnh nào thừa?",
+        "answer": "Mảnh đỏ"
+      },
+      {
+        "prompt_vi": "Mảnh đã kín khung, không còn mảnh lệch. Còn mảnh thừa không?",
+        "answer": "Không"
+      }
+    ]
+  },
+  {
+    "id": "tuduy_list_lathinh",
+    "subject": "tuduy",
+    "title": {
+      "vi": "Lật hình",
+      "en": "Picture Flip Puzzle"
+    },
+    "difficulty": "D",
+    "free": false,
+    "screen": "LatHinhGameFragment",
+    "mechanic": "memory",
+    "objective_vi": "Lật hai thẻ mỗi lượt và nhớ vị trí các hình giống nhau.",
+    "practice": [
+      {
+        "prompt_vi": "Lượt trước thấy hình mèo. Muốn thành cặp thì tìm hình gì?",
+        "answer": "Mèo"
+      },
+      {
+        "prompt_vi": "Hai thẻ vừa lật khác nhau. Có giữ được cặp đó không?",
+        "answer": "Không"
+      }
+    ]
+  },
+  {
+    "id": "tuduy_list_daybuoctoc",
+    "subject": "tuduy",
+    "title": {
+      "vi": "Dây buộc tóc xoắn",
+      "en": "Twisted Hair Tie"
+    },
+    "difficulty": "D",
+    "free": false,
+    "screen": "DayBuocTocGameFragment",
+    "mechanic": "puzzle",
+    "objective_vi": "Gỡ dây đang xoắn để mỗi dây thành một vòng riêng.",
+    "practice": [
+      {
+        "prompt_vi": "Hai dây quấn chéo. Gỡ xong mỗi dây thành mấy vòng?",
+        "answer": "1"
+      },
+      {
+        "prompt_vi": "Dây đã thành một vòng riêng. Còn xoắn không?",
+        "answer": "Không"
+      }
+    ]
+  },
+  {
+    "id": "tuduy_list_nuatron",
+    "subject": "tuduy",
+    "title": {
+      "vi": "Nửa tròn",
+      "en": "Semi-Circle Match"
+    },
+    "difficulty": "C",
+    "free": false,
+    "screen": "NuaTronGameFragment",
+    "mechanic": "match",
+    "objective_vi": "Ghép hai nửa tròn cùng họa tiết thành một hình tròn.",
+    "practice": [
+      {
+        "prompt_vi": "Nửa trái là mặt mèo. Nửa phải cần họa tiết gì?",
+        "answer": "Mặt mèo"
+      },
+      {
+        "prompt_vi": "Hai nửa khác họa tiết. Có thành một cặp đúng không?",
+        "answer": "Không"
+      }
+    ]
+  },
+  {
+    "id": "tuduy_list_luoihinh",
+    "subject": "tuduy",
+    "title": {
+      "vi": "Lưới hình",
+      "en": "Shape Grid"
+    },
+    "difficulty": "D",
+    "free": false,
+    "screen": "LuoiHinhGameFragment",
+    "mechanic": "puzzle",
+    "objective_vi": "Điền hình vào lưới sao cho mỗi hàng không lặp hình.",
+    "practice": [
+      {
+        "prompt_vi": "Hàng xen kẽ tròn, vuông, tròn. Ô tiếp theo là hình gì?",
+        "answer": "Vuông"
+      },
+      {
+        "prompt_vi": "Mỗi cột chỉ một ngôi sao và cột đã có một sao. Ô dưới thêm sao nữa không?",
+        "answer": "Không"
+      }
+    ]
+  },
+  {
+    "id": "tuduy_list_khoikhonggian",
+    "subject": "tuduy",
+    "title": {
+      "vi": "Khối không gian",
+      "en": "Spatial Blocks"
+    },
+    "difficulty": "C",
+    "free": false,
+    "screen": "KhoiKhongGianGameFragment",
+    "mechanic": "puzzle",
+    "objective_vi": "Ghép các khối thành đúng hình không gian của mẫu.",
+    "practice": [
+      {
+        "prompt_vi": "Mẫu là 2 khối chồng lên nhau. Cần xếp mấy khối?",
+        "answer": "2"
+      },
+      {
+        "prompt_vi": "Khối đặt lệch khỏi mẫu. Đã đúng chưa?",
+        "answer": "Chưa"
+      }
+    ]
+  },
+  {
+    "id": "tuduy_list_hinhcongtru",
+    "subject": "tuduy",
+    "title": {
+      "vi": "Cộng trừ hình",
+      "en": "Shape Math"
+    },
+    "difficulty": "C",
+    "free": false,
+    "screen": "HinhCongTruGameFragment",
+    "mechanic": "count",
+    "objective_vi": "Đếm số hình còn lại sau khi thêm hoặc bớt.",
+    "practice": [
+      {
+        "prompt_vi": "Có 3 hình tròn, thêm 1. Tất cả có mấy hình?",
+        "answer": "4"
+      },
+      {
+        "prompt_vi": "Có 5 hình vuông, bớt 2. Còn mấy hình?",
+        "answer": "3"
+      }
+    ]
+  }
+]

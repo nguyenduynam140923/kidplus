@@ -1,0 +1,365 @@
+[
+  {
+    "id": "vocab_list_bongbay",
+    "subject": "vocab",
+    "title": {
+      "vi": "đập bóng bay",
+      "en": "tap balloon"
+    },
+    "difficulty": "A",
+    "free": false,
+    "screen": "BalloonGameFragment"
+  },
+  {
+    "id": "vocab_list_bongnuoc",
+    "subject": "vocab",
+    "title": {
+      "vi": "bóng nước",
+      "en": "bubble"
+    },
+    "difficulty": "A",
+    "free": false,
+    "screen": "BubbleGameFragment"
+  },
+  {
+    "id": "vocab_list_ghephinhten",
+    "subject": "vocab",
+    "title": {
+      "vi": "ghép tên hình",
+      "en": "picture name combination"
+    },
+    "difficulty": "B",
+    "free": false,
+    "screen": "Puzzle2GameFragment"
+  },
+  {
+    "id": "vocab_list_kinhlup",
+    "subject": "vocab",
+    "title": {
+      "vi": "kính lúp",
+      "en": "magnifying glass"
+    },
+    "difficulty": "A",
+    "free": false,
+    "screen": "MagnifyGameFragment"
+  },
+  {
+    "id": "vocab_list_hinhvabong",
+    "subject": "vocab",
+    "title": {
+      "vi": "hình và bóng",
+      "en": "picture and shadow"
+    },
+    "difficulty": "C",
+    "free": false,
+    "screen": "ShadowGameFragment"
+  },
+  {
+    "id": "vocab_list_ghephinhngang",
+    "subject": "vocab",
+    "title": {
+      "vi": "ghép hình ngang",
+      "en": "horizontal puzzle"
+    },
+    "difficulty": "B",
+    "free": false,
+    "screen": "Scroll3GameFragment"
+  },
+  {
+    "id": "vocab_list_xepthanhngang",
+    "subject": "vocab",
+    "title": {
+      "vi": "xếp thanh ngang",
+      "en": "horizontal bar puzzle"
+    },
+    "difficulty": "C",
+    "free": false,
+    "screen": "BarHorizontalGameFragment"
+  },
+  {
+    "id": "vocab_list_xepthanhdoc",
+    "subject": "vocab",
+    "title": {
+      "vi": "xếp thanh dọc",
+      "en": "vertical bar puzzle"
+    },
+    "difficulty": "C",
+    "free": false,
+    "screen": "BarVerticalGameFragment"
+  },
+  {
+    "id": "vocab_list_remdoc",
+    "subject": "vocab",
+    "title": {
+      "vi": "rèm dọc",
+      "en": "vertical curtain"
+    },
+    "difficulty": "A",
+    "free": false,
+    "screen": "Curtain1GameFragment"
+  },
+  {
+    "id": "vocab_list_remngang",
+    "subject": "vocab",
+    "title": {
+      "vi": "rèm ngang",
+      "en": "horizontal curtain"
+    },
+    "difficulty": "A",
+    "free": false,
+    "screen": "Curtain2GameFragment"
+  },
+  {
+    "id": "vocab_list_phanbiet",
+    "subject": "vocab",
+    "title": {
+      "vi": "phân biệt",
+      "en": "recognition"
+    },
+    "difficulty": "A",
+    "free": false,
+    "screen": "PhanBietGameFragment"
+  },
+  {
+    "id": "vocab_list_canhcua",
+    "subject": "vocab",
+    "title": {
+      "vi": "cánh cửa",
+      "en": "the door"
+    },
+    "difficulty": "B",
+    "free": false,
+    "screen": "DoorGameFragment"
+  },
+  {
+    "id": "vocab_list_xoayhinh",
+    "subject": "vocab",
+    "title": {
+      "vi": "xoay hình",
+      "en": "Shape rotation"
+    },
+    "difficulty": "C",
+    "free": false,
+    "screen": "RotationGameFragment"
+  },
+  {
+    "id": "vocab_list_phoido",
+    "subject": "vocab",
+    "title": {
+      "vi": "phơi đồ",
+      "en": "hang clothes"
+    },
+    "difficulty": "C",
+    "free": false,
+    "screen": "DryGameFragment"
+  },
+  {
+    "id": "vocab_list_ruottraicay",
+    "subject": "vocab",
+    "title": {
+      "vi": "ruột trái cây",
+      "en": "fruit pulp"
+    },
+    "difficulty": "B",
+    "free": false,
+    "screen": "InsideGameFragment"
+  },
+  {
+    "id": "vocab_list_tudo",
+    "subject": "vocab",
+    "title": {
+      "vi": "tủ đồ",
+      "en": "wardrobe"
+    },
+    "difficulty": "C",
+    "free": false,
+    "screen": "StorageGameFragment"
+  },
+  {
+    "id": "vocab_list_upcoc",
+    "subject": "vocab",
+    "title": {
+      "vi": "úp cốc",
+      "en": "Shell game"
+    },
+    "difficulty": "B",
+    "free": false,
+    "screen": "ShellGameFragment"
+  },
+  {
+    "id": "vocab_list_ongnhom",
+    "subject": "vocab",
+    "title": {
+      "vi": "ống nhòm",
+      "en": "binoculars"
+    },
+    "difficulty": "C",
+    "free": false,
+    "screen": "BinocularsGameFragment"
+  },
+  {
+    "id": "vocab_list_veduongvien",
+    "subject": "vocab",
+    "title": {
+      "vi": "vẽ đường viền",
+      "en": "draw outline"
+    },
+    "difficulty": "C",
+    "free": false,
+    "screen": "TracingGameFragment"
+  },
+  {
+    "id": "vocab_list_xephinh4mieng",
+    "subject": "vocab",
+    "title": {
+      "vi": "xếp hình 4 miếng",
+      "en": "4 pieces puzzle"
+    },
+    "difficulty": "C",
+    "free": false,
+    "screen": "Puzzle4GameFragment"
+  },
+  {
+    "id": "vocab_list_latthehinh",
+    "subject": "vocab",
+    "title": {
+      "vi": "lật thẻ hình",
+      "en": "flip cards"
+    },
+    "difficulty": "A",
+    "free": false,
+    "screen": "CardGameFragment"
+  },
+  {
+    "id": "vocab_list_wordpuzzle",
+    "subject": "vocab",
+    "title": {
+      "vi": "Sắp xếp chữ",
+      "en": "Word puzzle"
+    },
+    "difficulty": "C",
+    "free": false,
+    "screen": "WordPuzzleGameFragment"
+  },
+  {
+    "id": "vocab_list_stickers",
+    "subject": "vocab",
+    "title": {
+      "vi": "Dán nhãn sticker",
+      "en": "Stickers"
+    },
+    "difficulty": "C",
+    "free": false,
+    "screen": "StickersGameFragment"
+  },
+  {
+    "id": "vocab_list_spelltheword",
+    "subject": "vocab",
+    "title": {
+      "vi": "Đánh vần từ",
+      "en": "Spell the word"
+    },
+    "difficulty": "D",
+    "free": false,
+    "screen": "SpellTheWordGameFragment"
+  },
+  {
+    "id": "vocab_list_listenandcheck",
+    "subject": "vocab",
+    "title": {
+      "vi": "Lắng nghe và chọn",
+      "en": "Listen and check"
+    },
+    "difficulty": "C",
+    "free": false,
+    "screen": "ListenAndCheckGameFragment"
+  },
+  {
+    "id": "vocab_list_unscramble",
+    "subject": "vocab",
+    "title": {
+      "vi": "Giải mã từ",
+      "en": "Unscramble"
+    },
+    "difficulty": "C",
+    "free": false,
+    "screen": "UnscrambleGameFragment"
+  },
+  {
+    "id": "vocab_list_readtheword",
+    "subject": "vocab",
+    "title": {
+      "vi": "Tập đọc từ",
+      "en": "Read the word"
+    },
+    "difficulty": "D",
+    "free": false,
+    "screen": "ReadTheWordGameFragment"
+  },
+  {
+    "id": "vocab_list_readandcheck",
+    "subject": "vocab",
+    "title": {
+      "vi": "Đọc và chọn từ",
+      "en": "Read and check"
+    },
+    "difficulty": "C",
+    "free": false,
+    "screen": "ReadAndCheckGameFragment"
+  },
+  {
+    "id": "vocab_list_missingletter",
+    "subject": "vocab",
+    "title": {
+      "vi": "Chữ bị thiếu",
+      "en": "Missing letter"
+    },
+    "difficulty": "D",
+    "free": false,
+    "screen": "MissingLetterGameFragment"
+  },
+  {
+    "id": "vocab_list_read",
+    "subject": "vocab",
+    "title": {
+      "vi": "Đọc từ",
+      "en": "Reading"
+    },
+    "difficulty": "D",
+    "free": false,
+    "screen": "ReadGameFragment"
+  },
+  {
+    "id": "vocab_list_xoay4hinh",
+    "subject": "vocab",
+    "title": {
+      "vi": "xoay 4 hình",
+      "en": "rotate 4 pieces"
+    },
+    "difficulty": "B",
+    "free": false,
+    "screen": "Xoay4HinhGameFragment"
+  },
+  {
+    "id": "vocab_list_timbong",
+    "subject": "vocab",
+    "title": {
+      "vi": "Tìm bóng",
+      "en": "Find the shadow"
+    },
+    "difficulty": "A",
+    "free": false,
+    "screen": "TimBongGameFragment"
+  },
+  {
+    "id": "vocab_list_ghinhothe",
+    "subject": "vocab",
+    "title": {
+      "vi": "Ghi nhớ thẻ",
+      "en": "Card Memory"
+    },
+    "difficulty": "A",
+    "free": false,
+    "screen": "GhiNhoTheGameFragment"
+  }
+]

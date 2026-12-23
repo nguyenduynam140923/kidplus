@@ -1,0 +1,82 @@
+[
+	{
+		"id": "cungchoi_list_cocaro",
+		"name": "Cờ ca rô",
+		"text": "Ai tạo được 5 dấu liên tiếp theo hàng ngang, dọc hoặc chéo sẽ giành chiến thắng."
+	},
+	{
+		"id": "cungchoi_list_colat",
+		"name": "Cờ lật",
+		"text": "Đặt quân cờ để kẹp các quân đối thủ ở giữa và lật hết thành quân của mình. Khi kín bàn cờ, ai nhiều quân hơn là thắng."
+	},
+	{
+		"id": "cungchoi_list_codamcheckers",
+		"name": "Cờ đam",
+		"text": "Di chuyển quân chéo về phía trước để ăn quân đối thủ bằng cách nhảy qua chúng. Khi một quân đi đến hàng cuối cùng phía đối thủ, nó được phong cấp thành “Quân Đam” và có thể di chuyển chéo cả tiến lẫn lùi, giúp tấn công linh hoạt hơn."
+	},
+	{
+		"id": "cungchoi_list_covua",
+		"name": "Cờ vua",
+		"text": "Quân xanh luôn đi trước và hai bên đi thay phiên. Có thể phong cấp, nhập thành, bắt tốt qua đường... Ván cờ kết thúc khi một bên chiếu bí đối phương, hoặc hòa do hết nước đi hợp lệ, lặp lại thế cờ, hoặc không đủ quân để tạo chiếu bí."
+	},
+	{
+		"id": "cungchoi_list_colienxichdaychun",
+		"name": "Cờ liên xích dây chun",
+		"text": "Nối dây chun qua tối đa 4 điểm thẳng hàng, cộng điểm khi khép kín thành hình tam giác. Khi nối kín hết bàn cờ, ai nhiều hình tam giác hơn là thắng."
+	},
+	{
+		"id": "cungchoi_list_noidiem",
+		"name": "Nối điểm",
+		"text": "Chạm vào cạnh để nối 2 điểm gần nhau, ai tạo được hình vuông thì được đi tiếp. bên nào tạo được nhiều hình vuông hơn là thắng."
+	},
+	{
+		"id": "cungchoi_list_lumberjack",
+		"name": "Lumber jack",
+		"text": "Chạm vào 2 bên trái phải để chặt cây đồng thời di chuyển qua đó để tránh cành cây. Ai được 100 điểm trước là thắng."
+	},
+	{
+		"id": "cungchoi_list_chickjumping",
+		"name": "Chick jump",
+		"text": "Chạm vào màn hình để chú gà nhảy lên trên bục. Nhảy lên mỗi bục di chuyển đến chính giữa được 1 điểm. Ai 20 điểm trước là thắng."
+	},
+	{
+		"id": "cungchoi_list_dobong",
+		"name": "Đỡ bóng",
+		"text": "Di chuyển thanh đỡ để đẩy bóng qua bên đối thủ. Ai không đỡ được là thua. Chạm vào viên gạch 3 lần sẽ vỡ và tạo ra vật phẩm hỗ trợ."
+	},
+	{
+		"id": "cungchoi_list_phongdao",
+		"name": "Phóng dao",
+		"text": "Phong dao vào thân cây xoay tròn và tránh các dao đã phóng. Mỗi bên có 7 thanh, ai phóng trúng nhiều hơn là thắng."
+	},
+	{
+		"id": "cungchoi_list_frogjumping",
+		"name": "Frog jumping",
+		"text": "Ấn vào màn hình để chú ếch bên mình nhảy khỏi lá, ai ăn được 10 con chuồn chuồn trước là thắng."
+	},
+	{
+		"id": "cungchoi_list_bancung",
+		"name": "Bắn cung",
+		"text": "Ấn giữ để nạp mũi tên, có thể di chuyển qua lại, thả ra để bắn. Ai bắn trúng nhiều quả táo hơn là thắng."
+	},
+	{
+		"id": "cungchoi_list_buakeobao",
+		"name": "Búa kéo bao",
+		"text": "Ấn để chọn búa, kéo, bao trong khoảng thời gian đếm 1,2,3. Búa thắng kéo, kéo thắng bao, bao thắng búa, không chọn là thua. Chơi 3 ván để quyết định bên thắng."
+	},
+	{
+		"id": "cungchoi_list_banhpizza",
+		"name": "Bánh pizza",
+		"text": "Ghi nhớ vị trí nhân pizza khi menu hiện ra. Chọn đúng nhân để di chuyển vào chiếc bánh của mình, ai nhanh hơn hoặc nhiều nhân đúng hơn là thắng."
+	},
+	{
+		"id": "cungchoi_list_keoco",
+		"name": "Kéo co",
+		"text": "Ấn thật nhanh phía màn hình bên mình để kéo dây. Ai di chuyển được khăn đỏ đến vạch là thắng."
+	},
+	{
+		"id": "cungchoi_list_tinhnhanh",
+		"name": "Tính nhanh",
+		"text": "Ai chọn đáp án phép tính đúng nhanh hơn là thắng. Chọn sai trước thua luôn. Kết quả chung cuộc cho ai thắng 10 lần trước."
+	}
+]

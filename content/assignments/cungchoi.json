@@ -1,0 +1,178 @@
+[
+  {
+    "id": "cungchoi_list_cocaro",
+    "subject": "cungchoi",
+    "title": {
+      "vi": "cờ ca rô",
+      "en": "Tic Tac Toe"
+    },
+    "difficulty": "A",
+    "free": true,
+    "screen": "CoCaRoGameFragment"
+  },
+  {
+    "id": "cungchoi_list_covua",
+    "subject": "cungchoi",
+    "title": {
+      "vi": "cờ vua",
+      "en": "Chess"
+    },
+    "difficulty": "A",
+    "free": true,
+    "screen": "CoVuaGameFragment"
+  },
+  {
+    "id": "cungchoi_list_colienxichdaychun",
+    "subject": "cungchoi",
+    "title": {
+      "vi": "Cờ liên xích dây chun",
+      "en": "Rubber Band Chain Chess"
+    },
+    "difficulty": "A",
+    "free": true,
+    "screen": "LienXichDayChungTriangChainGameFragment"
+  },
+  {
+    "id": "cungchoi_list_buakeobao",
+    "subject": "cungchoi",
+    "title": {
+      "vi": "búa kéo bao",
+      "en": "rock paper scissors"
+    },
+    "difficulty": "A",
+    "free": true,
+    "screen": "BuaKeoBaoGameFragment"
+  },
+  {
+    "id": "cungchoi_list_banhpizza",
+    "subject": "cungchoi",
+    "title": {
+      "vi": "Nhân bánh pizza",
+      "en": "Pizza Topping Picker"
+    },
+    "difficulty": "A",
+    "free": true,
+    "screen": "LamBanhPizzaGameFragment"
+  },
+  {
+    "id": "cungchoi_list_lumberjack",
+    "subject": "cungchoi",
+    "title": {
+      "vi": "Tiều phu",
+      "en": "Lumberjack"
+    },
+    "difficulty": "A",
+    "free": true,
+    "screen": "LumberJackGameFragment"
+  },
+  {
+    "id": "cungchoi_list_dobong",
+    "subject": "cungchoi",
+    "title": {
+      "vi": "đẩy bóng bằng ván",
+      "en": "Paddle Ball Duel"
+    },
+    "difficulty": "A",
+    "free": true,
+    "screen": "DoBongGameFragment"
+  },
+  {
+    "id": "cungchoi_list_phongdao",
+    "subject": "cungchoi",
+    "title": {
+      "vi": "Phóng dao",
+      "en": "Knife Throw Spin"
+    },
+    "difficulty": "A",
+    "free": true,
+    "screen": "PhongDaoGameFragment"
+  },
+  {
+    "id": "cungchoi_list_frogjumping",
+    "subject": "cungchoi",
+    "title": {
+      "vi": "Ếch nhảy",
+      "en": "Frog Leap Feast"
+    },
+    "difficulty": "A",
+    "free": true,
+    "screen": "FrogJumppingGameFragment"
+  },
+  {
+    "id": "cungchoi_list_bancung",
+    "subject": "cungchoi",
+    "title": {
+      "vi": "Bắn cung",
+      "en": "Apple Archery"
+    },
+    "difficulty": "A",
+    "free": true,
+    "screen": "BanCungGameFragment"
+  },
+  {
+    "id": "cungchoi_list_keoco",
+    "subject": "cungchoi",
+    "title": {
+      "vi": "Kéo co",
+      "en": "Tug of war"
+    },
+    "difficulty": "A",
+    "free": true,
+    "screen": "KeoCoGameFragment"
+  },
+  {
+    "id": "cungchoi_list_codamcheckers",
+    "subject": "cungchoi",
+    "title": {
+      "vi": "Cờ đam",
+      "en": "Checkers Game"
+    },
+    "difficulty": "A",
+    "free": true,
+    "screen": "CoDamCheckersGameFragment"
+  },
+  {
+    "id": "cungchoi_list_noidiem",
+    "subject": "cungchoi",
+    "title": {
+      "vi": "Nối điểm",
+      "en": "Dots and Boxes"
+    },
+    "difficulty": "A",
+    "free": true,
+    "screen": "DotsAndBoxesGameFragment"
+  },
+  {
+    "id": "cungchoi_list_chickjumping",
+    "subject": "cungchoi",
+    "title": {
+      "vi": "Gà nhảy",
+      "en": "Chick Jump"
+    },
+    "difficulty": "A",
+    "free": true,
+    "screen": "ChickJumpingGameFragment"
+  },
+  {
+    "id": "cungchoi_list_colat",
+    "subject": "cungchoi",
+    "title": {
+      "vi": "Cờ lật",
+      "en": "Othello"
+    },
+    "difficulty": "A",
+    "free": true,
+    "screen": "CoLatGameFragment"
+  },
+  {
+    "id": "cungchoi_list_tinhnhanh",
+    "subject": "cungchoi",
+    "title": {
+      "vi": "Tính nhanh",
+      "en": "Quick Math"
+    },
+    "difficulty": "A",
+    "free": true,
+    "screen": "TinhNhanhGameFragment"
+  }
+]

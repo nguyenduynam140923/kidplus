@@ -1,0 +1,13 @@
+[
+  {
+    "id": "flashcards_list_main",
+    "subject": "flashcards",
+    "title": {
+      "vi": "Tráo thẻ",
+      "en": "Flashcards"
+    },
+    "difficulty": "A",
+    "free": false,
+    "screen": "hub"
+  }
+]

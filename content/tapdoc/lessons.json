@@ -1,0 +1,16 @@
+[
+  {
+    "id": "tapdoc_list_main",
+    "subject": "tapdoc",
+    "title": {
+      "vi": "Tập đọc",
+      "en": "Vietnamese Reading"
+    },
+    "difficulty": "C",
+    "free": false,
+    "screen": "hub",
+    "mechanic": "hub",
+    "objective_vi": "Mở các bài tập đọc ngắn tiếng Việt để bé luyện đọc và trả lời câu hỏi.",
+    "practice": []
+  }
+]

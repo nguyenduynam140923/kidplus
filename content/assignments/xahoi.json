@@ -1,0 +1,541 @@
+[
+  {
+    "id": "xahoi_list_nhuongghe",
+    "subject": "xahoi",
+    "title": {
+      "vi": "Nhường ghế",
+      "en": "Offer seat"
+    },
+    "difficulty": "C",
+    "free": false,
+    "screen": "NhuongGheGameFragment"
+  },
+  {
+    "id": "xahoi_list_quaduong",
+    "subject": "xahoi",
+    "title": {
+      "vi": "Qua đường",
+      "en": "Cross the Street"
+    },
+    "difficulty": "C",
+    "free": false,
+    "screen": "QuaDuongGameFragment"
+  },
+  {
+    "id": "xahoi_list_phanloairac",
+    "subject": "xahoi",
+    "title": {
+      "vi": "Phân loại rác",
+      "en": "Sort Waste"
+    },
+    "difficulty": "C",
+    "free": false,
+    "screen": "PhanLoaiRacGameFragment"
+  },
+  {
+    "id": "xahoi_list_taicherac",
+    "subject": "xahoi",
+    "title": {
+      "vi": "Tái chế rác",
+      "en": "Recycling"
+    },
+    "difficulty": "C",
+    "free": false,
+    "screen": "TaiCheRacGameFragment"
+  },
+  {
+    "id": "xahoi_list_donrac",
+    "subject": "xahoi",
+    "title": {
+      "vi": "Dọn rác",
+      "en": "Clean Up Trash"
+    },
+    "difficulty": "C",
+    "free": false,
+    "screen": "DonRacGameFragment"
+  },
+  {
+    "id": "xahoi_list_chonbieucam",
+    "subject": "xahoi",
+    "title": {
+      "vi": "Chọn biểu cảm",
+      "en": "Choose the Right Emotion"
+    },
+    "difficulty": "C",
+    "free": false,
+    "screen": "ChonBieuCamGameFragment"
+  },
+  {
+    "id": "xahoi_list_bophanbieucam",
+    "subject": "xahoi",
+    "title": {
+      "vi": "Bộ phận biểu cảm",
+      "en": "Match the Facial Halves"
+    },
+    "difficulty": "C",
+    "free": false,
+    "screen": "BoPhanBieuCamGameFragment"
+  },
+  {
+    "id": "xahoi_list_ghepbieucam",
+    "subject": "xahoi",
+    "title": {
+      "vi": "Ghép biểu cảm",
+      "en": "Match Facial Expressions"
+    },
+    "difficulty": "C",
+    "free": false,
+    "screen": "GhepBieuCamGameFragment"
+  },
+  {
+    "id": "xahoi_list_bieucamtinhhuong",
+    "subject": "xahoi",
+    "title": {
+      "vi": "Biểu cảm tình huống",
+      "en": "Express Emotions in Situations"
+    },
+    "difficulty": "C",
+    "free": false,
+    "screen": "BieuCamTinhHuongGameFragment"
+  },
+  {
+    "id": "xahoi_list_dongcam",
+    "subject": "xahoi",
+    "title": {
+      "vi": "Đồng cảm",
+      "en": "Show Empathy"
+    },
+    "difficulty": "C",
+    "free": false,
+    "screen": "DongCamGameFragment"
+  },
+  {
+    "id": "xahoi_list_noiloilichsu",
+    "subject": "xahoi",
+    "title": {
+      "vi": "Nói lời lịch sự",
+      "en": "Use Polite Words"
+    },
+    "difficulty": "C",
+    "free": false,
+    "screen": "NoiLoiLichSuGameFragment"
+  },
+  {
+    "id": "xahoi_list_buachinh",
+    "subject": "xahoi",
+    "title": {
+      "vi": "Bữa chính",
+      "en": "Main Meal"
+    },
+    "difficulty": "C",
+    "free": false,
+    "screen": "BuaChinhGameFragment"
+  },
+  {
+    "id": "xahoi_list_monlanhmanh",
+    "subject": "xahoi",
+    "title": {
+      "vi": "Món lành mạnh",
+      "en": "Healthy Food"
+    },
+    "difficulty": "C",
+    "free": false,
+    "screen": "MonLanhManhGameFragment"
+  },
+  {
+    "id": "xahoi_list_cachan",
+    "subject": "xahoi",
+    "title": {
+      "vi": "Cách ăn",
+      "en": "Use Eating Utensils"
+    },
+    "difficulty": "C",
+    "free": false,
+    "screen": "CaChanGameFragment"
+  },
+  {
+    "id": "xahoi_list_douong",
+    "subject": "xahoi",
+    "title": {
+      "vi": "Đồ uống",
+      "en": "Choose Drinkable Items"
+    },
+    "difficulty": "C",
+    "free": false,
+    "screen": "DoUongGameFragment"
+  },
+  {
+    "id": "xahoi_list_phanloaitrangphuc",
+    "subject": "xahoi",
+    "title": {
+      "vi": "Phân loại trang phục",
+      "en": "Sort Clothes"
+    },
+    "difficulty": "C",
+    "free": false,
+    "screen": "PhanLoaiTrangPhucGameFragment"
+  },
+  {
+    "id": "xahoi_list_dondochoi",
+    "subject": "xahoi",
+    "title": {
+      "vi": "Dọn đồ chơi",
+      "en": "Clean Up Toys"
+    },
+    "difficulty": "C",
+    "free": false,
+    "screen": "DonDoChoiGameFragment"
+  },
+  {
+    "id": "xahoi_list_donquanao",
+    "subject": "xahoi",
+    "title": {
+      "vi": "Dọn quần áo",
+      "en": "Put Away Clothes"
+    },
+    "difficulty": "C",
+    "free": false,
+    "screen": "DonQuanAoGameFragment"
+  },
+  {
+    "id": "xahoi_list_trangphuctheomua",
+    "subject": "xahoi",
+    "title": {
+      "vi": "Trang phục theo mùa",
+      "en": "Seasonal Clothing"
+    },
+    "difficulty": "C",
+    "free": false,
+    "screen": "TrangPhucTheoMuaGameFragment"
+  },
+  {
+    "id": "xahoi_list_xechonguoi",
+    "subject": "xahoi",
+    "title": {
+      "vi": "Xe chở người",
+      "en": "Passenger Vehicles"
+    },
+    "difficulty": "C",
+    "free": false,
+    "screen": "XeChoNguoiGameFragment"
+  },
+  {
+    "id": "xahoi_list_xechuyendung",
+    "subject": "xahoi",
+    "title": {
+      "vi": "Xe chuyên dụng",
+      "en": "Special-Purpose Vehicles"
+    },
+    "difficulty": "B",
+    "free": false,
+    "screen": "XeChuyenDungGameFragment"
+  },
+  {
+    "id": "xahoi_list_tauthuyen",
+    "subject": "xahoi",
+    "title": {
+      "vi": "Tàu thuyền",
+      "en": "Boats and Ships"
+    },
+    "difficulty": "B",
+    "free": false,
+    "screen": "TauThuyenGameFragment"
+  },
+  {
+    "id": "xahoi_list_xecongtrinh",
+    "subject": "xahoi",
+    "title": {
+      "vi": "Xe công trình",
+      "en": "Construction Vehicles"
+    },
+    "difficulty": "B",
+    "free": false,
+    "screen": "XeCongTrinhGameFragment"
+  },
+  {
+    "id": "xahoi_list_phuongtien",
+    "subject": "xahoi",
+    "title": {
+      "vi": "Phương tiện",
+      "en": "Transportation"
+    },
+    "difficulty": "B",
+    "free": false,
+    "screen": "PhuongTienGameFragment"
+  },
+  {
+    "id": "xahoi_list_cachdichuyen",
+    "subject": "xahoi",
+    "title": {
+      "vi": "Cách di chuyển",
+      "en": "Modes of Transportation"
+    },
+    "difficulty": "B",
+    "free": false,
+    "screen": "CachDiChuyenGameFragment"
+  },
+  {
+    "id": "xahoi_list_dungcuhoctap",
+    "subject": "xahoi",
+    "title": {
+      "vi": "Dụng cụ học tập",
+      "en": "School Supplies"
+    },
+    "difficulty": "B",
+    "free": false,
+    "screen": "DungCuHocTapGameFragment"
+  },
+  {
+    "id": "xahoi_list_congcu",
+    "subject": "xahoi",
+    "title": {
+      "vi": "Công cụ",
+      "en": "Tools"
+    },
+    "difficulty": "B",
+    "free": false,
+    "screen": "CongCuGameFragment"
+  },
+  {
+    "id": "xahoi_list_dophongngu",
+    "subject": "xahoi",
+    "title": {
+      "vi": "Đồ phòng ngủ",
+      "en": "Bedroom Items"
+    },
+    "difficulty": "C",
+    "free": false,
+    "screen": "DoPhongNguGameFragment"
+  },
+  {
+    "id": "xahoi_list_docanhan",
+    "subject": "xahoi",
+    "title": {
+      "vi": "Đồ cá nhân",
+      "en": "Personal Belongings"
+    },
+    "difficulty": "C",
+    "free": false,
+    "screen": "DoCaNhanGameFragment"
+  },
+  {
+    "id": "xahoi_list_dophongtam",
+    "subject": "xahoi",
+    "title": {
+      "vi": "Đồ phòng tắm",
+      "en": "Bathroom Items"
+    },
+    "difficulty": "B",
+    "free": false,
+    "screen": "DoPhongTamGameFragment"
+  },
+  {
+    "id": "xahoi_list_dophongkhach",
+    "subject": "xahoi",
+    "title": {
+      "vi": "Đồ phòng khách",
+      "en": "Living Room Items"
+    },
+    "difficulty": "B",
+    "free": false,
+    "screen": "DoPhongKhachGameFragment"
+  },
+  {
+    "id": "xahoi_list_donhabep",
+    "subject": "xahoi",
+    "title": {
+      "vi": "Đồ nhà bếp",
+      "en": "Kitchen Items"
+    },
+    "difficulty": "B",
+    "free": false,
+    "screen": "DoNhaBepGameFragment"
+  },
+  {
+    "id": "xahoi_list_dodevo",
+    "subject": "xahoi",
+    "title": {
+      "vi": "Đồ dễ vỡ",
+      "en": "Fragile Items"
+    },
+    "difficulty": "C",
+    "free": false,
+    "screen": "DoDeVoGameFragment"
+  },
+  {
+    "id": "xahoi_list_diadiem",
+    "subject": "xahoi",
+    "title": {
+      "vi": "Địa điểm",
+      "en": "Places"
+    },
+    "difficulty": "C",
+    "free": false,
+    "screen": "DiaDiemGameFragment"
+  },
+  {
+    "id": "xahoi_list_nhavesinh",
+    "subject": "xahoi",
+    "title": {
+      "vi": "Nhà vệ sinh",
+      "en": "Restroom Signs"
+    },
+    "difficulty": "C",
+    "free": false,
+    "screen": "NhaVeSinhGameFragment"
+  },
+  {
+    "id": "xahoi_list_chairang",
+    "subject": "xahoi",
+    "title": {
+      "vi": "Chải răng",
+      "en": "Brush Your Teeth"
+    },
+    "difficulty": "C",
+    "free": false,
+    "screen": "ChaiRangGameFragment"
+  },
+  {
+    "id": "xahoi_list_ruatay",
+    "subject": "xahoi",
+    "title": {
+      "vi": "Rửa tay",
+      "en": "Wash Your Hands"
+    },
+    "difficulty": "C",
+    "free": false,
+    "screen": "RuaTayGameFragment"
+  },
+  {
+    "id": "xahoi_list_ghepcongcu",
+    "subject": "xahoi",
+    "title": {
+      "vi": "Ghép công cụ",
+      "en": "Match Tools to Jobs"
+    },
+    "difficulty": "C",
+    "free": false,
+    "screen": "GhepCongCuGameFragment"
+  },
+  {
+    "id": "xahoi_list_nghenghiep",
+    "subject": "xahoi",
+    "title": {
+      "vi": "Nghề nghiệp",
+      "en": "Occupations"
+    },
+    "difficulty": "C",
+    "free": false,
+    "screen": "NgheNghiepGameFragment"
+  },
+  {
+    "id": "xahoi_list_phuongtiennghe",
+    "subject": "xahoi",
+    "title": {
+      "vi": "Phương tiện nghề",
+      "en": "Work Vehicles"
+    },
+    "difficulty": "C",
+    "free": false,
+    "screen": "PhuongTienNgheGameFragment"
+  },
+  {
+    "id": "xahoi_list_congcunghe",
+    "subject": "xahoi",
+    "title": {
+      "vi": "Công cụ nghề",
+      "en": "Work Tools"
+    },
+    "difficulty": "C",
+    "free": false,
+    "screen": "CongCungHeGameFragment"
+  },
+  {
+    "id": "xahoi_list_hoatdongnguyhiem",
+    "subject": "xahoi",
+    "title": {
+      "vi": "Hoạt động nguy hiểm",
+      "en": "Dangerous Activities"
+    },
+    "difficulty": "C",
+    "free": false,
+    "screen": "HoatDongNguyHiemGameFragment"
+  },
+  {
+    "id": "xahoi_list_sokhancap",
+    "subject": "xahoi",
+    "title": {
+      "vi": "Số khẩn cấp",
+      "en": "Emergency Numbers"
+    },
+    "difficulty": "C",
+    "free": false,
+    "screen": "SoKhanCapGameFragment"
+  },
+  {
+    "id": "xahoi_list_dungthangmay",
+    "subject": "xahoi",
+    "title": {
+      "vi": "Dùng thang máy",
+      "en": "Elevator"
+    },
+    "difficulty": "C",
+    "free": false,
+    "screen": "DungThangMayGameFragment"
+  },
+  {
+    "id": "xahoi_list_tinhhuongruatay",
+    "subject": "xahoi",
+    "title": {
+      "vi": "Tình huống rửa tay",
+      "en": "Handwashing Situations"
+    },
+    "difficulty": "C",
+    "free": false,
+    "screen": "hub"
+  },
+  {
+    "id": "xahoi_list_divesinh",
+    "subject": "xahoi",
+    "title": {
+      "vi": "Đi vệ sinh",
+      "en": "Use the Toilet"
+    },
+    "difficulty": "C",
+    "free": false,
+    "screen": "DiVeSinhGameFragment"
+  },
+  {
+    "id": "xahoi_list_catmongtay",
+    "subject": "xahoi",
+    "title": {
+      "vi": "Cắt móng tay",
+      "en": "Trim Your Nails"
+    },
+    "difficulty": "C",
+    "free": false,
+    "screen": "hub"
+  },
+  {
+    "id": "xahoi_list_goidau",
+    "subject": "xahoi",
+    "title": {
+      "vi": "Gội đầu",
+      "en": "Wash Your Hair"
+    },
+    "difficulty": "C",
+    "free": false,
+    "screen": "hub"
+  },
+  {
+    "id": "xahoi_list_tam",
+    "subject": "xahoi",
+    "title": {
+      "vi": "Tắm",
+      "en": "Take a Shower"
+    },
+    "difficulty": "C",
+    "free": false,
+    "screen": "hub"
+  }
+]

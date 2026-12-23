@@ -1,0 +1,613 @@
+[
+  {
+    "id": "tapvietchuthuong_list_main",
+    "name": "Chữ thường",
+    "glyphs": [
+      {
+        "char": "a",
+        "strokes": [
+          "nét cong kín",
+          "nét móc"
+        ]
+      },
+      {
+        "char": "ă",
+        "strokes": [
+          "nét cong kín",
+          "nét móc",
+          "dấu móc"
+        ]
+      },
+      {
+        "char": "â",
+        "strokes": [
+          "nét cong kín",
+          "nét móc",
+          "dấu mũ"
+        ]
+      },
+      {
+        "char": "b",
+        "strokes": [
+          "nét khuyết trên",
+          "nét thắt"
+        ]
+      },
+      {
+        "char": "c",
+        "strokes": [
+          "nét cong hở"
+        ]
+      },
+      {
+        "char": "d",
+        "strokes": [
+          "nét cong",
+          "nét sổ"
+        ]
+      },
+      {
+        "char": "đ",
+        "strokes": [
+          "nét cong",
+          "nét sổ",
+          "nét ngang"
+        ]
+      },
+      {
+        "char": "e",
+        "strokes": [
+          "nét cong hở",
+          "nét ngang"
+        ]
+      },
+      {
+        "char": "ê",
+        "strokes": [
+          "nét cong hở",
+          "nét ngang",
+          "dấu mũ"
+        ]
+      },
+      {
+        "char": "g",
+        "strokes": [
+          "nét tròn",
+          "nét khuyết dưới"
+        ]
+      },
+      {
+        "char": "h",
+        "strokes": [
+          "nét sổ",
+          "nét cong"
+        ]
+      },
+      {
+        "char": "i",
+        "strokes": [
+          "nét sổ",
+          "nét chấm"
+        ]
+      },
+      {
+        "char": "k",
+        "strokes": [
+          "nét sổ",
+          "nét xiên",
+          "nét móc"
+        ]
+      },
+      {
+        "char": "l",
+        "strokes": [
+          "nét sổ",
+          "nét móc"
+        ]
+      },
+      {
+        "char": "m",
+        "strokes": [
+          "nét móc",
+          "nét khuyết",
+          "nét khuyết"
+        ]
+      },
+      {
+        "char": "n",
+        "strokes": [
+          "nét móc",
+          "nét khuyết"
+        ]
+      },
+      {
+        "char": "o",
+        "strokes": [
+          "nét cong kín"
+        ]
+      },
+      {
+        "char": "ô",
+        "strokes": [
+          "nét cong kín",
+          "dấu mũ"
+        ]
+      },
+      {
+        "char": "ơ",
+        "strokes": [
+          "nét cong kín",
+          "dấu râu"
+        ]
+      },
+      {
+        "char": "p",
+        "strokes": [
+          "nét sổ",
+          "nét khuyết"
+        ]
+      },
+      {
+        "char": "q",
+        "strokes": [
+          "nét cong kín",
+          "nét sổ"
+        ]
+      },
+      {
+        "char": "r",
+        "strokes": [
+          "nét sổ",
+          "nét cong"
+        ]
+      },
+      {
+        "char": "s",
+        "strokes": [
+          "nét cong trái",
+          "nét cong phải"
+        ]
+      },
+      {
+        "char": "t",
+        "strokes": [
+          "nét sổ",
+          "nét ngang"
+        ]
+      },
+      {
+        "char": "u",
+        "strokes": [
+          "nét móc",
+          "nét móc"
+        ]
+      },
+      {
+        "char": "ư",
+        "strokes": [
+          "nét móc",
+          "nét móc",
+          "dấu râu"
+        ]
+      },
+      {
+        "char": "v",
+        "strokes": [
+          "nét xiên xuống",
+          "nét xiên lên"
+        ]
+      },
+      {
+        "char": "x",
+        "strokes": [
+          "nét xiên phải",
+          "nét xiên trái"
+        ]
+      },
+      {
+        "char": "y",
+        "strokes": [
+          "nét móc",
+          "nét xiên"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "tapvietchuhoa_list_main",
+    "name": "Chữ hoa",
+    "glyphs": [
+      {
+        "char": "A",
+        "strokes": [
+          "nét xiên phải",
+          "nét xiên trái",
+          "nét ngang"
+        ]
+      },
+      {
+        "char": "B",
+        "strokes": [
+          "nét sổ",
+          "nét cong trên",
+          "nét cong dưới"
+        ]
+      },
+      {
+        "char": "C",
+        "strokes": [
+          "nét cong hở"
+        ]
+      },
+      {
+        "char": "D",
+        "strokes": [
+          "nét sổ",
+          "nét cong"
+        ]
+      },
+      {
+        "char": "E",
+        "strokes": [
+          "nét sổ",
+          "nét ngang trên",
+          "nét ngang giữa",
+          "nét ngang dưới"
+        ]
+      },
+      {
+        "char": "G",
+        "strokes": [
+          "nét cong",
+          "nét ngang"
+        ]
+      },
+      {
+        "char": "H",
+        "strokes": [
+          "nét sổ trái",
+          "nét sổ phải",
+          "nét ngang"
+        ]
+      },
+      {
+        "char": "I",
+        "strokes": [
+          "nét sổ",
+          "nét ngang trên",
+          "nét ngang dưới"
+        ]
+      },
+      {
+        "char": "K",
+        "strokes": [
+          "nét sổ",
+          "nét xiên trên",
+          "nét xiên dưới"
+        ]
+      },
+      {
+        "char": "L",
+        "strokes": [
+          "nét sổ",
+          "nét ngang"
+        ]
+      },
+      {
+        "char": "M",
+        "strokes": [
+          "nét sổ",
+          "nét xiên",
+          "nét xiên",
+          "nét sổ"
+        ]
+      },
+      {
+        "char": "N",
+        "strokes": [
+          "nét sổ",
+          "nét xiên",
+          "nét sổ"
+        ]
+      },
+      {
+        "char": "O",
+        "strokes": [
+          "nét cong kín"
+        ]
+      },
+      {
+        "char": "P",
+        "strokes": [
+          "nét sổ",
+          "nét cong"
+        ]
+      },
+      {
+        "char": "Q",
+        "strokes": [
+          "nét cong kín",
+          "nét sổ chéo"
+        ]
+      },
+      {
+        "char": "R",
+        "strokes": [
+          "nét sổ",
+          "nét cong",
+          "nét xiên"
+        ]
+      },
+      {
+        "char": "S",
+        "strokes": [
+          "nét cong trên",
+          "nét cong dưới"
+        ]
+      },
+      {
+        "char": "T",
+        "strokes": [
+          "nét ngang",
+          "nét sổ"
+        ]
+      },
+      {
+        "char": "U",
+        "strokes": [
+          "nét sổ",
+          "nét cong",
+          "nét sổ"
+        ]
+      },
+      {
+        "char": "V",
+        "strokes": [
+          "nét xiên xuống",
+          "nét xiên lên"
+        ]
+      },
+      {
+        "char": "X",
+        "strokes": [
+          "nét xiên phải",
+          "nét xiên trái"
+        ]
+      },
+      {
+        "char": "Y",
+        "strokes": [
+          "nét xiên",
+          "nét xiên",
+          "nét sổ"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "tapvietchuhoa2_list_main",
+    "name": "Chữ hoa nâng cao",
+    "glyphs": [
+      {
+        "char": "Ă",
+        "strokes": [
+          "nét xiên phải",
+          "nét xiên trái",
+          "nét ngang",
+          "dấu móc"
+        ]
+      },
+      {
+        "char": "Â",
+        "strokes": [
+          "nét xiên phải",
+          "nét xiên trái",
+          "nét ngang",
+          "dấu mũ"
+        ]
+      },
+      {
+        "char": "Đ",
+        "strokes": [
+          "nét sổ",
+          "nét cong",
+          "nét ngang giữa"
+        ]
+      },
+      {
+        "char": "Ê",
+        "strokes": [
+          "nét sổ",
+          "nét ngang trên",
+          "nét ngang giữa",
+          "nét ngang dưới",
+          "dấu mũ"
+        ]
+      },
+      {
+        "char": "Ô",
+        "strokes": [
+          "nét cong kín",
+          "dấu mũ"
+        ]
+      },
+      {
+        "char": "Ơ",
+        "strokes": [
+          "nét cong kín",
+          "dấu râu"
+        ]
+      },
+      {
+        "char": "Ư",
+        "strokes": [
+          "nét sổ",
+          "nét cong",
+          "nét sổ",
+          "dấu râu"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "tapvietso_list_main",
+    "name": "Chữ số",
+    "glyphs": [
+      {
+        "char": "0",
+        "strokes": [
+          "nét cong kín"
+        ]
+      },
+      {
+        "char": "1",
+        "strokes": [
+          "nét xiên",
+          "nét sổ"
+        ]
+      },
+      {
+        "char": "2",
+        "strokes": [
+          "nét cong",
+          "nét xiên",
+          "nét ngang"
+        ]
+      },
+      {
+        "char": "3",
+        "strokes": [
+          "nét cong trên",
+          "nét cong dưới"
+        ]
+      },
+      {
+        "char": "4",
+        "strokes": [
+          "nét sổ",
+          "nét ngang",
+          "nét sổ"
+        ]
+      },
+      {
+        "char": "5",
+        "strokes": [
+          "nét sổ",
+          "nét cong",
+          "nét ngang"
+        ]
+      },
+      {
+        "char": "6",
+        "strokes": [
+          "nét cong",
+          "nét vòng kín"
+        ]
+      },
+      {
+        "char": "7",
+        "strokes": [
+          "nét ngang",
+          "nét xiên"
+        ]
+      },
+      {
+        "char": "8",
+        "strokes": [
+          "nét vòng trên",
+          "nét vòng dưới"
+        ]
+      },
+      {
+        "char": "9",
+        "strokes": [
+          "nét vòng kín",
+          "nét sổ"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "tapvietso2_list_main",
+    "name": "Chữ số nâng cao",
+    "glyphs": [
+      {
+        "char": "10",
+        "strokes": [
+          "số 1",
+          "số 0"
+        ]
+      },
+      {
+        "char": "11",
+        "strokes": [
+          "số 1",
+          "số 1"
+        ]
+      },
+      {
+        "char": "12",
+        "strokes": [
+          "số 1",
+          "số 2"
+        ]
+      },
+      {
+        "char": "13",
+        "strokes": [
+          "số 1",
+          "số 3"
+        ]
+      },
+      {
+        "char": "14",
+        "strokes": [
+          "số 1",
+          "số 4"
+        ]
+      },
+      {
+        "char": "15",
+        "strokes": [
+          "số 1",
+          "số 5"
+        ]
+      },
+      {
+        "char": "16",
+        "strokes": [
+          "số 1",
+          "số 6"
+        ]
+      },
+      {
+        "char": "17",
+        "strokes": [
+          "số 1",
+          "số 7"
+        ]
+      },
+      {
+        "char": "18",
+        "strokes": [
+          "số 1",
+          "số 8"
+        ]
+      },
+      {
+        "char": "19",
+        "strokes": [
+          "số 1",
+          "số 9"
+        ]
+      },
+      {
+        "char": "20",
+        "strokes": [
+          "số 2",
+          "số 0"
+        ]
+      }
+    ]
+  }
+]

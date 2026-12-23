@@ -1,0 +1,899 @@
+[
+  {
+    "id": "nhanbiet_list_bongbay",
+    "subject": "nhanbiet",
+    "title": {
+      "vi": "Đập bóng bay",
+      "en": "tap balloon"
+    },
+    "difficulty": "A",
+    "free": false,
+    "screen": "BalloonGameFragment",
+    "mechanic": "match",
+    "objective_vi": "Chạm quả bóng đang vẽ đúng vật được yêu cầu.",
+    "practice": [
+      {
+        "prompt_vi": "Quả bóng nào vẽ con cá?",
+        "answer": "con cá"
+      },
+      {
+        "prompt_vi": "Quả bóng nào vẽ bông hoa?",
+        "answer": "bông hoa"
+      }
+    ]
+  },
+  {
+    "id": "nhanbiet_list_bongnuoc",
+    "subject": "nhanbiet",
+    "title": {
+      "vi": "Bóng nước",
+      "en": "bubble"
+    },
+    "difficulty": "A",
+    "free": false,
+    "screen": "BubbleGameFragment",
+    "mechanic": "match",
+    "objective_vi": "Chọn bong bóng nước có hình giống vật mẫu.",
+    "practice": [
+      {
+        "prompt_vi": "Bong bóng nào có hình chiếc mũ?",
+        "answer": "mũ"
+      },
+      {
+        "prompt_vi": "Bong bóng nào có hình quả bóng?",
+        "answer": "quả bóng"
+      }
+    ]
+  },
+  {
+    "id": "nhanbiet_list_ghephinhten",
+    "subject": "nhanbiet",
+    "title": {
+      "vi": "Ghép tên hình",
+      "en": "picture name combination"
+    },
+    "difficulty": "B",
+    "free": false,
+    "screen": "Puzzle2GameFragment",
+    "mechanic": "match",
+    "objective_vi": "Ghép mỗi bức tranh với đúng tên của vật trong tranh.",
+    "practice": [
+      {
+        "prompt_vi": "Hình con gà ghép với tên nào?",
+        "answer": "gà"
+      },
+      {
+        "prompt_vi": "Hình cái kéo ghép với tên nào?",
+        "answer": "kéo"
+      }
+    ]
+  },
+  {
+    "id": "nhanbiet_list_kinhlup",
+    "subject": "nhanbiet",
+    "title": {
+      "vi": "Kính lúp",
+      "en": "magnifying glass"
+    },
+    "difficulty": "A",
+    "free": false,
+    "screen": "MagnifyGameFragment",
+    "mechanic": "match",
+    "objective_vi": "Nhìn vùng được kính lúp phóng to và chọn đúng tên vật.",
+    "practice": [
+      {
+        "prompt_vi": "Vật có vỏ xoáy và bò chậm là con gì?",
+        "answer": "ốc sên"
+      },
+      {
+        "prompt_vi": "Vật tròn màu vàng có tia sáng là gì?",
+        "answer": "mặt trời"
+      }
+    ]
+  },
+  {
+    "id": "nhanbiet_list_hinhvabong",
+    "subject": "nhanbiet",
+    "title": {
+      "vi": "Hình và bóng",
+      "en": "picture and shadow"
+    },
+    "difficulty": "C",
+    "free": false,
+    "screen": "ShadowGameFragment",
+    "mechanic": "match",
+    "objective_vi": "Nối mỗi vật với bóng đổ có cùng đường viền.",
+    "practice": [
+      {
+        "prompt_vi": "Bóng có hai tai dài thuộc con gì?",
+        "answer": "thỏ"
+      },
+      {
+        "prompt_vi": "Bóng tròn có cuống ngắn thuộc quả gì?",
+        "answer": "táo"
+      }
+    ]
+  },
+  {
+    "id": "nhanbiet_list_ghephinhngang",
+    "subject": "nhanbiet",
+    "title": {
+      "vi": "Ghép hình ngang",
+      "en": "horizontal puzzle"
+    },
+    "difficulty": "B",
+    "free": false,
+    "screen": "Scroll3GameFragment",
+    "mechanic": "puzzle",
+    "objective_vi": "Trượt các mảnh ngang để ghép thành một hình hoàn chỉnh.",
+    "practice": [
+      {
+        "prompt_vi": "Ba mảnh ghép xong ra con vật nào có mỏ dẹt?",
+        "answer": "vịt"
+      },
+      {
+        "prompt_vi": "Mảnh giữa của bông hoa là phần nào?",
+        "answer": "nhụy hoa"
+      }
+    ]
+  },
+  {
+    "id": "nhanbiet_list_xepthanhngang",
+    "subject": "nhanbiet",
+    "title": {
+      "vi": "Xếp thanh ngang",
+      "en": "horizontal bar puzzle"
+    },
+    "difficulty": "C",
+    "free": false,
+    "screen": "BarHorizontalGameFragment",
+    "mechanic": "puzzle",
+    "objective_vi": "Xếp các thanh ngang đúng hàng để bức tranh hiện rõ.",
+    "practice": [
+      {
+        "prompt_vi": "Thanh vẽ mây đặt ở hàng nào?",
+        "answer": "hàng trên"
+      },
+      {
+        "prompt_vi": "Thanh vẽ cỏ đặt ở hàng nào?",
+        "answer": "hàng dưới"
+      }
+    ]
+  },
+  {
+    "id": "nhanbiet_list_xepthanhdoc",
+    "subject": "nhanbiet",
+    "title": {
+      "vi": "Xếp thanh dọc",
+      "en": "vertical bar puzzle"
+    },
+    "difficulty": "C",
+    "free": false,
+    "screen": "BarVerticalGameFragment",
+    "mechanic": "puzzle",
+    "objective_vi": "Xếp các thanh dọc đúng cột để hoàn thành bức tranh.",
+    "practice": [
+      {
+        "prompt_vi": "Cột có cái cây nằm ở phía nào?",
+        "answer": "bên trái"
+      },
+      {
+        "prompt_vi": "Cột có ngôi nhà nằm ở phía nào?",
+        "answer": "bên phải"
+      }
+    ]
+  },
+  {
+    "id": "nhanbiet_list_remdoc",
+    "subject": "nhanbiet",
+    "title": {
+      "vi": "Rèm dọc",
+      "en": "vertical curtain"
+    },
+    "difficulty": "A",
+    "free": false,
+    "screen": "Curtain1GameFragment",
+    "mechanic": "match",
+    "objective_vi": "Kéo rèm dọc sang hai bên và gọi tên vật đứng sau rèm.",
+    "practice": [
+      {
+        "prompt_vi": "Sau rèm là con vật kêu meo meo. Đó là con gì?",
+        "answer": "mèo"
+      },
+      {
+        "prompt_vi": "Sau rèm là quả dài màu vàng. Đó là quả gì?",
+        "answer": "chuối"
+      }
+    ]
+  },
+  {
+    "id": "nhanbiet_list_remngang",
+    "subject": "nhanbiet",
+    "title": {
+      "vi": "Rèm ngang",
+      "en": "horizontal curtain"
+    },
+    "difficulty": "A",
+    "free": false,
+    "screen": "Curtain2GameFragment",
+    "mechanic": "match",
+    "objective_vi": "Kéo rèm ngang lên và gọi tên đồ vật vừa hiện ra.",
+    "practice": [
+      {
+        "prompt_vi": "Vật có bốn chân để ngồi là gì?",
+        "answer": "ghế"
+      },
+      {
+        "prompt_vi": "Vật tròn dùng để đá khi chơi là gì?",
+        "answer": "bóng"
+      }
+    ]
+  },
+  {
+    "id": "nhanbiet_list_phanbiet",
+    "subject": "nhanbiet",
+    "title": {
+      "vi": "Phân biệt",
+      "en": "recognition"
+    },
+    "difficulty": "A",
+    "free": false,
+    "screen": "PhanBietGameFragment",
+    "mechanic": "match",
+    "objective_vi": "So hai hình gần giống nhau và chọn hình đúng với tên được nêu.",
+    "practice": [
+      {
+        "prompt_vi": "Hình nào là con chó, không phải con mèo?",
+        "answer": "chó"
+      },
+      {
+        "prompt_vi": "Hình nào là chiếc lá, không phải bông hoa?",
+        "answer": "lá"
+      }
+    ]
+  },
+  {
+    "id": "nhanbiet_list_canhcua",
+    "subject": "nhanbiet",
+    "title": {
+      "vi": "Cánh cửa",
+      "en": "door"
+    },
+    "difficulty": "B",
+    "free": false,
+    "screen": "DoorGameFragment",
+    "mechanic": "match",
+    "objective_vi": "Mở cánh cửa đang giấu đúng đồ vật được gọi tên.",
+    "practice": [
+      {
+        "prompt_vi": "Cửa nào giấu chiếc ô tô?",
+        "answer": "ô tô"
+      },
+      {
+        "prompt_vi": "Cửa nào giấu quả dưa hấu?",
+        "answer": "dưa hấu"
+      }
+    ]
+  },
+  {
+    "id": "nhanbiet_list_xoayhinh",
+    "subject": "nhanbiet",
+    "title": {
+      "vi": "Xoay hình",
+      "en": "Shape rotation"
+    },
+    "difficulty": "C",
+    "free": false,
+    "screen": "RotationGameFragment",
+    "mechanic": "puzzle",
+    "objective_vi": "Xoay hình cho đến khi vật trở về đúng chiều quen thuộc.",
+    "practice": [
+      {
+        "prompt_vi": "Mũi tên chỉ lên trời thì chiều đúng là gì?",
+        "answer": "hướng lên"
+      },
+      {
+        "prompt_vi": "Ngôi nhà có mái ở trên thì chiều đúng là gì?",
+        "answer": "mái ở trên"
+      }
+    ]
+  },
+  {
+    "id": "nhanbiet_list_phoido",
+    "subject": "nhanbiet",
+    "title": {
+      "vi": "Phơi đồ",
+      "en": "hang clothes"
+    },
+    "difficulty": "C",
+    "free": false,
+    "screen": "DryGameFragment",
+    "mechanic": "drag",
+    "objective_vi": "Kéo từng món quần áo lên đúng chỗ trên dây phơi.",
+    "practice": [
+      {
+        "prompt_vi": "Món nào được phơi trên dây, áo hay quả táo?",
+        "answer": "áo"
+      },
+      {
+        "prompt_vi": "Món nào được phơi trên dây, khăn hay quả bóng?",
+        "answer": "khăn"
+      }
+    ]
+  },
+  {
+    "id": "nhanbiet_list_ruottraicay",
+    "subject": "nhanbiet",
+    "title": {
+      "vi": "Ruột trái cây",
+      "en": "fruit pulp"
+    },
+    "difficulty": "B",
+    "free": false,
+    "screen": "InsideGameFragment",
+    "mechanic": "match",
+    "objective_vi": "Nhìn phần ruột và chọn đúng quả có ruột như vậy.",
+    "practice": [
+      {
+        "prompt_vi": "Ruột đỏ, nhiều hạt đen, vỏ xanh sọc là quả gì?",
+        "answer": "dưa hấu"
+      },
+      {
+        "prompt_vi": "Ruột vàng chia múi, vỏ màu cam là quả gì?",
+        "answer": "cam"
+      }
+    ]
+  },
+  {
+    "id": "nhanbiet_list_tudo",
+    "subject": "nhanbiet",
+    "title": {
+      "vi": "Tủ đồ",
+      "en": "wardrobe"
+    },
+    "difficulty": "B",
+    "free": false,
+    "screen": "StorageGameFragment",
+    "mechanic": "drag",
+    "objective_vi": "Kéo mỗi món đồ vào đúng ngăn trong tủ.",
+    "practice": [
+      {
+        "prompt_vi": "Mũ được cất ở ngăn nào?",
+        "answer": "ngăn trên"
+      },
+      {
+        "prompt_vi": "Giày được cất ở ngăn nào?",
+        "answer": "ngăn dưới"
+      }
+    ]
+  },
+  {
+    "id": "nhanbiet_list_upcoc",
+    "subject": "nhanbiet",
+    "title": {
+      "vi": "Úp cốc",
+      "en": "Shell game"
+    },
+    "difficulty": "B",
+    "free": false,
+    "screen": "ShellGameFragment",
+    "mechanic": "memory",
+    "objective_vi": "Nhớ vật vừa úp dưới cốc và chỉ đúng chiếc cốc đó.",
+    "practice": [
+      {
+        "prompt_vi": "Quả bóng vừa nằm dưới cốc bên trái. Chọn cốc nào?",
+        "answer": "cốc trái"
+      },
+      {
+        "prompt_vi": "Sau khi đổi chỗ, bóng nằm dưới cốc giữa. Chọn cốc nào?",
+        "answer": "cốc giữa"
+      }
+    ]
+  },
+  {
+    "id": "nhanbiet_list_ongnhom",
+    "subject": "nhanbiet",
+    "title": {
+      "vi": "Ống nhòm",
+      "en": "binoculars"
+    },
+    "difficulty": "C",
+    "free": false,
+    "screen": "BinocularsGameFragment",
+    "mechanic": "match",
+    "objective_vi": "Soi ống nhòm và tìm đúng vật được mô tả trong khung nhìn.",
+    "practice": [
+      {
+        "prompt_vi": "Trong khung nhìn, con vật có vòi dài là gì?",
+        "answer": "voi"
+      },
+      {
+        "prompt_vi": "Trong khung nhìn, con vật có cánh đang bay là gì?",
+        "answer": "chim"
+      }
+    ]
+  },
+  {
+    "id": "nhanbiet_list_veduongvien",
+    "subject": "nhanbiet",
+    "title": {
+      "vi": "Vẽ đường viền",
+      "en": "draw outline"
+    },
+    "difficulty": "C",
+    "free": false,
+    "screen": "TracingGameFragment",
+    "mechanic": "draw",
+    "objective_vi": "Tô theo đường viền để hiện rõ hình của vật.",
+    "practice": [
+      {
+        "prompt_vi": "Nét viền có thân tròn và hai tai tròn là con gì?",
+        "answer": "gấu"
+      },
+      {
+        "prompt_vi": "Nét viền có mái tam giác và thân chữ nhật là vật gì?",
+        "answer": "ngôi nhà"
+      }
+    ]
+  },
+  {
+    "id": "nhanbiet_list_xephinh4mieng",
+    "subject": "nhanbiet",
+    "title": {
+      "vi": "Xếp hình 4 miếng",
+      "en": "4 pieces puzzle"
+    },
+    "difficulty": "C",
+    "free": false,
+    "screen": "Puzzle4GameFragment",
+    "mechanic": "puzzle",
+    "objective_vi": "Xếp bốn mảnh vào đúng vị trí để thành một hình.",
+    "practice": [
+      {
+        "prompt_vi": "Bốn mảnh ghép xong ra con vật nào có sừng?",
+        "answer": "bò"
+      },
+      {
+        "prompt_vi": "Mảnh góc trên của mặt trời là phần nào?",
+        "answer": "tia sáng"
+      }
+    ]
+  },
+  {
+    "id": "nhanbiet_list_latthehinh",
+    "subject": "nhanbiet",
+    "title": {
+      "vi": "Lật thẻ hình",
+      "en": "flip card"
+    },
+    "difficulty": "A",
+    "free": false,
+    "screen": "CardGameFragment",
+    "mechanic": "memory",
+    "objective_vi": "Lật thẻ và tìm hai hình giống hệt nhau.",
+    "practice": [
+      {
+        "prompt_vi": "Thẻ ngôi sao cần úp với thẻ nào?",
+        "answer": "ngôi sao"
+      },
+      {
+        "prompt_vi": "Thẻ trái tim cần úp với thẻ nào?",
+        "answer": "trái tim"
+      }
+    ]
+  },
+  {
+    "id": "taptrung_list_bongbay",
+    "subject": "nhanbiet",
+    "title": {
+      "vi": "Đập bóng bay",
+      "en": "tap balloon"
+    },
+    "difficulty": "A",
+    "free": false,
+    "screen": "BalloonGameFragment",
+    "mechanic": "match",
+    "objective_vi": "Giữ mắt theo quả bóng đang bay và chạm đúng quả được yêu cầu.",
+    "practice": [
+      {
+        "prompt_vi": "Quả bóng nào đang vẽ chiếc thuyền?",
+        "answer": "thuyền"
+      },
+      {
+        "prompt_vi": "Quả bóng nào đang vẽ cái cây?",
+        "answer": "cây"
+      }
+    ]
+  },
+  {
+    "id": "taptrung_list_bongnuoc",
+    "subject": "nhanbiet",
+    "title": {
+      "vi": "Bóng nước",
+      "en": "bubble"
+    },
+    "difficulty": "A",
+    "free": false,
+    "screen": "BubbleGameFragment",
+    "mechanic": "match",
+    "objective_vi": "Theo dõi bong bóng nổi lên và chạm bong bóng đúng hình.",
+    "practice": [
+      {
+        "prompt_vi": "Bong bóng nào vẽ con rùa?",
+        "answer": "rùa"
+      },
+      {
+        "prompt_vi": "Bong bóng nào vẽ cái ly?",
+        "answer": "ly"
+      }
+    ]
+  },
+  {
+    "id": "taptrung_list_ghephinhten",
+    "subject": "nhanbiet",
+    "title": {
+      "vi": "Ghép tên hình",
+      "en": "picture name combination"
+    },
+    "difficulty": "B",
+    "free": false,
+    "screen": "Puzzle2GameFragment",
+    "mechanic": "match",
+    "objective_vi": "Nhìn kỹ từng hình rồi ghép với tên không bị nhầm.",
+    "practice": [
+      {
+        "prompt_vi": "Hình cái muỗng ghép với tên nào?",
+        "answer": "muỗng"
+      },
+      {
+        "prompt_vi": "Hình con cua ghép với tên nào?",
+        "answer": "cua"
+      }
+    ]
+  },
+  {
+    "id": "taptrung_list_hinhvabong",
+    "subject": "nhanbiet",
+    "title": {
+      "vi": "Hình và bóng",
+      "en": "picture and shadow"
+    },
+    "difficulty": "C",
+    "free": false,
+    "screen": "Shadow2GameFragment",
+    "mechanic": "match",
+    "objective_vi": "So bóng đổ với vật thật và chọn cặp có cùng đường viền.",
+    "practice": [
+      {
+        "prompt_vi": "Bóng có càng và mai tròn là của con gì?",
+        "answer": "cua"
+      },
+      {
+        "prompt_vi": "Bóng có quai và thân cao là của vật gì?",
+        "answer": "ấm"
+      }
+    ]
+  },
+  {
+    "id": "taptrung_list_ghephinhngang",
+    "subject": "nhanbiet",
+    "title": {
+      "vi": "Ghép hình ngang",
+      "en": "horizontal puzzle"
+    },
+    "difficulty": "B",
+    "free": false,
+    "screen": "Scroll3GameFragment",
+    "mechanic": "puzzle",
+    "objective_vi": "Chỉnh từng dải ngang để các nét liền thành một vật quen thuộc.",
+    "practice": [
+      {
+        "prompt_vi": "Các dải ghép xong ra phương tiện nào có hai bánh?",
+        "answer": "xe đạp"
+      },
+      {
+        "prompt_vi": "Dải giữa của con cá là phần nào?",
+        "answer": "thân cá"
+      }
+    ]
+  },
+  {
+    "id": "taptrung_list_xepthanhngang",
+    "subject": "nhanbiet",
+    "title": {
+      "vi": "Xếp thanh ngang",
+      "en": "horizontal bar puzzle"
+    },
+    "difficulty": "C",
+    "free": false,
+    "screen": "BarHorizontalGameFragment",
+    "mechanic": "puzzle",
+    "objective_vi": "Sắp các thanh ngang đúng cảnh, không đảo hàng trên với hàng dưới.",
+    "practice": [
+      {
+        "prompt_vi": "Mặt trời nằm ở thanh nào?",
+        "answer": "thanh trên"
+      },
+      {
+        "prompt_vi": "Mặt đường nằm ở thanh nào?",
+        "answer": "thanh dưới"
+      }
+    ]
+  },
+  {
+    "id": "taptrung_list_xepthanhdoc",
+    "subject": "nhanbiet",
+    "title": {
+      "vi": "Xếp thanh dọc",
+      "en": "vertical bar puzzle"
+    },
+    "difficulty": "C",
+    "free": false,
+    "screen": "BarVerticalGameFragment",
+    "mechanic": "puzzle",
+    "objective_vi": "Đặt các thanh dọc từ trái sang phải cho đúng hình.",
+    "practice": [
+      {
+        "prompt_vi": "Cột vẽ cánh cửa nằm ở đâu trên mặt nhà?",
+        "answer": "chính giữa"
+      },
+      {
+        "prompt_vi": "Cột vẽ ống khói nằm ở đâu?",
+        "answer": "trên mái"
+      }
+    ]
+  },
+  {
+    "id": "taptrung_list_remdoc",
+    "subject": "nhanbiet",
+    "title": {
+      "vi": "Rèm dọc",
+      "en": "vertical curtain"
+    },
+    "difficulty": "A",
+    "free": false,
+    "screen": "Curtain1GameFragment",
+    "mechanic": "match",
+    "objective_vi": "Mở từng tấm rèm dọc và gọi đúng tên vật bị che.",
+    "practice": [
+      {
+        "prompt_vi": "Vật bị che có bốn bánh và vô lăng là gì?",
+        "answer": "ô tô"
+      },
+      {
+        "prompt_vi": "Vật bị che có từng trang giấy là gì?",
+        "answer": "sách"
+      }
+    ]
+  },
+  {
+    "id": "taptrung_list_remngang",
+    "subject": "nhanbiet",
+    "title": {
+      "vi": "Rèm ngang",
+      "en": "horizontal curtain"
+    },
+    "difficulty": "A",
+    "free": false,
+    "screen": "Curtain2GameFragment",
+    "mechanic": "match",
+    "objective_vi": "Vén rèm ngang từng nấc và nhận ra hình đang lộ dần.",
+    "practice": [
+      {
+        "prompt_vi": "Phần lộ ra có tai dài. Con vật là gì?",
+        "answer": "thỏ"
+      },
+      {
+        "prompt_vi": "Phần lộ ra có cánh và mỏ. Con vật là gì?",
+        "answer": "chim"
+      }
+    ]
+  },
+  {
+    "id": "taptrung_list_phanbiet",
+    "subject": "nhanbiet",
+    "title": {
+      "vi": "Phân biệt",
+      "en": "recognition"
+    },
+    "difficulty": "A",
+    "free": false,
+    "screen": "PhanBietGameFragment",
+    "mechanic": "match",
+    "objective_vi": "Tìm điểm khác giữa hai hình và chọn hình đúng yêu cầu.",
+    "practice": [
+      {
+        "prompt_vi": "Hình nào là mặt trời, không phải mặt trăng?",
+        "answer": "mặt trời"
+      },
+      {
+        "prompt_vi": "Hình nào là cái tô, không phải cái đĩa?",
+        "answer": "tô"
+      }
+    ]
+  },
+  {
+    "id": "taptrung_list_canhcua",
+    "subject": "nhanbiet",
+    "title": {
+      "vi": "Cánh cửa",
+      "en": "door"
+    },
+    "difficulty": "B",
+    "free": false,
+    "screen": "DoorGameFragment",
+    "mechanic": "match",
+    "objective_vi": "Chọn đúng cửa khi sau mỗi cửa là một đồ vật khác nhau.",
+    "practice": [
+      {
+        "prompt_vi": "Cửa nào có quả chuối phía sau?",
+        "answer": "chuối"
+      },
+      {
+        "prompt_vi": "Cửa nào có chiếc mũ phía sau?",
+        "answer": "mũ"
+      }
+    ]
+  },
+  {
+    "id": "taptrung_list_phoido",
+    "subject": "nhanbiet",
+    "title": {
+      "vi": "Phơi đồ",
+      "en": "hang clothes"
+    },
+    "difficulty": "C",
+    "free": false,
+    "screen": "DryGameFragment",
+    "mechanic": "drag",
+    "objective_vi": "Kéo đúng món quần áo lên kẹp trên dây phơi.",
+    "practice": [
+      {
+        "prompt_vi": "Món nào phơi được, áo sơ mi hay quả bóng?",
+        "answer": "áo sơ mi"
+      },
+      {
+        "prompt_vi": "Món nào phơi được, chiếc váy hay quyển sách?",
+        "answer": "váy"
+      }
+    ]
+  },
+  {
+    "id": "taptrung_list_ruottraicay",
+    "subject": "nhanbiet",
+    "title": {
+      "vi": "Ruột trái cây",
+      "en": "fruit pulp"
+    },
+    "difficulty": "B",
+    "free": false,
+    "screen": "InsideGameFragment",
+    "mechanic": "match",
+    "objective_vi": "Nhìn màu ruột và hạt để đoán đúng quả bên ngoài.",
+    "practice": [
+      {
+        "prompt_vi": "Ruột vàng, một hạt lớn là quả gì?",
+        "answer": "xoài"
+      },
+      {
+        "prompt_vi": "Quả tròn nhỏ, vỏ nâu nhạt, cùi trắng trong có hạt đen bóng là quả gì?",
+        "answer": "nhãn"
+      }
+    ]
+  },
+  {
+    "id": "taptrung_list_tudo",
+    "subject": "nhanbiet",
+    "title": {
+      "vi": "Tủ đồ",
+      "en": "wardrobe"
+    },
+    "difficulty": "B",
+    "free": false,
+    "screen": "StorageGameFragment",
+    "mechanic": "drag",
+    "objective_vi": "Nhìn món đồ và kéo vào ngăn tủ phù hợp với món đó.",
+    "practice": [
+      {
+        "prompt_vi": "Sách nên để ở ngăn nào?",
+        "answer": "ngăn sách"
+      },
+      {
+        "prompt_vi": "Áo nên treo ở ngăn nào?",
+        "answer": "ngăn áo"
+      }
+    ]
+  },
+  {
+    "id": "taptrung_list_veduongvien",
+    "subject": "nhanbiet",
+    "title": {
+      "vi": "Vẽ đường viền",
+      "en": "draw outline"
+    },
+    "difficulty": "C",
+    "free": false,
+    "screen": "TracingGameFragment",
+    "mechanic": "draw",
+    "objective_vi": "Đi nét chậm theo viền rồi nhận ra hình vừa tô xong.",
+    "practice": [
+      {
+        "prompt_vi": "Viền có thân và tai cụp là con gì?",
+        "answer": "chó"
+      },
+      {
+        "prompt_vi": "Viền có thân dài và vây là con gì?",
+        "answer": "cá"
+      }
+    ]
+  },
+  {
+    "id": "taptrung_list_xoay4hinh",
+    "subject": "nhanbiet",
+    "title": {
+      "vi": "Xoay 4 hình",
+      "en": "rotate 4 pieces"
+    },
+    "difficulty": "B",
+    "free": false,
+    "screen": "Xoay4HinhGameFragment",
+    "mechanic": "puzzle",
+    "objective_vi": "Xoay từng miếng trong bốn ô cho đến khi hình khớp với mẫu.",
+    "practice": [
+      {
+        "prompt_vi": "Bánh xe phải nằm ở phía nào của xe?",
+        "answer": "phía dưới"
+      },
+      {
+        "prompt_vi": "Cánh phải nằm ở phía nào của con chim?",
+        "answer": "hai bên"
+      }
+    ]
+  },
+  {
+    "id": "nhanbiet_list_timbong",
+    "subject": "nhanbiet",
+    "title": {
+      "vi": "Tìm bóng",
+      "en": "Find animal shadows"
+    },
+    "difficulty": "A",
+    "free": false,
+    "screen": "TimBongGameFragment",
+    "mechanic": "match",
+    "objective_vi": "Tìm bóng có cùng hình với con vật đang hiện trên màn hình.",
+    "practice": [
+      {
+        "prompt_vi": "Bóng của con voi là bóng nào?",
+        "answer": "bóng voi"
+      },
+      {
+        "prompt_vi": "Bóng của con hươu cao cổ là bóng nào?",
+        "answer": "bóng hươu cao cổ"
+      }
+    ]
+  },
+  {
+    "id": "nhanbiet_list_ghinhothe",
+    "subject": "nhanbiet",
+    "title": {
+      "vi": "Ghi nhớ thẻ",
+      "en": "Card Memory"
+    },
+    "difficulty": "A",
+    "free": false,
+    "screen": "GhiNhoTheGameFragment",
+    "mechanic": "memory",
+    "objective_vi": "Lật hai thẻ mỗi lượt và nhớ vị trí các hình đã thấy.",
+    "practice": [
+      {
+        "prompt_vi": "Cặp thẻ nào cùng vẽ cái chuông?",
+        "answer": "chuông"
+      },
+      {
+        "prompt_vi": "Cặp thẻ nào cùng vẽ bông sen?",
+        "answer": "bông sen"
+      }
+    ]
+  }
+]

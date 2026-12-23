@@ -1,0 +1,8 @@
+<UserControl x:Class="projectname.Paths.cungchoi_keoco_khan" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:d="http://schemas.microsoft.com/expression/blend/2008" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" mc:Ignorable="d" FontFamily="{StaticResource PhoneFontFamilyNormal}">
+   <Grid Width="44" Height="179.7">
+              <Path Fill="#EC5555" Data="M30.3,25.2C35.7,13.7,37.5,0,22,0C8.1,0,11.3,14.4,15.8,25.4c-40.1,40.8,8.9,154.3,8.9,154.3&#xD;&#xA;	S64,72.8,30.3,25.2z">
+              </Path>
+              <Path Fill="#D64343" Data="M22,25.9c0,0,13.2,67.5,3.7,150.9C37,108,40.4,20.4,22,25.9z">
+              </Path>
+          </Grid>
+</UserControl>

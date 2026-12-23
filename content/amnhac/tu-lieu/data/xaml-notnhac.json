@@ -1,0 +1,528 @@
+[
+	{
+		"name": "Khóa Sol",
+		"thumb": "amnhac_list_khoasol",
+		"intro": [
+		  {
+			"animations": [
+			  {
+				"name": "game",
+				"game": "intro_xaml",
+				"value_xaml": "khuong_nhac",
+				"text": "khuông nhạc là 5 dòng kẻ song song cách đều nhau#dùng để viết các nốt nhạc và ký hiệu âm nhạc#dưới cùng là dòng kẻ 1 vùng giữa 2 dòng kẻ gọi là khe"
+			  }
+			]
+		  },
+		  {
+			"animations": [
+			  {
+				"name": "game",
+				"game": "intro_xaml",
+				"value_xaml": "khoa_sol",
+				"text": "Khóa sol là một ký hiệu âm nhạc rất quen thuộc#vì ký hiệu này xoắn quanh dòng kẻ thứ 2 trên khuông nhạc#chính là vị trí của nốt sol nên nó được gọi là khóa sol"
+			  }
+			]
+		  },
+		  {
+			"animations": [
+			  {
+				"name": "game",
+				"game": "intro_xaml",
+				"value_xaml": "not_nhac",
+				"text": "khóa sol để xác định tên các nốt trên khuông nhạc#quy ước cho các nhạc cụ có âm thanh cao như piano violin sáo ghita"
+			  }
+			]
+		  }
+		]
+	  },
+	  {
+		"name": "Nốt Đô",
+		"thumb": "amnhac_list_notdo",
+		"intro": [
+		  {
+			"animations": [
+			  {
+				"name": "game",
+				"game": "intro_xaml",
+				"value_xaml": "not_do",
+				"text": "Bài này chúng ta sẽ làm quen với nốt#đô#nốt đô nằm bên dưới khuông nhạc trên một dòng kẻ phụ"
+			  }
+			]
+		  },
+		  {
+			"animations": [
+			  {
+				"name": "game",
+				"game": "intro_xaml",
+				"value_xaml": "phim_do",
+				"scale_xaml": true,
+				"text": "trên phím đàn có các phím màu trắng và phím màu đen#bé hãy tìm cụm 2 phím màu đen#nốt đô chính là phím màu trắng nằm bên trái của cụm 2 phím màu đen#nốt đô có ký hiệu là C#hãy đánh nốt đô bằng ngón cái tay phải"
+			  }
+			]
+		  },
+		  {
+			"animations": [
+			  {
+				"name": "game",
+				"game": "play_note",
+				"value": "2c1 2c1 2c1 2c1 2c1 2c1 2c1 2c1 2c1 2c1 2c1 2c1"
+			  }
+			]
+		  }
+		]
+	  },{
+		"name": "Nốt Rê",
+		"thumb": "amnhac_list_notre",
+		"intro": [
+		  {
+			"animations": [
+			  {
+				"name": "game",
+				"game": "intro_xaml",
+				"value_xaml": "not_re",
+				"text": "Bài này chúng ta sẽ làm quen với nốt#rê#nốt rê nằm ngay dưới dòng kẻ nhạc đầu tiên của khuông nhạc"
+			  }
+			]
+		  },
+		  {
+			"animations": [
+			  {
+				"name": "game",
+				"game": "intro_xaml",
+				"value_xaml": "phim_re",
+				"scale_xaml": true,
+				"text": "bên cạnh nốt đô chính là nốt rê nó nằm giữa cụm 2 phím đen#nốt rê có ký hiệu là D#hãy đánh nốt rê bằng ngón trỏ tay phải"
+			  }
+			]
+		  },
+		  {
+			"animations": [
+			  {
+				"name": "game",
+				"game": "play_note",
+				"value": "2c1 2c1 2c1 2s 2d1 2d1 2d1 2s 2c1 2c1 2d1 2d1 2d1 2d1 2c1 2c1 2c1 2c1 2c1 2d1 2d1 2d1 2d1 2c1"
+			  }
+			]
+		  }
+		]
+	  },
+	  {
+		"name": "Nốt Mi",
+		"thumb": "amnhac_list_notmi",
+		"intro": [
+		  {
+			"animations": [
+			  {
+				"name": "game",
+				"game": "intro_xaml",
+				"value_xaml": "not_mi",
+				"text": "Bài này chúng ta sẽ làm quen với nốt#mi#trên khuông nhạc nốt mi nằm ở dòng kẻ nhạc dưới cùng"
+			  }
+			]
+		  },
+		  {
+			"animations": [
+			  {
+				"name": "game",
+				"game": "intro_xaml",
+				"value_xaml": "phim_mi",
+				"scale_xaml": true,
+				"text": "trên phím đàn nốt mi nằm bên phải cụm 2 phím đen#nốt mi có ký hiệu là E#đánh nốt mi bằng ngón giữa tay phải"
+			  }
+			]
+		  },
+		  {
+			"animations": [
+			  {
+				"name": "game",
+				"game": "play_note",
+				"value": "2e1 2e1 2e1 2e1 2c1 2d1 2e1 2e1 2c1 2c1 2e1 2e1 2d1 2d1 2e1 2e1 2c1 2d1 2e1 2d1 2c1 2d1 2c1 2e1 2d1 2c1 2e1 2c1 2e1 2e1 2d1 2d1 2e1 2e1 2c1 2c1"
+			  }
+			]
+		  }
+		]
+	  },
+	  {
+		"name": "Nốt Fa",
+		"thumb": "amnhac_list_notfa",
+		"intro": [
+		  {
+			"animations": [
+			  {
+				"name": "game",
+				"game": "intro_xaml",
+				"value_xaml": "not_fa",
+				"text": "Bài này chúng ta sẽ làm quen với nốt#fa#trên khuông nhạc nốt fa nằm ở khe nhạc đầu tiên"
+			  }
+			]
+		  },
+		  {
+			"animations": [
+			  {
+				"name": "game",
+				"game": "intro_xaml",
+				"value_xaml": "phim_fa",
+				"scale_xaml": true,
+				"text": "tìm cụm 3 phím đen trên phím đàn thì nốt fa nằm bên trái của cụm 3 này#nốt fa có ký hiệu là F#đánh nốt fa bằng ngón áp út tay phải"
+			  }
+			]
+		  },
+		  {
+			"animations": [
+			  {
+				"name": "game",
+				"game": "play_note",
+				"value": "2f1 2f1 2f1 2f1 2f1 2e1 2d1 2c1 2c1 2d1 2e1 2f1 2f1 2e1 2d1 2c1 2c1 2c1 2f1 2f1  2d1 2d1 2f1 2f1 2e1 2e1 2f1 2f1 2f1 2e1 2d1 2c1 2c1 2d1 2e1 2f1 2c1 2d1 2c1 2e1 2c1 2f1 2c1 2e1"
+			  }
+			]
+		  }
+		]
+	  },
+	  {
+		"name": "Nốt Sol",
+		"thumb": "amnhac_list_notsol",
+		"intro": [
+		  {
+			"animations": [
+			  {
+				"name": "game",
+				"game": "intro_xaml",
+				"value_xaml": "not_sol",
+				"text": "Bài này chúng ta sẽ làm quen với nốt#sol#nốt sol nằm ở dòng kẻ thứ 2 của khuông nhạc"
+			  }
+			]
+		  },
+		  {
+			"animations": [
+			  {
+				"name": "game",
+				"game": "intro_xaml",
+				"value_xaml": "phim_sol",
+				"text": "nốt sol nằm bên phải nốt fa#ký hiệu là G#đánh nốt sol bằng ngón út tay phải"
+			  }
+			]
+		  },
+		  {
+			"animations": [
+			  {
+				"name": "game",
+				"game": "play_note",
+				"value": "2g1 2g1 2g1 2g1 2g1 2f1 2e1 2d1 2c1 2d1 2e1 2f1 2g1 2c1 2d1 2e1 2f1 2g1 2f1 2e1 2d1 2c1 4s 2c1 2d1 2e1 2d1 2e1 2f1 2e1 2f1 2g1 6s 2c1 2d1 2c1 2e1 2c1 2f1 2c1 2g1 2g1 2f1 2e1 2d1 2c1 2d1 2e1 2f1 2g1 6s 2g1 2f1 2g1 2e1 2g1 2d1 2g1 2c1 2g1 2e1 2c1 2c1 2e1 2g1 2e1 2c1 2c1 2e1 2c1 2d1"
+			  }
+			]
+		  }
+		]
+	  },
+	  {
+		"name": "Luyện tập",
+		"thumb": "amnhac_list_luyentap",
+		"intro": [
+		  {
+			"animations": [
+			  {
+				"name": "game",
+				"game": "play_note",
+				"values2": ["2c1","2d1","2e1","2f1","2g1"]
+			  }
+			]
+		  }
+		]
+	  },
+	  {
+		"name": "Nhịp phách",
+		"thumb": "amnhac_list_nhipphach",
+		"intro": [
+		  {
+			"animations": [
+			  {
+				"name": "game",
+				"game": "intro_xaml",
+				"value_xaml": "not_nhac",
+				"text": "bài này chúng ta sẽ làm quen với khái niệm cao độ và trường độ#cao độ giúp phân biệt âm thanh này cao hơn hay thấp hơn âm thanh khác"
+			  }
+			]
+		  },
+		  {
+			"animations": [
+			  {
+				"name": "game",
+				"game": "intro_xaml",
+				"value_xaml": "truong_do",
+				"text": "còn trường độ mô tả khoảng thời gian mà một âm thanh được phát ra hoặc kéo dài"
+			  }
+			]
+		  }
+		]
+	  },
+	  {
+		"name": "Chỉ số nhịp",
+		"thumb": "amnhac_list_chisonhip",
+		"intro": [
+		  {
+			"animations": [
+			  {
+				"name": "game",
+				"game": "intro_xaml",
+				"value_xaml": "chi_so_nhip",
+				"text": "Chỉ số nhịp được viết ở ngay sau khóa nhạc#dùng để quy định mỗi ô nhịp có bao nhiêu phách#và mỗi phách tương ứng với loại nốt nào"
+			  }
+			]
+		  },
+		  {
+			"animations": [
+			  {
+				"name": "game",
+				"game": "intro_xaml",
+				"value_xaml": "chi_so_nhip2",
+				"text": "số ở trên chỉ mỗi ô nhịp có mấy phách#số ở dưới cho biết loại nốt nào được tính là 1 phách#ví dụ 2 4 thì số 4 chỉ nốt đen ứng với 1 phách#số 2 chỉ mỗi nhịp có 2 phách#tương tự nhịp 34 mỗi nhịp có 3 phách nhịp 44 mỗi nhịp có 4 phách"
+			  }
+			]
+		  },
+		  {
+			"animations": [
+			  {
+				"name": "game",
+				"game": "intro_xaml",
+				"value_xaml": "chi_so_nhip3",
+				"text": "đây là các số dưới thường gặp và loại nốt tương ứng với 1 phách của nó"
+			  }
+			]
+		  },
+		  {
+			"animations": [
+			  {
+				"name": "game",
+				"game": "intro_xaml",
+				"value_xaml": "vach_nhip",
+				"text": "các ô nhịp được ngăn nhau bởi vạch nhịp"
+			  }
+			]
+		  }
+		]
+	  },
+	  {
+		"name": "Nốt đen & dấu lặng đen",
+		"thumb": "amnhac_list_notdendaulangden",
+		"intro": [
+		  {
+			"animations": [
+			  {
+				"name": "game",
+				"game": "intro_xaml",
+				"value_xaml": "not_den",
+				"text": "đây là nốt đen đặc trưng với phần đầu nốt được bôi đen và phần thân nốt#nốt đen được hiểu là chơi trong khoảng thời gian tương đương 1 phách"
+			  }
+			]
+		  },
+		  {
+			"animations": [
+			  {
+				"name": "game",
+				"game": "intro_xaml",
+				"value_xaml": "dau_lang_den",
+				"text": "đây là dâu lặng đen#nghĩa là nghỉ không chơi trong khoảng thời gian 1 phách"
+			  }
+			]
+		  },
+		  {
+			"animations": [
+			  {
+				"name": "game",
+				"game": "play_note",
+				"value": "2s 2s 2s 2s 2c1 2c1 2c1 2c1 2s 2c1 2c1 2c1 2s 2s 2c1 2c1 2s 2s 2s 2c1 2s 2c1 2s 2c1 2s 2s 2c1 2c1"
+			  }
+			]
+		  }
+		]
+	  },
+	  {
+		"name": "Nốt trắng & dấu lặng trắng",
+		"thumb": "amnhac_list_nottrangdaulangtrang",
+		"intro": [
+		  {
+			"animations": [
+			  {
+				"name": "game",
+				"game": "intro_xaml",
+				"value_xaml": "not_trang",
+				"text": "đây là nốt trắng đặc trưng với phần đầu nốt để rỗng và phân thân nốt#nốt trắng có trường độ bằng 2 lần nốt đen#tức là nốt trắng được chơi trong khoảng thời gian tương đương 2 phách"
+			  }
+			]
+		  },
+		  {
+			"animations": [
+			  {
+				"name": "game",
+				"game": "intro_xaml",
+				"value_xaml": "dau_lang_trang",
+				"text": "đây là dâu lặng trắng#nghĩa là nghỉ không chơi trong khoảng thời gian 2 phách"
+			  }
+			]
+		  },
+		  {
+			"animations": [
+			  {
+				"name": "game",
+				"game": "play_note",
+				"value": "4s 4s 4c1 4c1 4s 4c1 4s 2c1 2c1 2s 4c1 2s 2c1 4s 2c1 4s 4c1"
+			  }
+			]
+		  }
+		]
+	  },
+	  {
+		"name": "Nốt móc đơn & dấu lặng đơn",
+		"thumb": "amnhac_list_notmocdondaulangdon",
+		"intro": [
+		  {
+			"animations": [
+			  {
+				"name": "game",
+				"game": "intro_xaml",
+				"value_xaml": "not_moc_don",
+				"text": "đây là nốt móc đơn đặc trưng với phần đầu được bôi đen#phần thân và một dấu móc được gắn thêm vào đuôi nốt nhạc#nốt móc đơn được chơi trong thời gian bằng nửa nốt đen tức là nửa phách"
+			  }
+			]
+		  },
+		  {
+			"animations": [
+			  {
+				"name": "game",
+				"game": "intro_xaml",
+				"value_xaml": "dau_lang_don",
+				"text": "đây là dâu lặng đơn#nghĩa là nghỉ không chơi trong khoảng thời gian nửa phách"
+			  }
+			]
+		  },
+		  {
+			"animations": [
+			  {
+				"name": "game",
+				"game": "play_note",
+				"value": "2c1 2c1 1c1 1c1 1s 1c1 2d1 2d1 1d1 1d1 1s 1d1 1c1 1c1 2c1 1d1 1d1 2s 1c1 1c1 1c1 1c1 2d1 2d1 1c1 1c1 1d1 1d1 2e1 2e1 2c1 2d1 1e1 1d1 2c1 1s 1c1 1c1 1s 1d1 1d1 2e1"
+			  }
+			]
+		  }
+		]
+	  },
+	  {
+		"name": "Nốt tròn & dấu lặng tròn",
+		"thumb": "amnhac_list_nottrondaulangtron",
+		"intro": [
+		  {
+			"animations": [
+			  {
+				"name": "game",
+				"game": "intro_xaml",
+				"value_xaml": "not_tron",
+				"text": "đây là nốt tròn đặc trưng với phần đầu nốt để rỗng và không có phần thân#nốt tròn có trường độ bằng 4 lần nốt đen#tức là nốt tròn được chơi trong khoảng thời gian tương đương 4 phách"
+			  }
+			]
+		  },
+		  {
+			"animations": [
+			  {
+				"name": "game",
+				"game": "intro_xaml",
+				"value_xaml": "dau_lang_tron",
+				"text": "đây là dâu lặng tròn#nghĩa là nghỉ không chơi trong khoảng thời gian 4 phách"
+			  }
+			]
+		  },
+		  {
+			"animations": [
+			  {
+				"name": "game",
+				"game": "play_note",
+				"value": "8s 8c1 8c1 8s 4c1 4c1 4s 4s 8c1 8s"
+			  }
+			]
+		  }
+		]
+	  },
+	  {
+		"name": "Nốt La",
+		"thumb": "amnhac_list_notla",
+		"intro": [
+		  {
+			"animations": [
+			  {
+				"name": "game",
+				"game": "intro_xaml",
+				"value_xaml": "not_la",
+				"text": "Bài này chúng ta sẽ làm quen với nốt#la#nốt la nằm ở khe nhạc thứ 2 của khuông nhạc"
+			  }
+			]
+		  },
+		  {
+			"animations": [
+			  {
+				"name": "game",
+				"game": "intro_xaml",
+				"value_xaml": "phim_la",
+				"text": "nốt la nằm bên cạnh nốt sol#ký hiệu là A#đánh nốt la bằng ngón út bàn tay phải giống như đánh nốt sol nhưng rướn xa hơn"
+			  }
+			]
+		  },
+		  {
+			"animations": [
+			  {
+				"name": "game",
+				"game": "play_note",
+				"value": "2c1 2d1 2e1 2f1 2g1 2a1 2a1 2g1 2f1 2e1 2d1 2c1 2g1 2a1 2g1 2f1 2e1 2f1 4g1 2g1 2a1 2g1 2e1 2g1 2a1 4g1 2g1 2e1 2g1 2e1 2a1 2a1 4g1"
+			  }
+			]
+		  }
+		]
+	  },
+	  {
+		"name": "Nốt Si",
+		"thumb": "amnhac_list_notsi",
+		"intro": [
+		  {
+			"animations": [
+			  {
+				"name": "game",
+				"game": "intro_xaml",
+				"value_xaml": "not_si",
+				"text": "Bài này chúng ta sẽ làm quen với nốt#si#trên khuông nhạc nốt si nằm ở dòng kẻ nhạc thứ 3"
+			  }
+			]
+		  },
+		  {
+			"animations": [
+			  {
+				"name": "game",
+				"game": "intro_xaml",
+				"value_xaml": "not_si",
+				"text": "trên phím đàn nốt si nằm bên phải cụm 3 phím đen#nốt si có ký hiệu là B#để đánh nốt si chúng ta di chuyển tay phải sang phải sao cho ngón cái đặt ở nốt fa# khi đó nốt si sẽ được đánh bằng ngón áp út"
+			  }
+			]
+		  },
+		  {
+			"animations": [
+			  {
+				"name": "game",
+				"game": "play_note",
+				"value": "2f1 2g1 2a1 2b1 2b1 2a1 2g1 2f1 2f1 2g1 2a1 2g1 2a1 2b1 4s 2b1 2a1 2g1 2a1 2g1 2f1 4s 2b1 2a1 2b1 2a1 2g1 2f1 2g1 2a1"
+			  }
+			]
+		  }
+		]
+	  },
+	  {
+		"name": "Luyện tập 2",
+		"thumb": "amnhac_list_luyentap2",
+		"intro": [
+		  {
+			"animations": [
+			  {
+				"name": "game",
+				"game": "play_note",
+				"values2": ["2c1","2d1","2e1","2f1","2g1","2a1","2b1","1c1","1d1","1e1","1f1","1g1","1a1","1b1","4c1","4d1","4e1","4f1","4g1","4a1","4b1","8c1","8d1","8e1","8f1","8g1","8a1","8b1","1s","2s","4s","8s"]
+			  }
+			]
+		  }
+		]
+	  }
+]

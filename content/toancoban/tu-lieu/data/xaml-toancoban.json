@@ -1,0 +1,345 @@
+[
+	{
+		"name": "Giới thiệu số 1",
+		"thumb": "toancoban_list_lythuyet_so1",
+		"intro": [
+			{
+				"animations": [
+					{
+						"name": "game",
+						"game": "gioi_thieu_so1",
+						"value": "1"
+					}
+				]
+			}
+		]
+	},
+	{
+		"name": "Giới thiệu số 2",
+		"thumb": "toancoban_list_lythuyet_so2",
+		"intro": [
+			{
+				"animations": [
+					{
+						"name": "game",
+						"game": "gioi_thieu_so1",
+						"value": "2"
+					}
+				]
+			}
+		]
+	},
+	{
+		"name": "Giới thiệu số 3",
+		"thumb": "toancoban_list_lythuyet_so3",
+		"intro": [
+			{
+				"animations": [
+					{
+						"name": "game",
+						"game": "gioi_thieu_so1",
+						"value": "3"
+					}
+				]
+			}
+		]
+	},
+	{
+		"name": "Giới thiệu số 4",
+		"thumb": "toancoban_list_lythuyet_so4",
+		"intro": [
+			{
+				"animations": [
+					{
+						"name": "game",
+						"game": "gioi_thieu_so1",
+						"value": "4"
+					}
+				]
+			}
+		]
+	},
+	{
+		"name": "Giới thiệu số 5",
+		"thumb": "toancoban_list_lythuyet_so5",
+		"intro": [
+			{
+				"animations": [
+					{
+						"name": "game",
+						"game": "gioi_thieu_so1",
+						"value": "5"
+					}
+				]
+			}
+		]
+	},
+	{
+		"name": "Giới thiệu số 6",
+		"thumb": "toancoban_list_lythuyet_so6",
+		"intro": [
+			{
+				"animations": [
+					{
+						"name": "game",
+						"game": "gioi_thieu_so1",
+						"value": "6"
+					}
+				]
+			}
+		]
+	},
+	{
+		"name": "Giới thiệu số 7",
+		"thumb": "toancoban_list_lythuyet_so7",
+		"intro": [
+			{
+				"animations": [
+					{
+						"name": "game",
+						"game": "gioi_thieu_so1",
+						"value": "7"
+					}
+				]
+			}
+		]
+	},
+	{
+		"name": "Giới thiệu số 8",
+		"thumb": "toancoban_list_lythuyet_so8",
+		"intro": [
+			{
+				"animations": [
+					{
+						"name": "game",
+						"game": "gioi_thieu_so1",
+						"value": "8"
+					}
+				]
+			}
+		]
+	},
+	{
+		"name": "Giới thiệu số 9",
+		"thumb": "toancoban_list_lythuyet_so9",
+		"intro": [
+			{
+				"animations": [
+					{
+						"name": "game",
+						"game": "gioi_thieu_so1",
+						"value": "9"
+					}
+				]
+			}
+		]
+	},
+	{
+		"name": "Giới thiệu số 0",
+		"thumb": "toancoban_list_lythuyet_so0",
+		"intro": [
+			{
+				"animations": [
+					{
+						"name": "game",
+						"game": "gioi_thieu_so0",
+						"value": "0"
+					}
+				]
+			}
+		]
+	},
+	{
+		"name": "Dấu so sánh",
+		"thumb": "toancoban_list_lythuyet_dausosanh",
+		"intro": [
+			{
+				"animations": [
+					{
+						"name": "game",
+						"game": "intro_xaml",
+						"value_xaml": "so_sanh",
+						"scale_xaml": true,
+						"text": "so_sanh"
+					}
+				]
+			},
+			{
+				"animations": [
+					{
+						"name": "game",
+						"game": "intro_xaml",
+						"value_xaml": "so_sanh_dau_be",
+						"scale_xaml": true,
+						"text": "so_sanh_dau_be"
+					}
+				]
+			},
+			{
+				"animations": [
+					{
+						"name": "game",
+						"game": "intro_xaml",
+						"value_xaml": "so_sanh_dau_lon",
+						"scale_xaml": true,
+						"text": "so_sanh_dau_lon"
+					}
+				]
+			},
+			{
+				"animations": [
+					{
+						"name": "game",
+						"game": "intro_xaml",
+						"value_xaml": "so_sanh_dau_bang",
+						"scale_xaml": true,
+						"text": "so_sanh_dau_bang"
+					}
+				]
+			}
+		]
+	},
+	{
+		"name": "Số liền trước liền sau",
+		"thumb": "toancoban_list_lythuyet_solientruocliensau",
+		"intro": [
+			{
+				"animations": [
+					{
+						"name": "game",
+						"game": "intro_xaml",
+						"value_xaml": "so_lien_truoc#sb1",
+						"text": "so_lien_truoc"
+					}
+				]
+			},
+			{
+				"animations": [
+					{
+						"name": "game",
+						"game": "intro_xaml",
+						"value_xaml": "so_lien_truoc#sb2",
+						"text": "so_lien_sau"
+					}
+				]
+			}
+		]
+	},
+	{
+		"name": "Số chẵn lẻ",
+		"thumb": "toancoban_list_lythuyet_sochanle",
+		"intro": [
+			{
+				"animations": [
+					{
+						"name": "game",
+						"game": "intro_xaml",
+						"value_xaml": "so_chan",
+						"text": "so_chan"
+					}
+				]
+			},
+			{
+				"animations": [
+					{
+						"name": "game",
+						"game": "intro_xaml",
+						"value_xaml": "so_le",
+						"text": "so_le"
+					}
+				]
+			}
+		]
+	},
+	{
+		"name": "Giới thiệu phép cộng",
+		"thumb": "toancoban_list_lythuyet_gioithieuphepcong",
+		"intro": [
+			{
+				"animations": [
+					{
+						"name": "game",
+						"game": "intro_xaml",
+						"value_xaml": "phep_cong",
+						"scale_xaml": true,
+						"text": "phep_cong"
+					}
+				]
+			}
+		]
+	},
+	{
+		"name": "Giới thiệu phép trừ",
+		"thumb": "toancoban_list_lythuyet_gioithieupheptru",
+		"intro": [
+			{
+				"animations": [
+					{
+						"name": "game",
+						"game": "intro_xaml",
+						"value_xaml": "phep_tru",
+						"scale_xaml": true,
+						"text": "phep_tru"
+					}
+				]
+			}
+		]
+	},
+	{
+		"name": "Đồng hồ",
+		"thumb": "toancoban_list_lythuyet_dongho",
+		"intro": [
+			{
+				"animations": [
+					{
+						"name": "game",
+						"game": "intro_xaml",
+						"value_xaml": "dong_ho",
+						"scale_xaml": true,
+						"text": "toancoban_dong_ho"
+					}
+				]
+			},
+			{
+				"animations": [
+					{
+						"name": "game",
+						"game": "intro_xaml",
+						"value_xaml": "dong_ho_dien_tu",
+						"text": "toancoban_dong_ho_dien_tu"
+					}
+				]
+			},
+			{
+				"animations": [
+					{
+						"name": "game",
+						"game": "intro_xaml",
+						"value_xaml": "dong_ho_kim",
+						"text": "toancoban_dong_ho_kim"
+					}
+				]
+			},
+			{
+				"animations": [
+					{
+						"name": "game",
+						"game": "intro_xaml",
+						"value_xaml": "dong_ho_kim_dai",
+						"text": "toancoban_dong_ho_kim_dai"
+					}
+				]
+			},
+			{
+				"animations": [
+					{
+						"name": "game",
+						"game": "intro_xaml",
+						"value_xaml": "dong_ho_kim_ngan",
+						"text": "toancoban_dong_ho_kim_ngan"
+					}
+				]
+			}
+		]
+	}
+]

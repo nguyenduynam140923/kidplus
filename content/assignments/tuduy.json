@@ -1,0 +1,673 @@
+[
+  {
+    "id": "tuduy_list_kimtuthap",
+    "subject": "tuduy",
+    "title": {
+      "vi": "Kim tự tháp",
+      "en": "Pyramid"
+    },
+    "difficulty": "C",
+    "free": false,
+    "screen": "KimTuThapGameFragment"
+  },
+  {
+    "id": "tuduy_list_2manhghep",
+    "subject": "tuduy",
+    "title": {
+      "vi": "2 mảnh ghép",
+      "en": "2 puzzle pieces"
+    },
+    "difficulty": "C",
+    "free": false,
+    "screen": "XepHaiMiengGhepGameFragment"
+  },
+  {
+    "id": "tuduy_list_2viengach",
+    "subject": "tuduy",
+    "title": {
+      "vi": "2 viên gạch",
+      "en": "2 bricks"
+    },
+    "difficulty": "C",
+    "free": false,
+    "screen": "HaiVienGachGameFragment"
+  },
+  {
+    "id": "tuduy_list_bongthuyen",
+    "subject": "tuduy",
+    "title": {
+      "vi": "Bóng thuyền",
+      "en": "Boat Reflection"
+    },
+    "difficulty": "C",
+    "free": false,
+    "screen": "hub"
+  },
+  {
+    "id": "tuduy_list_catgiay",
+    "subject": "tuduy",
+    "title": {
+      "vi": "Cắt giấy",
+      "en": "Paper cutting"
+    },
+    "difficulty": "C",
+    "free": false,
+    "screen": "PaperGameFragment"
+  },
+  {
+    "id": "tuduy_list_chonggiaymau",
+    "subject": "tuduy",
+    "title": {
+      "vi": "Chồng giấy màu",
+      "en": "Colored paper stacking"
+    },
+    "difficulty": "C",
+    "free": false,
+    "screen": "XepChongGiayGameFragment"
+  },
+  {
+    "id": "tuduy_list_thekhoetlo",
+    "subject": "tuduy",
+    "title": {
+      "vi": "Thẻ khoét lỗ",
+      "en": "Hole punched card"
+    },
+    "difficulty": "C",
+    "free": false,
+    "screen": "TheKhoetLoGameFragment"
+  },
+  {
+    "id": "tuduy_list_chuechxanh",
+    "subject": "tuduy",
+    "title": {
+      "vi": "Chú ếch xanh",
+      "en": "Green frog"
+    },
+    "difficulty": "C",
+    "free": false,
+    "screen": "TrinhTuGameFragment"
+  },
+  {
+    "id": "tuduy_list_diemxuyenchonggiay",
+    "subject": "tuduy",
+    "title": {
+      "vi": "Điểm xuyên chồng giấy",
+      "en": "Pierce through paper layers"
+    },
+    "difficulty": "C",
+    "free": false,
+    "screen": "DiemXuyenChongGiayGameFragment"
+  },
+  {
+    "id": "tuduy_list_dieukhienoto",
+    "subject": "tuduy",
+    "title": {
+      "vi": "Điều khiển ô tô",
+      "en": "Car control"
+    },
+    "difficulty": "C",
+    "free": false,
+    "screen": "CarGameFragment"
+  },
+  {
+    "id": "tuduy_list_domino",
+    "subject": "tuduy",
+    "title": {
+      "vi": "Domino",
+      "en": "Domino"
+    },
+    "difficulty": "C",
+    "free": false,
+    "screen": "DominoGameFragment"
+  },
+  {
+    "id": "tuduy_list_dovatlan",
+    "subject": "tuduy",
+    "title": {
+      "vi": "Đồ vật lăn",
+      "en": "Rolling objects"
+    },
+    "difficulty": "B",
+    "free": false,
+    "screen": "LanDoVatGameFragment"
+  },
+  {
+    "id": "tuduy_list_dovatnoi",
+    "subject": "tuduy",
+    "title": {
+      "vi": "Đồ vật nổi",
+      "en": "Floating objects"
+    },
+    "difficulty": "B",
+    "free": false,
+    "screen": "DoVatNoiGameFragment"
+  },
+  {
+    "id": "tuduy_list_gapkhoihop",
+    "subject": "tuduy",
+    "title": {
+      "vi": "Gấp khối hộp",
+      "en": "Fold cube"
+    },
+    "difficulty": "D",
+    "free": false,
+    "screen": "GapKhoiHopGameFragment"
+  },
+  {
+    "id": "tuduy_list_hatmau",
+    "subject": "tuduy",
+    "title": {
+      "vi": "Hạt màu",
+      "en": "Colored beads"
+    },
+    "difficulty": "C",
+    "free": false,
+    "screen": "Ghep4MauGameFragment"
+  },
+  {
+    "id": "tuduy_list_hophoavan",
+    "subject": "tuduy",
+    "title": {
+      "vi": "Hộp hoa văn",
+      "en": "Patterned box"
+    },
+    "difficulty": "D",
+    "free": false,
+    "screen": "HopHoaVanGameFragment"
+  },
+  {
+    "id": "tuduy_list_khobaudaiduong",
+    "subject": "tuduy",
+    "title": {
+      "vi": "Kho báu đại dương",
+      "en": "Ocean treasure"
+    },
+    "difficulty": "C",
+    "free": false,
+    "screen": "KhoBauGameFragment"
+  },
+  {
+    "id": "tuduy_list_khoigachmau",
+    "subject": "tuduy",
+    "title": {
+      "vi": "Khối gạch màu",
+      "en": "Colored brick blocks"
+    },
+    "difficulty": "C",
+    "free": false,
+    "screen": "KhoiGachMauGameFragment"
+  },
+  {
+    "id": "tuduy_list_khoikhongian",
+    "subject": "tuduy",
+    "title": {
+      "vi": "Khối không gian",
+      "en": "Spatial blocks"
+    },
+    "difficulty": "D",
+    "free": false,
+    "screen": "hub"
+  },
+  {
+    "id": "tuduy_list_manhghep",
+    "subject": "tuduy",
+    "title": {
+      "vi": "Mảnh ghép",
+      "en": "Puzzle pieces"
+    },
+    "difficulty": "B",
+    "free": false,
+    "screen": "ManhGhepGameFragment"
+  },
+  {
+    "id": "tuduy_list_manhtamgiac",
+    "subject": "tuduy",
+    "title": {
+      "vi": "Mảnh tam giác",
+      "en": "Triangle pieces"
+    },
+    "difficulty": "C",
+    "free": false,
+    "screen": "TamGiac3ChamGameFragment"
+  },
+  {
+    "id": "tuduy_list_mattrang",
+    "subject": "tuduy",
+    "title": {
+      "vi": "Mặt trăng",
+      "en": "Moon"
+    },
+    "difficulty": "C",
+    "free": false,
+    "screen": "MatTrangGameFragment"
+  },
+  {
+    "id": "tuduy_list_noidaydenmau",
+    "subject": "tuduy",
+    "title": {
+      "vi": "Nối dây đèn màu",
+      "en": "Colored light wire"
+    },
+    "difficulty": "C",
+    "free": true,
+    "screen": "NoiDayDienGameFragment"
+  },
+  {
+    "id": "tuduy_list_ongnuoc",
+    "subject": "tuduy",
+    "title": {
+      "vi": "Ống nước",
+      "en": "Water pipes"
+    },
+    "difficulty": "C",
+    "free": false,
+    "screen": "PipeGameFragment"
+  },
+  {
+    "id": "tuduy_list_phanbuchunhat",
+    "subject": "tuduy",
+    "title": {
+      "vi": "Phần bù chữ nhật",
+      "en": "Rectangular Complement"
+    },
+    "difficulty": "C",
+    "free": false,
+    "screen": "PhanBuGameFragment"
+  },
+  {
+    "id": "tuduy_list_quyluathinh",
+    "subject": "tuduy",
+    "title": {
+      "vi": "Quy luật hình",
+      "en": "Shape pattern"
+    },
+    "difficulty": "D",
+    "free": false,
+    "screen": "QuyLuat3GameFragment"
+  },
+  {
+    "id": "tuduy_list_quyluathinhmau",
+    "subject": "tuduy",
+    "title": {
+      "vi": "Quy luật hình màu",
+      "en": "Color shape pattern"
+    },
+    "difficulty": "D",
+    "free": false,
+    "screen": "Pattern9GameFragment"
+  },
+  {
+    "id": "tuduy_list_quyluattron",
+    "subject": "tuduy",
+    "title": {
+      "vi": "Quy luật tròn",
+      "en": "Circle pattern"
+    },
+    "difficulty": "D",
+    "free": false,
+    "screen": "QuyLuatTronGameFragment"
+  },
+  {
+    "id": "tuduy_list_robothutbui",
+    "subject": "tuduy",
+    "title": {
+      "vi": "Robot hút bụi",
+      "en": "Robot vacuum"
+    },
+    "difficulty": "C",
+    "free": false,
+    "screen": "VacuumGameFragment"
+  },
+  {
+    "id": "tuduy_list_rotnuoc",
+    "subject": "tuduy",
+    "title": {
+      "vi": "Rót nước",
+      "en": "Pouring water"
+    },
+    "difficulty": "C",
+    "free": true,
+    "screen": "RotNuocGameFragment"
+  },
+  {
+    "id": "tuduy_list_tangram",
+    "subject": "tuduy",
+    "title": {
+      "vi": "Tangram",
+      "en": "Tangram"
+    },
+    "difficulty": "B",
+    "free": false,
+    "screen": "TangramGameFragment"
+  },
+  {
+    "id": "tuduy_list_tetris",
+    "subject": "tuduy",
+    "title": {
+      "vi": "Tetris",
+      "en": "Tetris"
+    },
+    "difficulty": "B",
+    "free": true,
+    "screen": "Tetris2GameFragment"
+  },
+  {
+    "id": "tuduy_list_thaphanoi",
+    "subject": "tuduy",
+    "title": {
+      "vi": "Tháp Hà Nội",
+      "en": "Tower of Hanoi"
+    },
+    "difficulty": "C",
+    "free": false,
+    "screen": "ThapHanoiGameFragment"
+  },
+  {
+    "id": "tuduy_list_thaybongden",
+    "subject": "tuduy",
+    "title": {
+      "vi": "Thay bóng đèn",
+      "en": "Replacing light bulb"
+    },
+    "difficulty": "C",
+    "free": false,
+    "screen": "PatternGameFragment"
+  },
+  {
+    "id": "tuduy_list_thaybongden2",
+    "subject": "tuduy",
+    "title": {
+      "vi": "Thay bóng đèn",
+      "en": "Replacing light bulb"
+    },
+    "difficulty": "D",
+    "free": false,
+    "screen": "Pattern2GameFragment"
+  },
+  {
+    "id": "tuduy_list_timnha",
+    "subject": "tuduy",
+    "title": {
+      "vi": "Tìm nhà",
+      "en": "Find house"
+    },
+    "difficulty": "D",
+    "free": false,
+    "screen": "TimNhaGameFragment"
+  },
+  {
+    "id": "tuduy_list_xauhatmau",
+    "subject": "tuduy",
+    "title": {
+      "vi": "Xâu hạt màu",
+      "en": "Stringing colored beads"
+    },
+    "difficulty": "D",
+    "free": false,
+    "screen": "XauHatGameFragment"
+  },
+  {
+    "id": "tuduy_list_xepgach",
+    "subject": "tuduy",
+    "title": {
+      "vi": "Xếp gạch",
+      "en": "Brick laying"
+    },
+    "difficulty": "C",
+    "free": true,
+    "screen": "TetrisGameFragment"
+  },
+  {
+    "id": "tuduy_list_xepkimcuong",
+    "subject": "tuduy",
+    "title": {
+      "vi": "Xếp kim cương",
+      "en": "Diamond sorting"
+    },
+    "difficulty": "C",
+    "free": false,
+    "screen": "DiamondGameFragment"
+  },
+  {
+    "id": "tuduy_list_xeptamgiac",
+    "subject": "tuduy",
+    "title": {
+      "vi": "Xếp tam giác",
+      "en": "Triangle sorting"
+    },
+    "difficulty": "C",
+    "free": false,
+    "screen": "XepChongTamGiacGameFragment"
+  },
+  {
+    "id": "tuduy_list_ve1net",
+    "subject": "tuduy",
+    "title": {
+      "vi": "Vẽ 1 nét",
+      "en": "One Line Draw"
+    },
+    "difficulty": "D",
+    "free": false,
+    "screen": "Ve1NetGameFragment"
+  },
+  {
+    "id": "tuduy_list_giaithoatmuiten",
+    "subject": "tuduy",
+    "title": {
+      "vi": "Giải thoát mũi tên",
+      "en": "Arrow Escape"
+    },
+    "difficulty": "D",
+    "free": false,
+    "screen": "GiaiThoatMuiTenGameFragment"
+  },
+  {
+    "id": "tuduy_list_phanxaguong",
+    "subject": "tuduy",
+    "title": {
+      "vi": "Phản xạ gương",
+      "en": "Mirror Reflex"
+    },
+    "difficulty": "D",
+    "free": false,
+    "screen": "PhanXaGuongGameFragment"
+  },
+  {
+    "id": "tuduy_list_xepchunhat",
+    "subject": "tuduy",
+    "title": {
+      "vi": "Xếp chữ nhật",
+      "en": "Rectangle Stack"
+    },
+    "difficulty": "D",
+    "free": false,
+    "screen": "XepChuNhatGameFragment"
+  },
+  {
+    "id": "tuduy_list_9manhghep",
+    "subject": "tuduy",
+    "title": {
+      "vi": "9 mảnh ghép",
+      "en": "9 Piece Puzzle"
+    },
+    "difficulty": "D",
+    "free": false,
+    "screen": "ChinManhGhepGameFragment"
+  },
+  {
+    "id": "tuduy_list_tetris3d",
+    "subject": "tuduy",
+    "title": {
+      "vi": "Xếp khối Tetris 3D",
+      "en": "3D Tetris"
+    },
+    "difficulty": "D",
+    "free": false,
+    "screen": "Tetris3dGameFragment"
+  },
+  {
+    "id": "tuduy_list_timquyluat",
+    "subject": "tuduy",
+    "title": {
+      "vi": "Tìm quy luật",
+      "en": "Pattern Finder"
+    },
+    "difficulty": "C",
+    "free": false,
+    "screen": "TimQuyLuatGameFragment"
+  },
+  {
+    "id": "tuduy_list_timkhoighep",
+    "subject": "tuduy",
+    "title": {
+      "vi": "Tìm khối ghép",
+      "en": "Block Match Puzzle"
+    },
+    "difficulty": "D",
+    "free": false,
+    "screen": "TimKhoiGhepGameFragment"
+  },
+  {
+    "id": "tuduy_list_hinhchieukhoi3d",
+    "subject": "tuduy",
+    "title": {
+      "vi": "Hình chiếu khối 3D",
+      "en": "3D projection"
+    },
+    "difficulty": "C",
+    "free": false,
+    "screen": "HinhChieuKhoi3dGameFragment"
+  },
+  {
+    "id": "tuduy_list_noimau",
+    "subject": "tuduy",
+    "title": {
+      "vi": "Nối màu theo số",
+      "en": "Color by Number Connect"
+    },
+    "difficulty": "C",
+    "free": false,
+    "screen": "NoiMauGameFragment"
+  },
+  {
+    "id": "tuduy_list_lanson",
+    "subject": "tuduy",
+    "title": {
+      "vi": "Lăn sơn",
+      "en": "Paint Roller"
+    },
+    "difficulty": "D",
+    "free": false,
+    "screen": "LanSonGameFragment"
+  },
+  {
+    "id": "tuduy_list_chondochoi",
+    "subject": "tuduy",
+    "title": {
+      "vi": "Dọn đồ chơi",
+      "en": "Toy Cleanup"
+    },
+    "difficulty": "C",
+    "free": false,
+    "screen": "ChonDoChoiGameFragment"
+  },
+  {
+    "id": "tuduy_list_xepmattrang",
+    "subject": "tuduy",
+    "title": {
+      "vi": "Xếp hình mặt trăng",
+      "en": "Moon Shape Puzzle"
+    },
+    "difficulty": "C",
+    "free": false,
+    "screen": "XepMatTrangGameFragment"
+  },
+  {
+    "id": "tuduy_list_taochuoi",
+    "subject": "tuduy",
+    "title": {
+      "vi": "Phù thủy táo chuối",
+      "en": "Apple Banana Wizard"
+    },
+    "difficulty": "D",
+    "free": false,
+    "screen": "TaoChuoiGameFragment"
+  },
+  {
+    "id": "tuduy_list_manhghepthua",
+    "subject": "tuduy",
+    "title": {
+      "vi": "Tìm mảnh ghép thừa",
+      "en": "Extra Tile Puzzle"
+    },
+    "difficulty": "D",
+    "free": false,
+    "screen": "ManhGhepThuaGameFragment"
+  },
+  {
+    "id": "tuduy_list_lathinh",
+    "subject": "tuduy",
+    "title": {
+      "vi": "Lật hình",
+      "en": "Picture Flip Puzzle"
+    },
+    "difficulty": "D",
+    "free": false,
+    "screen": "LatHinhGameFragment"
+  },
+  {
+    "id": "tuduy_list_daybuoctoc",
+    "subject": "tuduy",
+    "title": {
+      "vi": "Dây buộc tóc xoắn",
+      "en": "Twisted Hair Tie"
+    },
+    "difficulty": "D",
+    "free": false,
+    "screen": "DayBuocTocGameFragment"
+  },
+  {
+    "id": "tuduy_list_nuatron",
+    "subject": "tuduy",
+    "title": {
+      "vi": "Nửa tròn",
+      "en": "Semi-Circle Match"
+    },
+    "difficulty": "C",
+    "free": false,
+    "screen": "NuaTronGameFragment"
+  },
+  {
+    "id": "tuduy_list_luoihinh",
+    "subject": "tuduy",
+    "title": {
+      "vi": "Lưới hình",
+      "en": "Shape Grid"
+    },
+    "difficulty": "D",
+    "free": false,
+    "screen": "LuoiHinhGameFragment"
+  },
+  {
+    "id": "tuduy_list_khoikhonggian",
+    "subject": "tuduy",
+    "title": {
+      "vi": "Khối không gian",
+      "en": "Spatial Blocks"
+    },
+    "difficulty": "C",
+    "free": false,
+    "screen": "KhoiKhongGianGameFragment"
+  },
+  {
+    "id": "tuduy_list_hinhcongtru",
+    "subject": "tuduy",
+    "title": {
+      "vi": "Cộng trừ hình",
+      "en": "Shape Math"
+    },
+    "difficulty": "C",
+    "free": false,
+    "screen": "HinhCongTruGameFragment"
+  }
+]
