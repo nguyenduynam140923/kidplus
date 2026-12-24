@@ -47,10 +47,44 @@
     { level: 8, vi: "Cấp 8 · Cao thủ Match-3!",  en: "Lv.8 · Master!",    size: 7, types: 6, target: 150 }
   ];
 
+  // 6 Viên Kim Cương 3D Cắt Giác Sắc Nét Hoàng Gia (Ruby, Sapphire, Emerald, Topaz, Amethyst, Rose Crystal)
+  const ROYAL_GEMS = [
+    {
+      name: "Ruby Đỏ",
+      svg: `<svg viewBox="0 0 80 80" class="m3-gem-svg"><defs><radialGradient id="gR" cx="35%" cy="28%" r="70%"><stop offset="0%" stop-color="#FECACA"/><stop offset="40%" stop-color="#EF4444"/><stop offset="100%" stop-color="#991B1B"/></radialGradient></defs><path d="M40 72 C14 54 8 36 12 22 C16 10 30 10 40 22 C50 10 64 10 68 22 C72 36 66 54 40 72 Z" fill="url(#gR)" stroke="#FEE2E2" stroke-width="2.5"/><path d="M40 26 L56 26 L60 38 L40 60 L20 38 L24 26 Z" fill="rgba(255,255,255,0.22)"/><circle cx="27" cy="24" r="5" fill="#FFFFFF" opacity="0.88"/></svg>`
+    },
+    {
+      name: "Kim Cương Xanh",
+      svg: `<svg viewBox="0 0 80 80" class="m3-gem-svg"><defs><linearGradient id="gB" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#E0F2FE"/><stop offset="40%" stop-color="#38BDF8"/><stop offset="100%" stop-color="#1D4ED8"/></linearGradient></defs><polygon points="22,12 58,12 72,30 40,72 8,30" fill="url(#gB)" stroke="#E0F2FE" stroke-width="2.5"/><polygon points="22,12 58,12 52,30 28,30" fill="rgba(255,255,255,0.42)"/><polygon points="28,30 52,30 40,72" fill="rgba(255,255,255,0.18)"/><circle cx="30" cy="21" r="4.5" fill="#FFFFFF" opacity="0.92"/></svg>`
+    },
+    {
+      name: "Ngọc Lục Bảo",
+      svg: `<svg viewBox="0 0 80 80" class="m3-gem-svg"><defs><linearGradient id="gG" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#D1FAE5"/><stop offset="42%" stop-color="#10B981"/><stop offset="100%" stop-color="#065F46"/></linearGradient></defs><polygon points="24,10 56,10 70,24 70,56 56,70 24,70 10,56 10,24" fill="url(#gG)" stroke="#D1FAE5" stroke-width="2.5"/><polygon points="28,20 52,20 60,28 60,52 52,60 28,60 20,52 20,28" fill="rgba(255,255,255,0.24)"/><circle cx="26" cy="24" r="4.5" fill="#FFFFFF" opacity="0.9"/></svg>`
+    },
+    {
+      name: "Topaz Vàng",
+      svg: `<svg viewBox="0 0 80 80" class="m3-gem-svg"><defs><radialGradient id="gY" cx="35%" cy="30%" r="70%"><stop offset="0%" stop-color="#FEF9C3"/><stop offset="45%" stop-color="#FACC15"/><stop offset="100%" stop-color="#B45309"/></radialGradient></defs><polygon points="40,6 68,40 40,74 12,40" fill="url(#gY)" stroke="#FEF9C3" stroke-width="2.5"/><polygon points="40,18 56,40 40,62 24,40" fill="rgba(255,255,255,0.28)"/><circle cx="33" cy="30" r="4.5" fill="#FFFFFF" opacity="0.92"/></svg>`
+    },
+    {
+      name: "Thạch Anh Tím",
+      svg: `<svg viewBox="0 0 80 80" class="m3-gem-svg"><defs><linearGradient id="gP" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#F3E8FF"/><stop offset="45%" stop-color="#A855F7"/><stop offset="100%" stop-color="#581C87"/></linearGradient></defs><polygon points="40,8 68,24 68,56 40,72 12,56 12,24" fill="url(#gP)" stroke="#F3E8FF" stroke-width="2.5"/><polygon points="40,18 58,29 58,51 40,62 22,51 22,29" fill="rgba(255,255,255,0.24)"/><circle cx="29" cy="27" r="4.5" fill="#FFFFFF" opacity="0.9"/></svg>`
+    },
+    {
+      name: "Pha Lê Hồng",
+      svg: `<svg viewBox="0 0 80 80" class="m3-gem-svg"><defs><radialGradient id="gK" cx="38%" cy="30%" r="68%"><stop offset="0%" stop-color="#FCE7F3"/><stop offset="48%" stop-color="#EC4899"/><stop offset="100%" stop-color="#9D174D"/></radialGradient></defs><polygon points="40,8 50,28 72,30 56,46 60,68 40,58 20,68 24,46 8,30 30,28" fill="url(#gK)" stroke="#FCE7F3" stroke-width="2.5"/><circle cx="34" cy="30" r="4.5" fill="#FFFFFF" opacity="0.92"/></svg>`
+    }
+  ];
+  const M3_SCENES = [
+    { id: "palace", label: "👑 Cung Điện Hoàng Gia" },
+    { id: "crystal", label: "🌌 Hang Pha Lê Đêm" },
+    { id: "candy", label: "🍭 Vương Quốc Kẹo" }
+  ];
+
   function mountMatch3Swap(container, helpers) {
     S.cleanup();
     let lvlIdx = 0;
-    let themeId = "flowers";
+    let themeId = "gems";
+    let sceneId = "palace";
     let grid = [];        // grid[r][c] = { type, power: "" | "bolt" | "bomb", popping: false }
     let paletteItems = [];
     let selected = null;  // { r, c }
@@ -67,6 +101,10 @@
     const clearAllTimers = () => { timers.forEach(clearTimeout); timers = []; };
 
     function pickPalette() {
+      if (themeId === "gems") {
+        paletteItems = ROYAL_GEMS.map((g, i) => ({ id: "gem_" + i, vi: g.name, en: g.name, gemSvg: g.svg }));
+        return;
+      }
       const pool = S.shuffle(getThemedPool(themeId));
       paletteItems = pool.slice(0, 6);
     }
@@ -313,9 +351,10 @@
       }).join("");
 
       const themes = [
-        ["flowers", "🌸 Hoa"], ["animals", "🐾 Thú"], ["fruits", "🍎 Quả"],
-        ["foods", "🧁 Bánh"], ["vehicles", "🚗 Xe"], ["ocean", "🐬 Biển"]
+        ["gems", "💎 Kim Cương"], ["fruits", "🍉 Quả"], ["foods", "🧁 Bánh"],
+        ["animals", "🐾 Thú"], ["flowers", "🌸 Hoa"], ["ocean", "🐬 Biển"]
       ].map(([k, lbl]) => `<button class="fg-theme-pill${themeId === k ? " is-active" : ""}" data-m3-theme="${k}">${lbl}</button>`).join("");
+      const scenes = M3_SCENES.map((sc) => `<button class="fg-theme-pill${sceneId === sc.id ? " is-active" : ""}" data-m3-scene="${sc.id}">${sc.label}</button>`).join("");
 
       const hintSet = new Set(hintPair.map(([r, cc]) => `${r},${cc}`));
       let cellsHtml = "";
@@ -328,6 +367,7 @@
           const isHint = hintSet.has(`${r},${cc}`);
           const cls = [
             "m3-tile",
+            themeId === "gems" ? "is-gem-tile" : "",
             isSel ? "is-selected" : "",
             isHint ? "is-hint" : "",
             cell && cell.popping ? "is-pop" : "",
@@ -335,7 +375,7 @@
             cell && cell.power ? ("is-power-" + cell.power) : ""
           ].filter(Boolean).join(" ");
           cellsHtml += `<button class="${cls}" style="--tc:${col}" data-m3-r="${r}" data-m3-c="${cc}">
-            ${it ? `<img src="${assetUrl(it.img)}" alt="">` : ""}
+            ${it ? (it.gemSvg ? it.gemSvg : `<img src="${assetUrl(it.img)}" alt="">`) : ""}
             ${cell && cell.power === "bolt" ? `<span class="m3-pwr-badge">⚡</span>` : ""}
             ${cell && cell.power === "bomb" ? `<span class="m3-pwr-badge">💣</span>` : ""}
           </button>`;
@@ -368,9 +408,10 @@
           </div>
         </div>
 
-        <div class="fg-stage-card is-match3">
+        <div class="fg-stage-card is-match3 m3-scene-${sceneId}">
           <div class="fg-subbar">
             <div class="fg-theme-row">${themes}</div>
+            <div class="fg-theme-row">${scenes}</div>
             <div class="fg-goal-bar"><span>${esc(t("Mục tiêu:", "Goal:"))} ${pct}%</span><div><i style="width:${pct}%"></i></div></div>
           </div>
           ${cheerMsg ? `<div class="fg-cheer-pill">${esc(cheerMsg)}</div>` : ""}
@@ -430,6 +471,8 @@
       }
       const lv = ev.target.closest("[data-m3-lvl]");
       if (lv) { lvlIdx = Number(lv.dataset.m3Lvl) || 0; buildBoard(true); return; }
+      const scBtn = ev.target.closest("[data-m3-scene]");
+      if (scBtn) { sceneId = scBtn.dataset.m3Scene; draw(); return; }
       const th = ev.target.closest("[data-m3-theme]");
       if (th) { themeId = th.dataset.m3Theme; buildBoard(false); return; }
       const act = ev.target.closest("[data-m3-act]");

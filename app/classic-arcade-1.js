@@ -141,7 +141,7 @@
     const loadBest = () => { try { return Number(localStorage.getItem(BEST_KEY) || 0) || 0; } catch { return 0; } };
     const saveBest = (v) => { try { localStorage.setItem(BEST_KEY, String(v)); } catch {} };
 
-    const imgHardHat = loadArt(assetUrl, "/content/flashcards/tu-lieu/images/topics/Tools/hard hat.svg");
+    const imgBuilder = loadArt(assetUrl, "/content/flashcards/tu-lieu/images/topics/Occupation/builder.svg");
     const imgMole = loadArt(assetUrl, "/content/flashcards/tu-lieu/images/topics/Wild Animals/squirrel.svg");
     const imgShovel = loadArt(assetUrl, "/content/flashcards/tu-lieu/images/topics/Tools/shovel.svg");
 
@@ -471,12 +471,12 @@
       cartG.addColorStop(0, "#B45309"); cartG.addColorStop(1, "#78350F");
       ctx.fillStyle = cartG; ctx.beginPath(); ctx.roundRect(-44, 6, 88, 26, 7); ctx.fill();
       ctx.strokeStyle = "#FDE047"; ctx.lineWidth = 3; ctx.stroke();
-      // Thợ mỏ vui tính
-      ctx.fillStyle = "#FDBA74"; ctx.beginPath(); ctx.arc(-4, -8, 16, 0, Math.PI * 2); ctx.fill();
-      ctx.fillStyle = "#FFFFFF"; ctx.beginPath(); ctx.arc(-4, 2, 12, 0, Math.PI); ctx.fill();
-      ctx.fillStyle = "#0F172A"; ctx.beginPath(); ctx.arc(-10, -9, 2.3, 0, Math.PI * 2); ctx.arc(2, -9, 2.3, 0, Math.PI * 2); ctx.fill();
-      if (imgOk(imgHardHat)) ctx.drawImage(imgHardHat, -24, -34, 40, 28);
-      else { ctx.fillStyle = "#FACC15"; ctx.beginPath(); ctx.arc(-4, -15, 16, Math.PI, 0); ctx.fill(); }
+      // Thợ mỏ minh họa thật (Occupation/builder.svg) đứng trong xe goòng kéo tời!
+      if (imgOk(imgBuilder)) {
+        ctx.drawImage(imgBuilder, -34, -56, 68, 72);
+      } else {
+        ctx.fillStyle = "#FDBA74"; ctx.beginPath(); ctx.arc(-4, -8, 16, 0, Math.PI * 2); ctx.fill();
+      }
       // Bánh xe tời xoay theo móc
       ctx.save(); ctx.translate(0, 26); ctx.rotate(hook.len * 0.06);
       ctx.fillStyle = "#E2E8F0"; ctx.beginPath(); ctx.arc(0, 0, 14, 0, Math.PI * 2); ctx.fill();
@@ -631,6 +631,7 @@
 
     const A = (n) => loadArt(assetUrl, `/content/flashcards/tu-lieu/images/topics/Aquatic Animals/${n}.svg`);
     const imgBoat = loadArt(assetUrl, "/content/flashcards/tu-lieu/images/topics/Marine Vehicles/fishing boat.svg");
+    const imgSailor = loadArt(assetUrl, "/content/flashcards/tu-lieu/images/topics/Occupation/sailor.svg");
     const imgPalm = loadArt(assetUrl, "/content/flashcards/tu-lieu/images/topics/Summer Holiday/coconut tree.svg");
     const imgShell = loadArt(assetUrl, "/content/flashcards/tu-lieu/images/topics/Summer Holiday/seashell.svg");
     const imgBoot = loadArt(assetUrl, "/content/flashcards/tu-lieu/images/topics/Clothes/boots.svg");
@@ -816,19 +817,26 @@
       // Cá & kho báu thật dưới biển
       fishes.forEach((f) => drawSeaCritter(ctx, f, f.x, f.y));
 
-      // Thuyền đánh cá minh họa thật nhấp nhô trên sóng + cần câu!
+      // Thuyền đánh cá minh họa thật + Thuyền trưởng Thủy Thủ minh họa thật (Occupation/sailor.svg) cầm cần tre!
       const by = 104 + Math.sin(waveT * 2.5) * 4;
       ctx.save(); ctx.translate(boatX, by);
-      if (imgOk(imgBoat)) ctx.drawImage(imgBoat, -62, -52, 124, 92);
+      if (imgOk(imgSailor)) ctx.drawImage(imgSailor, -36, -78, 66, 76);
+      if (imgOk(imgBoat)) ctx.drawImage(imgBoat, -68, -42, 136, 94);
       else { ctx.fillStyle = "#EA580C"; ctx.fillRect(-45, 0, 90, 22); }
-      // Cần câu cong tinh tế
-      ctx.strokeStyle = "#78350F"; ctx.lineWidth = 4; ctx.lineCap = "round";
-      ctx.beginPath(); ctx.moveTo(16, -8); ctx.quadraticCurveTo(32, -26, 42, -16); ctx.stroke();
+      // Cần câu tre vàng cong mềm + máy quay cước bạc
+      ctx.strokeStyle = "#B45309"; ctx.lineWidth = 4.2; ctx.lineCap = "round";
+      ctx.beginPath(); ctx.moveTo(14, -18); ctx.quadraticCurveTo(34, -38, 48, -22); ctx.stroke();
+      ctx.fillStyle = "#E2E8F0"; ctx.beginPath(); ctx.arc(20, -22, 4.5, 0, Math.PI * 2); ctx.fill();
       ctx.restore();
 
-      const rodX = boatX + 42, rodY = by - 16, hookY = rodY + Math.max(26, lineLen + 20);
-      ctx.strokeStyle = "rgba(255,255,255,0.92)"; ctx.lineWidth = 2.2;
+      const rodX = boatX + 48, rodY = by - 22, hookY = rodY + Math.max(26, lineLen + 20);
+      ctx.strokeStyle = "rgba(255,255,255,0.95)"; ctx.lineWidth = 2.2;
       ctx.beginPath(); ctx.moveTo(rodX, rodY); ctx.lineTo(rodX, hookY); ctx.stroke();
+      // Phao câu đỏ trắng bồng bềnh trên mặt nước
+      if (lineMode !== "idle") {
+        ctx.fillStyle = "#EF4444"; ctx.beginPath(); ctx.arc(rodX, 130, 6, Math.PI, 0); ctx.fill();
+        ctx.fillStyle = "#FFFFFF"; ctx.beginPath(); ctx.arc(rodX, 130, 6, 0, Math.PI); ctx.fill();
+      }
       if (hooked) drawSeaCritter(ctx, hooked, rodX, hookY + 12);
       ctx.strokeStyle = "#FDE047"; ctx.lineWidth = 3.2;
       ctx.beginPath(); ctx.arc(rodX + 4, hookY + 4, 6, 0, Math.PI); ctx.stroke();

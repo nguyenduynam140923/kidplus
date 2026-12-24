@@ -324,19 +324,19 @@
         ctx.restore();
       });
 
-      // Đội quân Zombie minh họa thật từ kho Halloween cực vui nhộn!
+      // Đội quân Zombie minh họa thật cỡ lớn 74×76px cực rõ nét & sinh động!
       zombies.forEach((z) => {
         const cy = GY + z.row * CH + CH / 2 + Math.sin(z.walk) * 3.5;
         ctx.save(); ctx.translate(z.x, cy);
-        ctx.fillStyle = "rgba(0,0,0,0.22)"; ctx.beginPath(); ctx.ellipse(0, 26, 20, 6, 0, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = "rgba(0,0,0,0.26)"; ctx.beginPath(); ctx.ellipse(0, 29, 24, 7, 0, 0, Math.PI * 2); ctx.fill();
         ctx.rotate(Math.sin(z.walk) * 0.08);
-        if (z.slowT > 0) { ctx.shadowColor = "#38BDF8"; ctx.shadowBlur = 14; }
+        if (z.slowT > 0) { ctx.shadowColor = "#38BDF8"; ctx.shadowBlur = 16; }
         const zImg = Z_ART[z.hat] || Z_ART.normal;
-        if (imgOk(zImg)) ctx.drawImage(zImg, -30, -34, 60, 62);
-        if (z.hat === "cone" && imgOk(Z_ART.hatCone)) ctx.drawImage(Z_ART.hatCone, -14, -46, 28, 26);
+        if (imgOk(zImg)) ctx.drawImage(zImg, -37, -42, 74, 76);
+        if (z.hat === "cone" && imgOk(Z_ART.hatCone)) ctx.drawImage(Z_ART.hatCone, -16, -54, 32, 30);
         ctx.restore();
-        ctx.fillStyle = "rgba(15,23,42,0.55)"; ctx.fillRect(z.x - 20, cy + 28, 40, 5);
-        ctx.fillStyle = z.slowT > 0 ? "#38BDF8" : "#FACC15"; ctx.fillRect(z.x - 20, cy + 28, 40 * Math.max(0, z.hp / z.maxHp), 5);
+        ctx.fillStyle = "rgba(15,23,42,0.6)"; ctx.fillRect(z.x - 22, cy + 30, 44, 5);
+        ctx.fillStyle = z.slowT > 0 ? "#38BDF8" : "#FACC15"; ctx.fillRect(z.x - 22, cy + 30, 44 * Math.max(0, z.hp / z.maxHp), 5);
       });
 
       // Mặt trời vàng xoay rạng rỡ
