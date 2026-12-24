@@ -35,25 +35,26 @@
     ]
   });
 
-  // Hộp 16 màu tươi sáng + Cầu vồng + Tẩy màu cho bé & cả nhà thỏa sức sáng tạo
+  // Hộp 16 màu tươi sáng + Cầu vồng + Tẩy màu — 100% có giọng đọc tiếng Việt riêng rõ ràng khi chọn!
+  const VI_COL_SND = (k) => `/app/voices/vi/mc_col_${k}.mp3`;
   const COLORS = [
-    { key: "red",      hex: "#EF4444", vi: "Đỏ",         en: "Red",        sound: COLOR_SND("red") },
-    { key: "orange",   hex: "#F97316", vi: "Cam",        en: "Orange",     sound: COLOR_SND("orange") },
-    { key: "yellow",   hex: "#FACC15", vi: "Vàng",       en: "Yellow",     sound: COLOR_SND("yellow") },
-    { key: "peach",    hex: "#FDBA74", vi: "Vàng kem",   en: "Peach",      sound: COLOR_SND("orange") },
-    { key: "green",    hex: "#22C55E", vi: "Xanh lá",    en: "Green",      sound: COLOR_SND("green") },
-    { key: "mint",     hex: "#2DD4BF", vi: "Xanh ngọc",  en: "Mint",       sound: COLOR_SND("green") },
-    { key: "sky",      hex: "#38BDF8", vi: "Xanh trời",  en: "Sky blue",   sound: COLOR_SND("blue") },
-    { key: "blue",     hex: "#2563EB", vi: "Xanh dương", en: "Blue",       sound: COLOR_SND("blue") },
-    { key: "purple",   hex: "#A855F7", vi: "Tím",        en: "Purple",     sound: COLOR_SND("purple") },
-    { key: "lavender", hex: "#C084FC", vi: "Tím nhạt",   en: "Lavender",   sound: COLOR_SND("purple") },
-    { key: "pink",     hex: "#F472B6", vi: "Hồng",       en: "Pink",       sound: COLOR_SND("pink") },
-    { key: "brown",    hex: "#A16207", vi: "Nâu",        en: "Brown",      sound: COLOR_SND("brown") },
-    { key: "silver",   hex: "#94A3B8", vi: "Xám bạc",    en: "Silver",     sound: "" },
-    { key: "dark",     hex: "#334155", vi: "Đen",        en: "Black",      sound: COLOR_SND("black") },
-    { key: "white",    hex: "#E2E8F0", vi: "Trắng ngọc", en: "Pearl White", sound: COLOR_SND("white") },
-    { key: "rainbow",  hex: "rainbow", vi: "Cầu vồng",   en: "Rainbow",    sound: "" },
-    { key: "eraser",   hex: "eraser",  vi: "Tẩy màu",    en: "Eraser",     sound: "" }
+    { key: "red",      hex: "#EF4444", vi: "Đỏ",         en: "Red",        sound: VI_COL_SND("red") },
+    { key: "orange",   hex: "#F97316", vi: "Cam",        en: "Orange",     sound: VI_COL_SND("orange") },
+    { key: "yellow",   hex: "#FACC15", vi: "Vàng",       en: "Yellow",     sound: VI_COL_SND("yellow") },
+    { key: "peach",    hex: "#FDBA74", vi: "Vàng kem",   en: "Peach",      sound: VI_COL_SND("peach") },
+    { key: "green",    hex: "#22C55E", vi: "Xanh lá",    en: "Green",      sound: VI_COL_SND("green") },
+    { key: "mint",     hex: "#2DD4BF", vi: "Xanh ngọc",  en: "Mint",       sound: VI_COL_SND("mint") },
+    { key: "sky",      hex: "#38BDF8", vi: "Xanh trời",  en: "Sky blue",   sound: VI_COL_SND("sky") },
+    { key: "blue",     hex: "#2563EB", vi: "Xanh dương", en: "Blue",       sound: VI_COL_SND("blue") },
+    { key: "purple",   hex: "#A855F7", vi: "Tím",        en: "Purple",     sound: VI_COL_SND("purple") },
+    { key: "lavender", hex: "#C084FC", vi: "Tím nhạt",   en: "Lavender",   sound: VI_COL_SND("lavender") },
+    { key: "pink",     hex: "#F472B6", vi: "Hồng",       en: "Pink",       sound: VI_COL_SND("pink") },
+    { key: "brown",    hex: "#A16207", vi: "Nâu",        en: "Brown",      sound: VI_COL_SND("brown") },
+    { key: "silver",   hex: "#94A3B8", vi: "Xám bạc",    en: "Silver",     sound: VI_COL_SND("silver") },
+    { key: "dark",     hex: "#334155", vi: "Đen",        en: "Black",      sound: VI_COL_SND("dark") },
+    { key: "white",    hex: "#E2E8F0", vi: "Trắng ngọc", en: "Pearl White", sound: VI_COL_SND("white") },
+    { key: "rainbow",  hex: "rainbow", vi: "Cầu vồng",   en: "Rainbow",    sound: VI_COL_SND("rainbow") },
+    { key: "eraser",   hex: "eraser",  vi: "Tẩy màu",    en: "Eraser",     sound: VI_COL_SND("eraser") }
   ];
   const COLOR_BY_KEY = new Map(COLORS.map((c) => [c.key, c]));
 
@@ -72,13 +73,17 @@
     rainbow: ["red", "orange", "yellow", "green", "sky", "purple", "pink", "mint"]
   };
 
-  // 5 kiểu bút tô màu — MẶC ĐỊNH BÌNH XỊT MÀU KIM TUYẾN đầu tiên, con trỏ SVG sắc nét!
+  // Icon SVG thùng đổ màu sắc nét (tương thích 100% Windows 10/11, iPad, iPhone, Android!)
+  const FILL_ICON_SVG = `<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" style="vertical-align:-3px;flex:0 0 auto"><path d="M5 12c-1.8 2.4-1.8 4.8 0 5.6 1.8-.8 1.8-3.2 0-5.6z" fill="#38BDF8" stroke="#0F172A" stroke-width="1.4"/><g transform="rotate(-32 14 12)"><path d="M8.5 7h11l-1.4 11.2c-.2 1.2-1.6 2-4.1 2s-3.9-.8-4.1-2L8.5 7z" fill="#F8FAFC" stroke="#0F172A" stroke-width="1.6" stroke-linejoin="round"/><path d="M9.1 11.5h9.8l-.8 6.7c-.2 1.2-1.6 2-4.1 2s-3.9-.8-4.1-2l-.8-6.7z" fill="#EC4899"/><ellipse cx="14" cy="7" rx="5.5" ry="2" fill="#EC4899" stroke="#0F172A" stroke-width="1.5"/></g></svg>`;
+
+  // 6 kiểu tô màu — Mặc định Bình xịt kim tuyến + Chế độ Chạm tô luôn (1 chạm đổ đầy màu ngay!)
   const BRUSH_STYLES = [
-    { key: "spray",      icon: "💨", vi: "Bình xịt kim tuyến", en: "Glitter Spray" },
-    { key: "watercolor", icon: "🖌️", vi: "Cọ màu nước",        en: "Watercolor" },
-    { key: "marker",     icon: "🖊️", vi: "Bút dạ mịn",         en: "Marker" },
-    { key: "crayon",     icon: "🖍️", vi: "Bút sáp hạt",        en: "Crayon" },
-    { key: "glitter",    icon: "✨", vi: "Đũa kim tuyến",      en: "Glitter Wand" }
+    { key: "spray",      icon: "💨",            vi: "Bình xịt kim tuyến", en: "Glitter Spray" },
+    { key: "fill",       icon: FILL_ICON_SVG,   vi: "Chạm tô luôn",       en: "Tap to Fill" },
+    { key: "watercolor", icon: "🖌️",            vi: "Cọ màu nước",        en: "Watercolor" },
+    { key: "marker",     icon: "🖊️",            vi: "Bút dạ mịn",         en: "Marker" },
+    { key: "crayon",     icon: "🖍️",            vi: "Bút sáp hạt",        en: "Crayon" },
+    { key: "glitter",    icon: "✨",            vi: "Đũa kim tuyến",      en: "Glitter Wand" }
   ];
   const BRUSH_BY_KEY = new Map(BRUSH_STYLES.map((b) => [b.key, b]));
 
@@ -91,6 +96,21 @@
           <rect x="14" y="18" width="36" height="28" rx="7" fill="#F472B6" stroke="#1E293B" stroke-width="3"/>
           <rect x="32" y="18" width="18" height="28" rx="5" fill="#38BDF8" stroke="#1E293B" stroke-width="3"/>
           <rect x="18" y="22" width="10" height="5" rx="2.5" fill="#FFFFFF" opacity="0.65"/>
+        </g>
+      </svg>`;
+    }
+    if (styleKey === "fill") {
+      return `<svg viewBox="0 0 64 64" width="58" height="58">${defs}
+        <!-- Giọt sơn + ngôi sao ngay đầu mũi đổ màu -->
+        <path d="M12 22 C7 30 7 38 12 40 C17 38 17 30 12 22 Z" fill="${fill}" stroke="#1E293B" stroke-width="2.2"/>
+        <circle cx="9.5" cy="31" r="1.8" fill="#FFFFFF" opacity="0.8"/>
+        <path d="M18 11 L19.6 14.2 L23 15.8 L19.6 17.4 L18 20.6 L16.4 17.4 L13 15.8 L16.4 14.2 Z" fill="#FDE047"/>
+        <!-- Thùng sơn nghiêng dễ thương -->
+        <g transform="translate(8,4) rotate(-36 30 30)">
+          <path d="M18 18 L44 18 L40 46 C39.5 49 36.5 51 31 51 C25.5 51 22.5 49 22 46 Z" fill="#F8FAFC" stroke="#1E293B" stroke-width="2.8" stroke-linejoin="round"/>
+          <path d="M19.5 28 L42.5 28 L40 46 C39.5 49 36.5 51 31 51 C25.5 51 22.5 49 22 46 Z" fill="${fill}"/>
+          <ellipse cx="31" cy="18" rx="13" ry="4.5" fill="${fill}" stroke="#1E293B" stroke-width="2.6"/>
+          <path d="M19 18 C19 8 43 8 43 18" fill="none" stroke="#64748B" stroke-width="2.8" stroke-linecap="round"/>
         </g>
       </svg>`;
     }
@@ -543,10 +563,10 @@
           en: "Little Car",
           sound: TOPIC_SND("Vehicles", "car"),
           regions: [
-            { id: "roof", vi: "Nóc xe ô tô", en: "Car roof", hintColor: "red", cx: 480, cy: 215,
-              d: "M 290 290 L 352 162 Q 372 135 414 135 H 558 Q 600 135 618 164 L 678 290 Z" },
-            { id: "windows", vi: "Cửa kính xe", en: "Windows", hintColor: "sky", cx: 482, cy: 222,
-              d: rrectPath(355, 165, 114, 102, 22) + " " + rrectPath(492, 165, 122, 102, 22) },
+            { id: "roof", vi: "Nóc xe ô tô", en: "Car roof", hintColor: "red", cx: 480, cy: 146,
+              d: "M 282 290 L 348 148 Q 370 116 416 116 H 556 Q 602 116 622 148 L 686 290 Z" },
+            { id: "windows", vi: "Cửa kính xe", en: "Windows", hintColor: "sky", cx: 412, cy: 222,
+              d: rrectPath(358, 174, 110, 92, 20) + " " + rrectPath(494, 174, 116, 92, 20) },
             { id: "body", vi: "Thân xe ô tô", en: "Car body", hintColor: "red", cx: 480, cy: 345,
               d: rrectPath(170, 276, 620, 146, 52) },
             { id: "light", vi: "Đèn xe phía trước", en: "Headlight", hintColor: "yellow", cx: 748, cy: 332,
@@ -1752,8 +1772,11 @@
           </div>
         </div>
         <div class="mc-toolbar-right">
+          <button class="mc-pill-btn${magicStore.brushStyle === "fill" ? " is-fill-on" : ""}" id="mc-btn-tapfill" data-mc-local="toggle-tapfill" title="${esc(t("Bấm để bật/tắt chế độ Chạm tô luôn không cần di chuyển!", "Toggle Tap-to-Fill instant coloring"))}">
+            ${FILL_ICON_SVG}<span>${magicStore.brushStyle === "fill" ? esc(t("Chạm tô: BẬT", "Tap Fill: ON")) : esc(t("Chạm tô luôn", "Tap Fill"))}</span>
+          </button>
           <button class="mc-pill-btn${refOn ? " is-active" : ""}" id="mc-btn-ref" data-mc-local="toggle-ref">
-            ${refOn ? esc(t("🖼️ Hình mẫu: BẬT", "🖼️ Sample: ON")) : esc(t("🖼️ Hình mẫu: TẮT", "🖼️ Sample: OFF"))}
+            ${refOn ? esc(t("🖼️ Mẫu: BẬT", "🖼️ Sample: ON")) : esc(t("🖼️ Mẫu: TẮT", "🖼️ Sample: OFF"))}
           </button>
           <button class="mc-pill-btn${hintOn ? " is-hint-on" : ""}" id="mc-btn-hint" data-act="mc-toggle-hint">
             ${hintOn ? esc(t("🎯 Đúng vùng", "🎯 Guided")) : esc(t("🎨 Tự do", "🎨 Free"))}
@@ -1818,8 +1841,172 @@
   }
 
   // =========================================================
+  // Màu viền sáng & ngôi sao tương phản cao (luôn nổi rõ trên cả màu đen/trắng/vàng!)
+  // =========================================================
+  function glowAccentFor(hintColor) {
+    if (hintColor === "dark" || hintColor === "brown") return "#F59E0B";
+    if (hintColor === "white" || hintColor === "silver") return "#0EA5E9";
+    if (hintColor === "yellow") return "#EA580C";
+    if (hintColor === "rainbow") return "#EC4899";
+    const c = COLOR_BY_KEY.get(hintColor);
+    return c && c.hex && c.hex !== "rainbow" && c.hex !== "eraser" ? c.hex : "#F59E0B";
+  }
+
+  // Tạo viền sáng ĐẬM RÕ, sắc nét 100% theo đúng đường bao nhìn thấy của maskCanvas!
+  function buildMaskEdgeCanvas(maskCv, strokeHex) {
+    const mw = maskCv.width, mh = maskCv.height;
+    const src = maskCv.getContext("2d", { willReadFrequently: true }).getImageData(0, 0, mw, mh).data;
+    const eCv = document.createElement("canvas");
+    eCv.width = mw; eCv.height = mh;
+    const eCtx = eCv.getContext("2d");
+    const out = eCtx.createImageData(mw, mh);
+    const od = out.data;
+    const bw = mw > 600 ? 6 : 3;
+    const rgb = (() => {
+      const h = (strokeHex || "#F59E0B").replace("#", "");
+      if (h.length !== 6) return [245, 158, 11];
+      return [parseInt(h.slice(0, 2), 16), parseInt(h.slice(2, 4), 16), parseInt(h.slice(4, 6), 16)];
+    })();
+    const isOut = (x, y) => (x < 0 || x >= mw || y < 0 || y >= mh || src[(y * mw + x) * 4 + 3] < 128);
+    for (let y = 0; y < mh; y++) {
+      const row = y * mw;
+      for (let x = 0; x < mw; x++) {
+        const p = row + x;
+        if (src[p * 4 + 3] < 128) continue;
+        // Kiểm tra khoảng cách tới biên trong bán kính bw (8 hướng -> viền tròn mượt, nổi rõ!)
+        let nearEdge = false;
+        let minR = bw + 1;
+        for (let r = 1; r <= bw; r++) {
+          if (isOut(x - r, y) || isOut(x + r, y) || isOut(x, y - r) || isOut(x, y + r) ||
+              isOut(x - r, y - r) || isOut(x + r, y - r) || isOut(x - r, y + r) || isOut(x + r, y + r)) {
+            nearEdge = true;
+            minR = r;
+            break;
+          }
+        }
+        if (nearEdge) {
+          const off = p * 4;
+          // Lõi sát mép pha ánh trắng nhẹ -> viền sáng rực như đèn neon quanh đúng bộ phận!
+          const core = minR <= Math.max(1, Math.floor(bw * 0.45));
+          od[off]     = core ? Math.min(255, Math.round(rgb[0] * 0.88 + 30)) : rgb[0];
+          od[off + 1] = core ? Math.min(255, Math.round(rgb[1] * 0.88 + 30)) : rgb[1];
+          od[off + 2] = core ? Math.min(255, Math.round(rgb[2] * 0.88 + 30)) : rgb[2];
+          od[off + 3] = core ? 255 : 225;
+        }
+      }
+    }
+    eCtx.putImageData(out, 0, 0);
+    return eCv;
+  }
+
+  // Tìm tâm điểm SÂU NHẤT BÊN TRONG từng mảnh nhìn thấy của maskCanvas (100% KHÔNG BAO GIỜ chỉ ra ngoài hay sang bộ phận khác!)
+  function findInteriorAnchorsFromMask(maskCv, W, H, fallbackX, fallbackY) {
+    const GW = 160, GH = 94;
+    const gCv = document.createElement("canvas");
+    gCv.width = GW; gCv.height = GH;
+    const gCtx = gCv.getContext("2d", { willReadFrequently: true });
+    gCtx.clearRect(0, 0, GW, GH);
+    gCtx.drawImage(maskCv, 0, 0, GW, GH);
+    const d = gCtx.getImageData(0, 0, GW, GH).data;
+    const N = GW * GH;
+    const inside = new Uint8Array(N);
+    let insideCnt = 0;
+    for (let i = 0; i < N; i++) {
+      if (d[i * 4 + 3] > 180) { inside[i] = 1; insideCnt++; }
+    }
+    if (!insideCnt) {
+      // Thử ngưỡng mềm hơn cho vùng siêu mảnh
+      for (let i = 0; i < N; i++) {
+        if (d[i * 4 + 3] > 60) { inside[i] = 1; insideCnt++; }
+      }
+    }
+    if (!insideCnt) {
+      const fx = fallbackX || W / 2, fy = fallbackY || H / 2;
+      return { cx: fx, cy: fy, anchors: [{ x: fx, y: fy }] };
+    }
+
+    // 2-pass Chamfer distance transform để tìm điểm cách viền XA NHẤT (Pole of Inaccessibility)
+    const dist = new Float32Array(N);
+    const INF = 9999;
+    for (let i = 0; i < N; i++) dist[i] = inside[i] ? INF : 0;
+    for (let y = 0; y < GH; y++) {
+      for (let x = 0; x < GW; x++) {
+        const i = y * GW + x;
+        if (!inside[i]) continue;
+        let m = (x === 0 || y === 0 || x === GW - 1 || y === GH - 1) ? 1 : INF;
+        if (x > 0) m = Math.min(m, dist[i - 1] + 1);
+        if (y > 0) m = Math.min(m, dist[i - GW] + 1);
+        if (x > 0 && y > 0) m = Math.min(m, dist[i - GW - 1] + 1.414);
+        if (x < GW - 1 && y > 0) m = Math.min(m, dist[i - GW + 1] + 1.414);
+        dist[i] = m;
+      }
+    }
+    for (let y = GH - 1; y >= 0; y--) {
+      for (let x = GW - 1; x >= 0; x--) {
+        const i = y * GW + x;
+        if (!inside[i]) continue;
+        let m = dist[i];
+        if (x < GW - 1) m = Math.min(m, dist[i + 1] + 1);
+        if (y < GH - 1) m = Math.min(m, dist[i + GW] + 1);
+        if (x < GW - 1 && y < GH - 1) m = Math.min(m, dist[i + GW + 1] + 1.414);
+        if (x > 0 && y < GH - 1) m = Math.min(m, dist[i + GW - 1] + 1.414);
+        dist[i] = m;
+      }
+    }
+
+    // Tách các mảnh rời nhau (vd: 2 bánh xe, 2 cánh bướm, 2 đám mây, 4 vạch sang đường...) để đặt sao ĐÚNG TÂM MỖI MẢNH!
+    const vis = new Uint8Array(N);
+    const q = new Int32Array(N);
+    const pieces = [];
+    for (let i = 0; i < N; i++) {
+      if (!inside[i] || vis[i]) continue;
+      let qh = 0, qt = 0;
+      vis[i] = 1; q[qt++] = i;
+      let area = 0, sumX = 0, sumY = 0;
+      let maxD = -1;
+      const compPixels = [];
+      while (qh < qt) {
+        const cur = q[qh++];
+        const cx = cur % GW, cy = (cur - cx) / GW;
+        area++; sumX += cx; sumY += cy;
+        compPixels.push(cur);
+        if (dist[cur] > maxD) maxD = dist[cur];
+        if (cx > 0 && inside[cur - 1] && !vis[cur - 1]) { vis[cur - 1] = 1; q[qt++] = cur - 1; }
+        if (cx < GW - 1 && inside[cur + 1] && !vis[cur + 1]) { vis[cur + 1] = 1; q[qt++] = cur + 1; }
+        if (cy > 0 && inside[cur - GW] && !vis[cur - GW]) { vis[cur - GW] = 1; q[qt++] = cur - GW; }
+        if (cy < GH - 1 && inside[cur + GW] && !vis[cur + GW]) { vis[cur + GW] = 1; q[qt++] = cur + GW; }
+      }
+      // Chọn điểm có độ sâu lớn nhất (>= 92% maxD) và gần trọng tâm mảnh nhất -> đẹp mắt & chính giữa 100%!
+      const avgX = sumX / area, avgY = sumY / area;
+      const dCut = maxD * 0.92;
+      let bestP = compPixels[0], bestScore = Infinity;
+      for (let k = 0; k < compPixels.length; k++) {
+        const p = compPixels[k];
+        if (dist[p] < dCut) continue;
+        const px = p % GW, py = (p - px) / GW;
+        const sc = (px - avgX) * (px - avgX) + (py - avgY) * (py - avgY) - dist[p] * 4;
+        if (sc < bestScore) { bestScore = sc; bestP = p; }
+      }
+      const bx = Math.round(((bestP % GW) + 0.5) * (W / GW));
+      const by = Math.round((Math.floor(bestP / GW) + 0.5) * (H / GH));
+      pieces.push({ area, x: bx, y: by });
+    }
+
+    pieces.sort((a, b) => b.area - a.area);
+    const maxA = pieces[0].area;
+    const anchors = [];
+    for (let k = 0; k < pieces.length && anchors.length < 4; k++) {
+      if (k === 0 || (pieces[k].area >= maxA * 0.16 && pieces[k].area >= 10)) {
+        anchors.push({ x: pieces[k].x, y: pieces[k].y });
+      }
+    }
+    return { cx: anchors[0].x, cy: anchors[0].y, anchors };
+  }
+
+  // =========================================================
   // Tách vùng kín chính xác 100% theo viền đen cho mọi tranh svgBook
-  // -> Không bao giờ tô ra ngoài hình! Không bao giờ tô đè sang vùng khác!
+  // -> Nhận diện cả đường nét mảnh chống răng cưa -> KHÔNG BAO GIỜ gộp nhầm vùng!
+  // -> Không bao giờ tô ra ngoài hình! Ngôi sao đặt 100% ĐÚNG TÂM bên trong vùng!
   // =========================================================
   function segmentSvgBook(img, W, H, mainColorKey) {
     const AW = 480, AH = 280;
@@ -1836,7 +2023,9 @@
     const ana = document.createElement("canvas");
     ana.width = AW; ana.height = AH;
     const actx = ana.getContext("2d", { willReadFrequently: true });
-    actx.clearRect(0, 0, AW, AH);
+    // Vẽ lên nền trắng tinh trước -> mọi nét đen dù mảnh 1px bị anti-alias cũng hiện rõ lum < 690!
+    actx.fillStyle = "#FFFFFF";
+    actx.fillRect(0, 0, AW, AH);
     actx.drawImage(img, drawX / 2, drawY / 2, drawW / 2, drawH / 2);
 
     let data;
@@ -1849,11 +2038,11 @@
     const N = AW * AH;
     const wall = new Uint8Array(N);
     for (let i = 0; i < N; i++) {
-      const a = data[i * 4 + 3];
       const lum = data[i * 4] + data[i * 4 + 1] + data[i * 4 + 2];
-      if (a > 65 && lum < 520) wall[i] = 1;
+      if (lum < 690) wall[i] = 1;
     }
-    // Bịt kín các khe hở mảnh ở đường viền khi phân tích vùng (hỗ trợ 2 lượt: 1px -> nếu lọt nền thì tự động bịt 2px!)
+
+    // BFS nhiều lượt thông minh: thử 0px trước (giữ nguyên mọi vách ngăn mảnh!), chỉ bịt 1px/2px nếu hình có khe hở ngoài!
     function runBfsPass(dilateSteps) {
       let curWall = new Uint8Array(wall);
       for (let step = 0; step < dilateSteps; step++) {
@@ -1916,30 +2105,34 @@
           comps.push({ cid, area, cx: Math.round((sumX / area) * 2), cy: Math.round((sumY / area) * 2), minX, minY, maxX, maxY });
         }
       }
-      return { regMap, comps, nextId, totalArea };
+      return { regMap, curWall, comps, nextId, totalArea, dilateSteps };
     }
 
-    let pass = runBfsPass(1);
     const boxArea = (drawW / 2) * (drawH / 2);
-    if (pass.totalArea < boxArea * 0.12 || pass.comps.length < 2) {
-      const pass2 = runBfsPass(2);
-      if (pass2.totalArea > pass.totalArea) pass = pass2;
+    let pass = runBfsPass(0);
+    if (pass.totalArea < boxArea * 0.16 || pass.comps.length < 2) {
+      const pass1 = runBfsPass(1);
+      if (pass1.totalArea > pass.totalArea && pass1.totalArea < boxArea * 0.92) pass = pass1;
+      if (pass.totalArea < boxArea * 0.16 || pass.comps.length < 2) {
+        const pass2 = runBfsPass(2);
+        if (pass2.totalArea > pass.totalArea && pass2.totalArea < boxArea * 0.92) pass = pass2;
+      }
     }
-    const { regMap, comps, nextId } = pass;
+    const { regMap, curWall, comps, nextId, dilateSteps } = pass;
 
     if (!comps.length) {
       return { ok: false, drawBox, regMap: null, regions: [], aw: AW, ah: AH };
     }
 
-    // Sắp xếp từ vùng lớn nhất đến nhỏ nhất; chọn tối đa 14 vùng chính làm mục tiêu hoàn thành
+    // Sắp xếp từ vùng lớn nhất đến nhỏ nhất; chọn tối đa 7 vùng rõ ràng cho bé 3–4 tuổi
     comps.sort((a, b) => b.area - a.area);
     const palette = SAMPLE_PALETTES[mainColorKey] || SAMPLE_PALETTES.orange;
     const cidToRegIdx = new Int32Array(nextId).fill(-1);
     const regions = [];
 
-    // Chỉ lấy các vùng rõ ràng dễ tô cho bé 3–4 tuổi (tối đa 7 vùng chính diện tích >= 220px, không bắt bé tô chấm nhỏ li ti!)
     const maxTrack = Math.min(comps.length, 42);
     let requiredCnt = 0;
+    const expandR = Math.min(2, dilateSteps + 1);
     for (let k = 0; k < maxTrack; k++) {
       const cp = comps[k];
       const isReq = (cp.area >= 220 && requiredCnt < 7) || (k === 0);
@@ -1948,15 +2141,16 @@
       cidToRegIdx[cp.cid] = rIdx;
       const hintColor = palette[rIdx % palette.length];
       const colObj = COLOR_BY_KEY.get(hintColor) || COLORS[0];
+      const glowHex = glowAccentFor(hintColor);
 
-      // Tạo maskCanvas riêng cho ĐÚNG vùng này (chỉ mở rộng tối đa 1px vào viền đen để TUYỆT ĐỐI KHÔNG lem sang vùng bên cạnh!)
+      // Tạo maskCanvas riêng cho ĐÚNG vùng này (chỉ tràn nhẹ vào viền đen, TUYỆT ĐỐI KHÔNG lem sang vùng khác!)
       const mCv = document.createElement("canvas");
       mCv.width = AW; mCv.height = AH;
-      const mCtx = mCv.getContext("2d");
+      const mCtx = mCv.getContext("2d", { willReadFrequently: true });
       const mImg = mCtx.createImageData(AW, AH);
       const md = mImg.data;
       const pts = [];
-      const pad = 1;
+      const pad = expandR;
       const y0 = Math.max(0, cp.minY - pad), y1 = Math.min(AH - 1, cp.maxY + pad);
       const x0 = Math.max(0, cp.minX - pad), x1 = Math.min(AW - 1, cp.maxX + pad);
 
@@ -1964,23 +2158,35 @@
         for (let x = x0; x <= x1; x++) {
           const p = y * AW + x;
           let hit = regMap[p] === cp.cid;
-          if (!hit && wall[p]) {
-            if ((x > 0 && regMap[p - 1] === cp.cid) || (x < AW - 1 && regMap[p + 1] === cp.cid) ||
-                (y > 0 && regMap[p - AW] === cp.cid) || (y < AH - 1 && regMap[p + AW] === cp.cid)) {
-              hit = true;
+          if (!hit && curWall[p]) {
+            let nearSelf = false, nearOther = false;
+            for (let dy = -expandR; dy <= expandR && !nearOther; dy++) {
+              const ny = y + dy;
+              if (ny < 0 || ny >= AH) continue;
+              for (let dx = -expandR; dx <= expandR; dx++) {
+                const nx = x + dx;
+                if (nx < 0 || nx >= AW) continue;
+                const nb = regMap[ny * AW + nx];
+                if (nb === cp.cid) nearSelf = true;
+                else if (nb >= 2 && nb !== cp.cid) { nearOther = true; break; }
+              }
             }
+            if (nearSelf && !nearOther) hit = true;
           }
           if (hit) {
             const off = p * 4;
             md[off] = 255; md[off + 1] = 255; md[off + 2] = 255; md[off + 3] = 255;
-            if (regMap[p] === cp.cid && (x % 7 === 0) && (y % 7 === 0)) pts.push([x * 2, y * 2]);
+            if (regMap[p] === cp.cid && (x % 6 === 0) && (y % 6 === 0)) pts.push([x * 2, y * 2]);
           }
         }
       }
       mCtx.putImageData(mImg, 0, 0);
-      if (!pts.length) pts.push([cp.cx, cp.cy]);
 
-      // Tạo tintCanvas riêng cho hiệu ứng gợi ý ĐÚNG vùng & Hình mẫu
+      // Tìm vị trí ngôi sao CHÍNH XÁC 100% nằm sâu bên trong vùng (kể cả cầu vồng cong, vòng tròn rỗng, cánh...)
+      const anchorInfo = findInteriorAnchorsFromMask(mCv, W, H, cp.cx, cp.cy);
+      if (!pts.length) pts.push([anchorInfo.cx, anchorInfo.cy]);
+
+      // Tạo tintCanvas riêng cho hiệu ứng sáng dịu & Hình mẫu
       const tCv = document.createElement("canvas");
       tCv.width = AW; tCv.height = AH;
       const tCtx = tCv.getContext("2d");
@@ -1989,25 +2195,30 @@
       tCtx.fillStyle = colObj.hex === "rainbow" ? "#F472B6" : colObj.hex;
       tCtx.fillRect(0, 0, AW, AH);
 
-      // Đặt tên gợi ý bộ phận theo vị trí trên hình để bé dễ hình dung (Đầu/Trên, Thân/Giữa, Chân/Dưới...)
-      const relY = (cp.cy - drawBox.y) / Math.max(1, drawBox.h);
-      const relX = (cp.cx - drawBox.x) / Math.max(1, drawBox.w);
-      let partVi = "Phần thân giữa", partEn = "Center part";
-      if (relY < 0.34) { partVi = "Phần đầu / phía trên"; partEn = "Top / Head part"; }
-      else if (relY > 0.68) { partVi = "Phần chân / phía dưới"; partEn = "Bottom / Feet part"; }
-      else if (relX < 0.34) { partVi = "Phần bên trái"; partEn = "Left side"; }
-      else if (relX > 0.66) { partVi = "Phần bên phải"; partEn = "Right side"; }
+      // Tạo edgeCanvas nổi bật bám khít đúng đường viền vùng
+      const eCv = buildMaskEdgeCanvas(mCv, glowHex);
+
+      // Đặt tên vị trí CHÍNH XÁC 100% theo tâm thực tế (không bao giờ gọi cầu vồng/ô tô là "phần đầu" hay "cái chân"!)
+      const relY = (anchorInfo.cy - drawBox.y) / Math.max(1, drawBox.h);
+      const relX = (anchorInfo.cx - drawBox.x) / Math.max(1, drawBox.w);
+      let partVi = "Phần ở giữa", partEn = "Center area";
+      if (relY < 0.34) { partVi = "Phần phía trên"; partEn = "Top area"; }
+      else if (relY > 0.68) { partVi = "Phần phía dưới"; partEn = "Bottom area"; }
+      else if (relX < 0.36) { partVi = "Phần bên trái"; partEn = "Left side"; }
+      else if (relX > 0.64) { partVi = "Phần bên phải"; partEn = "Right side"; }
 
       regions.push({
         id: "seg_" + rIdx,
         vi: partVi,
         en: partEn,
         hintColor,
-        cx: cp.cx,
-        cy: cp.cy,
+        cx: anchorInfo.cx,
+        cy: anchorInfo.cy,
+        anchors: anchorInfo.anchors,
         required: isReq,
         maskCanvas: mCv,
         tintCanvas: tCv,
+        edgeCanvas: eCv,
         pts,
         hit: new Uint8Array(pts.length),
         hitCount: 0,
@@ -2031,36 +2242,6 @@
   // =========================================================
   function mountStage(pack, itemIndex, helpers) {
     cleanupSession();
-    // Tạo viền sáng CHÍNH XÁC theo đúng đường bao nhìn thấy của maskCanvas (không bao giờ cắt đè qua mặt/nơ!)
-    function buildMaskEdgeCanvas(maskCv, strokeHex) {
-      const mw = maskCv.width, mh = maskCv.height;
-      const src = maskCv.getContext("2d").getImageData(0, 0, mw, mh).data;
-      const eCv = document.createElement("canvas");
-      eCv.width = mw; eCv.height = mh;
-      const eCtx = eCv.getContext("2d");
-      const out = eCtx.createImageData(mw, mh);
-      const od = out.data;
-      const step = mw > 600 ? 3 : 2;
-      const rgb = (() => {
-        const h = (strokeHex || "#F59E0B").replace("#", "");
-        if (h.length !== 6) return [245, 158, 11];
-        return [parseInt(h.slice(0, 2), 16), parseInt(h.slice(2, 4), 16), parseInt(h.slice(4, 6), 16)];
-      })();
-      for (let y = step; y < mh - step; y++) {
-        const row = y * mw;
-        for (let x = step; x < mw - step; x++) {
-          const p = row + x;
-          if (src[p * 4 + 3] < 128) continue;
-          if (src[(p - step) * 4 + 3] < 128 || src[(p + step) * 4 + 3] < 128 ||
-              src[(p - step * mw) * 4 + 3] < 128 || src[(p + step * mw) * 4 + 3] < 128) {
-            const off = p * 4;
-            od[off] = rgb[0]; od[off + 1] = rgb[1]; od[off + 2] = rgb[2]; od[off + 3] = 255;
-          }
-        }
-      }
-      eCtx.putImageData(out, 0, 0);
-      return eCv;
-    }
 
     const shell = document.getElementById("mc-stage-shell");
     const wsEl = document.getElementById("mc-workspace");
@@ -2130,64 +2311,82 @@
     }
 
     // Khởi tạo danh sách vùng tô KHÔNG CHỒNG LẤN cho tranh vector (tự đục bỏ phần bị che phía trên -> tô 100% đúng từng vùng!)
+    const allVecPaths = !item.svgBook ? item.regions.map((r) => new Path2D(r.d)) : [];
     let regions = item.regions.map((raw, idxSelf) => {
-      const path2d = new Path2D(raw.d);
-      const allPaths = item.regions.map((r) => new Path2D(r.d));
-      // Tạo maskCanvas chính xác CHỈ CHỨA phần hiển thị của vùng này (trừ các vùng đè lên trên j > idxSelf!)
+      const path2d = allVecPaths[idxSelf] || new Path2D(raw.d);
       let maskCanvas = null;
       let tintCanvas = null;
       let edgeCanvas = null;
+      let anchorInfo = { cx: raw.cx, cy: raw.cy, anchors: [{ x: raw.cx, y: raw.cy }] };
       const pts = [];
-      let sumX = 0, sumY = 0;
 
       if (!item.svgBook) {
         const mCv = document.createElement("canvas");
         mCv.width = W; mCv.height = H;
-        const mCtx = mCv.getContext("2d");
+        const mCtx = mCv.getContext("2d", { willReadFrequently: true });
         mCtx.fillStyle = "#FFFFFF";
         mCtx.fill(path2d);
         mCtx.globalCompositeOperation = "destination-out";
-        for (let j = idxSelf + 1; j < allPaths.length; j++) {
-          mCtx.fill(allPaths[j]);
+        for (let j = idxSelf + 1; j < allVecPaths.length; j++) {
+          mCtx.fill(allVecPaths[j]);
         }
         mCtx.globalCompositeOperation = "source-over";
         maskCanvas = mCv;
 
         const colObj = COLOR_BY_KEY.get(raw.hintColor) || COLORS[0];
-        const colHex = colObj.key === "white" ? "#38BDF8" : (colObj.hex === "rainbow" ? "#EC4899" : colObj.hex);
+        const glowHex = glowAccentFor(raw.hintColor);
+        const tintHex = (colObj.key === "white" || colObj.key === "silver") ? "#38BDF8" : (colObj.hex === "rainbow" ? "#EC4899" : colObj.hex);
         const tCv = document.createElement("canvas");
         tCv.width = W; tCv.height = H;
         const tCtx = tCv.getContext("2d");
         tCtx.drawImage(mCv, 0, 0);
         tCtx.globalCompositeOperation = "source-in";
-        tCtx.fillStyle = colHex;
+        tCtx.fillStyle = tintHex;
         tCtx.fillRect(0, 0, W, H);
         tintCanvas = tCv;
-        edgeCanvas = buildMaskEdgeCanvas(mCv, colHex);
+        edgeCanvas = buildMaskEdgeCanvas(mCv, glowHex);
 
-        // Chỉ lấy điểm chấm mẫu nằm trong phần THẬT SỰ NHÌN THẤY của vùng (không bị đầu/nơ che khuất!)
+        // Tìm vị trí ngôi sao CHÍNH XÁC 100% nằm sâu bên trong từng mảnh hiển thị (2 bánh xe, cầu vồng, vỏ dưa, chân cua...)
+        anchorInfo = findInteriorAnchorsFromMask(mCv, W, H, raw.cx, raw.cy);
+
+        // Lấy lưới điểm chấm mẫu dày & phủ trọn màn hình để cả vùng mảnh cũng nhận diện mượt
         const mData = mCtx.getImageData(0, 0, W, H).data;
-        const STEP = 18;
-        for (let y = 24; y < H - 12; y += STEP) {
-          for (let x = 60; x < W - 60; x += STEP) {
-            if (mData[(y * W + x) * 4 + 3] > 128) {
-              pts.push([x, y]);
-              sumX += x; sumY += y;
-            }
+        const STEP = 12;
+        for (let y = 12; y < H - 12; y += STEP) {
+          for (let x = 12; x < W - 12; x += STEP) {
+            if (mData[(y * W + x) * 4 + 3] > 128) pts.push([x, y]);
           }
         }
       }
-      if (!pts.length) pts.push([raw.cx, raw.cy]);
-      const visCx = sumX > 0 ? Math.round(sumX / pts.length) : raw.cx;
-      const visCy = sumY > 0 ? Math.round(sumY / pts.length) : raw.cy;
+      if (!pts.length) pts.push([anchorInfo.cx, anchorInfo.cy]);
       return {
         id: raw.id, vi: raw.vi, en: raw.en, hintColor: raw.hintColor,
-        cx: visCx, cy: visCy, required: true,
+        cx: anchorInfo.cx, cy: anchorInfo.cy, anchors: anchorInfo.anchors, required: true,
         path2d, maskCanvas, tintCanvas, edgeCanvas,
         pts, hit: new Uint8Array(pts.length), hitCount: 0, done: false,
         lastColor: (COLOR_BY_KEY.get(raw.hintColor) || COLORS[0]).hex
       };
     });
+
+    // Dựng sẵn lớp đường viền đen KHÔNG CHỒNG CHÉO cho tranh vector (xóa sạch nét khuất bên dưới các lớp đè lên như cột đèn/tai/nóc xe!)
+    let outlineCanvas = null;
+    if (!item.svgBook) {
+      outlineCanvas = document.createElement("canvas");
+      outlineCanvas.width = W; outlineCanvas.height = H;
+      const olCtx = outlineCanvas.getContext("2d");
+      olCtx.strokeStyle = "#1E293B";
+      olCtx.lineWidth = 6.5;
+      olCtx.lineCap = "round";
+      olCtx.lineJoin = "round";
+      regions.forEach((rg) => {
+        olCtx.save();
+        olCtx.globalCompositeOperation = "destination-out";
+        olCtx.fillStyle = "#000000";
+        olCtx.fill(rg.path2d);
+        olCtx.restore();
+        olCtx.stroke(rg.path2d);
+      });
+    }
 
     // Bảng tra cứu pixel tức thì O(1) cho tranh vector -> 100% khớp tuyệt đối với maskCanvas & edgeCanvas!
     const VAW = 480, VAH = 280;
@@ -2250,11 +2449,12 @@
           rCtx.fillStyle = c.hex === "rainbow" ? "#F472B6" : c.hex;
           rCtx.fill(rg.path2d);
         });
-        rCtx.strokeStyle = "#1E293B";
-        rCtx.lineWidth = 7;
-        rCtx.lineCap = "round";
-        rCtx.lineJoin = "round";
-        regions.forEach((rg) => rCtx.stroke(rg.path2d));
+        if (outlineCanvas) {
+          rCtx.drawImage(outlineCanvas, 0, 0);
+        } else {
+          rCtx.strokeStyle = "#1E293B"; rCtx.lineWidth = 7; rCtx.lineCap = "round"; rCtx.lineJoin = "round";
+          regions.forEach((rg) => rCtx.stroke(rg.path2d));
+        }
         if (typeof item.details === "function") item.details(rCtx);
       }
       rCtx.restore();
@@ -2326,7 +2526,13 @@
       const btnRef = document.getElementById("mc-btn-ref");
       if (btnRef) {
         btnRef.classList.toggle("is-active", refOn);
-        btnRef.textContent = refOn ? helpers.t("🖼️ Hình mẫu: BẬT", "🖼️ Sample: ON") : helpers.t("🖼️ Hình mẫu: TẮT", "🖼️ Sample: OFF");
+        btnRef.textContent = refOn ? helpers.t("🖼️ Mẫu: BẬT", "🖼️ Sample: ON") : helpers.t("🖼️ Mẫu: TẮT", "🖼️ Sample: OFF");
+      }
+      const btnTapFill = document.getElementById("mc-btn-tapfill");
+      if (btnTapFill) {
+        const isFill = magicStore.brushStyle === "fill";
+        btnTapFill.classList.toggle("is-fill-on", isFill);
+        btnTapFill.innerHTML = `${FILL_ICON_SVG}<span>${isFill ? helpers.t("Chạm tô: BẬT", "Tap Fill: ON") : helpers.t("Chạm tô luôn", "Tap Fill")}</span>`;
       }
 
       if (hintChip) {
@@ -2460,6 +2666,127 @@
       if (session.particles.length > 260) session.particles.splice(0, session.particles.length - 260);
     }
 
+    // Hoàn thành 1 vùng tô + tung pháo hoa sao + đọc bộ phận tiếp theo
+    function markRegionComplete(regIdx, burstX, burstY, col) {
+      const reg = regions[regIdx];
+      if (!reg) return;
+      reg.done = true;
+      reg.hit.fill(1);
+      reg.hitCount = reg.pts.length;
+
+      const anchors = (reg.anchors && reg.anchors.length) ? reg.anchors : [{ x: reg.cx, y: reg.cy }];
+      anchors.forEach((a) => spawnParticles(a.x, a.y, 16, true, col.key === "rainbow" ? null : col.hex));
+      if (burstX != null && burstY != null) spawnParticles(burstX, burstY, 12, true, col.key === "rainbow" ? null : col.hex);
+      helpers.playUrl(SFX("star1"), true);
+
+      // Khóa phần đuôi nét kéo hiện tại để màu cũ KHÔNG BAO GIỜ lem sang bộ phận tiếp theo trước khi bé nhấc tay!
+      session.lastPoints.forEach((lp) => { lp.strokeFinished = true; });
+
+      session.hintRegionIdx = findNextUndoneRegion(regIdx + 1);
+      updateOverallProgress();
+      syncPaletteAndHintUI();
+
+      // Khen + gọi tên BỘ PHẬN đang sáng gợi ý tiếp theo + nhắc bé chọn màu có dấu sao nếu khác màu!
+      if (!session.completed && helpers.soundOn && helpers.soundOn() && helpers.lang !== "en") {
+        const nextReg = session.hintRegionIdx >= 0 ? regions[session.hintRegionIdx] : null;
+        setTimeout(() => {
+          if (!session.alive || session.completed || !nextReg) return;
+          speakHintPart(nextReg);
+          if (magicStore.hintMode && nextReg.hintColor && magicStore.selectedColor !== nextReg.hintColor) {
+            setTimeout(() => {
+              if (session.alive && !session.completed && magicStore.selectedColor !== nextReg.hintColor) {
+                helpers.playUrl("/app/voices/vi/mc_pick_star.mp3", false);
+              }
+            }, 2000);
+          }
+        }, 360);
+      }
+    }
+
+    // Chế độ CHẠM TÔ LUÔN (1 bấm đổ đầy màu siêu mượt, không cần di chuyển!)
+    function instantFillRegion(regIdx, tapX, tapY) {
+      const reg = regions[regIdx];
+      if (!reg) return;
+      if (!session.hasStarted) {
+        session.hasStarted = true;
+        if (guideEl) guideEl.classList.add("is-hidden");
+      }
+      const col = currentColorObj();
+      const isEraser = col.key === "eraser";
+
+      strokeCtx.clearRect(0, 0, W, H);
+      strokeCtx.save();
+      if (isEraser) {
+        strokeCtx.fillStyle = "#FFFFFF";
+        strokeCtx.fillRect(0, 0, W, H);
+      } else if (col.key === "rainbow") {
+        const rg = strokeCtx.createLinearGradient(120, 60, W - 120, H - 60);
+        rg.addColorStop(0, "#EF4444");
+        rg.addColorStop(0.2, "#F97316");
+        rg.addColorStop(0.4, "#FACC15");
+        rg.addColorStop(0.6, "#22C55E");
+        rg.addColorStop(0.8, "#38BDF8");
+        rg.addColorStop(1, "#EC4899");
+        strokeCtx.fillStyle = rg;
+        strokeCtx.fillRect(0, 0, W, H);
+      } else {
+        strokeCtx.fillStyle = col.hex;
+        strokeCtx.fillRect(0, 0, W, H);
+      }
+      if (!isEraser) {
+        // Điểm nhẹ kim tuyến lung linh khi chạm đổ màu cho tranh thêm lung linh!
+        for (let i = 0; i < 24; i++) {
+          const sx = 90 + Math.random() * (W - 180);
+          const sy = 36 + Math.random() * (H - 72);
+          const gs = 2.6 + Math.random() * 3.4;
+          strokeCtx.globalAlpha = 0.72;
+          strokeCtx.fillStyle = i % 2 === 0 ? "#FFFFFF" : "#FEF08A";
+          strokeCtx.beginPath();
+          strokeCtx.moveTo(sx, sy - gs); strokeCtx.quadraticCurveTo(sx, sy, sx + gs, sy);
+          strokeCtx.quadraticCurveTo(sx, sy, sx, sy + gs); strokeCtx.quadraticCurveTo(sx, sy, sx - gs, sy);
+          strokeCtx.quadraticCurveTo(sx, sy, sx, sy - gs); strokeCtx.fill();
+        }
+        strokeCtx.globalAlpha = 1;
+      }
+      if (reg.maskCanvas) {
+        strokeCtx.globalCompositeOperation = "destination-in";
+        strokeCtx.drawImage(reg.maskCanvas, 0, 0, W, H);
+      } else if (reg.path2d) {
+        strokeCtx.globalCompositeOperation = "destination-in";
+        strokeCtx.fillStyle = "#FFFFFF";
+        strokeCtx.fill(reg.path2d);
+      }
+      strokeCtx.restore();
+
+      paintCtx.save();
+      paintCtx.globalCompositeOperation = isEraser ? "destination-out" : "source-over";
+      paintCtx.drawImage(strokeCanvas, 0, 0);
+      paintCtx.restore();
+
+      if (isEraser) {
+        reg.done = false;
+        reg.hit.fill(0);
+        reg.hitCount = 0;
+        session.completed = false;
+        wrap.classList.remove("is-complete");
+        if (magicStore.hintMode) session.hintRegionIdx = findNextUndoneRegion(regIdx);
+        helpers.playUrl(SFX("tap"), true);
+        updateOverallProgress();
+        syncPaletteAndHintUI();
+        return;
+      }
+
+      reg.lastColor = col.key === "rainbow" ? "#EC4899" : col.hex;
+      if (!reg.done) {
+        markRegionComplete(regIdx, tapX, tapY, col);
+      } else {
+        // Đổi màu lại vùng đã tô rồi -> vẫn nổ sao xinh & phát tiếng vui!
+        spawnParticles(tapX, tapY, 16, false, col.key === "rainbow" ? null : col.hex);
+        playMarimba(helpers.soundOn());
+        updateOverallProgress();
+      }
+    }
+
     // Vẽ nét cọ bị KHÓA CỨNG trong ĐÚNG 1 vùng duy nhất (regIdx) — không bao giờ lem ra ngoài hay đè vùng kế bên!
     function paintInRegion(regIdx, x0, y0, x1, y1) {
       const reg = regions[regIdx];
@@ -2586,7 +2913,6 @@
 
       const regThreshold = 0.52;
       if (!reg.done && reg.hitCount / Math.max(1, reg.pts.length) >= regThreshold) {
-        reg.done = true;
         // Lấp êm các khe trắng li ti còn sót bên trong ĐÚNG vùng này bằng chính màu bé vừa tô
         if (reg.maskCanvas) {
           strokeCtx.clearRect(0, 0, W, H);
@@ -2608,32 +2934,7 @@
           paintCtx.fill(reg.path2d);
           paintCtx.restore();
         }
-
-        spawnParticles(reg.cx, reg.cy, 22, true, col.key === "rainbow" ? null : col.hex);
-        helpers.playUrl(SFX("star1"), true);
-
-        // Khóa phần đuôi nét kéo hiện tại để màu cũ KHÔNG BAO GIỜ lem sang bộ phận tiếp theo trước khi bé nhấc tay!
-        session.lastPoints.forEach((lp) => { lp.strokeFinished = true; });
-
-        session.hintRegionIdx = findNextUndoneRegion(regIdx + 1);
-        updateOverallProgress();
-        syncPaletteAndHintUI();
-
-        // Khen + gọi tên BỘ PHẬN đang sáng gợi ý tiếp theo + nhắc bé chọn màu có dấu sao nếu khác màu!
-        if (!session.completed && helpers.soundOn && helpers.soundOn() && helpers.lang !== "en") {
-          const nextReg = session.hintRegionIdx >= 0 ? regions[session.hintRegionIdx] : null;
-          setTimeout(() => {
-            if (!session.alive || session.completed || !nextReg) return;
-            speakHintPart(nextReg);
-            if (magicStore.hintMode && nextReg.hintColor && magicStore.selectedColor !== nextReg.hintColor) {
-              setTimeout(() => {
-                if (session.alive && !session.completed && magicStore.selectedColor !== nextReg.hintColor) {
-                  helpers.playUrl("/app/voices/vi/mc_pick_star.mp3", false);
-                }
-              }, 2000);
-            }
-          }, 360);
-        }
+        markRegionComplete(regIdx, null, null, col);
       } else {
         updateOverallProgress();
       }
@@ -2711,33 +3012,37 @@
       if (!reg) return "/app/voices/vi/mc_intro.mp3";
       const s = String(reg.vi || "").toLowerCase();
       const V = (k) => `/app/voices/vi/${k}.mp3`;
+      // So khớp CHÍNH XÁC từng cụm từ — KHÔNG BAO GIỜ nhầm "xanh lá" -> lá, "mặt đường" -> mặt, "cờ đuôi" -> đuôi, "bên trái" -> ở giữa!
+      if (/bên trái/.test(s)) return V("part_trai");
+      if (/bên phải/.test(s)) return V("part_phai");
+      if (/phía trên/.test(s)) return V("part_tren");
+      if (/phía dưới/.test(s)) return V("part_duoi_bot");
+      if (/ở giữa/.test(s)) return V("part_giua");
       if (/tay.*chân|chân.*tay/.test(s)) return V("part_taychan");
       if (/chân/.test(s)) return V("part_chan");
-      if (/tay/.test(s)) return V("part_tay");
-      if (/mắt/.test(s)) return V("part_mat_eye");
-      if (/mặt/.test(s)) return V("part_mat_face");
-      if (/tai/.test(s)) return V("part_tai");
-      if (/đầu/.test(s)) return V("part_dau");
+      if (/\btay\b/.test(s) && !/dâu tây/.test(s)) return V("part_tay");
+      if (/cặp mắt|đôi mắt|mắt/.test(s) && !/mặt/.test(s)) return V("part_mat_eye");
+      if (/khuôn mặt|gương mặt/.test(s)) return V("part_mat_face");
+      if (/đôi tai|chỏm tai|tai /.test(s)) return V("part_tai");
+      if (/^đầu\b|phần đầu/.test(s) && !/đầu máy|đầu tàu/.test(s)) return V("part_dau");
       if (/bụng/.test(s)) return V("part_bung");
-      if (/đuôi/.test(s)) return V("part_duoi");
-      if (/cánh hoa|hoa/.test(s)) return V("part_hoa");
-      if (/cánh/.test(s)) return V("part_canh");
+      if (/đuôi/.test(s) && !/cờ đuôi/.test(s)) return V("part_duoi");
+      if (/cánh hoa|nhị hoa|chậu hoa/.test(s)) return V("part_hoa");
+      if (/đôi cánh|cánh trên|cánh dưới/.test(s) && !/cánh buồm/.test(s)) return V("part_canh");
       if (/mỏ/.test(s)) return V("part_mo");
       if (/vòi/.test(s)) return V("part_voi");
       if (/bờm/.test(s)) return V("part_bom");
       if (/vây/.test(s)) return V("part_vay");
-      if (/nơ/.test(s)) return V("part_no");
+      if (/\bnơ\b/.test(s)) return V("part_no");
       if (/vương miện/.test(s)) return V("part_vuongmien");
-      if (/mai rùa|\bmai\b/.test(s)) return V("part_mai");
-      if (/bánh xe/.test(s)) return V("part_banhxe");
-      if (/mái/.test(s)) return V("part_mainha");
-      if (/cửa/.test(s)) return V("part_cuaso");
-      if (/lá/.test(s)) return V("part_la");
-      if (/đèn/.test(s)) return V("part_den");
-      if (/thân/.test(s)) return V("part_than");
-      if (/trên/.test(s)) return V("part_tren");
-      if (/dưới/.test(s)) return V("part_duoi_bot");
-      return V("part_giua");
+      if (/mai rùa|mai cua/.test(s)) return V("part_mai");
+      if (/bánh xe|bánh tàu/.test(s)) return V("part_banhxe");
+      if (/mái nhà/.test(s)) return V("part_mainha");
+      if (/cửa kính|cửa sổ|cửa chính/.test(s)) return V("part_cuaso");
+      if (/chiếc lá|đài lá|chùm lá|bẹ lá/.test(s)) return V("part_la");
+      if (/đèn xe|đèn còi|đèn đỏ|đèn vàng|đèn xanh/.test(s)) return V("part_den");
+      if (/thân /.test(s) && !/thân và/.test(s)) return V("part_than");
+      return V("part_vung");
     }
 
     function speakHintPart(reg) {
@@ -2834,8 +3139,12 @@
           octx.drawImage(svgImg, b.x, b.y, b.w, b.h);
           octx.restore();
         } else {
-          octx.strokeStyle = "#1E293B"; octx.lineWidth = 6.5; octx.lineCap = "round"; octx.lineJoin = "round";
-          regions.forEach((rg) => { if (rg.path2d) octx.stroke(rg.path2d); });
+          if (outlineCanvas) {
+            octx.drawImage(outlineCanvas, 0, 0);
+          } else {
+            octx.strokeStyle = "#1E293B"; octx.lineWidth = 6.5; octx.lineCap = "round"; octx.lineJoin = "round";
+            regions.forEach((rg) => { if (rg.path2d) octx.stroke(rg.path2d); });
+          }
           if (typeof item.details === "function") item.details(octx);
         }
         const a = document.createElement("a");
@@ -2852,7 +3161,21 @@
         const btn = ev.target.closest("[data-mc-local]");
         if (!btn) return;
         const loc = btn.dataset.mcLocal;
-        if (loc === "toggle-ref") {
+        if (loc === "toggle-tapfill") {
+          const turningOn = magicStore.brushStyle !== "fill";
+          if (turningOn) {
+            magicStore.prevBrushStyle = magicStore.brushStyle || "spray";
+            magicStore.brushStyle = "fill";
+          } else {
+            magicStore.brushStyle = magicStore.prevBrushStyle && magicStore.prevBrushStyle !== "fill" ? magicStore.prevBrushStyle : "spray";
+          }
+          saveMagicStore(magicStore);
+          syncPaletteAndHintUI();
+          helpers.playUrl(SFX("tap"), true);
+          if (helpers.lang !== "en") {
+            helpers.playUrl(`/app/voices/vi/mc_tool_${magicStore.brushStyle}.mp3`, false);
+          }
+        } else if (loc === "toggle-ref") {
           magicStore.refMode = magicStore.refMode === false ? true : false;
           saveMagicStore(magicStore);
           syncPaletteAndHintUI();
@@ -2936,11 +3259,16 @@
       }
 
       if (hitIdx >= 0) pushUndoSnapshot();
-      session.lastPoints.set(ev.pointerId, { x: pt.x, y: pt.y, down: true, regionIdx: hitIdx, undoSaved: hitIdx >= 0 });
+      const isTapFill = magicStore.brushStyle === "fill";
+      session.lastPoints.set(ev.pointerId, { x: pt.x, y: pt.y, down: true, regionIdx: hitIdx, undoSaved: hitIdx >= 0, strokeFinished: isTapFill });
       moveCursor(pt.cssX, pt.cssY, hitIdx >= 0);
       if (hitIdx >= 0) {
-        checkWrongColorFeedback(hitIdx);
-        paintInRegion(hitIdx, pt.x, pt.y, pt.x + 0.1, pt.y + 0.1);
+        if (!isEraser) checkWrongColorFeedback(hitIdx);
+        if (isTapFill) {
+          instantFillRegion(hitIdx, pt.x, pt.y);
+        } else {
+          paintInRegion(hitIdx, pt.x, pt.y, pt.x + 0.1, pt.y + 0.1);
+        }
       }
     };
 
@@ -3018,21 +3346,21 @@
       const hintOn = !!magicStore.hintMode && !session.completed && session.hintRegionIdx >= 0;
       const hintReg = hintOn ? regions[session.hintRegionIdx] : null;
 
-      // 1. Vẽ nền vùng + ánh gợi ý dịu ĐÚNG PHẦN NHÌN THẤY của vùng cần tô (không đè lên bộ phận khác!)
+      // 1. Vẽ nền vùng + ánh gợi ý sáng dịu ĐÚNG PHẦN NHÌN THẤY của vùng cần tô (không đè lên bộ phận khác!)
       if (!item.svgBook) {
-        regions.forEach((reg, i) => {
+        regions.forEach((reg) => {
           mainCtx.fillStyle = "#FFFFFF";
           mainCtx.fill(reg.path2d);
         });
         if (hintReg && !hintReg.done && hintReg.tintCanvas) {
           mainCtx.save();
-          mainCtx.globalAlpha = 0.24 + 0.12 * Math.sin(tSec * 4.2);
+          mainCtx.globalAlpha = 0.28 + 0.14 * Math.sin(tSec * 4.2);
           mainCtx.drawImage(hintReg.tintCanvas, 0, 0, W, H);
           mainCtx.restore();
         }
       } else if (hintReg && !hintReg.done && hintReg.tintCanvas) {
         mainCtx.save();
-        mainCtx.globalAlpha = 0.24 + 0.14 * Math.sin(tSec * 4.4);
+        mainCtx.globalAlpha = 0.28 + 0.14 * Math.sin(tSec * 4.4);
         mainCtx.drawImage(hintReg.tintCanvas, 0, 0, W, H);
         mainCtx.restore();
       }
@@ -3040,7 +3368,7 @@
       // 2. Vẽ toàn bộ nét cọ của bé (đã khóa gọn 100% trong từng vùng)
       mainCtx.drawImage(paintCanvas, 0, 0);
 
-      // 3. Vẽ đường viền đen nét đậm sắc nét LÊN TRÊN CÙNG để viền luôn rõ đẹp!
+      // 3. Vẽ đường viền đen nét đậm sắc nét KHÔNG CHỒNG CHÉO lên trên cùng!
       if (item.svgBook) {
         if (svgImg && svgImg.complete && svgImg.naturalWidth > 0 && svgSeg) {
           const b = svgSeg.drawBox;
@@ -3049,6 +3377,8 @@
           mainCtx.drawImage(svgImg, b.x, b.y, b.w, b.h);
           mainCtx.restore();
         }
+      } else if (outlineCanvas) {
+        mainCtx.drawImage(outlineCanvas, 0, 0);
       } else {
         mainCtx.save();
         mainCtx.strokeStyle = "#1E293B";
@@ -3065,32 +3395,37 @@
         mainCtx.restore();
       }
 
-      // 4. Hiệu ứng khoanh vùng CHÍNH XÁC 100% theo viền nhìn thấy (không cắt qua mặt/đầu/nơ!) + ngôi sao sáng ở tâm!
+      // 4. Hiệu ứng khoanh vùng SÁNG NỔI RÕ 100% theo đúng đường viền nhìn thấy + ngôi sao ĐÚNG TÂM MỖI MẢNH!
       if (hintReg && !hintReg.done) {
-        const c = COLOR_BY_KEY.get(hintReg.hintColor) || COLORS[0];
-        const colHex = c.key === "white" ? "#38BDF8" : (c.hex === "rainbow" ? "#EC4899" : c.hex);
+        const glowHex = glowAccentFor(hintReg.hintColor);
         mainCtx.save();
         if (hintReg.edgeCanvas) {
-          mainCtx.globalAlpha = 0.55 + 0.45 * Math.sin(tSec * 5.2);
+          mainCtx.globalAlpha = 0.65 + 0.35 * Math.sin(tSec * 5.0);
           mainCtx.drawImage(hintReg.edgeCanvas, 0, 0, W, H);
         } else if (hintReg.maskCanvas && !hintReg.edgeCanvas) {
-          hintReg.edgeCanvas = buildMaskEdgeCanvas(hintReg.maskCanvas, colHex);
+          hintReg.edgeCanvas = buildMaskEdgeCanvas(hintReg.maskCanvas, glowHex);
         }
         mainCtx.globalAlpha = 1;
-        const pulseR = 12 + Math.sin(tSec * 5) * 3.5;
-        mainCtx.beginPath();
-        mainCtx.arc(hintReg.cx, hintReg.cy, pulseR + 6, 0, Math.PI * 2);
-        mainCtx.fillStyle = "rgba(255, 255, 255, 0.9)";
-        mainCtx.fill();
-        mainCtx.beginPath();
-        mainCtx.arc(hintReg.cx, hintReg.cy, pulseR, 0, Math.PI * 2);
-        mainCtx.fillStyle = colHex;
-        mainCtx.fill();
-        mainCtx.fillStyle = "#FFFFFF";
-        mainCtx.font = "900 14px system-ui";
-        mainCtx.textAlign = "center";
-        mainCtx.textBaseline = "middle";
-        mainCtx.fillText("★", hintReg.cx, hintReg.cy + 1);
+        const anchors = (hintReg.anchors && hintReg.anchors.length) ? hintReg.anchors : [{ x: hintReg.cx, y: hintReg.cy }];
+        const pulseR = (anchors.length > 1 ? 10.5 : 12.5) + Math.sin(tSec * 5) * 3;
+        anchors.forEach((a) => {
+          mainCtx.beginPath();
+          mainCtx.arc(a.x, a.y, pulseR + 5.5, 0, Math.PI * 2);
+          mainCtx.fillStyle = "rgba(255, 255, 255, 0.94)";
+          mainCtx.fill();
+          mainCtx.lineWidth = 2.5;
+          mainCtx.strokeStyle = glowHex;
+          mainCtx.stroke();
+          mainCtx.beginPath();
+          mainCtx.arc(a.x, a.y, pulseR, 0, Math.PI * 2);
+          mainCtx.fillStyle = glowHex;
+          mainCtx.fill();
+          mainCtx.fillStyle = "#FFFFFF";
+          mainCtx.font = "900 14px system-ui";
+          mainCtx.textAlign = "center";
+          mainCtx.textBaseline = "middle";
+          mainCtx.fillText("★", a.x, a.y + 1);
+        });
         mainCtx.restore();
       }
 
@@ -3184,7 +3519,7 @@
       if (activeSession) {
         activeSession.syncUI();
         if (c.sound && activeSession.helpers.lang !== "en") {
-          activeSession.helpers.playUrl(c.sound, true);
+          activeSession.helpers.playUrl(c.sound, false);
         } else {
           activeSession.helpers.speak(activeSession.helpers.t(c.vi, c.en));
         }
@@ -3194,6 +3529,9 @@
     selectBrushStyle: (styleKey) => {
       const b = BRUSH_BY_KEY.get(styleKey);
       if (!b) return;
+      if (b.key === "fill" && magicStore.brushStyle !== "fill") {
+        magicStore.prevBrushStyle = magicStore.brushStyle || "spray";
+      }
       magicStore.brushStyle = b.key;
       saveMagicStore(magicStore);
       if (activeSession) {
