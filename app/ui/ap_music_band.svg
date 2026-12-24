@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 737 559">
+  <defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#FEF3C7"/><stop offset="100%" stop-color="#FCE7F3"/></linearGradient></defs>
+  <rect width="737" height="559" rx="44" fill="url(#bg)"/>
+  
+      <g transform="translate(105,110)">
+        <rect x="0" y="130" width="526" height="190" rx="34" fill="#FFFFFF" stroke="#EC4899" stroke-width="10"/>
+        <rect x="34" y="156" width="60" height="140" rx="16" fill="#EF4444"/>
+        <rect x="108" y="164" width="60" height="128" rx="16" fill="#F97316"/>
+        <rect x="182" y="172" width="60" height="116" rx="16" fill="#FACC15"/>
+        <rect x="256" y="180" width="60" height="104" rx="16" fill="#22C55E"/>
+        <rect x="330" y="188" width="60" height="92" rx="16" fill="#38BDF8"/>
+        <rect x="404" y="196" width="60" height="80" rx="16" fill="#A855F7"/>
+        <text x="115" y="96" font-size="96">🥁</text>
+        <text x="275" y="92" font-size="92">🎺</text>
+        <text x="415" y="96" font-size="92">🎸</text>
+      </g>
+  <text x="368" y="512" text-anchor="middle" font-family="system-ui,sans-serif" font-size="37" font-weight="900" fill="#9D174D">DÀN NHẠC CỤ VUI NHỘN</text>
+</svg>

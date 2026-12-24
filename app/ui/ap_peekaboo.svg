@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 737 559">
+  <defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#E0F2FE"/><stop offset="100%" stop-color="#FEF9C3"/></linearGradient></defs>
+  <rect width="737" height="559" rx="44" fill="url(#bg)"/>
+  
+      <rect x="130" y="210" width="210" height="195" rx="28" fill="#F43F5E" stroke="#FFFFFF" stroke-width="10"/>
+      <rect x="218" y="210" width="34" height="195" fill="#FACC15"/>
+      <rect x="116" y="164" width="238" height="58" rx="20" fill="#FB7185" stroke="#FFFFFF" stroke-width="8" transform="rotate(-14 235 190)"/>
+      <text x="235" y="160" text-anchor="middle" font-size="92">🐱</text>
+      <circle cx="520" cy="210" r="78" fill="#22C55E" stroke="#FFFFFF" stroke-width="10"/>
+      <circle cx="568" cy="316" r="72" fill="#38BDF8" stroke="#FFFFFF" stroke-width="10"/>
+      <circle cx="468" cy="326" r="66" fill="#FACC15" stroke="#FFFFFF" stroke-width="10"/>
+      <text x="520" y="290" text-anchor="middle" font-size="76">✨</text>
+  <text x="368" y="512" text-anchor="middle" font-family="system-ui,sans-serif" font-size="37" font-weight="900" fill="#0369A1">Ú ÒA &amp; VƯỜN SẮC MÀU</text>
+</svg>

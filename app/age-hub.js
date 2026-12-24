@@ -14,8 +14,8 @@
       label: { vi: "2–3 tuổi", en: "Ages 2–3" },
       title: { vi: "Khám Phá Đầu Đời (2–3 tuổi)", en: "Early Discovery (Ages 2–3)" },
       desc: {
-        vi: "Các hoạt động nhận biết âm thanh, hình ảnh đơn giản và làm quen màu sắc cho bé 2–3 tuổi.",
-        en: "Simple sounds, pictures, and first color recognition for ages 2–3."
+        vi: "Dàn nhạc cụ cầu vồng, Ú òa hộp quà & sắc màu, Trạm rửa xe vui nhộn, Thế giới âm thanh, Nuôi mèo cưng, Tô màu chạm tô & Truyện cổ tích cho bé 2–3 tuổi!",
+        en: "Music Band, Peekaboo Colors, Happy Car Wash, Sound World, Talking Cat, Magic Coloring & Fairy Tales for ages 2–3!"
       },
       bg: "#ECFEFF",
       accent: "#06B6D4",
@@ -28,8 +28,8 @@
       label: { vi: "3–4 tuổi", en: "Ages 3–4" },
       title: { vi: "Bộ Trò Chơi & Bài Hát Bé 3–4 Tuổi", en: "Ages 3–4 Games & Songs Pack" },
       desc: {
-        vi: "Tô màu di chuyển 222 tranh & 5 kiểu bút, Xếp đè & Tìm bộ 3 hình (800+ ảnh), Bắn bóng 10 cấp · 10 chủ đề, Căn bếp nhí 8 món có giọng đọc, Đàn Piano & 100 Bài hát thiếu nhi!",
-        en: "Move-to-Color (222 pictures), Stack & Triple Match (800+ images), 10-Theme Bubble Shooter, 8-Dish Guided Kitchen, Rainbow Piano & 100 Kids Songs!"
+        vi: "Tô màu di chuyển & Chạm tô 250+ tranh, Xếp hình tranh ghép, Đếm số & Toán vui, 29 Chữ cái Việt, Bác sĩ nhí, Thế giới âm thanh, Truyện cổ tích, Nuôi mèo cưng, Bếp nấu ăn 18 món, Piano & 100 Bài hát!",
+        en: "Move/Tap Coloring (250+ pics), Jigsaw Puzzle, Counting & Math, 29 Vietnamese ABCs, Little Doctor, Sound World, Fairy Tales, Talking Cat, 18-Dish Kitchen, Rainbow Piano & 100 Songs!"
       },
       bg: "#FFF0F6",
       accent: "#FF4081",
@@ -42,8 +42,8 @@
       label: { vi: "4–5 tuổi", en: "Ages 4–5" },
       title: { vi: "Tư Duy & Sáng Tạo (4–5 tuổi)", en: "Thinking & Creativity (Ages 4–5)" },
       desc: {
-        vi: "Luyện tư duy logic, đếm số, phân biệt hình nâng cao và ghi nhớ cho bé 4–5 tuổi (sẵn sàng bổ sung thêm trò chơi riêng).",
-        en: "Logic, early math, advanced shapes, and memory activities for ages 4–5."
+        vi: "Mê cung kho báu, Quy luật logic, Khu vườn cây, Xếp khối hình học, 29 Chữ cái Việt, Đếm số & Toán vui, Xếp hình tranh ghép và Bác sĩ nhí cho bé 4–5 tuổi!",
+        en: "Treasure Maze, Logic Patterns, Seed Garden, Geometry Builder, 29 ABCs, Counting Math, Jigsaw & Little Doctor for ages 4–5!"
       },
       bg: "#EEF2FF",
       accent: "#6366F1",
@@ -56,8 +56,8 @@
       label: { vi: "5–6 tuổi", en: "Ages 5–6" },
       title: { vi: "Tiền Tiểu Học (5–6 tuổi)", en: "Pre-Primary (Ages 5–6)" },
       desc: {
-        vi: "Đánh vần, tập đọc, tập viết, toán nâng cao và tiếng Anh chuẩn bị vào lớp 1 (sẵn sàng bổ sung thêm trò chơi riêng).",
-        en: "Reading, writing, advanced math, and English readiness for ages 5–6."
+        vi: "Bé học xem đồng hồ, Ghép vần tiếng Việt, Siêu tính nhẩm lớp 1 (+ − < = >), Hệ Mặt Trời & Vũ trụ, 29 Chữ cái, Mê cung và Xếp hình chuẩn bị vững vàng vào Lớp 1!",
+        en: "Tell Time Clock, Vietnamese Word Spelling, Grade-1 Mental Math, Solar System Science, ABCs & Puzzles for Pre-Primary!"
       },
       bg: "#F0FDF4",
       accent: "#16A34A",
@@ -70,8 +70,8 @@
       label: { vi: "Cả nhà cùng chơi", en: "Family Classics" },
       title: { vi: "Trò Chơi Phổ Biến · Cả Nhà Cùng Chơi", en: "Popular Classic Games for All Ages" },
       desc: {
-        vi: "14 siêu phẩm giải trí phổ biến nhất thế giới cho cả nhà & người lớn kèm 5 bản nhạc nền riêng: Bắn Bóng, Match-3, Pikachu Onet, Block Blast, 2048, Cờ Ca-rô, Dò Mìn, Rắn Săn Mồi, Phá Gạch, Chim Bay, Tetris, Ghép Dưa Hấu Suika, Đập Chuột Chũi & Lật Thẻ 3D!",
-        en: "14 world-famous classics with 5 custom BGM tracks: Bubble Shooter, Match-3, Onet Pikachu, Block Blast, 2048, Caro, Minesweeper, Snake, Brick Breaker, Flappy, Tetris, Suika Fruit Merge, Whack-a-Mole & 3D Memory Flip!"
+        vi: "16 siêu phẩm giải trí phổ biến nhất thế giới cho cả nhà & người lớn kèm 5 bản nhạc nền riêng: Bắn Bóng, Match-3, Pikachu Onet, Block Blast, 2048, Cờ Ca-rô, Cờ Lật Othello, Mạt Chược Đôi Hình, Dò Mìn, Rắn Săn Mồi, Phá Gạch, Chim Bay, Tetris, Ghép Dưa Hấu Suika, Đập Chuột Chũi & Lật Thẻ 3D!",
+        en: "16 world-famous classics with 5 custom BGM tracks: Bubble Shooter, Match-3, Onet Pikachu, Block Blast, 2048, Caro, Othello, Mahjong, Minesweeper, Snake, Brick Breaker, Flappy, Tetris, Suika Merge, Whack-a-Mole & 3D Memory Flip!"
       },
       bg: "#FDF2F8",
       accent: "#EC4899",
@@ -103,11 +103,68 @@
     return AGE_GROUPS.find((g) => g.id === ageId) || AGE_GROUPS[1];
   }
 
-  // Đăng ký sẵn bộ trò chơi 3–4 tuổi GỌN 1 LƯỚI DUY NHẤT (1 thẻ Tô màu di chuyển mở 7 chủ đề + 6 thẻ trò chơi & âm nhạc)
+  // Đăng ký sẵn bộ trò chơi theo từng nhóm tuổi (2–3, 3–4, 4–5, 5–6 & Cả nhà cùng chơi!)
   if (window.KIDPLUS_KIDS34_GAMES) {
+    const renderFilteredAgePack = (helpers, group, ids, includeColoring) => {
+      const { t, esc, assetUrl, activeId } = helpers;
+      const mc = window.KIDPLUS_MAGIC_COLORING;
+      const totalPics = mc ? mc.PACKS.reduce((s, p) => s + p.items.length, 0) : 250;
+      const coloringHtml = includeColoring ? `<button class="mc-pack-card" style="--mc-card-bg:#FFF5FA;--mc-accent:#FF4081" data-act="magic-coloring-hub">
+        <img class="mc-pack-art" src="${assetUrl("/app/ui/magic_pack_rainbow.svg")}" alt="">
+        <div class="mc-pack-meta">
+          <div class="mc-pack-top"><span class="mc-pack-tag">🖍️ 7 chủ đề · ${totalPics} tranh</span><span class="mc-pack-count">Chạm tô &amp; Xịt ★</span></div>
+          <h3>${esc(t("Tô Màu Di Chuyển & Chạm Tô", "Magic Coloring Studio"))}</h3>
+          <p>${esc(t("250+ tranh đa chủ đề, chế độ Chạm tô luôn 1 bấm và Bình xịt kim tuyến có giọng đọc 17 màu!", "250+ coloring pages with 1-tap fill and glitter spray!"))}</p>
+        </div>
+      </button>` : "";
+      const picked = ids.map((id) => window.KIDPLUS_KIDS34_GAMES.getGame(id)).filter(Boolean);
+      const cardsHtml = coloringHtml + picked.map((g) => `<button class="mc-pack-card" style="--mc-card-bg:${g.cardBg};--mc-accent:${g.accent}" data-act="lesson" data-id="${esc(g.id)}">
+        <img class="mc-pack-art" src="${assetUrl(g.thumb)}" alt="">
+        <div class="mc-pack-meta">
+          <div class="mc-pack-top"><span class="mc-pack-tag">${g.cursor} ${esc(t(g.tag.vi, g.tag.en))}</span></div>
+          <h3>${esc(t(g.title.vi, g.title.en))}</h3>
+          <p>${esc(t(g.desc.vi, g.desc.en))}</p>
+        </div>
+      </button>`).join("");
+      const matching = (helpers.lessons || [])
+        .filter((l) => group.diffs.includes(l.difficulty) && group.subjects.includes(l.subject))
+        .slice(0, 8);
+      const lessonCards = matching.map((l) => helpers.renderLessonCard(l)).join("");
+      return `<div class="mc-hub-banner" style="background:linear-gradient(135deg,#ffffff 0%,${group.bg} 100%)">
+          <div class="mc-hub-banner-text">
+            <span class="mc-hub-banner-badge" style="background:${group.accent}">${group.emoji} ${esc(t("Chọn lọc cho bé " + group.label.vi, "Curated for " + group.label.en))}</span>
+            <h2>${esc(t(group.title.vi, group.title.en))}</h2>
+            <p>${esc(t(group.desc.vi, group.desc.en))}</p>
+          </div>
+        </div>
+        <div class="mc-pack-grid">${cardsHtml}</div>
+        ${lessonCards ? `<div class="k34-section-title"><span>📚 ${esc(t("Bài học thêm theo chương trình " + group.label.vi, "More Lessons"))}</span></div><div class="k-lessons">${lessonCards}</div>` : ""}`;
+    };
+
+    registerSection("2-3", {
+      id: "kids23-curated",
+      render: (helpers) => renderFilteredAgePack(helpers, AGE_GROUPS[0], [
+        "kids23_music_band", "kids23_peekaboo_colors", "kids23_car_wash",
+        "kids34_sound_world", "kids34_talking_cat", "kids34_balloon_pop", "kids34_storybook", "kids34_songs", "kids34_piano_rhythm", "kids34_sticker_draw", "kids34_sticker_album"
+      ], true)
+    });
     registerSection("3-4", {
       id: "kids34-compact-suite",
       render: (helpers) => window.KIDPLUS_KIDS34_GAMES.renderHubCards(helpers, true)
+    });
+    registerSection("4-5", {
+      id: "kids45-curated",
+      render: (helpers) => renderFilteredAgePack(helpers, AGE_GROUPS[2], [
+        "kids45_maze", "kids45_patterns", "kids45_garden", "kids45_shape_builder",
+        "kids34_abc_trace", "kids34_math_fun", "kids34_jigsaw", "kids34_doctor", "kids34_storybook", "kids34_cooking", "kids34_sticker_draw", "kids34_sticker_album"
+      ], true)
+    });
+    registerSection("5-6", {
+      id: "kids56-curated",
+      render: (helpers) => renderFilteredAgePack(helpers, AGE_GROUPS[3], [
+        "kids56_clock", "kids56_spelling", "kids56_grade1_math", "kids56_space_science",
+        "kids45_maze", "kids45_patterns", "kids34_abc_trace", "kids34_math_fun", "kids34_jigsaw", "kids34_storybook", "kids34_sticker_album"
+      ], false)
     });
     registerSection("family", {
       id: "family-classics-pack",

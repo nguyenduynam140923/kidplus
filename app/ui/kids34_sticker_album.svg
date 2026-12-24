@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 737 559">
+  <defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#FEF3C7"/><stop offset="100%" stop-color="#FCE7F3"/></linearGradient></defs>
+  <rect width="737" height="559" rx="44" fill="url(#bg)"/>
+  <!-- Golden trophy star badge -->
+  <circle cx="368" cy="240" r="142" fill="#FDE047" stroke="#FFFFFF" stroke-width="14"/>
+  <path d="M368 122 L404 198 L488 210 L426 268 L442 350 L368 310 L294 350 L310 268 L248 210 L332 198 Z" fill="#F59E0B" stroke="#FFFFFF" stroke-width="10" stroke-linejoin="round"/>
+  <circle cx="152" cy="186" r="54" fill="#FFFFFF" stroke="#22C55E" stroke-width="8"/><text x="152" y="206" text-anchor="middle" font-size="56">🦷</text>
+  <circle cx="584" cy="186" r="54" fill="#FFFFFF" stroke="#38BDF8" stroke-width="8"/><text x="584" y="206" text-anchor="middle" font-size="56">⏰</text>
+  <text x="368" y="508" text-anchor="middle" font-family="system-ui,sans-serif" font-size="36" font-weight="900" fill="#92400E">STICKER BÉ NGOAN &amp; HẸN GIỜ</text>
+</svg>

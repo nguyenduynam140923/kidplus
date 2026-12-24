@@ -564,11 +564,58 @@ function viewSubject() {
   const s = subjectOf(route.key);
   const list = lessonsOf(route.key);
   const done = list.filter((l) => prog(l.id)?.stars).length;
-  const groups = ["A", "B", "C", "D"].map((d) => ({ d, items: list.filter((l) => l.difficulty === d) })).filter((g) => g.items.length);
-  const body = groups.map((g) => `<section class="k-section">
+
+  // Góc nâng cấp nổi bật riêng cho từng môn (Tráo thẻ Glenn Doman 3 chế độ + Trò chơi tương tác nâng cấp theo đúng môn!)
+  let featuredHtml = "";
+  if (route.key === "flashcards") {
+    featuredHtml = `<section class="k-section">
+      <div class="mc-hub-banner" style="margin-top:0">
+        <div class="mc-hub-banner-text">
+          <span class="mc-hub-banner-badge">🃏 ${esc(t("Tráo Thẻ Glenn Doman Nâng Cấp · 3 Chế Độ", "Upgraded 3-Mode Glenn Doman Flashcards"))}</span>
+          <h2>${esc(t("Kho Tráo Thẻ Hình Ảnh & Giọng Tiếng Việt Chuẩn", "Interactive Picture Flashcard Studio"))}</h2>
+          <p>${esc(t("Chọn từ 20+ chủ đề (Con vật, Trái cây, Xe cộ, Vũ trụ...), lật thẻ học từ, bật Tráo Nhanh Tự Động Glenn Doman hoặc chơi Đố Bé Chọn Đúng Thẻ!", "20+ illustrated decks with Auto-Flash Glenn Doman mode & Listen-and-Pick Quiz!"))}</p>
+        </div>
+      </div>
+      <div id="fc-pro-root"></div>
+    </section>`;
+  } else if (window.KIDPLUS_KIDS34_GAMES) {
+    const proGames = (window.KIDPLUS_KIDS34_GAMES.GAMES || []).filter((g) => g.subject === route.key);
+    const mc = route.key === "mythuat" ? window.KIDPLUS_MAGIC_COLORING : null;
+    const coloringCard = mc ? `<button class="mc-pack-card" style="--mc-card-bg:#FFF5FA;--mc-accent:#FF4081" data-act="magic-coloring-hub">
+      <img class="mc-pack-art" src="${assetUrl("/app/ui/magic_pack_rainbow.svg")}" alt="">
+      <div class="mc-pack-meta">
+        <div class="mc-pack-top"><span class="mc-pack-tag">🖍️ 7 chủ đề · ${mc.PACKS.reduce((a, p) => a + p.items.length, 0)} tranh</span><span class="mc-pack-count">Chạm tô &amp; Xịt ★</span></div>
+        <h3>${esc(t("Tô Màu Di Chuyển & Chạm Tô", "Magic Coloring Studio"))}</h3>
+        <p>${esc(t("250+ tranh đa chủ đề, chế độ Chạm tô 1 bấm đổ đầy và Bình xịt kim tuyến đọc đủ 17 màu tiếng Việt!", "250+ coloring pages with 1-tap fill & glitter spray!"))}</p>
+      </div>
+    </button>` : "";
+    if (proGames.length || coloringCard) {
+      const cardsHtml = coloringCard + proGames.map((g) => `<button class="mc-pack-card" style="--mc-card-bg:${g.cardBg};--mc-accent:${g.accent}" data-act="lesson" data-id="${esc(g.id)}">
+        <img class="mc-pack-art" src="${assetUrl(g.thumb)}" alt="">
+        <div class="mc-pack-meta">
+          <div class="mc-pack-top"><span class="mc-pack-tag">${g.cursor} ${esc(t(g.tag.vi, g.tag.en))}</span></div>
+          <h3>${esc(t(g.title.vi, g.title.en))}</h3>
+          <p>${esc(t(g.desc.vi, g.desc.en))}</p>
+        </div>
+      </button>`).join("");
+      featuredHtml = `<section class="k-section">
+        <div class="k34-section-title" style="margin-top:0">
+          <span>🌟 ${esc(t("Trò Chơi & Học Vui Nâng Cấp · Môn " + subjectName(s), "Upgraded Interactive Games · " + subjectName(s)))}</span>
+          <span class="k34-section-pill">${proGames.length + (coloringCard ? 1 : 0)} ${esc(t("hoạt động mới", "upgraded"))}</span>
+        </div>
+        <div class="mc-pack-grid">${cardsHtml}</div>
+      </section>`;
+    }
+  }
+
+  const proIds = new Set(((window.KIDPLUS_KIDS34_GAMES && window.KIDPLUS_KIDS34_GAMES.GAMES) || []).map((g) => g.id));
+  const classicList = list.filter((l) => !proIds.has(l.id) && !(window.KIDPLUS_MAGIC_COLORING && window.KIDPLUS_MAGIC_COLORING.isMagicLesson(l)));
+  const groups = ["A", "B", "C", "D"].map((d) => ({ d, items: classicList.filter((l) => l.difficulty === d) })).filter((g) => g.items.length);
+  const classicBody = groups.map((g) => `<section class="k-section">
       <h2 class="k-section-head"><img src="${uiAsset("list_header.svg")}" alt=""><span>${esc(levelName(g.d))} · ${g.items.length} ${esc(t("bài", "lessons"))}</span></h2>
       <div class="k-lessons">${g.items.map(lessonCard).join("")}</div>
-    </section>`).join("") || `<p class="k-empty">${esc(t("Chưa có bài trong môn này.", "No lessons in this subject yet."))}</p>`;
+    </section>`).join("");
+  const body = (featuredHtml + classicBody) || `<p class="k-empty">${esc(t("Chưa có bài trong môn này.", "No lessons in this subject yet."))}</p>`;
   const right = `<button class="k-btn" data-act="parent" title="${esc(t("Cài đặt phụ huynh", "Parent settings"))}">${esc(t("Đã mở khóa", "All unlocked"))}</button>
     <button class="k-head-btn k-head-play" data-act="random-play" data-key="${esc(route.key)}" title="${esc(t("Chơi bài ngẫu nhiên", "Play random lesson"))}"><img src="${assetUrl("images/btn_play_top.svg")}" alt=""></button>`;
   return kPage({
@@ -1628,16 +1675,7 @@ function viewHub() {
 }
 
 function viewFlash() {
-  const decks = extras.gds || [];
-  const topic = decks[route.index] || decks[0];
-  if (!topic) return `<p class="warn">${esc(t("Chưa đọc được bộ thẻ trong gói mẫu.", "Could not load flashcard decks."))}</p>`;
-  const card = topic.items[route.card || 0];
-  const label = route.flip ? (card.name.en || card.name.vi || "") : (card.name.vi || card.name.en || "");
-  const src = assetUrl("/content/flashcards/tu-lieu/images/topics/" + topic.folder + "/" + card.path);
-  return `<div class="row"><select id="deck">${decks.map((deck, i) => `<option value="${i}" ${i === (route.index || 0) ? "selected" : ""}>${esc(state.lang === "en" ? (deck.name.en || deck.folder) : (deck.name.vi || deck.folder))} (${deck.items.length})</option>`).join("")}</select>
-    <span class="muted">${esc(t("thẻ", "card"))} ${(route.card || 0) + 1}/${topic.items.length}</span></div>
-    <div class="center-screen" style="min-height:auto"><button class="flip" data-act="flip"><img class="stage-art" alt="" src="${src}" onerror="this.remove()"><div>${esc(label)}</div><div class="muted">${route.flip ? "English" : "Tiếng Việt"}</div></button>
-    <div class="row"><button class="ghost" data-act="card-prev">${esc(t("Trước", "Prev"))}</button><button class="primary" data-act="card-say">${esc(t("Nghe", "Listen"))}</button><button class="ghost" data-act="card-next">${esc(t("Sau", "Next"))}</button></div></div>`;
+  return `<div id="fc-pro-root"></div>`;
 }
 
 function audioBankListByKey(bankKey) {
@@ -1674,14 +1712,22 @@ function viewLanguage(key, label) {
   const works = extras.language[key] || [];
   const work = works[route.index] || works[0];
   if (!work) return `<p class="warn">${esc(t("Chưa có bài trong mục này.", "No items in this section yet."))}</p>`;
+  const picks = works.map((w, i) => `<button class="kw-chip ${i === (route.index || 0) ? "is-active" : ""}" data-act="work" data-i="${i}">${esc(w.title)}</button>`).join("");
   if (key === "caudo") {
     const r = work.riddles[route.card || 0];
-    const picks = works.map((w, i) => `<button class="chip ${i === route.index ? "on" : ""}" data-act="work" data-i="${i}">${esc(w.title)}</button>`).join("");
-    return `<div class="row">${picks}</div><h2>${esc(label)} · ${esc(work.title)}</h2><div class="panel"><p class="prompt">${esc(r.ask)}</p>${route.revealed ? `<p class="scoreline">${esc(r.answer)}</p>` : `<button class="primary" data-act="reveal">${esc(t("Xem đáp án", "See answer"))}</button>`}
-      <div class="row" style="margin-top:12px"><button class="ghost" data-act="riddle-next">${esc(t("Câu sau", "Next riddle"))}</button></div></div>`;
+    return `<div class="kw-shell"><div class="kw-topbar"><div class="kw-bar-group">${picks}</div><span class="kw-progress-pill">❓ Câu ${(route.card || 0) + 1}/${work.riddles.length}</span></div>
+      <div class="kw-stage-card" style="text-align:center">
+        <div class="kw-math-prompt">🧩 ${esc(label)} · <b>${esc(work.title)}</b></div>
+        <p style="font-size:21px;font-weight:800;line-height:1.55;color:#1e293b;margin:8px 0">${esc(r.ask)}</p>
+        ${route.revealed ? `<div class="kw-story-moral" style="font-size:22px">🎉 Đáp án: ${esc(r.answer)}</div>` : `<div><button class="kw-btn-lg is-blue" data-act="reveal">💡 Xem đáp án</button></div>`}
+        <div style="margin-top:8px"><button class="kw-btn-lg is-green" data-act="riddle-next">➡️ Câu đố tiếp theo</button></div>
+      </div></div>`;
   }
-  return `<div class="row">${works.map((w, i) => `<button class="chip ${i === route.index ? "on" : ""}" data-act="work" data-i="${i}">${esc(w.title)}</button>`).join("")}</div>
-    <article class="panel poem">${(work.lines || []).map((line) => `<div>${esc(line)}</div>`).join("")}<button class="primary" data-act="read-work">${esc(t("Đọc to", "Read aloud"))}</button></article>`;
+  return `<div class="kw-shell"><div class="kw-topbar"><div class="kw-bar-group">${picks}</div><button class="kw-chip is-accent" data-act="read-work">🔊 ${esc(t("Đọc to", "Read aloud"))}</button></div>
+    <article class="kw-stage-card" style="text-align:center">
+      <h2 style="margin:0;color:#1d4ed8;font-size:24px">📖 ${esc(work.title)}</h2>
+      <div class="kw-story-text" style="font-size:19px;line-height:1.7">${(work.lines || []).map((line) => `<div>${esc(line)}</div>`).join("")}</div>
+    </article></div>`;
 }
 
 function viewDanhVan() {
@@ -1753,6 +1799,8 @@ function bind() {
   root.onclick = (ev) => {
     const node = ev.target.closest("[data-act]");
     if (!node || node.dataset.act === "noop") return;
+    // Không để sự kiện click trong các trò chơi tự quản lý (#k34-mount-root, #fc-pro-root) lọt ra router chính gây đụng data-act!
+    if (node.closest("#k34-mount-root, #fc-pro-root")) return;
     onAct(node.dataset.act, node.dataset, ev);
   };
   const q = root.querySelector("#q");
@@ -1791,6 +1839,11 @@ function bind() {
     } else {
       window.KIDPLUS_KIDS34_GAMES.cleanup();
     }
+  }
+  if (window.KIDPLUS_FLASHCARDS_PRO) {
+    const fcRoot = root.querySelector("#fc-pro-root");
+    if (fcRoot) window.KIDPLUS_FLASHCARDS_PRO.mount(fcRoot, extras.gds || [], magicHelpers());
+    else window.KIDPLUS_FLASHCARDS_PRO.cleanup();
   }
   armFloat();
 }
@@ -2190,10 +2243,33 @@ function onAct(act, data) {
       kids34_snake: "intro_snake",
       kids34_brick_breaker: "intro_bricks",
       kids34_flappy: "intro_flappy",
+      kids34_flappy_bird: "intro_flappy",
       kids34_tetris: "intro_tetris",
       kids34_suika: "intro_suika",
+      kids34_fruit_merge: "intro_suika",
       kids34_whack_mole: "intro_whack",
-      kids34_memory_flip: "intro_memory"
+      kids34_memory_flip: "intro_memory",
+      kids34_jigsaw: "intro_jigsaw",
+      kids34_math_fun: "intro_math_fun",
+      kids34_abc_trace: "intro_abc_trace",
+      kids34_doctor: "intro_doctor",
+      kids34_sound_world: "intro_sound_world",
+      kids34_storybook: "intro_storybook",
+      kids34_sticker_draw: "intro_sticker_draw",
+      kids34_sticker_album: "intro_sticker_album",
+      kids23_music_band: "intro_music_band",
+      kids23_peekaboo_colors: "intro_peekaboo",
+      kids23_car_wash: "intro_car_wash",
+      kids45_maze: "intro_maze",
+      kids45_patterns: "intro_patterns",
+      kids45_garden: "intro_garden",
+      kids45_shape_builder: "intro_shapes",
+      kids56_clock: "intro_clock",
+      kids56_spelling: "intro_spelling",
+      kids56_grade1_math: "intro_grade1_math",
+      kids56_space_science: "intro_space",
+      kids34_othello: "intro_othello",
+      kids34_mahjong: "intro_mahjong"
     };
     const introClip = introMap[data.id];
     if (introClip && state.sound && state.lang !== "en") {
@@ -2312,8 +2388,8 @@ function onAct(act, data) {
     else speak((lesson && lesson.objective_vi) || titleOf(lesson), "vi-VN");
     return;
   }
-  if (act === "pick") return gradeChoice(route.choices[Number(data.i)]);
-  if (act === "pick-pic") return gradeChoice(route.cards[Number(data.i)].label);
+  if (act === "pick") return route.choices ? gradeChoice(route.choices[Number(data.i)]) : undefined;
+  if (act === "pick-pic") return (route.cards && route.cards[Number(data.i)]) ? gradeChoice(route.cards[Number(data.i)].label) : undefined;
   if (act === "stage-next") return advance(true);
   if (act === "speak-pick") return gradeChoice(data.val);
   if (act === "hold") {

@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 737 559">
+  <defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#D9F99D"/><stop offset="100%" stop-color="#BAE6FD"/></linearGradient></defs>
+  <rect width="737" height="559" rx="44" fill="url(#bg)"/>
+  
+      <circle cx="592" cy="112" r="56" fill="#FACC15" stroke="#FEF08A" stroke-width="12"/>
+      <path d="M0 370 Q368 320 737 370 V559 H0 Z" fill="#22C55E"/>
+      <path d="M275 340 H462 L438 446 H299 Z" fill="#C2410C" stroke="#7C2D12" stroke-width="8"/>
+      <path d="M368 340 V190" stroke="#15803D" stroke-width="16" stroke-linecap="round"/>
+      <path d="M368 274 Q290 230 282 284 Q326 308 368 286" fill="#4ADE80" stroke="#15803D" stroke-width="6"/>
+      <path d="M368 258 Q446 214 454 268 Q410 292 368 270" fill="#4ADE80" stroke="#15803D" stroke-width="6"/>
+      <text x="368" y="196" text-anchor="middle" font-size="116">🌻</text>
+      <text x="165" y="236" font-size="86">🚿</text>
+  <text x="368" y="512" text-anchor="middle" font-family="system-ui,sans-serif" font-size="37" font-weight="900" fill="#14532D">KHU VƯỜN CÂY CỦA BÉ</text>
+</svg>

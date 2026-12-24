@@ -1,0 +1,1480 @@
+/* =====================================================================
+   KIDPlus — Bộ 6 Siêu Phẩm Học Mà Chơi Toàn Diện Cho Trẻ Em (2–6 Tuổi)
+   1. 🧩 Xếp Hình Tranh Ghép (Jigsaw Puzzle — 4 / 6 / 9 mảnh, kéo thả & chạm)
+   2. 🔢 Đếm Số & Toán Vui (Đếm 1–5, Cho Ăn 1–10, Cộng Hình Ảnh)
+   3. 🔤 Bảng Chữ Cái 29 Chữ Việt & Tập Tô Nét (Chữ + Số 0–9 + Đố chữ)
+   4. 🩺 Bé Làm Bác Sĩ Nhí (6 bạn thú × 5 bước khám chữa bệnh tương tác)
+   5. 🚜 Thế Giới Âm Thanh Kỳ Diệu (4 khung cảnh + Tiếng kêu thật + Đố bé)
+   6. 📖 Truyện Cổ Tích Kể Cho Bé (6 truyện × 4 trang minh họa + Giọng kể)
+   100% tiếng Việt, chạy offline (file://) & GitHub Pages, giọng đọc tự nhiên!
+   ===================================================================== */
+(function () {
+  "use strict";
+
+  const REG = window.KIDPLUS_KIDS34_GAMES;
+  const SH = window.KIDPLUS_KIDS34_SHARED;
+  if (!REG || !SH) return;
+
+  const VI = (name) => `/app/voices/vi/${name}.mp3`;
+  const SFX = SH.SFX;
+
+  // Tổng hợp hiệu ứng âm thanh ngắn sống động (Web Audio, 0 phụ thuộc mạng)
+  let sfxCtx = null;
+  function getCtx() {
+    const AC = window.AudioContext || window.webkitAudioContext;
+    if (!AC) return null;
+    if (!sfxCtx) sfxCtx = new AC();
+    if (sfxCtx.state === "suspended") sfxCtx.resume().catch(() => {});
+    return sfxCtx;
+  }
+  function playToneSeq(soundOn, notes) {
+    if (!soundOn) return;
+    const ctx = getCtx();
+    if (!ctx) return;
+    let t = ctx.currentTime + 0.01;
+    notes.forEach(([freq, dur, wave, vol]) => {
+      const osc = ctx.createOscillator();
+      const g = ctx.createGain();
+      osc.type = wave || "triangle";
+      osc.frequency.setValueAtTime(freq, t);
+      g.gain.setValueAtTime(0.001, t);
+      g.gain.linearRampToValueAtTime(vol || 0.14, t + 0.015);
+      g.gain.exponentialRampToValueAtTime(0.001, t + dur);
+      osc.connect(g); g.connect(ctx.destination);
+      osc.start(t); osc.stop(t + dur + 0.02);
+      t += dur * 0.85;
+    });
+  }
+  function playSnapSfx(on) { playToneSeq(on, [[523, 0.09, "sine", 0.16], [784, 0.14, "triangle", 0.16]]); }
+  function playWinFanfare(on) { playToneSeq(on, [[523, 0.1, "triangle", 0.15], [659, 0.1, "triangle", 0.15], [784, 0.12, "triangle", 0.16], [1046, 0.28, "sine", 0.18]]); }
+  function playOopsSfx(on) { playToneSeq(on, [[280, 0.12, "sine", 0.12], [220, 0.16, "sine", 0.12]]); }
+  function playHeartbeatSfx(on) { playToneSeq(on, [[110, 0.11, "sine", 0.24], [85, 0.13, "sine", 0.2], [110, 0.11, "sine", 0.24], [85, 0.13, "sine", 0.2]]); }
+  function playZapSfx(on) { playToneSeq(on, [[880, 0.06, "sine", 0.14], [1240, 0.08, "triangle", 0.14]]); }
+
+  // Tiếng kêu đặc trưng cho từng con vật / xe cộ trong Thế Giới Âm Thanh
+  function playAnimalSynth(on, key) {
+    if (!on) return;
+    const map = {
+      cow: [[155, 0.28, "sawtooth", 0.1], [135, 0.36, "sawtooth", 0.09]],
+      cat: [[620, 0.14, "triangle", 0.14], [840, 0.18, "triangle", 0.13], [580, 0.2, "sine", 0.11]],
+      dog: [[290, 0.1, "square", 0.1], [340, 0.12, "square", 0.1]],
+      duck: [[420, 0.09, "sawtooth", 0.11], [380, 0.09, "sawtooth", 0.11], [410, 0.11, "sawtooth", 0.1]],
+      rooster: [[540, 0.12, "triangle", 0.13], [780, 0.14, "triangle", 0.14], [960, 0.28, "triangle", 0.13]],
+      pig: [[220, 0.09, "sawtooth", 0.11], [260, 0.1, "sawtooth", 0.11], [210, 0.1, "sawtooth", 0.1]],
+      lion: [[140, 0.26, "sawtooth", 0.12], [110, 0.34, "sawtooth", 0.11]],
+      elephant: [[320, 0.14, "sawtooth", 0.11], [680, 0.26, "triangle", 0.14], [520, 0.2, "triangle", 0.12]],
+      monkey: [[680, 0.08, "sine", 0.13], [920, 0.09, "sine", 0.13], [720, 0.09, "sine", 0.13]],
+      frog: [[190, 0.11, "square", 0.09], [280, 0.12, "square", 0.09]],
+      bird: [[1180, 0.08, "sine", 0.12], [1480, 0.09, "sine", 0.12], [1320, 0.1, "sine", 0.11]],
+      panda: [[390, 0.12, "sine", 0.12], [440, 0.16, "sine", 0.12]],
+      whale: [[210, 0.32, "sine", 0.15], [310, 0.35, "sine", 0.14]],
+      dolphin: [[980, 0.09, "sine", 0.12], [1420, 0.11, "sine", 0.12], [1180, 0.1, "sine", 0.11]],
+      crab: [[640, 0.06, "square", 0.08], [760, 0.06, "square", 0.08], [640, 0.06, "square", 0.08]],
+      octopus: [[340, 0.1, "sine", 0.12], [480, 0.12, "sine", 0.12], [620, 0.1, "sine", 0.12]],
+      turtle: [[310, 0.16, "sine", 0.11], [370, 0.2, "sine", 0.11]],
+      goldfish: [[520, 0.07, "sine", 0.12], [740, 0.08, "sine", 0.12], [960, 0.08, "sine", 0.12]],
+      firetruck: [[660, 0.18, "triangle", 0.14], [880, 0.18, "triangle", 0.14], [660, 0.18, "triangle", 0.14]],
+      police: [[780, 0.15, "sawtooth", 0.09], [580, 0.15, "sawtooth", 0.09], [780, 0.15, "sawtooth", 0.09]],
+      bus: [[330, 0.14, "square", 0.09], [330, 0.16, "square", 0.09]],
+      train: [[280, 0.2, "triangle", 0.14], [350, 0.26, "triangle", 0.14]],
+      airplane: [[240, 0.18, "sine", 0.11], [360, 0.24, "sine", 0.12], [480, 0.2, "sine", 0.11]],
+      car: [[440, 0.11, "triangle", 0.13], [440, 0.14, "triangle", 0.13]]
+    };
+    playToneSeq(on, map[key] || [[523, 0.12, "triangle", 0.13], [659, 0.15, "triangle", 0.13]]);
+  }
+
+  function playViVoice(helpers, clipName, repeatWithCoach) {
+    if (!helpers.soundOn || !helpers.soundOn()) return;
+    const url = VI(clipName);
+    helpers.playUrl(url, false);
+    if (repeatWithCoach && window.KIDPLUS_VOICE_COACH) {
+      window.KIDPLUS_VOICE_COACH.registerPrompt(() => {
+        if (helpers.soundOn && helpers.soundOn()) helpers.playUrl(url, false);
+      });
+    }
+  }
+
+  // Tạo hiệu ứng pháo hoa sao đẹp mắt trên bất kỳ container nào
+  function burstStars(container, x, y, count) {
+    const colors = ["#F43F5E", "#F59E0B", "#22C55E", "#38BDF8", "#A855F7", "#EC4899"];
+    for (let i = 0; i < (count || 16); i++) {
+      const sp = document.createElement("span");
+      sp.className = "kw-burst-star";
+      sp.textContent = i % 2 === 0 ? "★" : "✦";
+      const ang = (Math.PI * 2 * i) / (count || 16) + Math.random() * 0.4;
+      const dist = 36 + Math.random() * 76;
+      sp.style.left = x + "px";
+      sp.style.top = y + "px";
+      sp.style.color = colors[i % colors.length];
+      sp.style.setProperty("--bx", (Math.cos(ang) * dist).toFixed(1) + "px");
+      sp.style.setProperty("--by", (Math.sin(ang) * dist - 14).toFixed(1) + "px");
+      container.appendChild(sp);
+      setTimeout(() => sp.remove(), 760);
+    }
+  }
+
+  // =====================================================================
+  // 1. 🧩 XẾP HÌNH TRANH GHÉP (JIGSAW PUZZLE — 4 / 6 / 9 MẢNH)
+  // =====================================================================
+  const JIGSAW_DIFFS = [
+    { key: "easy",   cols: 2, rows: 2, label: "🐢 Dễ · 4 mảnh" },
+    { key: "medium", cols: 3, rows: 2, label: "🌟 Vừa · 6 mảnh" },
+    { key: "hard",   cols: 3, rows: 3, label: "🚀 Khó · 9 mảnh" }
+  ];
+  const JIGSAW_THEMES = [
+    { key: "animals",  label: "🐾 Con vật",  bg1: "#FEF9C3", bg2: "#BBF7D0" },
+    { key: "vehicles", label: "🚗 Xe cộ",    bg1: "#DBEAFE", bg2: "#BAE6FD" },
+    { key: "fruits",   label: "🍓 Trái cây", bg1: "#FFEDD5", bg2: "#FECDD3" },
+    { key: "ocean",    label: "🐳 Biển & Khủng long", bg1: "#CFFAFE", bg2: "#C7D2FE" }
+  ];
+
+  function mountJigsaw(container, helpers) {
+    const rich = SH.getRichBank();
+    let diffIdx = 0;
+    let themeIdx = 0;
+    let picIdx = 0;
+    let showGhost = true;
+    let placed = new Set();
+    let selectedPiece = -1;
+    let hintSlot = -1;
+    let wrongStreak = 0;
+    let pieces = [];
+    let won = false;
+    let activeImg = null;
+    let alive = true;
+
+    function getPool() {
+      const tk = JIGSAW_THEMES[themeIdx].key;
+      const list = rich[tk] && rich[tk].length ? rich[tk] : SH.BANK.animals;
+      return list.slice(0, 16);
+    }
+
+    function currentPic() {
+      const pool = getPool();
+      return pool[picIdx % pool.length];
+    }
+
+    // Dựng tranh nền + hình nhân vật sắc nét lên canvas 600×420 để cắt thành từng mảnh ghép thật!
+    function buildMasterCanvas(img, theme) {
+      const cw = 600, ch = 420;
+      const cv = document.createElement("canvas");
+      cv.width = cw; cv.height = ch;
+      const ctx = cv.getContext("2d");
+      const g = ctx.createLinearGradient(0, 0, cw, ch);
+      g.addColorStop(0, theme.bg1);
+      g.addColorStop(1, theme.bg2);
+      ctx.fillStyle = g;
+      ctx.fillRect(0, 0, cw, ch);
+      // Trang trí nền dịu mắt giúp bé dễ phân biệt mảnh trên/dưới/trái/phải
+      ctx.fillStyle = "rgba(255,255,255,0.45)";
+      ctx.beginPath(); ctx.arc(92, 76, 48, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = "rgba(253,224,71,0.55)";
+      ctx.beginPath(); ctx.arc(520, 74, 42, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = "rgba(255,255,255,0.38)";
+      ctx.beginPath(); ctx.ellipse(300, 390, 290, 62, 0, 0, Math.PI * 2); ctx.fill();
+
+      if (img && img.complete && img.naturalWidth > 0) {
+        const pad = 28;
+        const sc = Math.min((cw - pad * 2) / img.naturalWidth, (ch - pad * 2) / img.naturalHeight);
+        const dw = img.naturalWidth * sc, dh = img.naturalHeight * sc;
+        ctx.drawImage(img, (cw - dw) / 2, (ch - dh) / 2, dw, dh);
+      }
+      return cv;
+    }
+
+    function startPuzzle() {
+      const d = JIGSAW_DIFFS[diffIdx];
+      const total = d.cols * d.rows;
+      placed = new Set();
+      selectedPiece = -1;
+      hintSlot = -1;
+      wrongStreak = 0;
+      won = false;
+      pieces = SH.shuffle(Array.from({ length: total }, (_, i) => i));
+      const pic = currentPic();
+      activeImg = new Image();
+      activeImg.onload = () => { if (alive) draw(); };
+      activeImg.onerror = () => { if (alive) draw(); };
+      activeImg.src = helpers.assetUrl(pic.img);
+      draw();
+    }
+
+    function paintPieceCanvases() {
+      const d = JIGSAW_DIFFS[diffIdx];
+      const theme = JIGSAW_THEMES[themeIdx];
+      const master = buildMasterCanvas(activeImg, theme);
+      const pw = master.width / d.cols;
+      const ph = master.height / d.rows;
+
+      // Vẽ hình mờ nền gợi ý
+      const ghostCv = container.querySelector("#kw-jig-ghost");
+      if (ghostCv) {
+        const gctx = ghostCv.getContext("2d");
+        gctx.clearRect(0, 0, ghostCv.width, ghostCv.height);
+        if (showGhost) {
+          gctx.save();
+          gctx.globalAlpha = 0.28;
+          gctx.drawImage(master, 0, 0, ghostCv.width, ghostCv.height);
+          gctx.restore();
+        }
+      }
+
+      // Vẽ từng mảnh vào đúng canvas (trên khay + ô đã ghép)
+      container.querySelectorAll("canvas[data-jig-piece]").forEach((cv) => {
+        const idx = Number(cv.dataset.jigPiece);
+        const r = Math.floor(idx / d.cols);
+        const c = idx % d.cols;
+        const ctx = cv.getContext("2d");
+        ctx.clearRect(0, 0, cv.width, cv.height);
+        ctx.drawImage(master, c * pw, r * ph, pw, ph, 0, 0, cv.width, cv.height);
+      });
+    }
+
+    function placeInSlot(slotIdx) {
+      if (won || placed.has(slotIdx)) return;
+      if (selectedPiece < 0) {
+        // Nếu bé chưa chọn mảnh nào -> chọn tự động mảnh đầu tiên chưa ghép & gợi ý!
+        const firstAvail = pieces.find((p) => !placed.has(p));
+        if (firstAvail === undefined) return;
+        selectedPiece = firstAvail;
+        hintSlot = firstAvail;
+        playViVoice(helpers, "jigsaw_hint", false);
+        draw();
+        return;
+      }
+      if (selectedPiece === slotIdx) {
+        placed.add(slotIdx);
+        selectedPiece = -1;
+        hintSlot = -1;
+        wrongStreak = 0;
+        playSnapSfx(helpers.soundOn());
+        const slotEl = container.querySelector(`.kw-jig-slot[data-slot="${slotIdx}"]`);
+        if (slotEl) {
+          const rect = slotEl.getBoundingClientRect();
+          const cRect = container.getBoundingClientRect();
+          burstStars(container, rect.left - cRect.left + rect.width / 2, rect.top - cRect.top + rect.height / 2, 14);
+        }
+        const total = JIGSAW_DIFFS[diffIdx].cols * JIGSAW_DIFFS[diffIdx].rows;
+        if (placed.size >= total) {
+          won = true;
+          SH.markLevelDone(helpers.activeId, "kids34_jigsaw", `${diffIdx}_${themeIdx}_${picIdx}`);
+          playWinFanfare(helpers.soundOn());
+          const pic = currentPic();
+          setTimeout(() => {
+            if (!alive) return;
+            playViVoice(helpers, "jigsaw_win", false);
+            setTimeout(() => { if (alive && pic.sound) helpers.playUrl(pic.sound, false); }, 2300);
+          }, 260);
+        }
+        draw();
+      } else {
+        wrongStreak++;
+        playOopsSfx(helpers.soundOn());
+        const slotEl = container.querySelector(`.kw-jig-slot[data-slot="${slotIdx}"]`);
+        if (slotEl) { slotEl.classList.add("is-shake"); setTimeout(() => slotEl.classList.remove("is-shake"), 380); }
+        if (wrongStreak >= 2) {
+          hintSlot = selectedPiece;
+          playViVoice(helpers, "jigsaw_hint", false);
+          draw();
+        }
+      }
+    }
+
+    function draw() {
+      const d = JIGSAW_DIFFS[diffIdx];
+      const pic = currentPic();
+      const total = d.cols * d.rows;
+      const diffBtns = JIGSAW_DIFFS.map((df, i) =>
+        `<button class="kw-chip${i === diffIdx ? " is-active" : ""}" data-act="diff" data-i="${i}">${df.label}</button>`
+      ).join("");
+      const themeBtns = JIGSAW_THEMES.map((th, i) =>
+        `<button class="kw-chip${i === themeIdx ? " is-active" : ""}" data-act="theme" data-i="${i}">${th.label}</button>`
+      ).join("");
+
+      const slotsHtml = Array.from({ length: total }, (_, idx) => {
+        const isDone = placed.has(idx);
+        const isHint = hintSlot === idx && !isDone;
+        return `<button class="kw-jig-slot${isDone ? " is-done" : ""}${isHint ? " is-hint" : ""}" data-act="slot" data-slot="${idx}">
+          ${isDone ? `<canvas width="200" height="140" data-jig-piece="${idx}"></canvas>` : `<span class="kw-jig-num">${isHint ? "⭐" : (idx + 1)}</span>`}
+        </button>`;
+      }).join("");
+
+      const trayHtml = pieces.filter((p) => !placed.has(p)).map((p) => {
+        const isSel = selectedPiece === p;
+        return `<button class="kw-jig-piece${isSel ? " is-selected" : ""}" data-act="pick-piece" data-piece="${p}" draggable="true">
+          <canvas width="180" height="126" data-jig-piece="${p}"></canvas>
+        </button>`;
+      }).join("");
+
+      container.innerHTML = `<div class="kw-shell kw-jigsaw">
+        <div class="kw-topbar">
+          <div class="kw-bar-group">${diffBtns}</div>
+          <div class="kw-bar-group">
+            <button class="kw-chip${showGhost ? " is-active" : ""}" data-act="toggle-ghost">🖼️ ${showGhost ? "Hình mờ: BẬT" : "Hình mờ: TẮT"}</button>
+            <button class="kw-chip is-accent" data-act="hint">💡 Gợi ý</button>
+            <button class="kw-chip" data-act="bgm">🎵 ${SH.isGameBgmOn() ? "Nhạc: BẬT" : "Nhạc: TẮT"}</button>
+            <button class="kw-chip is-pink" data-act="next-pic">🖼️ Tranh khác ➡️</button>
+          </div>
+        </div>
+        <div class="kw-subbar">
+          <div class="kw-bar-group">${themeBtns}</div>
+          <div class="kw-progress-pill">🧩 ${helpers.esc(pic.vi)} · <b>${placed.size}/${total}</b></div>
+        </div>
+        <div class="kw-jig-layout">
+          <div class="kw-jig-board-wrap">
+            <canvas id="kw-jig-ghost" class="kw-jig-ghost" width="600" height="420"></canvas>
+            <div class="kw-jig-grid" style="grid-template-columns:repeat(${d.cols},1fr);grid-template-rows:repeat(${d.rows},1fr)">
+              ${slotsHtml}
+            </div>
+            ${won ? `<div class="kw-win-overlay">
+              <div class="kw-win-card">
+                <div class="kw-win-big">🎉 ${helpers.esc(pic.vi)}! ★★★</div>
+                <div class="kw-win-actions">
+                  <button class="kw-btn-lg is-green" data-act="next-pic">➡️ Ghép tranh tiếp theo</button>
+                  <button class="kw-btn-lg is-blue" data-act="replay">🔄 Chơi lại</button>
+                </div>
+              </div>
+            </div>` : ""}
+          </div>
+          <div class="kw-jig-tray">
+            <div class="kw-tray-title">👆 Chọn mảnh rồi bấm ô sáng (hoặc kéo thả vào ô!)</div>
+            <div class="kw-jig-tray-grid">${trayHtml || `<div class="kw-tray-done">✨ Xong hết rồi!</div>`}</div>
+          </div>
+        </div>
+      </div>`;
+
+      paintPieceCanvases();
+
+      // Hỗ trợ kéo thả HTML5 mượt song song với bấm 1 chạm cho iPad/chuột!
+      container.querySelectorAll(".kw-jig-piece").forEach((el) => {
+        el.ondragstart = (ev) => {
+          selectedPiece = Number(el.dataset.piece);
+          ev.dataTransfer.setData("text/plain", String(selectedPiece));
+        };
+      });
+      container.querySelectorAll(".kw-jig-slot").forEach((el) => {
+        el.ondragover = (ev) => { ev.preventDefault(); el.classList.add("is-dragover"); };
+        el.ondragleave = () => el.classList.remove("is-dragover");
+        el.ondrop = (ev) => {
+          ev.preventDefault();
+          el.classList.remove("is-dragover");
+          const p = Number(ev.dataTransfer.getData("text/plain"));
+          if (!Number.isNaN(p)) selectedPiece = p;
+          placeInSlot(Number(el.dataset.slot));
+        };
+      });
+    }
+
+    container.onclick = (ev) => {
+      const btn = ev.target.closest("[data-act]");
+      if (!btn) return;
+      const act = btn.dataset.act;
+      if (act === "diff") { diffIdx = Number(btn.dataset.i) || 0; startPuzzle(); }
+      else if (act === "theme") { themeIdx = Number(btn.dataset.i) || 0; picIdx = 0; startPuzzle(); }
+      else if (act === "toggle-ghost") { showGhost = !showGhost; draw(); }
+      else if (act === "bgm") { SH.toggleGameBgm(helpers); draw(); }
+      else if (act === "next-pic") { picIdx = (picIdx + 1) % getPool().length; startPuzzle(); }
+      else if (act === "replay") { startPuzzle(); }
+      else if (act === "hint") {
+        const target = selectedPiece >= 0 && !placed.has(selectedPiece) ? selectedPiece : pieces.find((p) => !placed.has(p));
+        if (target !== undefined) {
+          selectedPiece = target;
+          hintSlot = target;
+          playViVoice(helpers, "jigsaw_hint", false);
+          draw();
+        }
+      } else if (act === "pick-piece") {
+        selectedPiece = Number(btn.dataset.piece);
+        helpers.playUrl(SFX("tap"), true);
+        draw();
+      } else if (act === "slot") {
+        placeInSlot(Number(btn.dataset.slot));
+      }
+    };
+
+    SH.setCleanup(() => { alive = false; SH.stopGameBgm(); container.onclick = null; });
+    SH.startGameBgm(helpers, "kids");
+    startPuzzle();
+  }
+
+  // =====================================================================
+  // 2. 🔢 ĐẾM SỐ & TOÁN VUI TRỰC QUAN (ĐẾM 1–5 · CHO ĂN 1–10 · CỘNG HÌNH)
+  // =====================================================================
+  const MATH_MODES = [
+    { key: "count5", label: "🐢 Dễ · Đếm 1–5" },
+    { key: "feed10", label: "🌟 Vừa · Cho Ăn 1–10" },
+    { key: "add10",  label: "🚀 Khó · Cộng Vui" }
+  ];
+
+  function mountMathFun(container, helpers) {
+    const rich = SH.getRichBank();
+    const itemPool = [...(rich.fruits || SH.BANK.fruits).slice(0, 8), ...(rich.animals || SH.BANK.animals).slice(0, 8)];
+    const friends = (rich.animals || SH.BANK.animals).slice(0, 8);
+    let modeIdx = 0;
+    let score = 0;
+    let round = 1;
+    let q = null;
+    let countedSet = new Set();
+    let fedCount = 0;
+    let wrongTries = 0;
+    let showHint = false;
+    let locked = false;
+    let alive = true;
+
+    function nextQuestion() {
+      locked = false;
+      countedSet = new Set();
+      fedCount = 0;
+      wrongTries = 0;
+      showHint = false;
+      const mode = MATH_MODES[modeIdx].key;
+      const pic = itemPool[Math.floor(Math.random() * itemPool.length)];
+
+      if (mode === "count5") {
+        const ans = 1 + Math.floor(Math.random() * 5);
+        const opts = new Set([ans]);
+        while (opts.size < 4) opts.add(1 + Math.floor(Math.random() * 6));
+        q = { mode, ans, pic, options: SH.shuffle([...opts]) };
+        playViVoice(helpers, "math_ask_count", true);
+      } else if (mode === "feed10") {
+        const ans = 2 + Math.floor(Math.random() * 8); // 2..9
+        const friend = friends[Math.floor(Math.random() * friends.length)];
+        const food = (rich.fruits || SH.BANK.fruits)[Math.floor(Math.random() * 8)];
+        q = { mode, ans, friend, food };
+        playViVoice(helpers, "math_ask_feed", true);
+      } else {
+        const a = 1 + Math.floor(Math.random() * 5);
+        const b = 1 + Math.floor(Math.random() * Math.min(5, 10 - a));
+        const ans = a + b;
+        const opts = new Set([ans]);
+        while (opts.size < 4) opts.add(Math.max(2, Math.min(10, ans + (Math.floor(Math.random() * 5) - 2))));
+        q = { mode, a, b, ans, pic, options: SH.shuffle([...opts]) };
+        playViVoice(helpers, "math_ask_add", true);
+      }
+      draw();
+    }
+
+    function celebrateRound() {
+      locked = true;
+      score++;
+      SH.markLevelDone(helpers.activeId, "kids34_math_fun", `${modeIdx}_${score}`);
+      playWinFanfare(helpers.soundOn());
+      burstStars(container, container.clientWidth / 2, 190, 22);
+      helpers.playUrl(VI("praise_great"), false);
+      setTimeout(() => { if (alive) { round++; nextQuestion(); } }, 1550);
+    }
+
+    function draw() {
+      if (!q) return;
+      const modeBtns = MATH_MODES.map((m, i) =>
+        `<button class="kw-chip${i === modeIdx ? " is-active" : ""}" data-act="mode" data-i="${i}">${m.label}</button>`
+      ).join("");
+
+      let stageHtml = "";
+      if (q.mode === "count5") {
+        const cards = Array.from({ length: q.ans }, (_, i) => {
+          const isHit = countedSet.has(i);
+          return `<button class="kw-math-obj${isHit ? " is-counted" : ""}" data-act="tap-obj" data-i="${i}">
+            <img src="${helpers.assetUrl(q.pic.img)}" alt="">
+            ${isHit ? `<span class="kw-math-badge">${[...countedSet].indexOf(i) + 1}</span>` : ""}
+          </button>`;
+        }).join("");
+        const opts = q.options.map((n) =>
+          `<button class="kw-num-btn${showHint && n === q.ans ? " is-hint" : ""}" data-act="pick-num" data-n="${n}">${n}</button>`
+        ).join("");
+        stageHtml = `<div class="kw-math-prompt">🔊 Chạm vào từng <b>${helpers.esc(q.pic.vi)}</b> để đếm thành tiếng, rồi chọn số đúng nhé!</div>
+          <div class="kw-math-objects">${cards}</div>
+          <div class="kw-num-row">${opts}</div>`;
+      } else if (q.mode === "feed10") {
+        const tray = Array.from({ length: 10 }, (_, i) => {
+          const eaten = i < fedCount;
+          return `<button class="kw-feed-item${eaten ? " is-eaten" : ""}" data-act="feed-one" data-i="${i}" ${eaten ? "disabled" : ""}>
+            <img src="${helpers.assetUrl(q.food.img)}" alt="">
+          </button>`;
+        }).join("");
+        stageHtml = `<div class="kw-math-prompt">🍽️ Bạn <b>${helpers.esc(q.friend.vi)}</b> muốn ăn đúng <span class="kw-big-target">${q.ans}</span> quả <b>${helpers.esc(q.food.vi)}</b>! (Đã ăn: <b>${fedCount}/${q.ans}</b>)</div>
+          <div class="kw-feed-stage">
+            <div class="kw-feed-friend${fedCount === q.ans ? " is-happy" : ""}">
+              <img src="${helpers.assetUrl(q.friend.img)}" alt="">
+              <div class="kw-feed-bubble">${fedCount === q.ans ? "😋 Ngon quá!" : `Cho mình ${q.ans} quả nha!`}</div>
+            </div>
+            <div class="kw-feed-basket">${tray}</div>
+          </div>`;
+      } else {
+        const left = Array.from({ length: q.a }, (_, i) => `<button class="kw-math-obj is-sm${countedSet.has(i) ? " is-counted" : ""}" data-act="tap-obj" data-i="${i}"><img src="${helpers.assetUrl(q.pic.img)}" alt="">${countedSet.has(i) ? `<span class="kw-math-badge">${[...countedSet].indexOf(i) + 1}</span>` : ""}</button>`).join("");
+        const right = Array.from({ length: q.b }, (_, i) => {
+          const id = 100 + i;
+          return `<button class="kw-math-obj is-sm${countedSet.has(id) ? " is-counted" : ""}" data-act="tap-obj" data-i="${id}"><img src="${helpers.assetUrl(q.pic.img)}" alt="">${countedSet.has(id) ? `<span class="kw-math-badge">${[...countedSet].indexOf(id) + 1}</span>` : ""}</button>`;
+        }).join("");
+        const opts = q.options.map((n) =>
+          `<button class="kw-num-btn${showHint && n === q.ans ? " is-hint" : ""}" data-act="pick-num" data-n="${n}">${n}</button>`
+        ).join("");
+        stageHtml = `<div class="kw-math-prompt">➕ Gộp hai nhóm lại: <b>${q.a} + ${q.b} = ?</b> (Bé chạm từng hình để đếm nhé!)</div>
+          <div class="kw-add-row">
+            <div class="kw-add-box"><div class="kw-add-items">${left}</div><span class="kw-add-num">${q.a}</span></div>
+            <div class="kw-add-sign">+</div>
+            <div class="kw-add-box"><div class="kw-add-items">${right}</div><span class="kw-add-num">${q.b}</span></div>
+            <div class="kw-add-sign">=</div>
+            <div class="kw-add-q">?</div>
+          </div>
+          <div class="kw-num-row">${opts}</div>`;
+      }
+
+      container.innerHTML = `<div class="kw-shell kw-math">
+        <div class="kw-topbar">
+          <div class="kw-bar-group">${modeBtns}</div>
+          <div class="kw-bar-group">
+            <span class="kw-progress-pill">⭐ Đúng: <b>${score}</b></span>
+            <button class="kw-chip is-accent" data-act="hint">💡 Gợi ý</button>
+            <button class="kw-chip" data-act="bgm">🎵 ${SH.isGameBgmOn() ? "Nhạc: BẬT" : "Nhạc: TẮT"}</button>
+          </div>
+        </div>
+        <div class="kw-stage-card">${stageHtml}</div>
+      </div>`;
+    }
+
+    container.onclick = (ev) => {
+      if (locked) return;
+      const btn = ev.target.closest("[data-act]");
+      if (!btn) return;
+      const act = btn.dataset.act;
+      if (act === "mode") { modeIdx = Number(btn.dataset.i) || 0; nextQuestion(); }
+      else if (act === "bgm") { SH.toggleGameBgm(helpers); draw(); }
+      else if (act === "hint") { showHint = true; playViVoice(helpers, "num_" + q.ans, false); draw(); }
+      else if (act === "tap-obj") {
+        const id = Number(btn.dataset.i);
+        if (!countedSet.has(id)) {
+          countedSet.add(id);
+          const n = Math.min(10, countedSet.size);
+          helpers.playUrl(VI("num_" + n), false);
+          draw();
+        }
+      } else if (act === "feed-one") {
+        if (fedCount >= q.ans) return;
+        fedCount++;
+        helpers.playUrl(VI("num_" + Math.min(10, fedCount)), false);
+        playSnapSfx(helpers.soundOn());
+        draw();
+        if (fedCount === q.ans) celebrateRound();
+      } else if (act === "pick-num") {
+        const pick = Number(btn.dataset.n);
+        if (pick === q.ans) {
+          btn.classList.add("is-correct");
+          helpers.playUrl(VI("num_" + pick), true);
+          celebrateRound();
+        } else {
+          wrongTries++;
+          playOopsSfx(helpers.soundOn());
+          btn.classList.add("is-wrong");
+          setTimeout(() => btn.classList.remove("is-wrong"), 420);
+          if (wrongTries >= 2) {
+            showHint = true;
+            playViVoice(helpers, "math_try_again", false);
+            draw();
+          }
+        }
+      }
+    };
+
+    SH.setCleanup(() => { alive = false; SH.stopGameBgm(); container.onclick = null; });
+    SH.startGameBgm(helpers, "kids");
+    nextQuestion();
+  }
+
+  // =====================================================================
+  // 3. 🔤 BẢNG CHỮ CÁI TIẾNG VIỆT (29 CHỮ) & TẬP TÔ NÉT + SỐ 0–9 + ĐỐ CHỮ
+  // =====================================================================
+  const VN_LETTERS = [
+    { ch: "A", word: "Quả táo", img: "/content/flashcards/tu-lieu/images/topics/Fruits/apple.svg" },
+    { ch: "Ă", word: "Mặt trăng", img: "/content/flashcards/tu-lieu/images/topics/Universe/moon.svg" },
+    { ch: "Â", word: "Con gấu", img: "/content/flashcards/tu-lieu/images/topics/Wild Animals/bear.svg" },
+    { ch: "B", word: "Bò sữa", img: "/content/flashcards/tu-lieu/images/topics/Farm Animals/cow.svg" },
+    { ch: "C", word: "Con cá", img: "/content/flashcards/tu-lieu/images/topics/Aquatic Animals/goldfish.svg" },
+    { ch: "D", word: "Dưa hấu", img: "/content/flashcards/tu-lieu/images/topics/Fruits/watermelon.svg" },
+    { ch: "Đ", word: "Đèn giao thông", img: "/content/mythuat/tu-lieu/images/coloring/traffic lights.svg" },
+    { ch: "E", word: "Em bé", img: "/content/flashcards/tu-lieu/images/topics/Toys/doll.svg" },
+    { ch: "Ê", word: "Con ếch", img: "/content/flashcards/tu-lieu/images/topics/Wild Animals/frog.svg" },
+    { ch: "G", word: "Gà trống", img: "/content/flashcards/tu-lieu/images/topics/Farm Animals/rooster.svg" },
+    { ch: "H", word: "Bông hoa", img: "" },
+    { ch: "I", word: "Con vịt", img: "/content/flashcards/tu-lieu/images/topics/Farm Animals/duck.svg" },
+    { ch: "K", word: "Quả kem", img: "/content/flashcards/tu-lieu/images/topics/Foods/ice cream.svg" },
+    { ch: "L", word: "Con lợn", img: "/content/flashcards/tu-lieu/images/topics/Farm Animals/pig.svg" },
+    { ch: "M", word: "Con mèo", img: "/content/flashcards/tu-lieu/images/topics/Farm Animals/cat.svg" },
+    { ch: "N", word: "Chùm nho", img: "/content/flashcards/tu-lieu/images/topics/Fruits/grapes.svg" },
+    { ch: "O", word: "Con ong", img: "/content/flashcards/tu-lieu/images/topics/Insects/bee.svg" },
+    { ch: "Ô", word: "Ô tô", img: "/content/flashcards/tu-lieu/images/topics/Vehicles/car.svg" },
+    { ch: "Ơ", word: "Quả bơ", img: "/content/flashcards/tu-lieu/images/topics/Fruits/avocado.svg" },
+    { ch: "P", word: "Đàn piano", img: "/content/flashcards/tu-lieu/images/topics/Musical Instruments/piano.svg" },
+    { ch: "Q", word: "Quả cam", img: "/content/flashcards/tu-lieu/images/topics/Fruits/orange.svg" },
+    { ch: "R", word: "Rùa biển", img: "/content/flashcards/tu-lieu/images/topics/Aquatic Animals/sea turtle.svg" },
+    { ch: "S", word: "Sư tử", img: "/content/flashcards/tu-lieu/images/topics/Wild Animals/lion.svg" },
+    { ch: "T", word: "Tàu hỏa", img: "/content/flashcards/tu-lieu/images/topics/Toys/toy train.svg" },
+    { ch: "U", word: "Quả bóng", img: "/content/flashcards/tu-lieu/images/topics/Toys/ball.svg" },
+    { ch: "Ư", word: "Sư tử con", img: "/content/flashcards/tu-lieu/images/topics/Wild Animals/lion.svg" },
+    { ch: "V", word: "Con voi", img: "/content/flashcards/tu-lieu/images/topics/Wild Animals/elephant.svg" },
+    { ch: "X", word: "Xe buýt", img: "/content/flashcards/tu-lieu/images/topics/Vehicles/bus.svg" },
+    { ch: "Y", word: "Máy bay", img: "/content/flashcards/tu-lieu/images/topics/Vehicles/airplane.svg" }
+  ];
+
+  function mountAbcTrace(container, helpers) {
+    let tab = "letters"; // "letters" | "numbers" | "quiz"
+    let curIdx = 0;
+    let traceHue = 0;
+    let tracePts = [];
+    let hitFlags = null;
+    let hitCnt = 0;
+    let traceDone = false;
+    let quizTarget = 0;
+    let quizOpts = [];
+    let quizWrong = 0;
+    let quizHint = false;
+    let alive = true;
+
+    function speakCurrent() {
+      if (tab === "letters") playViVoice(helpers, "abc_" + curIdx, false);
+      else if (tab === "numbers") playViVoice(helpers, "num_" + curIdx, false);
+      else if (tab === "quiz") playViVoice(helpers, "abc_" + quizTarget, false);
+    }
+
+    function setupQuiz() {
+      quizWrong = 0;
+      quizHint = false;
+      quizTarget = Math.floor(Math.random() * VN_LETTERS.length);
+      const set = new Set([quizTarget]);
+      while (set.size < 4) set.add(Math.floor(Math.random() * VN_LETTERS.length));
+      quizOpts = SH.shuffle([...set]);
+      draw();
+      setTimeout(() => { if (alive && tab === "quiz") playViVoice(helpers, "abc_" + quizTarget, true); }, 250);
+    }
+
+    function initTraceCanvas() {
+      const cv = container.querySelector("#kw-trace-cv");
+      if (!cv) return;
+      const W = cv.width, H = cv.height;
+      const ctx = cv.getContext("2d", { willReadFrequently: true });
+      const ch = tab === "letters" ? VN_LETTERS[curIdx].ch : String(curIdx);
+
+      // Tạo mặt nạ chữ/số to sắc nét để kiểm tra độ phủ khi bé tô theo nét!
+      const maskCv = document.createElement("canvas");
+      maskCv.width = W; maskCv.height = H;
+      const mCtx = maskCv.getContext("2d", { willReadFrequently: true });
+      mCtx.fillStyle = "#000000";
+      mCtx.font = "900 280px system-ui, 'Segoe UI', sans-serif";
+      mCtx.textAlign = "center";
+      mCtx.textBaseline = "middle";
+      mCtx.fillText(ch, W / 2, H / 2 + 16);
+      const md = mCtx.getImageData(0, 0, W, H).data;
+
+      tracePts = [];
+      for (let y = 20; y < H - 20; y += 16) {
+        for (let x = 20; x < W - 20; x += 16) {
+          if (md[(y * W + x) * 4 + 3] > 120) tracePts.push([x, y]);
+        }
+      }
+      hitFlags = new Uint8Array(tracePts.length);
+      hitCnt = 0;
+      traceDone = false;
+
+      // Vẽ khung chữ nét chấm hướng dẫn thật đẹp & dễ nhìn
+      function renderBase() {
+        ctx.clearRect(0, 0, W, H);
+        ctx.fillStyle = "#FFFDF7";
+        ctx.fillRect(0, 0, W, H);
+        // Dòng kẻ ô ly dịu mắt
+        ctx.strokeStyle = "#E0F2FE";
+        ctx.lineWidth = 2;
+        [90, 180, 270, 360].forEach((yy) => {
+          ctx.beginPath(); ctx.moveTo(24, yy); ctx.lineTo(W - 24, yy); ctx.stroke();
+        });
+        ctx.save();
+        ctx.font = "900 280px system-ui, 'Segoe UI', sans-serif";
+        ctx.textAlign = "center";
+        ctx.textBaseline = "middle";
+        ctx.fillStyle = "#F1F5F9";
+        ctx.fillText(ch, W / 2, H / 2 + 16);
+        ctx.setLineDash([12, 10]);
+        ctx.lineWidth = 5;
+        ctx.strokeStyle = "#94A3B8";
+        ctx.strokeText(ch, W / 2, H / 2 + 16);
+        ctx.restore();
+      }
+      renderBase();
+
+      let down = false, lx = 0, ly = 0;
+      const paintAt = (x, y) => {
+        traceHue = (traceHue + 5) % 360;
+        ctx.save();
+        ctx.strokeStyle = `hsl(${traceHue}, 92%, 54%)`;
+        ctx.fillStyle = `hsl(${traceHue}, 92%, 54%)`;
+        ctx.lineWidth = 34;
+        ctx.lineCap = "round";
+        ctx.lineJoin = "round";
+        ctx.beginPath();
+        ctx.moveTo(lx, ly);
+        ctx.lineTo(x, y);
+        ctx.stroke();
+        // Kim tuyến nhỏ trên nét chữ
+        ctx.fillStyle = "#FEF08A";
+        ctx.beginPath(); ctx.arc(x + (Math.random() - 0.5) * 18, y + (Math.random() - 0.5) * 18, 3.2, 0, Math.PI * 2); ctx.fill();
+        ctx.restore();
+        lx = x; ly = y;
+
+        const rr = 34 * 34;
+        for (let i = 0; i < tracePts.length; i++) {
+          if (hitFlags[i]) continue;
+          const dx = tracePts[i][0] - x, dy = tracePts[i][1] - y;
+          if (dx * dx + dy * dy <= rr) { hitFlags[i] = 1; hitCnt++; }
+        }
+        const pct = Math.min(100, Math.round((hitCnt / Math.max(1, tracePts.length * 0.56)) * 100));
+        const bar = container.querySelector("#kw-trace-pct");
+        if (bar) bar.style.width = pct + "%";
+        if (!traceDone && pct >= 100) {
+          traceDone = true;
+          SH.markLevelDone(helpers.activeId, "kids34_abc_trace", `${tab}_${curIdx}`);
+          playWinFanfare(helpers.soundOn());
+          burstStars(container, container.clientWidth / 2, 220, 22);
+          playViVoice(helpers, "abc_trace_done", false);
+        }
+      };
+
+      const getPt = (ev) => {
+        const rect = cv.getBoundingClientRect();
+        return [((ev.clientX - rect.left) / rect.width) * W, ((ev.clientY - rect.top) / rect.height) * H];
+      };
+      cv.onpointerdown = (ev) => {
+        try { cv.setPointerCapture(ev.pointerId); } catch (e) {}
+        down = true;
+        [lx, ly] = getPt(ev);
+        paintAt(lx + 0.2, ly + 0.2);
+      };
+      cv.onpointermove = (ev) => {
+        if (!down) return;
+        const [nx, ny] = getPt(ev);
+        paintAt(nx, ny);
+      };
+      cv.onpointerup = cv.onpointercancel = () => { down = false; };
+    }
+
+    function draw() {
+      const topTabs = `<button class="kw-chip${tab === "letters" ? " is-active" : ""}" data-act="tab" data-t="letters">🔤 29 Chữ Cái Việt</button>
+        <button class="kw-chip${tab === "numbers" ? " is-active" : ""}" data-act="tab" data-t="numbers">🔢 Số 0–9</button>
+        <button class="kw-chip${tab === "quiz" ? " is-active" : ""}" data-act="tab" data-t="quiz">🎧 Đố Chữ Vui</button>`;
+
+      let bodyHtml = "";
+      if (tab === "quiz") {
+        const target = VN_LETTERS[quizTarget];
+        const cards = quizOpts.map((idx) => {
+          const it = VN_LETTERS[idx];
+          return `<button class="kw-quiz-letter${quizHint && idx === quizTarget ? " is-hint" : ""}" data-act="quiz-pick" data-i="${idx}">
+            <span class="kw-ql-big">${it.ch}</span>
+            <span class="kw-ql-sub">${helpers.esc(it.word)}</span>
+          </button>`;
+        }).join("");
+        bodyHtml = `<div class="kw-stage-card">
+          <div class="kw-math-prompt">
+            <button class="kw-btn-lg is-blue" data-act="speak">🔊 Nghe lại chữ cần tìm</button>
+            <span>Bé hãy chạm đúng chữ vừa nghe nhé!</span>
+          </div>
+          <div class="kw-quiz-grid">${cards}</div>
+        </div>`;
+      } else {
+        const list = tab === "letters" ? VN_LETTERS : Array.from({ length: 10 }, (_, n) => ({ ch: String(n), word: `Số ${n}`, img: "" }));
+        const cur = list[curIdx];
+        const picUrl = cur.img ? helpers.assetUrl(cur.img) : (SH.FLOWERS_BANK && SH.FLOWERS_BANK[0] ? SH.FLOWERS_BANK[0].img : "");
+        const strip = list.map((it, i) =>
+          `<button class="kw-abc-pill${i === curIdx ? " is-active" : ""}" data-act="pick-char" data-i="${i}">${it.ch}</button>`
+        ).join("");
+        const dots = tab === "numbers" ? `<div class="kw-num-dots">${curIdx === 0 ? "⭕ Không có ngôi sao nào" : "⭐".repeat(curIdx)}</div>` : "";
+
+        bodyHtml = `<div class="kw-abc-layout">
+          <div class="kw-abc-canvas-box">
+            <div class="kw-trace-bar"><div class="kw-trace-fill" id="kw-trace-pct" style="width:0%"></div></div>
+            <canvas id="kw-trace-cv" width="520" height="400"></canvas>
+            <div class="kw-abc-controls">
+              <button class="kw-chip is-accent" data-act="speak">🔊 Đọc chữ</button>
+              <button class="kw-chip" data-act="clear-trace">🔄 Tô lại</button>
+              <button class="kw-chip is-pink" data-act="next-char">➡️ Tiếp theo</button>
+            </div>
+          </div>
+          <div class="kw-abc-side">
+            <button class="kw-abc-card" data-act="speak">
+              <div class="kw-abc-huge">${cur.ch}</div>
+              ${tab === "letters" && picUrl ? `<img class="kw-abc-img" src="${picUrl}" alt="">` : dots}
+              <div class="kw-abc-word">🔊 ${helpers.esc(cur.word)}</div>
+            </button>
+          </div>
+        </div>
+        <div class="kw-abc-strip">${strip}</div>`;
+      }
+
+      container.innerHTML = `<div class="kw-shell kw-abc">
+        <div class="kw-topbar">
+          <div class="kw-bar-group">${topTabs}</div>
+          <div class="kw-bar-group">
+            <button class="kw-chip" data-act="bgm">🎵 ${SH.isGameBgmOn() ? "Nhạc: BẬT" : "Nhạc: TẮT"}</button>
+          </div>
+        </div>
+        ${bodyHtml}
+      </div>`;
+
+      if (tab !== "quiz") initTraceCanvas();
+    }
+
+    container.onclick = (ev) => {
+      const btn = ev.target.closest("[data-act]");
+      if (!btn) return;
+      const act = btn.dataset.act;
+      if (act === "tab") {
+        tab = btn.dataset.t;
+        curIdx = 0;
+        if (tab === "quiz") setupQuiz();
+        else { draw(); speakCurrent(); }
+      } else if (act === "pick-char") {
+        curIdx = Number(btn.dataset.i) || 0;
+        draw();
+        speakCurrent();
+      } else if (act === "next-char") {
+        const max = tab === "letters" ? VN_LETTERS.length : 10;
+        curIdx = (curIdx + 1) % max;
+        draw();
+        speakCurrent();
+      } else if (act === "clear-trace") {
+        initTraceCanvas();
+      } else if (act === "speak") {
+        speakCurrent();
+      } else if (act === "bgm") {
+        SH.toggleGameBgm(helpers);
+        draw();
+      } else if (act === "quiz-pick") {
+        const pick = Number(btn.dataset.i);
+        if (pick === quizTarget) {
+          playWinFanfare(helpers.soundOn());
+          burstStars(container, container.clientWidth / 2, 220, 20);
+          SH.markLevelDone(helpers.activeId, "kids34_abc_trace", "quiz_" + quizTarget);
+          helpers.playUrl(VI("praise_great"), false);
+          setTimeout(() => { if (alive && tab === "quiz") setupQuiz(); }, 1350);
+        } else {
+          quizWrong++;
+          playOopsSfx(helpers.soundOn());
+          btn.classList.add("is-shake");
+          setTimeout(() => btn.classList.remove("is-shake"), 380);
+          if (quizWrong >= 2) { quizHint = true; speakCurrent(); draw(); }
+        }
+      }
+    };
+
+    SH.setCleanup(() => { alive = false; SH.stopGameBgm(); container.onclick = null; });
+    SH.startGameBgm(helpers, "kids");
+    draw();
+    setTimeout(() => { if (alive) speakCurrent(); }, 350);
+  }
+
+  // =====================================================================
+  // 4. 🩺 BÉ LÀM BÁC SĨ NHÍ (6 BẠN THÚ × 5 BƯỚC KHÁM CHỮA BỆNH TƯƠNG TÁC)
+  // =====================================================================
+  const PATIENTS = [
+    { id: "bear",     vi: "Gấu Bông",  img: "/content/flashcards/tu-lieu/images/topics/Wild Animals/bear.svg",     bg: "#FEF3C7" },
+    { id: "rabbit",   vi: "Thỏ Trắng", img: "/content/flashcards/tu-lieu/images/topics/Wild Animals/rabbit.svg",   bg: "#FCE7F3" },
+    { id: "cat",      vi: "Mèo Mướp",  img: "/content/flashcards/tu-lieu/images/topics/Farm Animals/cat.svg",      bg: "#FFEDD5" },
+    { id: "dog",      vi: "Cún Vàng",  img: "/content/flashcards/tu-lieu/images/topics/Farm Animals/dog.svg",      bg: "#DBEAFE" },
+    { id: "elephant", vi: "Voi Con",   img: "/content/flashcards/tu-lieu/images/topics/Wild Animals/elephant.svg", bg: "#E0E7FF" },
+    { id: "monkey",   vi: "Khỉ Con",   img: "/content/flashcards/tu-lieu/images/topics/Wild Animals/monkey.svg",   bg: "#DCFCE7" }
+  ];
+  const DOC_STEPS = [
+    { key: "temp",    icon: "🌡️", vi: "Đo nhiệt độ",   clip: "doc_temp",    hint: "Chạm vào bạn thú để đo nhiệt độ nhé!" },
+    { key: "heart",   icon: "💓", vi: "Nghe nhịp tim", clip: "doc_heart",   hint: "Chạm lên ngực bạn để nghe nhịp tim thình thịch!" },
+    { key: "germs",   icon: "🦠", vi: "Diệt vi khuẩn", clip: "doc_germs",   hint: "Chạm nhanh vào 5 bạn vi khuẩn để diệt sạch nhé!" },
+    { key: "bandaid", icon: "🩹", vi: "Dán băng ngôi sao", clip: "doc_bandaid", hint: "Chạm vào 3 vết đau để dán băng cá nhân dễ thương!" },
+    { key: "syrup",   icon: "🍓", vi: "Uống si-rô dâu", clip: "doc_syrup",  hint: "Chạm vào thìa si-rô dâu ngọt lành cho bạn uống nhé!" }
+  ];
+
+  function mountDoctor(container, helpers) {
+    let patIdx = 0;
+    let stepIdx = 0;
+    let cured = false;
+    let tempVal = "";
+    let heartBeat = false;
+    let germs = [];
+    let ouchies = [];
+    let alive = true;
+
+    function startPatient(idx) {
+      patIdx = idx % PATIENTS.length;
+      stepIdx = 0;
+      cured = false;
+      tempVal = "";
+      heartBeat = false;
+      germs = [
+        { x: 28, y: 28, alive: true, c: "#22C55E" },
+        { x: 68, y: 24, alive: true, c: "#A855F7" },
+        { x: 24, y: 64, alive: true, c: "#F59E0B" },
+        { x: 74, y: 60, alive: true, c: "#EF4444" },
+        { x: 50, y: 42, alive: true, c: "#10B981" }
+      ];
+      ouchies = [
+        { x: 38, y: 56, healed: false },
+        { x: 62, y: 48, healed: false },
+        { x: 50, y: 72, healed: false }
+      ];
+      draw();
+      playViVoice(helpers, DOC_STEPS[0].clip, true);
+    }
+
+    function advanceStep() {
+      stepIdx++;
+      if (stepIdx >= DOC_STEPS.length) {
+        cured = true;
+        SH.markLevelDone(helpers.activeId, "kids34_doctor", PATIENTS[patIdx].id);
+        playWinFanfare(helpers.soundOn());
+        burstStars(container, container.clientWidth / 2, 240, 26);
+        playViVoice(helpers, "doc_cured", false);
+      } else {
+        playSnapSfx(helpers.soundOn());
+        playViVoice(helpers, DOC_STEPS[stepIdx].clip, true);
+      }
+      draw();
+    }
+
+    function draw() {
+      const p = PATIENTS[patIdx];
+      const st = DOC_STEPS[Math.min(stepIdx, DOC_STEPS.length - 1)];
+      const patStrip = PATIENTS.map((pt, i) =>
+        `<button class="kw-chip${i === patIdx ? " is-active" : ""}" data-act="pick-pat" data-i="${i}">${helpers.esc(pt.vi)}</button>`
+      ).join("");
+
+      const toolsHtml = DOC_STEPS.map((s, i) => {
+        const isDone = i < stepIdx || cured;
+        const isCur = i === stepIdx && !cured;
+        return `<button class="kw-doc-tool${isCur ? " is-cur" : ""}${isDone ? " is-done" : ""}" data-act="tool-hint" data-i="${i}">
+          <span class="kw-dt-ico">${isDone ? "✅" : s.icon}</span>
+          <span class="kw-dt-lbl">${s.vi}</span>
+        </button>`;
+      }).join("");
+
+      const germsHtml = (!cured && st.key === "germs") ? germs.map((g, i) => g.alive
+        ? `<button class="kw-germ" style="left:${g.x}%;top:${g.y}%;background:${g.c}" data-act="zap-germ" data-i="${i}">🦠</button>`
+        : ""
+      ).join("") : "";
+
+      const ouchHtml = (!cured && st.key === "bandaid") ? ouchies.map((o, i) =>
+        `<button class="kw-ouch${o.healed ? " is-healed" : ""}" style="left:${o.x}%;top:${o.y}%" data-act="heal-ouch" data-i="${i}">
+          ${o.healed ? "🩹⭐" : "💢"}
+        </button>`
+      ).join("") : "";
+
+      const syrupBtn = (!cured && st.key === "syrup")
+        ? `<button class="kw-syrup-btn" data-act="give-syrup">🥄🍓 Cho uống si-rô dâu!</button>` : "";
+
+      container.innerHTML = `<div class="kw-shell kw-doctor">
+        <div class="kw-topbar">
+          <div class="kw-bar-group">${patStrip}</div>
+          <div class="kw-bar-group">
+            <button class="kw-chip is-accent" data-act="say-step">🔊 Hướng dẫn</button>
+            <button class="kw-chip" data-act="bgm">🎵 ${SH.isGameBgmOn() ? "Nhạc: BẬT" : "Nhạc: TẮT"}</button>
+          </div>
+        </div>
+        <div class="kw-doc-layout">
+          <div class="kw-doc-tools">${toolsHtml}</div>
+          <div class="kw-doc-room" style="background:radial-gradient(circle at 50% 35%, #FFFFFF, ${p.bg})">
+            <div class="kw-doc-banner">${cured ? `🎉 Bạn ${helpers.esc(p.vi)} đã khỏe mạnh 100%!` : `${st.icon} Bước ${stepIdx + 1}/5: ${st.hint}`}</div>
+            <div class="kw-doc-patient${heartBeat ? " is-pulse" : ""}${cured ? " is-cured" : ""}" data-act="tap-patient">
+              <img src="${helpers.assetUrl(p.img)}" alt="">
+              ${tempVal ? `<div class="kw-temp-badge">🌡️ ${tempVal}</div>` : ""}
+              ${heartBeat ? `<div class="kw-heart-badge">💓 Thình thịch!</div>` : ""}
+              ${germsHtml}
+              ${ouchHtml}
+            </div>
+            ${syrupBtn}
+            ${cured ? `<div class="kw-doc-win">
+              <button class="kw-btn-lg is-green" data-act="next-pat">🩺 Khám cho bạn tiếp theo ➡️</button>
+            </div>` : ""}
+          </div>
+        </div>
+      </div>`;
+    }
+
+    container.onclick = (ev) => {
+      const btn = ev.target.closest("[data-act]");
+      if (!btn) return;
+      const act = btn.dataset.act;
+      const st = DOC_STEPS[Math.min(stepIdx, DOC_STEPS.length - 1)];
+
+      if (act === "pick-pat") { startPatient(Number(btn.dataset.i) || 0); }
+      else if (act === "next-pat") { startPatient((patIdx + 1) % PATIENTS.length); }
+      else if (act === "bgm") { SH.toggleGameBgm(helpers); draw(); }
+      else if (act === "say-step") { playViVoice(helpers, cured ? "doc_cured" : st.clip, false); }
+      else if (act === "tool-hint") { playViVoice(helpers, DOC_STEPS[Number(btn.dataset.i) || 0].clip, false); }
+      else if (act === "tap-patient" && !cured) {
+        if (st.key === "temp" && !tempVal) {
+          tempVal = "37.2°C · Hơi ấm!";
+          playSnapSfx(helpers.soundOn());
+          draw();
+          setTimeout(() => { if (alive && stepIdx === 0) advanceStep(); }, 1050);
+        } else if (st.key === "heart" && !heartBeat) {
+          heartBeat = true;
+          playHeartbeatSfx(helpers.soundOn());
+          draw();
+          setTimeout(() => { if (alive && stepIdx === 1) { heartBeat = false; advanceStep(); } }, 1200);
+        }
+      } else if (act === "zap-germ" && !cured && st.key === "germs") {
+        const gi = Number(btn.dataset.i);
+        if (germs[gi] && germs[gi].alive) {
+          germs[gi].alive = false;
+          playZapSfx(helpers.soundOn());
+          const rect = btn.getBoundingClientRect();
+          const cRect = container.getBoundingClientRect();
+          burstStars(container, rect.left - cRect.left + 20, rect.top - cRect.top + 20, 8);
+          if (germs.every((g) => !g.alive)) setTimeout(() => { if (alive) advanceStep(); }, 450);
+          else draw();
+        }
+      } else if (act === "heal-ouch" && !cured && st.key === "bandaid") {
+        const oi = Number(btn.dataset.i);
+        if (ouchies[oi] && !ouchies[oi].healed) {
+          ouchies[oi].healed = true;
+          playSnapSfx(helpers.soundOn());
+          if (ouchies.every((o) => o.healed)) setTimeout(() => { if (alive) advanceStep(); }, 500);
+          else draw();
+        }
+      } else if (act === "give-syrup" && !cured && st.key === "syrup") {
+        playSnapSfx(helpers.soundOn());
+        advanceStep();
+      }
+    };
+
+    SH.setCleanup(() => { alive = false; SH.stopGameBgm(); container.onclick = null; });
+    SH.startGameBgm(helpers, "kids");
+    startPatient(0);
+  }
+
+  // =====================================================================
+  // 5. 🚜 THẾ GIỚI ÂM THANH KỲ DIỆU (4 KHUNG CẢNH + TIẾNG KÊU + ĐỐ BÉ!)
+  // =====================================================================
+  const SOUND_WORLDS = [
+    {
+      id: "farm", label: "🏡 Nông Trại", sky: "linear-gradient(180deg,#7DD3FC 0%,#BAE6FD 52%,#86EFAC 52%,#4ADE80 100%)",
+      items: [
+        { k: "cow",     vi: "Bò sữa",   call: "Ùm bò!",  img: "/content/flashcards/tu-lieu/images/topics/Farm Animals/cow.svg" },
+        { k: "cat",     vi: "Mèo con",  call: "Meo meo!", img: "/content/flashcards/tu-lieu/images/topics/Farm Animals/cat.svg" },
+        { k: "dog",     vi: "Cún con",  call: "Gâu gâu!", img: "/content/flashcards/tu-lieu/images/topics/Farm Animals/dog.svg" },
+        { k: "duck",    vi: "Vịt vàng", call: "Cạp cạp!", img: "/content/flashcards/tu-lieu/images/topics/Farm Animals/duck.svg" },
+        { k: "rooster", vi: "Gà trống", call: "Ò ó o!",   img: "/content/flashcards/tu-lieu/images/topics/Farm Animals/rooster.svg" },
+        { k: "pig",     vi: "Lợn hồng", call: "Ụt ịt!",   img: "/content/flashcards/tu-lieu/images/topics/Farm Animals/pig.svg" }
+      ]
+    },
+    {
+      id: "jungle", label: "🌿 Rừng Xanh", sky: "linear-gradient(180deg,#A5F3FC 0%,#D9F99D 48%,#4ADE80 48%,#16A34A 100%)",
+      items: [
+        { k: "lion",     vi: "Sư tử",    call: "Gầm gừ!",   img: "/content/flashcards/tu-lieu/images/topics/Wild Animals/lion.svg" },
+        { k: "elephant", vi: "Voi con",  call: "Thổi kèn!", img: "/content/flashcards/tu-lieu/images/topics/Wild Animals/elephant.svg" },
+        { k: "monkey",   vi: "Khỉ con",  call: "Khẹc khẹc!",img: "/content/flashcards/tu-lieu/images/topics/Wild Animals/monkey.svg" },
+        { k: "frog",     vi: "Ếch xanh", call: "Ộp ộp!",    img: "/content/flashcards/tu-lieu/images/topics/Wild Animals/frog.svg" },
+        { k: "bird",     vi: "Chim nhỏ", call: "Líu lo!",   img: "/content/flashcards/tu-lieu/images/topics/Wild Animals/bird.svg" },
+        { k: "panda",    vi: "Gấu trúc", call: "Măm măm!",  img: "/content/flashcards/tu-lieu/images/topics/Wild Animals/panda.svg" }
+      ]
+    },
+    {
+      id: "ocean", label: "🌊 Đại Dương", sky: "linear-gradient(180deg,#38BDF8 0%,#0284C7 45%,#0369A1 100%)",
+      items: [
+        { k: "whale",    vi: "Cá voi",    call: "Phun nước!", img: "/content/flashcards/tu-lieu/images/topics/Aquatic Animals/whale.svg" },
+        { k: "dolphin",  vi: "Cá heo",    call: "Chít chít!", img: "/content/flashcards/tu-lieu/images/topics/Aquatic Animals/dolphin.svg" },
+        { k: "crab",     vi: "Cua đỏ",    call: "Lạch cạch!", img: "/content/flashcards/tu-lieu/images/topics/Aquatic Animals/crab.svg" },
+        { k: "octopus",  vi: "Bạch tuộc", call: "Bung xòe!",  img: "/content/flashcards/tu-lieu/images/topics/Aquatic Animals/octopus.svg" },
+        { k: "turtle",   vi: "Rùa biển",  call: "Bơi êm!",    img: "/content/flashcards/tu-lieu/images/topics/Aquatic Animals/sea turtle.svg" },
+        { k: "goldfish", vi: "Cá vàng",   call: "Bong bóng!", img: "/content/flashcards/tu-lieu/images/topics/Aquatic Animals/goldfish.svg" }
+      ]
+    },
+    {
+      id: "city", label: "🚦 Phố Xe Cộ", sky: "linear-gradient(180deg,#93C5FD 0%,#E0F2FE 54%,#94A3B8 54%,#64748B 100%)",
+      items: [
+        { k: "firetruck", vi: "Xe cứu hỏa",  call: "Tin tin!",   img: "/content/flashcards/tu-lieu/images/topics/Specialized Vehicles/fire truck.svg" },
+        { k: "police",    vi: "Xe cảnh sát", call: "Tuýt tuýt!", img: "/content/flashcards/tu-lieu/images/topics/Specialized Vehicles/police car.svg" },
+        { k: "bus",       vi: "Xe buýt",     call: "Bíp bíp!",   img: "/content/flashcards/tu-lieu/images/topics/Vehicles/bus.svg" },
+        { k: "train",     vi: "Tàu hỏa",     call: "Xình xịch!", img: "/content/flashcards/tu-lieu/images/topics/Toys/toy train.svg" },
+        { k: "airplane",  vi: "Máy bay",     call: "Vù vù!",     img: "/content/flashcards/tu-lieu/images/topics/Vehicles/airplane.svg" },
+        { k: "car",       vi: "Ô tô con",    call: "Bon bon!",   img: "/content/flashcards/tu-lieu/images/topics/Vehicles/car.svg" }
+      ]
+    }
+  ];
+
+  function mountSoundWorld(container, helpers) {
+    let worldIdx = 0;
+    let quizMode = false;
+    let quizTarget = 0;
+    let quizWrong = 0;
+    let quizHint = false;
+    let nightMode = false;
+    let activeKey = "";
+    let alive = true;
+
+    function startQuizRound() {
+      quizWrong = 0;
+      quizHint = false;
+      const w = SOUND_WORLDS[worldIdx];
+      quizTarget = Math.floor(Math.random() * w.items.length);
+      draw();
+      playViVoice(helpers, "sw_quiz_ask", false);
+      setTimeout(() => {
+        if (!alive || !quizMode) return;
+        const target = SOUND_WORLDS[worldIdx].items[quizTarget];
+        playAnimalSynth(helpers.soundOn(), target.k);
+        setTimeout(() => { if (alive && quizMode) playViVoice(helpers, "sw_" + target.k, true); }, 650);
+      }, 2400);
+    }
+
+    function draw() {
+      const w = SOUND_WORLDS[worldIdx];
+      const worldBtns = SOUND_WORLDS.map((wd, i) =>
+        `<button class="kw-chip${i === worldIdx ? " is-active" : ""}" data-act="world" data-i="${i}">${wd.label}</button>`
+      ).join("");
+
+      const cards = w.items.map((it, i) => {
+        const isPop = activeKey === it.k;
+        const isHint = quizMode && quizHint && i === quizTarget;
+        return `<button class="kw-sw-card${isPop ? " is-pop" : ""}${isHint ? " is-hint" : ""}" data-act="tap-sw" data-i="${i}">
+          <img src="${helpers.assetUrl(it.img)}" alt="">
+          <span class="kw-sw-call">${it.call}</span>
+          <span class="kw-sw-name">${helpers.esc(it.vi)}</span>
+        </button>`;
+      }).join("");
+
+      container.innerHTML = `<div class="kw-shell kw-sw">
+        <div class="kw-topbar">
+          <div class="kw-bar-group">${worldBtns}</div>
+          <div class="kw-bar-group">
+            <button class="kw-chip${quizMode ? " is-pink" : " is-accent"}" data-act="toggle-quiz">🎧 ${quizMode ? "Đang Đố Bé · Tắt" : "Đố Bé Ai Kêu?"}</button>
+            <button class="kw-chip" data-act="toggle-sky">${nightMode ? "🌙 Ban đêm" : "☀️ Ban ngày"}</button>
+            <button class="kw-chip" data-act="bgm">🎵 ${SH.isGameBgmOn() ? "Nhạc: BẬT" : "Nhạc: TẮT"}</button>
+          </div>
+        </div>
+        <div class="kw-sw-scene${nightMode ? " is-night" : ""}" style="background:${nightMode ? "linear-gradient(180deg,#1E1B4B 0%,#312E81 55%,#1E293B 100%)" : w.sky}">
+          <div class="kw-sw-banner">
+            ${quizMode
+              ? `<button class="kw-btn-lg is-blue" data-act="replay-quiz">🔊 Nghe lại tiếng kêu!</button> <span>Bé chạm đúng bạn vừa kêu nhé!</span>`
+              : `<span>👆 Chạm vào từng bạn bên dưới để nghe tiếng kêu & xem hiệu ứng vui nhé!</span>`}
+          </div>
+          <div class="kw-sw-grid">${cards}</div>
+        </div>
+      </div>`;
+    }
+
+    container.onclick = (ev) => {
+      const btn = ev.target.closest("[data-act]");
+      if (!btn) return;
+      const act = btn.dataset.act;
+      const w = SOUND_WORLDS[worldIdx];
+      if (act === "world") { worldIdx = Number(btn.dataset.i) || 0; activeKey = ""; if (quizMode) startQuizRound(); else draw(); }
+      else if (act === "toggle-sky") { nightMode = !nightMode; playSnapSfx(helpers.soundOn()); draw(); }
+      else if (act === "bgm") { SH.toggleGameBgm(helpers); draw(); }
+      else if (act === "toggle-quiz") { quizMode = !quizMode; if (quizMode) startQuizRound(); else draw(); }
+      else if (act === "replay-quiz" && quizMode) {
+        const target = w.items[quizTarget];
+        playAnimalSynth(helpers.soundOn(), target.k);
+        setTimeout(() => { if (alive) playViVoice(helpers, "sw_" + target.k, false); }, 650);
+      } else if (act === "tap-sw") {
+        const idx = Number(btn.dataset.i);
+        const it = w.items[idx];
+        if (!it) return;
+        activeKey = it.k;
+        const rect = btn.getBoundingClientRect();
+        const cRect = container.getBoundingClientRect();
+        if (quizMode) {
+          if (idx === quizTarget) {
+            playWinFanfare(helpers.soundOn());
+            burstStars(container, rect.left - cRect.left + rect.width / 2, rect.top - cRect.top + rect.height / 2, 18);
+            SH.markLevelDone(helpers.activeId, "kids34_sound_world", `${w.id}_${it.k}`);
+            helpers.playUrl(VI("praise_great"), false);
+            setTimeout(() => { if (alive && quizMode) startQuizRound(); }, 1400);
+          } else {
+            quizWrong++;
+            playOopsSfx(helpers.soundOn());
+            btn.classList.add("is-shake");
+            setTimeout(() => btn.classList.remove("is-shake"), 380);
+            if (quizWrong >= 2) { quizHint = true; draw(); }
+          }
+        } else {
+          playAnimalSynth(helpers.soundOn(), it.k);
+          burstStars(container, rect.left - cRect.left + rect.width / 2, rect.top - cRect.top + rect.height / 2, 10);
+          SH.markLevelDone(helpers.activeId, "kids34_sound_world", `${w.id}_${it.k}`);
+          setTimeout(() => { if (alive) playViVoice(helpers, "sw_" + it.k, false); }, 580);
+          draw();
+          setTimeout(() => { if (alive && activeKey === it.k) { activeKey = ""; draw(); } }, 950);
+        }
+      }
+    };
+
+    SH.setCleanup(() => { alive = false; SH.stopGameBgm(); container.onclick = null; });
+    SH.startGameBgm(helpers, "kids");
+    draw();
+  }
+
+  // =====================================================================
+  // 6. 📖 KHO TRUYỆN CỔ TÍCH KỂ CHO BÉ (6 TRUYỆN × 4 TRANG MINH HỌA + GIỌNG KỂ)
+  // =====================================================================
+  const STORIES = [
+    {
+      id: 1, title: "Thỏ và Rùa", emoji: "🐰🐢", accent: "#22C55E", lesson: "Kiên trì & chăm chỉ sẽ chiến thắng!",
+      pages: [
+        { bg: "#DCFCE7", chars: ["/content/flashcards/tu-lieu/images/topics/Wild Animals/rabbit.svg", "/content/flashcards/tu-lieu/images/topics/Aquatic Animals/sea turtle.svg"], text: "Trong khu rừng xanh mát, có bạn Thỏ chạy rất nhanh và bạn Rùa bước đi chậm rãi nhưng cực kỳ chăm chỉ." },
+        { bg: "#FEF9C3", chars: ["/content/flashcards/tu-lieu/images/topics/Wild Animals/rabbit.svg", "/content/flashcards/tu-lieu/images/topics/Aquatic Animals/sea turtle.svg"], text: "Hai bạn thi chạy đến gốc cây lớn. Thỏ phóng vút đi xa tít, còn Rùa vẫn kiên trì bước từng bước một." },
+        { bg: "#FFEDD5", chars: ["/content/flashcards/tu-lieu/images/topics/Vegetables/carrot.svg", "/content/flashcards/tu-lieu/images/topics/Aquatic Animals/sea turtle.svg"], text: "Thỏ chủ quan ăn cà rốt rồi ngủ khò khò dưới gốc cây, còn bạn Rùa miệt mài đi vượt qua lúc nào không hay." },
+        { bg: "#E0F2FE", chars: ["/content/flashcards/tu-lieu/images/topics/Aquatic Animals/sea turtle.svg", "/content/flashcards/tu-lieu/images/topics/Wild Animals/rabbit.svg"], text: "Rùa đã chạm đích trước trong tiếng vỗ tay rộn rã! Chăm chỉ và kiên trì chắc chắn sẽ thành công bé nhé!" }
+      ]
+    },
+    {
+      id: 2, title: "Ba Chú Heo Con", emoji: "🐷🏡", accent: "#F43F5E", lesson: "Làm việc cẩn thận, chắc chắn sẽ bền lâu!",
+      pages: [
+        { bg: "#FCE7F3", chars: ["/content/flashcards/tu-lieu/images/topics/Farm Animals/pig.svg", "/content/flashcards/tu-lieu/images/topics/Farm Animals/pig.svg"], text: "Có ba anh em nhà Heo Con lớn khôn và cùng nhau xây ngôi nhà mới trên đồng cỏ đầy hoa tươi." },
+        { bg: "#FEF3C7", chars: ["/content/flashcards/tu-lieu/images/topics/Farm Animals/pig.svg", "/content/flashcards/tu-lieu/images/topics/Places/house.svg"], text: "Heo Anh xây nhà rơm, Heo Hai xây nhà gỗ, còn Heo Út chịu khó xếp từng viên gạch đỏ thật vững chắc." },
+        { bg: "#E0E7FF", chars: ["/content/flashcards/tu-lieu/images/topics/Wild Animals/wolf.svg", "/content/flashcards/tu-lieu/images/topics/Places/house.svg"], text: "Chú Sói xám thổi phù làm nhà rơm và nhà gỗ lung lay, hai anh vội chạy sang ngôi nhà gạch ấm áp của Heo Út." },
+        { bg: "#DCFCE7", chars: ["/content/flashcards/tu-lieu/images/topics/Farm Animals/pig.svg", "/content/flashcards/tu-lieu/images/topics/Places/house.svg"], text: "Ngôi nhà gạch vững chãi chẳng hề rung chuyển! Ba anh em ôm nhau vui vẻ và hứa luôn chăm chỉ cẩn thận!" }
+      ]
+    },
+    {
+      id: 3, title: "Cô Bé Quàng Khăn Đỏ", emoji: "👧🧺", accent: "#EF4444", lesson: "Luôn nghe lời bố mẹ & cẩn thận với người lạ!",
+      pages: [
+        { bg: "#FFE4E6", chars: ["/content/flashcards/tu-lieu/images/topics/Toys/doll.svg", "/content/flashcards/tu-lieu/images/topics/Foods/birthday cake.svg"], text: "Cô bé Quàng Khăn Đỏ xinh xắn mang giỏ bánh thơm ngon đi thăm bà ngoại ở bên kia khu rừng hoa." },
+        { bg: "#FEF9C3", chars: ["/content/flashcards/tu-lieu/images/topics/Toys/doll.svg", "/content/flashcards/tu-lieu/images/topics/Wild Animals/wolf.svg"], text: "Mẹ dặn đi thẳng đường lớn không nói chuyện với người lạ, nhưng chú Sói lẻn ra hỏi thăm rồi chạy tắt trước." },
+        { bg: "#DBEAFE", chars: ["/content/flashcards/tu-lieu/images/topics/Places/house.svg", "/content/flashcards/tu-lieu/images/topics/Wild Animals/wolf.svg"], text: "May mắn có bác Thợ Săn tốt bụng đi ngang qua đã nhanh chóng đuổi Sói chạy biến và giải cứu hai bà cháu." },
+        { bg: "#DCFCE7", chars: ["/content/flashcards/tu-lieu/images/topics/Toys/doll.svg", "/content/flashcards/tu-lieu/images/topics/Foods/birthday cake.svg"], text: "Khăn Đỏ ôm chặt bà ngoại, hứa từ nay luôn nghe lời bố mẹ và không đi theo người lạ!" }
+      ]
+    },
+    {
+      id: 4, title: "Vịt Con Xấu Xí", emoji: "🦆🦢", accent: "#0EA5E9", lesson: "Mỗi em bé đều có nét đẹp riêng đáng yêu!",
+      pages: [
+        { bg: "#E0F2FE", chars: ["/content/flashcards/tu-lieu/images/topics/Farm Animals/duck.svg", "/content/flashcards/tu-lieu/images/topics/Farm Animals/duck.svg"], text: "Bên bờ hồ trong xanh có chú Vịt Con lông xám khác các anh chị nên thường buồn bã một mình." },
+        { bg: "#F1F5F9", chars: ["/content/flashcards/tu-lieu/images/topics/Farm Animals/duck.svg", "/content/flashcards/tu-lieu/images/topics/Weather/snowy.svg"], text: "Mùa đông lạnh giá trôi qua, chú Vịt Con chịu khó tập bơi mỗi ngày và tốt bụng giúp đỡ mọi người." },
+        { bg: "#FCE7F3", chars: ["/content/flashcards/tu-lieu/images/topics/Flying Animals/swan.svg"], text: "Mùa xuân đến, soi mình xuống mặt hồ lấp lánh, chú ngạc nhiên thấy mình đã hóa thành nàng Thiên Nga tuyệt đẹp!" },
+        { bg: "#FEF9C3", chars: ["/content/flashcards/tu-lieu/images/topics/Flying Animals/swan.svg", "/content/flashcards/tu-lieu/images/topics/Farm Animals/duck.svg"], text: "Các bạn cùng reo hò chúc mừng! Mỗi em bé đều thật đặc biệt khi biết tự tin và yêu thương mọi người!" }
+      ]
+    },
+    {
+      id: 5, title: "Chú Voi Con Giúp Bạn", emoji: "🐘⚽", accent: "#8B5CF6", lesson: "Biết giúp đỡ bạn bè, niềm vui nhân đôi!",
+      pages: [
+        { bg: "#EDE9FE", chars: ["/content/flashcards/tu-lieu/images/topics/Wild Animals/elephant.svg"], text: "Chú Voi Con có chiếc vòi dài thật khỏe mạnh, mỗi sáng chú rất thích đi dạo quanh rừng hát cùng các bạn." },
+        { bg: "#FEF3C7", chars: ["/content/flashcards/tu-lieu/images/topics/Wild Animals/rabbit.svg", "/content/flashcards/tu-lieu/images/topics/Toys/ball.svg"], text: "Một hôm quả bóng của bạn Thỏ và bạn Mèo bị kẹt tít trên cành cây cao, hai bạn nhảy mãi chẳng tới." },
+        { bg: "#DCFCE7", chars: ["/content/flashcards/tu-lieu/images/topics/Wild Animals/elephant.svg", "/content/flashcards/tu-lieu/images/topics/Toys/ball.svg"], text: "Voi Con vui vẻ bước lại, vươn chiếc vòi dài nhẹ nhàng gắp quả bóng xuống trao tận tay cho các bạn." },
+        { bg: "#E0F2FE", chars: ["/content/flashcards/tu-lieu/images/topics/Wild Animals/elephant.svg", "/content/flashcards/tu-lieu/images/topics/Wild Animals/rabbit.svg", "/content/flashcards/tu-lieu/images/topics/Farm Animals/cat.svg"], text: "Cả nhóm cười rộn rã chơi đá bóng thật vui! Khi biết chia sẻ giúp đỡ bạn bè, niềm vui sẽ nhân lên gấp bội!" }
+      ]
+    },
+    {
+      id: 6, title: "Diệt Sâu Răng Của Gấu Bông", emoji: "🐻🦷", accent: "#F59E0B", lesson: "Đánh răng sáng & tối mỗi ngày cho răng trắng khỏe!",
+      pages: [
+        { bg: "#FEF3C7", chars: ["/content/flashcards/tu-lieu/images/topics/Wild Animals/bear.svg", "/content/flashcards/tu-lieu/images/topics/Foods/candy.svg"], text: "Bạn Gấu Bông rất thích ăn kẹo ngọt và bánh kem, nhưng buổi tối lại hay quên đánh răng trước khi ngủ." },
+        { bg: "#FFE4E6", chars: ["/content/flashcards/tu-lieu/images/topics/Wild Animals/bear.svg", "/content/flashcards/tu-lieu/images/topics/Foods/birthday cake.svg"], text: "Thế là lũ vi khuẩn sâu răng tí hon kéo nhau nhảy múa làm chiếc răng trắng của Gấu Bông hơi đau nhức." },
+        { bg: "#CCFBF1", chars: ["/content/flashcards/tu-lieu/images/topics/Wild Animals/bear.svg"], text: "Gấu Bông liền lấy bàn chải mềm và kem đánh răng thơm mát, chải đều mặt trên mặt dưới rồi súc miệng sạch sẽ." },
+        { bg: "#DCFCE7", chars: ["/content/flashcards/tu-lieu/images/topics/Wild Animals/bear.svg"], text: "Lũ sâu răng sợ hãi chạy mất tiêu! Hàm răng lại trắng bóng lấp lánh. Bé nhớ đánh răng sáng và tối mỗi ngày nhé!" }
+      ]
+    }
+  ];
+
+  function mountStorybook(container, helpers) {
+    let storyIdx = 0;
+    let pageIdx = 0;
+    let autoPlay = true;
+    let autoTimer = 0;
+    let alive = true;
+
+    function clearTimer() { clearTimeout(autoTimer); autoTimer = 0; }
+
+    function narrateCurrent() {
+      clearTimer();
+      const st = STORIES[storyIdx];
+      const clip = `story_${st.id}_${pageIdx + 1}`;
+      if (helpers.soundOn && helpers.soundOn()) {
+        const audio = helpers.playUrl(VI(clip), false);
+        if (audio && autoPlay) {
+          audio.onended = () => {
+            if (!alive || !autoPlay) return;
+            if (pageIdx < st.pages.length - 1) {
+              autoTimer = setTimeout(() => {
+                if (!alive || !autoPlay) return;
+                pageIdx++;
+                draw();
+                narrateCurrent();
+              }, 900);
+            } else {
+              SH.markLevelDone(helpers.activeId, "kids34_storybook", "story_" + st.id);
+              playWinFanfare(helpers.soundOn());
+              burstStars(container, container.clientWidth / 2, 220, 22);
+            }
+          };
+        }
+      }
+    }
+
+    function draw() {
+      const st = STORIES[storyIdx];
+      const pg = st.pages[pageIdx];
+      const storyBtns = STORIES.map((s, i) =>
+        `<button class="kw-chip${i === storyIdx ? " is-active" : ""}" data-act="pick-story" data-i="${i}">${s.emoji} ${helpers.esc(s.title)}</button>`
+      ).join("");
+
+      const charsHtml = pg.chars.map((src, i) =>
+        `<button class="kw-story-char" data-act="bounce-char" style="animation-delay:${i * 0.25}s">
+          <img src="${helpers.assetUrl(src)}" alt="" onerror="this.style.display='none'">
+        </button>`
+      ).join("");
+
+      container.innerHTML = `<div class="kw-shell kw-story">
+        <div class="kw-topbar">
+          <div class="kw-bar-group">${storyBtns}</div>
+        </div>
+        <div class="kw-story-book" style="background:linear-gradient(160deg,#FFFFFF 0%,${pg.bg} 100%);border-color:${st.accent}">
+          <div class="kw-story-head">
+            <span class="kw-story-title">${st.emoji} ${helpers.esc(st.title)}</span>
+            <div class="kw-bar-group">
+              <span class="kw-progress-pill">Trang <b>${pageIdx + 1}/${st.pages.length}</b></span>
+              <button class="kw-chip${autoPlay ? " is-active" : ""}" data-act="toggle-auto">${autoPlay ? "▶️ Tự chuyển trang: BẬT" : "⏸️ Tự chuyển: TẮT"}</button>
+              <button class="kw-chip is-accent" data-act="read-again">🔊 Kể lại</button>
+            </div>
+          </div>
+          <div class="kw-story-illus">
+            <div class="kw-story-chars">${charsHtml}</div>
+          </div>
+          <div class="kw-story-text">${helpers.esc(pg.text)}</div>
+          ${pageIdx === st.pages.length - 1 ? `<div class="kw-story-moral">💡 Bài học hay: ${helpers.esc(st.lesson)}</div>` : ""}
+          <div class="kw-story-nav">
+            <button class="kw-btn-lg is-blue" data-act="prev" ${pageIdx === 0 ? "disabled" : ""}>◀️ Trang trước</button>
+            <button class="kw-btn-lg is-green" data-act="next">${pageIdx < st.pages.length - 1 ? "Trang sau ▶️" : "📖 Nghe truyện tiếp ➡️"}</button>
+          </div>
+        </div>
+      </div>`;
+    }
+
+    container.onclick = (ev) => {
+      const btn = ev.target.closest("[data-act]");
+      if (!btn) return;
+      const act = btn.dataset.act;
+      const st = STORIES[storyIdx];
+      if (act === "pick-story") { storyIdx = Number(btn.dataset.i) || 0; pageIdx = 0; draw(); narrateCurrent(); }
+      else if (act === "toggle-auto") { autoPlay = !autoPlay; draw(); }
+      else if (act === "read-again") { narrateCurrent(); }
+      else if (act === "bounce-char") {
+        playSnapSfx(helpers.soundOn());
+        const rect = btn.getBoundingClientRect();
+        const cRect = container.getBoundingClientRect();
+        burstStars(container, rect.left - cRect.left + rect.width / 2, rect.top - cRect.top + rect.height / 2, 10);
+      } else if (act === "prev" && pageIdx > 0) {
+        pageIdx--; draw(); narrateCurrent();
+      } else if (act === "next") {
+        if (pageIdx < st.pages.length - 1) { pageIdx++; draw(); narrateCurrent(); }
+        else { storyIdx = (storyIdx + 1) % STORIES.length; pageIdx = 0; draw(); narrateCurrent(); }
+      }
+    };
+
+    SH.setCleanup(() => { alive = false; clearTimer(); SH.stopGameBgm(); container.onclick = null; });
+    draw();
+    setTimeout(() => { if (alive) narrateCurrent(); }, 280);
+  }
+
+  // =====================================================================
+  // ĐĂNG KÝ 6 SIÊU PHẨM VÀO HỆ THỐNG KIDPLUS
+  // =====================================================================
+  REG.registerGame({
+    id: "kids34_jigsaw",
+    subject: "tuduy",
+    kind: "jigsaw",
+    mechanic: "puzzle",
+    title: { vi: "Xếp Hình Tranh Ghép", en: "Jigsaw Picture Puzzle" },
+    tag: { vi: "Ghép tranh · 4 / 6 / 9 mảnh", en: "Jigsaw · 4/6/9 Pieces" },
+    desc: {
+      vi: "Ghép tranh con vật, xe cộ, trái cây, khủng long — hỗ trợ cả kéo thả lẫn chạm 1 lần, có hình mờ gợi ý siêu dễ chơi!",
+      en: "Drag or tap interlocking puzzle pieces to complete vibrant animals, vehicles & fruits!"
+    },
+    bg: "#E0F2FE",
+    cardBg: "#F0F9FF",
+    accent: "#0284C7",
+    thumb: "/app/ui/kids34_jigsaw.svg",
+    cursor: "🧩"
+  }, mountJigsaw);
+
+  REG.registerGame({
+    id: "kids34_math_fun",
+    subject: "toancoban",
+    kind: "math-fun",
+    mechanic: "count",
+    title: { vi: "Đếm Số & Toán Vui", en: "Counting & Picture Math" },
+    tag: { vi: "Đếm 1–10 · Cho ăn · Cộng hình", en: "Count 1–10 & Visual Add" },
+    desc: {
+      vi: "Bé chạm đếm 1–10 thành tiếng Việt, cho bạn thú ăn đúng số trái cây và làm quen phép cộng bằng hình ảnh trực quan!",
+      en: "Tap-to-count 1–10 aloud in Vietnamese, feed hungry friends & solve visual picture addition!"
+    },
+    bg: "#DCFCE7",
+    cardBg: "#F0FDF4",
+    accent: "#16A34A",
+    thumb: "/app/ui/kids34_math_fun.svg",
+    cursor: "🔢"
+  }, mountMathFun);
+
+  REG.registerGame({
+    id: "kids34_abc_trace",
+    subject: "ngonngu",
+    kind: "abc-trace",
+    mechanic: "draw",
+    title: { vi: "29 Chữ Cái Việt & Tập Tô", en: "Vietnamese ABC & Tracing" },
+    tag: { vi: "A–Ă–Â…Y · Số 0–9 · Đố chữ", en: "29 Letters · 0–9 · Quiz" },
+    desc: {
+      vi: "Làm quen đủ 29 chữ cái tiếng Việt & số 0–9 có hình minh họa, giọng đọc rõ ràng, tập tô nét cầu vồng và đố chữ vui!",
+      en: "Learn all 29 Vietnamese letters & numbers 0–9 with rainbow tracing and audio phonics quiz!"
+    },
+    bg: "#FCE7F3",
+    cardBg: "#FDF2F8",
+    accent: "#DB2777",
+    thumb: "/app/ui/kids34_abc_trace.svg",
+    cursor: "🔤"
+  }, mountAbcTrace);
+
+  REG.registerGame({
+    id: "kids34_doctor",
+    subject: "xahoi",
+    kind: "doctor",
+    mechanic: "drag",
+    title: { vi: "Bé Làm Bác Sĩ Nhí", en: "Little Doctor Clinic" },
+    tag: { vi: "6 bạn thú · 5 bước khám vui", en: "6 Patients · 5 Care Steps" },
+    desc: {
+      vi: "Đo nhiệt độ, nghe nhịp tim, diệt vi khuẩn, dán băng ngôi sao và cho uống si-rô dâu giúp 6 bạn thú khỏe mạnh trở lại!",
+      en: "Check temperature, heartbeat, zap germs, apply star band-aids & give sweet syrup to 6 cute pets!"
+    },
+    bg: "#CCFBF1",
+    cardBg: "#F0FDFA",
+    accent: "#0D9488",
+    thumb: "/app/ui/kids34_doctor.svg",
+    cursor: "💊"
+  }, mountDoctor);
+
+  REG.registerGame({
+    id: "kids34_sound_world",
+    subject: "nhanbiet",
+    kind: "sound-world",
+    mechanic: "listen",
+    title: { vi: "Thế Giới Âm Thanh Kỳ Diệu", en: "Interactive Sound World" },
+    tag: { vi: "4 khung cảnh · Tiếng kêu · Đố bé", en: "4 Scenes · Real Sounds" },
+    desc: {
+      vi: "Chạm khám phá Nông Trại, Rừng Xanh, Đại Dương & Phố Xe Cộ để nghe tiếng kêu sống động, chuyển ngày/đêm và chơi Đố Bé!",
+      en: "Explore Farm, Jungle, Ocean & City — tap characters to hear sounds, toggle Day/Night & play Quiz!"
+    },
+    bg: "#E0F2FE",
+    cardBg: "#F0F9FF",
+    accent: "#0EA5E9",
+    thumb: "/app/ui/kids34_sound_world.svg",
+    cursor: "🚜"
+  }, mountSoundWorld);
+
+  REG.registerGame({
+    id: "kids34_storybook",
+    subject: "ngonngu",
+    kind: "storybook",
+    mechanic: "listen",
+    title: { vi: "Truyện Cổ Tích Kể Cho Bé", en: "Fairy Tale Audio Storybook" },
+    tag: { vi: "6 truyện kinh điển · Giọng kể hay", en: "6 Illustrated Audio Tales" },
+    desc: {
+      vi: "Thỏ và Rùa, Ba Chú Heo Con, Quàng Khăn Đỏ, Vịt Con Xấu Xí, Voi Con Giúp Bạn & Diệt Sâu Răng — có tranh sống động & tự kể!",
+      en: "6 beloved illustrated classic stories with warm Vietnamese voice narration & auto page-turn!"
+    },
+    bg: "#EDE9FE",
+    cardBg: "#F5F3FF",
+    accent: "#7C3AED",
+    thumb: "/app/ui/kids34_storybook.svg",
+    cursor: "📖"
+  }, mountStorybook);
+})();

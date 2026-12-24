@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 737 559">
+  <defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#0F172A"/><stop offset="100%" stop-color="#312E81"/></linearGradient></defs>
+  <rect width="737" height="559" rx="44" fill="url(#bg)"/>
+  
+      <circle cx="130" cy="96" r="5" fill="#FEF08A"/><circle cx="620" cy="110" r="6" fill="#FFFFFF"/>
+      <circle cx="560" cy="390" r="5" fill="#FBCFE8"/><circle cx="150" cy="380" r="6" fill="#7DD3FC"/>
+      <ellipse cx="368" cy="246" rx="280" ry="132" fill="none" stroke="rgba(255,255,255,0.22)" stroke-width="5" stroke-dasharray="14 10"/>
+      <ellipse cx="368" cy="246" rx="185" ry="86" fill="none" stroke="rgba(255,255,255,0.3)" stroke-width="5"/>
+      <circle cx="368" cy="246" r="68" fill="#FACC15" stroke="#F97316" stroke-width="12"/>
+      <circle cx="195" cy="205" r="34" fill="#38BDF8" stroke="#22C55E" stroke-width="8"/>
+      <g transform="translate(555,260) rotate(-18)">
+        <ellipse cx="0" cy="0" rx="68" ry="18" fill="none" stroke="#FDE047" stroke-width="10"/>
+        <circle cx="0" cy="0" r="34" fill="#F59E0B"/>
+      </g>
+      <circle cx="482" cy="150" r="22" fill="#EF4444"/>
+  <text x="368" y="512" text-anchor="middle" font-family="system-ui,sans-serif" font-size="37" font-weight="900" fill="#FEF08A">HỆ MẶT TRỜI &amp; VŨ TRỤ</text>
+</svg>

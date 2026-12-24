@@ -868,7 +868,7 @@
       </button>`;
     };
 
-    const kidsOnlyGames = GAMES.filter((g) => !g.family);
+    const kidsOnlyGames = GAMES.filter((g) => !g.family && !g.ageOnly);
     const familyGames = GAMES.filter((g) => g.family || g.id === "kids34_pop_catch");
     const extraFamilyGames = GAMES.filter((g) => g.family);
     const cardsHtml = coloringCardHtml + kidsOnlyGames.map(renderOneCard).join("");
@@ -888,9 +888,9 @@
     if (compactWithColoringCard) {
       return `<div class="mc-hub-banner">
         <div class="mc-hub-banner-text">
-          <span class="mc-hub-banner-badge">🌟 ${esc(t("Bộ Trò Chơi & Âm Nhạc Bé 3–4 Tuổi · Gọn Gàng Dễ Chọn", "Ages 3–4 All-in-One Pack"))}</span>
-          <h2>${esc(t("Bộ Trò Chơi & Bài Hát Hay Nhất Cho Bé 3–4 Tuổi", "Best Games & Songs for Ages 3–4"))}</h2>
-          <p>${esc(t("Tô màu v3 (250+ tranh, có hình mẫu & khóa viền), Ghép bóng đen, Tìm hình khác biệt, Hứng trái cây, Đập bóng bay, Xếp đè hình, Tìm bộ 3, Phân loại, Bắn bóng, Bếp nhí 8 món, Đàn Piano & 100 Bài hát!", "Move-to-Color v3 (250+ pages), Shadow Match, Odd One Out, Fruit Catch, Balloon Pop, Stack Pairs, Triple Match, Sorting, Bubble Shooter, Guided Kitchen, Rainbow Piano & 100 Kids Songs!"))}</p>
+          <span class="mc-hub-banner-badge">🌟 ${esc(t("Siêu Kho Học Mà Chơi Toàn Diện Cho Bé · 100% Tiếng Việt", "All-in-One Kids Learning & Play Wonderland"))}</span>
+          <h2>${esc(t("Bộ Trò Chơi, Học Vui & Truyện Kể Hay Nhất Cho Bé", "Best Games, Learning & Stories for Kids"))}</h2>
+          <p>${esc(t("Tô màu 250+ tranh (Chạm tô & Bình xịt), Xếp hình tranh ghép, Đếm số & Toán vui, 29 Chữ cái Việt, Bác sĩ nhí, Thế giới âm thanh, Truyện cổ tích, Bảng vẽ Sticker, Hộp bé ngoan & Hẹn giờ mắt, Nuôi mèo, Bếp 18 món, Piano 3D & 100 Bài hát!", "Magic Coloring (250+ pages), Jigsaw Puzzle, Counting & Math, 29 Vietnamese ABCs, Little Doctor, Sound World, Fairy Tales, Sticker Draw, Habits & Eye-Rest Timer, Talking Cat, 18-Dish Kitchen, 3D Piano & 100 Songs!"))}</p>
         </div>
       </div>
       <div class="mc-pack-grid">${cardsHtml}</div>

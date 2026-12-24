@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 737 559">
+  <defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#312E81"/><stop offset="100%" stop-color="#7C3AED"/></linearGradient></defs>
+  <rect width="737" height="559" rx="44" fill="url(#bg)"/>
+  <circle cx="120" cy="100" r="10" fill="#FEF08A"/><circle cx="620" cy="95" r="12" fill="#FEF08A"/><circle cx="545" cy="140" r="7" fill="#FBCFE8"/>
+  <path d="M590 70 A48 48 0 1 0 650 130 A36 36 0 1 1 590 70 Z" fill="#FDE047"/>
+  <!-- Open glowing fairy tale book -->
+  <g transform="translate(128,150)">
+    <path d="M240 42 C170 8 70 8 10 42 V264 C70 230 170 230 240 264 Z" fill="#FFFBEB" stroke="#F59E0B" stroke-width="10" stroke-linejoin="round"/>
+    <path d="M240 42 C310 8 410 8 470 42 V264 C410 230 310 230 240 264 Z" fill="#FEF3C7" stroke="#F59E0B" stroke-width="10" stroke-linejoin="round"/>
+    <text x="125" y="175" text-anchor="middle" font-size="88">🐰</text>
+    <text x="355" y="175" text-anchor="middle" font-size="88">🐢</text>
+  </g>
+  <text x="368" y="508" text-anchor="middle" font-family="system-ui,sans-serif" font-size="38" font-weight="900" fill="#FEF08A">TRUYỆN CỔ TÍCH KỂ BÉ</text>
+</svg>
