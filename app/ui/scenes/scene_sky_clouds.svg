@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 500" preserveAspectRatio="none">
+  <defs>
+    <linearGradient id="skBg" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#0369A1"/><stop offset="48%" stop-color="#38BDF8"/><stop offset="100%" stop-color="#E0F2FE"/></linearGradient>
+    <radialGradient id="skSun" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#FFFFFF"/><stop offset="45%" stop-color="#FEF08A"/><stop offset="100%" stop-color="#FDE047" stop-opacity="0"/></radialGradient>
+  </defs>
+  <rect width="720" height="500" fill="url(#skBg)"/>
+  <circle cx="600" cy="88" r="95" fill="url(#skSun)"/>
+  <circle cx="600" cy="88" r="32" fill="#FFFBEB"/>
+  <!-- Sunlit Rolling Volumetric Cloud Banks -->
+  <g fill="#FFFFFF" opacity="0.72">
+    <path d="M-20 440 Q40 370 115 395 Q175 340 260 385 Q340 350 420 398 Q505 348 595 392 Q665 362 740 408 V500 H-20 Z"/>
+  </g>
+  <g fill="#F0F9FF" opacity="0.92">
+    <path d="M-20 475 Q65 415 150 445 Q235 405 325 445 Q420 400 510 442 Q615 410 740 455 V500 H-20 Z"/>
+  </g>
+  <!-- Distant Floating Fluffy Clouds -->
+  <g fill="#FFFFFF" opacity="0.82">
+    <path d="M62 170 Q76 138 112 146 Q138 122 174 144 Q204 142 212 170 Z"/>
+    <path d="M450 232 Q466 202 500 210 Q524 186 558 208 Q586 206 594 232 Z"/>
+  </g>
+</svg>

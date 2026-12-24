@@ -90,6 +90,8 @@
     const artDrone = ssLoad(assetUrl, "/content/flashcards/tu-lieu/images/topics/Specialized Vehicles/drone.svg");
     const artDragon = ssLoad(assetUrl, "/content/flashcards/tu-lieu/images/topics/Halloween/dragon.svg");
     const artStation = ssLoad(assetUrl, "/content/flashcards/tu-lieu/images/topics/Universe/space station.svg");
+    const bgNebula = ssLoad(assetUrl, "/app/ui/scenes/scene_space_nebula.svg");
+    const bgSkyClouds = ssLoad(assetUrl, "/app/ui/scenes/scene_sky_clouds.svg");
     let diffIdx = 0;
     let jetIdx = 0;
     let sceneIdx = 0;
@@ -517,9 +519,16 @@
       if (!cv) return;
       const ctx = cv.getContext("2d");
       const sc = SCENES[sceneIdx] || SCENES[0];
-      const bg = ctx.createLinearGradient(0, 0, 0, H);
-      bg.addColorStop(0, sc.c0); bg.addColorStop(0.55, sc.c1); bg.addColorStop(1, sc.c2);
-      ctx.fillStyle = bg; ctx.fillRect(0, 0, W, H);
+      if (sc.key === "galaxy" && ssOk(bgNebula)) {
+        ctx.drawImage(bgNebula, 0, 0, W, H);
+      } else if (sc.key === "sky" && ssOk(bgSkyClouds)) {
+        ctx.drawImage(bgSkyClouds, 0, 0, W, H);
+      } else {
+        const bg = ctx.createLinearGradient(0, 0, 0, H);
+        bg.addColorStop(0, sc.c0); bg.addColorStop(0.55, sc.c1); bg.addColorStop(1, sc.c2);
+        ctx.fillStyle = bg; ctx.fillRect(0, 0, W, H);
+        if (sc.key === "mars" && ssOk(bgNebula)) { ctx.globalAlpha = 0.28; ctx.drawImage(bgNebula, 0, 0, W, H); ctx.globalAlpha = 1; }
+      }
 
       // Hành tinh / Mặt trời / Khinh khí cầu thật cuộn nền theo cảnh bé chọn!
       const p1 = ssLoad(assetUrl, sc.p1);
@@ -701,7 +710,14 @@
       else if (act === "jet") { jetIdx = Number(btn.dataset.i) || 0; renderShell(); }
       else if (act === "reset") { resetGame(); renderShell(); }
       else if (act === "pause") { paused = !paused; renderShell(); }
-      else if (act === "bgm") { SH.toggleGameBgm(helpers); renderShell(); }
+      else if (act === "bgm") {
+        SH.toggleGameBgm(helpers);
+        if (window.KIDPLUS_ARCADE_AUDIO) {
+          if (SH.isGameBgmOn()) window.KIDPLUS_ARCADE_AUDIO.start("space_epic", helpers, SH.isGameBgmOn);
+          else window.KIDPLUS_ARCADE_AUDIO.stop();
+        }
+        renderShell();
+      }
       else if (act === "bomb") { triggerNovaBomb(); }
     };
 
@@ -720,9 +736,11 @@
       window.removeEventListener("keydown", onKeyDown);
       window.removeEventListener("keyup", onKeyUp);
       SH.stopGameBgm();
+      if (window.KIDPLUS_ARCADE_AUDIO) window.KIDPLUS_ARCADE_AUDIO.stop();
       container.onclick = null;
     });
-    SH.startGameBgm(helpers, "arcade");
+    if (window.KIDPLUS_ARCADE_AUDIO) window.KIDPLUS_ARCADE_AUDIO.start("space_epic", helpers, SH.isGameBgmOn);
+    else SH.startGameBgm(helpers, "arcade");
     resetGame();
     renderShell();
     rafId = requestAnimationFrame(loop);

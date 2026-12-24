@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 500" preserveAspectRatio="none">
+  <defs>
+    <linearGradient id="cdSea" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#38BDF8"/><stop offset="32%" stop-color="#0284C7"/><stop offset="72%" stop-color="#0369A1"/><stop offset="100%" stop-color="#082F49"/></linearGradient>
+    <linearGradient id="cdRay" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.24"/><stop offset="100%" stop-color="#38BDF8" stop-opacity="0"/></linearGradient>
+    <linearGradient id="cdSand" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#FDE68A"/><stop offset="50%" stop-color="#F59E0B"/><stop offset="100%" stop-color="#B45309"/></linearGradient>
+  </defs>
+  <rect width="760" height="500" fill="url(#cdSea)"/>
+  <!-- Volumetric God-Rays from Ocean Surface -->
+  <polygon points="50,0 155,0 60,500 0,500" fill="url(#cdRay)"/>
+  <polygon points="225,0 345,0 230,500 130,500" fill="url(#cdRay)"/>
+  <polygon points="440,0 560,0 465,500 355,500" fill="url(#cdRay)"/>
+  <polygon points="620,0 715,0 660,500 570,500" fill="url(#cdRay)"/>
+  <!-- Underwater Canyon Arch & Distant Sunken Ship Silhouette -->
+  <path d="M0 375 Q110 265 235 352 Q315 245 450 348 Q610 270 760 340 V500 H0 Z" fill="#0C4A6E" opacity="0.5"/>
+  <!-- Sunken Shipwreck Silhouette in Background -->
+  <g transform="translate(520,335)" fill="#075985" opacity="0.55">
+    <path d="M-75 30 L75 20 L60 55 L-62 55 Z"/>
+    <rect x="-8" y="-42" width="8" height="72"/><rect x="28" y="-26" width="7" height="56"/>
+    <path d="M-4 -36 Q26 -24 22 -2 L-4 -8 Z"/>
+  </g>
+  <!-- Multi-Layered Vibrant Coral Reefs -->
+  <path d="M0 432 Q125 362 260 426 T525 398 T760 430 V500 H0 Z" fill="#075985" opacity="0.72"/>
+  <g opacity="0.94">
+    <path d="M26 468 C10 424 6 392 26 364 C40 344 58 368 50 398 C66 364 90 370 82 406 C96 390 112 412 96 468 Z" fill="#F43F5E"/>
+    <path d="M138 470 C124 436 136 408 156 418 C172 394 194 410 184 440 C200 432 208 456 194 470 Z" fill="#A855F7"/>
+    <path d="M590 472 C576 426 602 388 626 410 C642 376 674 392 662 432 C682 414 704 440 688 472 Z" fill="#FB7185"/>
+    <path d="M686 468 C680 424 706 396 728 416 C744 396 758 424 748 468 Z" fill="#F97316"/>
+    <!-- Lush Kelp Forest -->
+    <path d="M98 476 Q80 426 106 376 Q124 338 104 304" fill="none" stroke="#10B981" stroke-width="11" stroke-linecap="round"/>
+    <path d="M118 476 Q136 432 114 392 Q100 362 120 332" fill="none" stroke="#34D399" stroke-width="7.5" stroke-linecap="round"/>
+    <path d="M558 476 Q542 428 568 380 Q584 344 564 314" fill="none" stroke="#10B981" stroke-width="10" stroke-linecap="round"/>
+    <path d="M578 476 Q594 438 574 400" fill="none" stroke="#34D399" stroke-width="7" stroke-linecap="round"/>
+  </g>
+  <!-- Sculpted Sandy Seabed with Caustic Ripples -->
+  <path d="M0 456 Q150 428 310 454 T610 446 T760 458 V500 H0 Z" fill="url(#cdSand)"/>
+  <ellipse cx="240" cy="472" rx="54" ry="8" fill="#FEF3C7" opacity="0.45"/>
+  <ellipse cx="480" cy="476" rx="64" ry="9" fill="#FEF3C7" opacity="0.42"/>
+</svg>

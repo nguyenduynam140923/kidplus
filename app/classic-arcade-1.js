@@ -95,10 +95,15 @@
   function stopThemeBgm() {
     _bgmActive = false;
     clearTimeout(_bgmTimer);
+    if (window.KIDPLUS_ARCADE_AUDIO) window.KIDPLUS_ARCADE_AUDIO.stop();
   }
   function startThemeBgm(themeKey, helpers) {
     stopThemeBgm();
     SH.stopGameBgm();
+    if (window.KIDPLUS_ARCADE_AUDIO) {
+      window.KIDPLUS_ARCADE_AUDIO.start(themeKey, helpers, SH.isGameBgmOn);
+      return;
+    }
     if (!SH.isGameBgmOn() || (helpers.soundOn && !helpers.soundOn())) return;
     const th = THEMES[themeKey] || THEMES.ocean_tropical;
     _bgmActive = true;
@@ -144,6 +149,7 @@
     const imgBuilder = loadArt(assetUrl, "/content/flashcards/tu-lieu/images/topics/Occupation/builder.svg");
     const imgMole = loadArt(assetUrl, "/content/flashcards/tu-lieu/images/topics/Wild Animals/squirrel.svg");
     const imgShovel = loadArt(assetUrl, "/content/flashcards/tu-lieu/images/topics/Tools/shovel.svg");
+    const bgMine = loadArt(assetUrl, "/app/ui/scenes/scene_gold_mine.svg");
 
     const DIFFS = [
       { label: "🐢 Dễ · Bé chơi", time: 75, swingSpd: 1.25, goalMul: 0.78, startTnt: 3 },
@@ -422,44 +428,25 @@
     }
 
     function render(ctx) {
-      // 1. Nền theo cảnh bé chọn (Mỏ Miền Tây / Động Băng / Hang Núi Lửa)
+      // 1. Phông cảnh Hầm Mỏ nghệ thuật chi tiết cao + Phủ sắc cảnh (Mỏ Miền Tây / Động Băng / Hang Núi Lửa)
       const gmSc = GM_SCENES[sceneIdx] || GM_SCENES[0];
-      const sky = ctx.createLinearGradient(0, 0, 0, 122);
-      sky.addColorStop(0, gmSc.sky0); sky.addColorStop(1, gmSc.sky1);
-      ctx.fillStyle = sky; ctx.fillRect(0, 0, W, 122);
-      // Mặt trời chiều rực rỡ
-      const sunG = ctx.createRadialGradient(108, 48, 8, 108, 48, 56);
-      sunG.addColorStop(0, "#FEF9C3"); sunG.addColorStop(0.45, "#FDE047"); sunG.addColorStop(1, "rgba(253,224,71,0)");
-      ctx.fillStyle = sunG; ctx.beginPath(); ctx.arc(108, 48, 56, 0, Math.PI * 2); ctx.fill();
-      // Đồi núi trập trùng
-      ctx.fillStyle = gmSc.e0;
-      ctx.beginPath(); ctx.moveTo(0, 120); ctx.lineTo(95, 52); ctx.lineTo(205, 110); ctx.lineTo(310, 66); ctx.lineTo(430, 120); ctx.closePath(); ctx.fill();
-      ctx.fillStyle = gmSc.e1;
-      ctx.beginPath(); ctx.moveTo(460, 120); ctx.lineTo(590, 44); ctx.lineTo(710, 96); ctx.lineTo(W, 64); ctx.lineTo(W, 120); ctx.closePath(); ctx.fill();
-      ctx.fillStyle = gmSc.grass; ctx.fillRect(0, 106, W, 18);
-
-      // 2. Lòng đất hầm mỏ nhiều tầng đất đá chân thực + thanh gỗ chống hầm + 2 đèn lồng sáng ấm!
-      const earth = ctx.createLinearGradient(0, 122, 0, H);
-      earth.addColorStop(0, gmSc.e0); earth.addColorStop(0.45, gmSc.e1); earth.addColorStop(1, gmSc.e2);
-      ctx.fillStyle = earth; ctx.fillRect(0, 122, W, H - 122);
-
-      // Vân đá trầm tích
-      strataRocks.forEach((r) => {
-        ctx.save(); ctx.translate(r.x, r.y); ctx.rotate(r.a);
-        ctx.fillStyle = "rgba(0,0,0,0.16)";
-        ctx.beginPath(); ctx.ellipse(0, 0, r.rx, r.ry, 0, 0, Math.PI * 2); ctx.fill();
-        ctx.restore();
-      });
-
-      // Khung gỗ hầm mỏ 2 bên & thanh xà ngang + Đèn lồng mỏ vàng lung linh!
-      ctx.fillStyle = "#5C2D0C"; ctx.fillRect(0, 122, 22, H - 122); ctx.fillRect(W - 22, 122, 22, H - 122);
-      ctx.fillStyle = "#78350F"; ctx.fillRect(0, 122, W, 12);
+      if (imgOk(bgMine)) {
+        ctx.drawImage(bgMine, 0, 0, W, H);
+        if (sceneIdx === 1) { ctx.fillStyle = "rgba(14, 165, 233, 0.34)"; ctx.fillRect(0, 122, W, H - 122); ctx.fillStyle = "rgba(224, 242, 254, 0.25)"; ctx.fillRect(0, 0, W, 122); }
+        else if (sceneIdx === 2) { ctx.fillStyle = "rgba(220, 38, 38, 0.3)"; ctx.fillRect(0, 0, W, H); }
+      } else {
+        const sky = ctx.createLinearGradient(0, 0, 0, 122);
+        sky.addColorStop(0, gmSc.sky0); sky.addColorStop(1, gmSc.sky1);
+        ctx.fillStyle = sky; ctx.fillRect(0, 0, W, 122);
+        const earth = ctx.createLinearGradient(0, 122, 0, H);
+        earth.addColorStop(0, gmSc.e0); earth.addColorStop(0.45, gmSc.e1); earth.addColorStop(1, gmSc.e2);
+        ctx.fillStyle = earth; ctx.fillRect(0, 122, W, H - 122);
+      }
+      // Ánh đèn lồng mỏ lung linh theo nhịp thời gian
       [62, W - 62].forEach((lx) => {
-        const glow = ctx.createRadialGradient(lx, 152, 4, lx, 152, 74 + Math.sin(animT * 5) * 6);
-        glow.addColorStop(0, "rgba(254, 240, 138, 0.55)"); glow.addColorStop(1, "rgba(251, 146, 60, 0)");
-        ctx.fillStyle = glow; ctx.beginPath(); ctx.arc(lx, 152, 80, 0, Math.PI * 2); ctx.fill();
-        ctx.fillStyle = "#FACC15"; ctx.beginPath(); ctx.roundRect(lx - 8, 138, 16, 20, 5); ctx.fill();
-        ctx.strokeStyle = "#451A03"; ctx.lineWidth = 2.5; ctx.stroke();
+        const glow = ctx.createRadialGradient(lx, 158, 4, lx, 158, 72 + Math.sin(animT * 5) * 8);
+        glow.addColorStop(0, "rgba(254, 240, 138, 0.45)"); glow.addColorStop(1, "rgba(251, 146, 60, 0)");
+        ctx.fillStyle = glow; ctx.beginPath(); ctx.arc(lx, 158, 82, 0, Math.PI * 2); ctx.fill();
       });
 
       // 3. Trạm tời gỗ + Thợ mỏ đội mũ bảo hộ thật
@@ -635,6 +622,7 @@
     const imgPalm = loadArt(assetUrl, "/content/flashcards/tu-lieu/images/topics/Summer Holiday/coconut tree.svg");
     const imgShell = loadArt(assetUrl, "/content/flashcards/tu-lieu/images/topics/Summer Holiday/seashell.svg");
     const imgBoot = loadArt(assetUrl, "/content/flashcards/tu-lieu/images/topics/Clothes/boots.svg");
+    const bgOcean = loadArt(assetUrl, "/app/ui/scenes/scene_ocean_reef.svg");
 
     const DIFFS = [
       { label: "🐢 Dễ · 90 giây", time: 90, fishSpd: 0.78, bootRatio: 0.08 },
@@ -769,46 +757,20 @@
     }
 
     function render(ctx) {
-      // Bầu trời & Đại dương đổi theo cảnh bé chọn!
-      const fSc = FI_SCENES[sceneIdx] || FI_SCENES[0];
-      const sky = ctx.createLinearGradient(0, 0, 0, 134);
-      sky.addColorStop(0, fSc.sky0); sky.addColorStop(1, fSc.sky1);
-      ctx.fillStyle = sky; ctx.fillRect(0, 0, W, 134);
-      const sunG = ctx.createRadialGradient(670, 46, 10, 670, 46, 56);
-      sunG.addColorStop(0, "#FFFFFF"); sunG.addColorStop(0.45, sceneIdx === 2 ? "#E0F2FE" : "#FDE047"); sunG.addColorStop(1, "rgba(253,224,71,0)");
-      ctx.fillStyle = sunG; ctx.beginPath(); ctx.arc(670, 46, 56, 0, Math.PI * 2); ctx.fill();
-
-      // Đám mây bồng bềnh
-      ctx.fillStyle = sceneIdx === 2 ? "rgba(255,255,255,0.22)" : "rgba(255,255,255,0.85)";
-      [[140 + ((waveT * 10) % 240), 42], [440 + ((waveT * 8) % 180), 34]].forEach(([cx, cy]) => {
-        ctx.beginPath(); ctx.arc(cx, cy, 18, 0, Math.PI * 2); ctx.arc(cx + 18, cy - 6, 22, 0, Math.PI * 2); ctx.arc(cx + 38, cy, 16, 0, Math.PI * 2); ctx.fill();
-      });
-      // Hòn đảo nhỏ có cây dừa thật bên trái
-      ctx.fillStyle = "#FDE68A"; ctx.beginPath(); ctx.arc(36, 140, 56, Math.PI, 0); ctx.fill();
+      // Phông cảnh Đại Dương San Hô nghệ thuật nhiều tầng + chuyển sắc cảnh (Biển Nắng / Hoàng Hôn / Biển Đêm)
+      if (imgOk(bgOcean)) {
+        ctx.drawImage(bgOcean, 0, 0, W, H);
+        if (sceneIdx === 1) { ctx.fillStyle = "rgba(234, 88, 12, 0.24)"; ctx.fillRect(0, 0, W, 138); ctx.fillStyle = "rgba(15, 23, 42, 0.16)"; ctx.fillRect(0, 138, W, H - 138); }
+        else if (sceneIdx === 2) { ctx.fillStyle = "rgba(15, 23, 42, 0.48)"; ctx.fillRect(0, 0, W, H); }
+      } else {
+        const fSc = FI_SCENES[sceneIdx] || FI_SCENES[0];
+        const sky = ctx.createLinearGradient(0, 0, 0, 134); sky.addColorStop(0, fSc.sky0); sky.addColorStop(1, fSc.sky1);
+        ctx.fillStyle = sky; ctx.fillRect(0, 0, W, 134);
+        const sea = ctx.createLinearGradient(0, 130, 0, H); sea.addColorStop(0, fSc.sea0); sea.addColorStop(1, fSc.sea2);
+        ctx.fillStyle = sea; ctx.fillRect(0, 130, W, H - 130);
+      }
       if (imgOk(imgPalm)) ctx.drawImage(imgPalm, 2, 34, 78, 86);
-
-      // Đại dương trong vắt với tia nắng xuyên xuống đáy
-      const sea = ctx.createLinearGradient(0, 130, 0, H);
-      sea.addColorStop(0, fSc.sea0); sea.addColorStop(0.45, fSc.sea1); sea.addColorStop(1, fSc.sea2);
-      ctx.fillStyle = sea; ctx.fillRect(0, 130, W, H - 130);
-      ctx.fillStyle = "rgba(255,255,255,0.08)";
-      for (let i = 0; i < 5; i++) {
-        ctx.beginPath(); ctx.moveTo(90 + i * 155, 130); ctx.lineTo(145 + i * 155, 130); ctx.lineTo(75 + i * 155, H); ctx.lineTo(15 + i * 155, H); ctx.closePath(); ctx.fill();
-      }
-
-      // Đáy cát vàng, vỏ sò thật & rong biển san hô rực rỡ
-      const sand = ctx.createLinearGradient(0, H - 36, 0, H);
-      sand.addColorStop(0, "#FDE68A"); sand.addColorStop(1, "#D97706");
-      ctx.fillStyle = sand;
-      ctx.beginPath(); ctx.moveTo(0, H - 22);
-      for (let x = 0; x <= W; x += 95) ctx.quadraticCurveTo(x + 48, H - 34, x + 95, H - 22);
-      ctx.lineTo(W, H); ctx.lineTo(0, H); ctx.closePath(); ctx.fill();
-      if (imgOk(imgShell)) { ctx.drawImage(imgShell, 660, H - 46, 36, 36); ctx.drawImage(imgShell, 120, H - 42, 30, 30); }
-      for (let i = 0; i < 8; i++) {
-        const sx = 46 + i * 98;
-        ctx.strokeStyle = i % 2 ? "#10B981" : "#EC4899"; ctx.lineWidth = 7; ctx.lineCap = "round";
-        ctx.beginPath(); ctx.moveTo(sx, H - 18); ctx.quadraticCurveTo(sx + Math.sin(waveT * 2 + i) * 14, H - 56, sx + Math.cos(waveT * 1.8 + i) * 10, H - 84); ctx.stroke();
-      }
+      if (imgOk(imgShell)) { ctx.drawImage(imgShell, 650, H - 52, 38, 38); ctx.drawImage(imgShell, 148, H - 48, 32, 32); }
 
       // Bong bóng nước
       ctx.strokeStyle = "rgba(255,255,255,0.48)"; ctx.lineWidth = 1.6;
@@ -953,6 +915,8 @@
 
     const FW = (n) => loadArt(assetUrl, `/content/flashcards/tu-lieu/images/topics/Fruits/${n}.svg`);
     const FI = (n) => loadArt(assetUrl, `/content/flashcards/tu-lieu/images/topics/Fruits/inside/${n}.svg`);
+    const bgDojo = loadArt(assetUrl, "/app/ui/scenes/scene_dojo_wood.svg");
+    const bgBeach = loadArt(assetUrl, "/app/ui/scenes/scene_ocean_reef.svg");
 
     const DIFFS = [
       { label: "🐢 Dễ · 5 tim", hp: 5, spawnInt: 1.35, bombRate: 0.08, grav: 440 },
@@ -1124,24 +1088,28 @@
     }
 
     function render(ctx) {
-      // Nền đổi theo cảnh bé chọn (Võ Đường / Vườn Anh Đào / Bãi Biển)
-      const fnSc = FN_SCENES[sceneIdx] || FN_SCENES[0];
-      const wood = ctx.createLinearGradient(0, 0, 0, H);
-      wood.addColorStop(0, freezeT > 0 ? "#0369A1" : fnSc.c0);
-      wood.addColorStop(0.5, freezeT > 0 ? "#0C4A6E" : fnSc.c1);
-      wood.addColorStop(1, freezeT > 0 ? "#1E3A8A" : fnSc.c2);
-      ctx.fillStyle = wood; ctx.fillRect(0, 0, W, H);
-      for (let y = 0; y < H; y += 64) {
-        ctx.fillStyle = y % 128 === 0 ? "rgba(255,255,255,0.04)" : "rgba(0,0,0,0.08)";
-        ctx.fillRect(0, y, W, 62);
-        ctx.fillStyle = "rgba(0,0,0,0.22)"; ctx.fillRect(0, y + 62, W, 2);
+      // Phông cảnh Võ Đường Gỗ Nhật / Vườn Anh Đào / Bãi Biển Nhiệt Đới cực sống động!
+      const bgPick = sceneIdx === 2 ? bgBeach : bgDojo;
+      if (imgOk(bgPick)) {
+        ctx.drawImage(bgPick, 0, 0, W, H);
+        if (sceneIdx === 1) { ctx.fillStyle = "rgba(219, 39, 119, 0.26)"; ctx.fillRect(0, 0, W, H); }
+        if (freezeT > 0) { ctx.fillStyle = "rgba(14, 165, 233, 0.34)"; ctx.fillRect(0, 0, W, H); }
+      } else {
+        const fnSc = FN_SCENES[sceneIdx] || FN_SCENES[0];
+        const wood = ctx.createLinearGradient(0, 0, 0, H);
+        wood.addColorStop(0, freezeT > 0 ? "#0369A1" : fnSc.c0); wood.addColorStop(1, freezeT > 0 ? "#1E3A8A" : fnSc.c2);
+        ctx.fillStyle = wood; ctx.fillRect(0, 0, W, H);
       }
-      // Ánh sáng đèn lồng võ đường 2 góc trên
-      [70, W - 70].forEach((lx) => {
-        const lg = ctx.createRadialGradient(lx, 46, 5, lx, 46, 120);
-        lg.addColorStop(0, "rgba(254, 240, 138, 0.34)"); lg.addColorStop(1, "rgba(251, 146, 60, 0)");
-        ctx.fillStyle = lg; ctx.beginPath(); ctx.arc(lx, 46, 120, 0, Math.PI * 2); ctx.fill();
-      });
+      // Cánh hoa anh đào bay bay nhẹ nhàng trên màn hình
+      const nowS = performance.now() * 0.001;
+      if (sceneIdx === 1) {
+        ctx.fillStyle = "rgba(251, 207, 232, 0.78)";
+        for (let k = 0; k < 14; k++) {
+          const px = (k * 67 + nowS * (24 + k % 5 * 6)) % (W + 20) - 10;
+          const py = (k * 43 + nowS * (28 + k % 4 * 5)) % (H + 20) - 10;
+          ctx.beginPath(); ctx.ellipse(px, py, 6, 3.5, nowS + k, 0, Math.PI * 2); ctx.fill();
+        }
+      }
 
       // Vết nước ép hoa quả chân thực trên mặt gỗ
       splashes.forEach((s) => {

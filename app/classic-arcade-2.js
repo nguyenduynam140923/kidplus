@@ -34,7 +34,8 @@
       nut:    loadArt(assetUrl, "/content/flashcards/tu-lieu/images/topics/Fruits/coconut.svg"),
       cherry: loadArt(assetUrl, "/content/flashcards/tu-lieu/images/topics/Fruits/cherry.svg"),
       shovel: loadArt(assetUrl, "/content/flashcards/tu-lieu/images/topics/Tools/shovel.svg"),
-      bush:   loadArt(assetUrl, "/content/flashcards/tu-lieu/images/topics/Park/bush.svg")
+      bush:   loadArt(assetUrl, "/content/flashcards/tu-lieu/images/topics/Park/bush.svg"),
+      bg:     loadArt(assetUrl, "/app/ui/scenes/scene_pvz_garden.svg")
     };
 
     const DIFFS = [
@@ -221,29 +222,16 @@
     }
 
     function render(ctx) {
-      // Bầu trời xanh + Hàng rào trắng + Bụi hoa thật đổi theo cảnh (Sáng / Hoàng Hôn / Đêm Trăng)!
+      // Phông cảnh Khu Vườn & Hiên Nhà Ngói Đỏ nghệ thuật chi tiết cao + Thảm cỏ 5x9 đổi sắc theo cảnh!
       const pSc = PVZ_SCENES[sceneIdx] || PVZ_SCENES[0];
-      const sky = ctx.createLinearGradient(0, 0, 0, GY);
-      sky.addColorStop(0, pSc.sky0); sky.addColorStop(1, pSc.sky1);
-      ctx.fillStyle = sky; ctx.fillRect(0, 0, W, GY);
-      // Hàng rào gỗ trắng khu vườn
-      ctx.fillStyle = "#FFFFFF";
-      for (let x = GX + 6; x < W; x += 22) {
-        ctx.beginPath(); ctx.moveTo(x, GY); ctx.lineTo(x, 22); ctx.lineTo(x + 7, 14); ctx.lineTo(x + 14, 22); ctx.lineTo(x + 14, GY); ctx.closePath(); ctx.fill();
+      if (imgOk(P_ART.bg)) {
+        ctx.drawImage(P_ART.bg, 0, 0, W, H);
+      } else {
+        const sky = ctx.createLinearGradient(0, 0, 0, GY); sky.addColorStop(0, pSc.sky0); sky.addColorStop(1, pSc.sky1);
+        ctx.fillStyle = sky; ctx.fillRect(0, 0, W, GY);
+        ctx.fillStyle = "#FEF3C7"; ctx.fillRect(0, GY, GX, ROWS * CH);
       }
-      ctx.fillStyle = "#E2E8F0"; ctx.fillRect(GX, 30, W - GX, 5);
-      if (imgOk(P_ART.bush)) { ctx.drawImage(P_ART.bush, 130, 8, 54, 42); ctx.drawImage(P_ART.bush, 420, 8, 54, 42); ctx.drawImage(P_ART.bush, 650, 8, 54, 42); }
-
-      // Lối đi gạch lát trước hiên nhà bên trái
-      ctx.fillStyle = "#FEF3C7"; ctx.fillRect(0, GY, GX, ROWS * CH);
-      ctx.fillStyle = "#E5D3B3";
-      for (let y = GY; y < H; y += 38) { ctx.fillRect(8, y + 4, GX - 16, 30); }
-      // Mái ngói đỏ ngôi nhà bên trái
-      ctx.fillStyle = "#DC2626";
-      ctx.beginPath(); ctx.moveTo(0, 4); ctx.lineTo(GX + 8, 4); ctx.lineTo(GX, GY); ctx.lineTo(0, GY); ctx.closePath(); ctx.fill();
-      ctx.fillStyle = "#991B1B"; ctx.fillRect(0, GY - 5, GX + 2, 5);
-
-      // Thảm cỏ 5x9 chân thực đổi sắc theo cảnh
+      // Thảm cỏ 5x9 nhiều sắc độ tự nhiên + đom đóm đêm / nắng vàng
       for (let r = 0; r < ROWS; r++) {
         for (let c = 0; c < COLS; c++) {
           const g = ctx.createLinearGradient(0, GY + r * CH, 0, GY + (r + 1) * CH);
@@ -251,6 +239,17 @@
           else { g.addColorStop(0, pSc.gB); g.addColorStop(1, pSc.gC); }
           ctx.fillStyle = g;
           ctx.fillRect(GX + c * CW, GY + r * CH, CW, CH);
+        }
+      }
+      if (sceneIdx === 1) { ctx.fillStyle = "rgba(234, 88, 12, 0.16)"; ctx.fillRect(0, 0, W, GY); }
+      else if (sceneIdx === 2) {
+        ctx.fillStyle = "rgba(15, 23, 42, 0.42)"; ctx.fillRect(0, 0, W, GY);
+        // Đom đóm phát sáng bay trong khu vườn đêm
+        ctx.fillStyle = "rgba(254, 240, 138, 0.85)";
+        for (let f = 0; f < 10; f++) {
+          const fx2 = GX + ((f * 97 + tSec * 18) % (W - GX));
+          const fy2 = GY + 24 + ((f * 61 + Math.sin(tSec * 2 + f) * 18) % (H - GY - 40));
+          ctx.beginPath(); ctx.arc(fx2, fy2, 2.8, 0, Math.PI * 2); ctx.fill();
         }
       }
 
@@ -324,19 +323,114 @@
         ctx.restore();
       });
 
-      // Đội quân Zombie minh họa thật cỡ lớn 74×76px cực rõ nét & sinh động!
+      // Đội quân Zombie PvZ NGẦU & RÙNG RỢN SẮC NÉT (bước chân khập khiễng, người khom, tay vuốt vươn tới, mắt sâu phát sáng, răng nanh & vết khâu!)
       zombies.forEach((z) => {
-        const cy = GY + z.row * CH + CH / 2 + Math.sin(z.walk) * 3.5;
-        ctx.save(); ctx.translate(z.x, cy);
-        ctx.fillStyle = "rgba(0,0,0,0.26)"; ctx.beginPath(); ctx.ellipse(0, 29, 24, 7, 0, 0, Math.PI * 2); ctx.fill();
-        ctx.rotate(Math.sin(z.walk) * 0.08);
-        if (z.slowT > 0) { ctx.shadowColor = "#38BDF8"; ctx.shadowBlur = 16; }
-        const zImg = Z_ART[z.hat] || Z_ART.normal;
-        if (imgOk(zImg)) ctx.drawImage(zImg, -37, -42, 74, 76);
-        if (z.hat === "cone" && imgOk(Z_ART.hatCone)) ctx.drawImage(Z_ART.hatCone, -16, -54, 32, 30);
+        const stride = Math.sin(z.walk);
+        const oppStride = Math.sin(z.walk + Math.PI);
+        const bobY = Math.abs(stride) * 3.8;
+        const cy = GY + z.row * CH + CH / 2 - bobY;
+        const frozen = z.slowT > 0;
+        const skinLight = frozen ? "#BFDBFE" : "#9CA88B";
+        const skinCol = frozen ? "#60A5FA" : "#6B7C59";
+        const skinDark = frozen ? "#1E40AF" : "#2D3822";
+        const coatCol = frozen ? "#312E81" : "#27272A";
+
+        ctx.save();
+        ctx.translate(z.x, cy);
+        // Bóng đổ u ám dưới chân
+        ctx.fillStyle = "rgba(0,0,0,0.38)";
+        ctx.beginPath(); ctx.ellipse(0, 32 + bobY, 24, 7, 0, 0, Math.PI * 2); ctx.fill();
+
+        // 1. Chân sau bước khập khiễng
+        ctx.save(); ctx.translate(5, 15); ctx.rotate(oppStride * 0.45);
+        ctx.fillStyle = "#1E293B"; ctx.strokeStyle = "#09090B"; ctx.lineWidth = 2;
+        ctx.beginPath(); ctx.roundRect(-4, 0, 9, 16, 3); ctx.fill(); ctx.stroke();
+        ctx.fillStyle = "#292524"; ctx.beginPath(); ctx.ellipse(-3, 17, 9, 4.5, 0, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
         ctx.restore();
-        ctx.fillStyle = "rgba(15,23,42,0.6)"; ctx.fillRect(z.x - 22, cy + 30, 44, 5);
-        ctx.fillStyle = z.slowT > 0 ? "#38BDF8" : "#FACC15"; ctx.fillRect(z.x - 22, cy + 30, 44 * Math.max(0, z.hp / z.maxHp), 5);
+
+        // 2. Cánh tay sau xương xẩu vươn vuốt ra trước
+        ctx.save(); ctx.translate(-7, 0); ctx.rotate(0.22 + oppStride * 0.16);
+        ctx.fillStyle = coatCol; ctx.strokeStyle = "#09090B"; ctx.lineWidth = 2;
+        ctx.beginPath(); ctx.roundRect(-22, -4, 21, 7.5, 3); ctx.fill(); ctx.stroke();
+        ctx.fillStyle = skinCol; ctx.beginPath(); ctx.arc(-24, 0, 4.5, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+        // Móng vuốt sắc
+        ctx.strokeStyle = skinDark; ctx.lineWidth = 1.8;
+        ctx.beginPath(); ctx.moveTo(-27, -2); ctx.lineTo(-32, -4); ctx.moveTo(-28, 1); ctx.lineTo(-33, 2); ctx.moveTo(-27, 4); ctx.lineTo(-31, 6); ctx.stroke();
+        ctx.restore();
+
+        // 3. Chân trước bước rõ nét
+        ctx.save(); ctx.translate(-3, 15); ctx.rotate(stride * 0.5);
+        ctx.fillStyle = "#334155"; ctx.strokeStyle = "#09090B"; ctx.lineWidth = 2;
+        ctx.beginPath(); ctx.roundRect(-4.5, 0, 9.5, 16.5, 3); ctx.fill(); ctx.stroke();
+        ctx.fillStyle = "#3F2E21"; ctx.beginPath(); ctx.ellipse(-3, 17.5, 9, 4.8, 0, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+        ctx.restore();
+
+        // 4. Thân khom về phía trước, áo vest rách tơi tả & cà vạt đỏ sẫm
+        ctx.save(); ctx.rotate(-0.14 + stride * 0.08);
+        ctx.fillStyle = coatCol; ctx.strokeStyle = "#09090B"; ctx.lineWidth = 2.4;
+        ctx.beginPath(); ctx.moveTo(-13, -7); ctx.lineTo(13, -7); ctx.lineTo(14, 19); ctx.lineTo(6, 15); ctx.lineTo(1, 20); ctx.lineTo(-6, 15); ctx.lineTo(-14, 19); ctx.closePath(); ctx.fill(); ctx.stroke();
+        ctx.fillStyle = "#CBD5E1"; ctx.beginPath(); ctx.moveTo(-7, -7); ctx.lineTo(2, -7); ctx.lineTo(-3, 6); ctx.closePath(); ctx.fill();
+        ctx.fillStyle = "#991B1B"; ctx.beginPath(); ctx.moveTo(-3, -4); ctx.lineTo(-7 + stride * 2.2, 13); ctx.lineTo(-3 + stride * 2.2, 18); ctx.lineTo(1 + stride * 2.2, 12); ctx.closePath(); ctx.fill();
+
+        // 5. Đầu Zombie hốc hác rùng rợn (da xanh xám tái, hốc mắt thâm sâu, tròng mắt vàng rực, chân mày cau dữ, vết khâu sẹo & hàm răng nanh!)
+        const hg = ctx.createRadialGradient(-4, -25, 3, 0, -19, 21);
+        hg.addColorStop(0, skinLight); hg.addColorStop(0.65, skinCol); hg.addColorStop(1, skinDark);
+        ctx.fillStyle = hg; ctx.strokeStyle = "#141A0F"; ctx.lineWidth = 2.5;
+        ctx.beginPath();
+        ctx.moveTo(-14, -12); ctx.quadraticCurveTo(-19, -22, -13, -33); ctx.quadraticCurveTo(0, -40, 14, -32);
+        ctx.quadraticCurveTo(18, -20, 12, -10); ctx.lineTo(4, -5); ctx.lineTo(-11, -5); ctx.closePath();
+        ctx.fill(); ctx.stroke();
+        // Vết sẹo khâu trên trán
+        ctx.strokeStyle = "#3F1D1D"; ctx.lineWidth = 1.6;
+        ctx.beginPath(); ctx.moveTo(2, -31); ctx.lineTo(11, -26); ctx.moveTo(4, -32); ctx.lineTo(3, -28); ctx.moveTo(8, -30); ctx.lineTo(7, -26); ctx.stroke();
+        // Hốc mắt thâm sâu & đồng tử vàng đỏ phát sáng
+        ctx.fillStyle = "#18181B";
+        ctx.beginPath(); ctx.ellipse(-8, -21, 6.8, 5.8, -0.1, 0, Math.PI * 2); ctx.ellipse(4, -21, 5.5, 4.8, 0.1, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = frozen ? "#7DD3FC" : "#FDE047";
+        ctx.beginPath(); ctx.arc(-9, -21, 3.4, 0, Math.PI * 2); ctx.arc(3.5, -21, 2.8, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = "#DC2626";
+        ctx.beginPath(); ctx.arc(-9.5, -21, 1.5, 0, Math.PI * 2); ctx.arc(3, -21, 1.3, 0, Math.PI * 2); ctx.fill();
+        // Chân mày cau dữ tợn
+        ctx.strokeStyle = "#141A0F"; ctx.lineWidth = 2.8; ctx.lineCap = "round";
+        ctx.beginPath(); ctx.moveTo(-14, -27); ctx.lineTo(-3, -24); ctx.moveTo(10, -27); ctx.lineTo(0, -24); ctx.stroke();
+        // Hàm răng nanh gầm gừ há ngoạm theo nhịp bước
+        const chomp = 3 + Math.abs(stride) * 3.8;
+        ctx.fillStyle = "#2A0A0A"; ctx.strokeStyle = "#09090B"; ctx.lineWidth = 1.6;
+        ctx.beginPath(); ctx.ellipse(-4, -10.5, 9, chomp, 0, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+        ctx.fillStyle = "#FEF9C3";
+        ctx.beginPath();
+        ctx.moveTo(-10, -10.5 - chomp * 0.7); ctx.lineTo(-8, -10.5 + chomp * 0.2); ctx.lineTo(-6, -10.5 - chomp * 0.7);
+        ctx.moveTo(-3, -10.5 - chomp * 0.7); ctx.lineTo(-1, -10.5 + chomp * 0.25); ctx.lineTo(1, -10.5 - chomp * 0.7);
+        ctx.moveTo(-6, -10.5 + chomp * 0.75); ctx.lineTo(-4, -10.5); ctx.lineTo(-2, -10.5 + chomp * 0.75);
+        ctx.fill();
+
+        // Mũ chóp giao thông (Conehead) hoặc Xô sắt móp (Buckethead)
+        if (z.hat === "cone" && z.hp > z.maxHp * 0.45) {
+          ctx.fillStyle = "#EA580C"; ctx.strokeStyle = "#7C2D12"; ctx.lineWidth = 2.2;
+          ctx.beginPath(); ctx.moveTo(-16, -33); ctx.lineTo(16, -33); ctx.lineTo(1, -57); ctx.closePath(); ctx.fill(); ctx.stroke();
+          ctx.fillStyle = "#FFFFFF"; ctx.beginPath(); ctx.moveTo(-9, -40); ctx.lineTo(9, -40); ctx.lineTo(6, -46); ctx.lineTo(-6, -46); ctx.closePath(); ctx.fill();
+        } else if (z.hat === "bucket" && z.hp > z.maxHp * 0.45) {
+          const bg = ctx.createLinearGradient(-15, -50, 15, -31);
+          bg.addColorStop(0, "#E2E8F0"); bg.addColorStop(0.5, "#64748B"); bg.addColorStop(1, "#1E293B");
+          ctx.fillStyle = bg; ctx.strokeStyle = "#0F172A"; ctx.lineWidth = 2.2;
+          ctx.beginPath(); ctx.roundRect(-15, -50, 30, 20, 4); ctx.fill(); ctx.stroke();
+          ctx.fillStyle = "#B91C1C"; ctx.fillRect(-10, -42, 9, 7);
+        }
+
+        // 6. Cánh tay trước vươn vuốt rùng rợn
+        ctx.save(); ctx.translate(4, 1); ctx.rotate(-0.08 + stride * 0.18);
+        ctx.fillStyle = coatCol; ctx.strokeStyle = "#09090B"; ctx.lineWidth = 2.2;
+        ctx.beginPath(); ctx.roundRect(-25, -4, 25, 8.5, 3); ctx.fill(); ctx.stroke();
+        ctx.fillStyle = skinCol; ctx.strokeStyle = skinDark; ctx.lineWidth = 1.8;
+        ctx.beginPath(); ctx.arc(-26, 0, 5, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+        ctx.strokeStyle = "#141A0F"; ctx.lineWidth = 1.9;
+        ctx.beginPath(); ctx.moveTo(-29, -3); ctx.lineTo(-35, -5); ctx.moveTo(-30, 0); ctx.lineTo(-36, 1); ctx.moveTo(-29, 3); ctx.lineTo(-34, 6); ctx.stroke();
+        ctx.restore();
+        ctx.restore();
+        ctx.restore();
+
+        ctx.fillStyle = "rgba(15,23,42,0.7)"; ctx.fillRect(z.x - 22, cy + 34 + bobY, 44, 5);
+        ctx.fillStyle = frozen ? "#38BDF8" : "#EF4444"; ctx.fillRect(z.x - 22, cy + 34 + bobY, 44 * Math.max(0, z.hp / z.maxHp), 5);
       });
 
       // Mặt trời vàng xoay rạng rỡ
@@ -450,6 +544,7 @@
     const A = (n) => loadArt(assetUrl, `/content/flashcards/tu-lieu/images/topics/Aquatic Animals/${n}.svg`);
     const imgShell = loadArt(assetUrl, "/content/flashcards/tu-lieu/images/topics/Summer Holiday/seashell.svg");
     const imgPearl = A("pearl oyster");
+    const bgCoral = loadArt(assetUrl, "/app/ui/scenes/scene_coral_deep.svg");
 
     const DIFFS = [
       { label: "🐢 Dễ · 4 tim", hp: 4, spdMul: 0.78, bigRate: 0.18 },
@@ -599,26 +694,17 @@
     }
 
     function render(ctx) {
-      const bfSc = BF_SCENES[sceneIdx] || BF_SCENES[0];
-      const sea = ctx.createLinearGradient(0, 0, 0, H);
-      sea.addColorStop(0, bfSc.c0); sea.addColorStop(0.4, bfSc.c1); sea.addColorStop(1, bfSc.c2);
-      ctx.fillStyle = sea; ctx.fillRect(0, 0, W, H);
-      // Tia sáng mặt trời xuyên đại dương
-      ctx.fillStyle = "rgba(255,255,255,0.08)";
-      for (let i = 0; i < 6; i++) {
-        ctx.beginPath(); ctx.moveTo(60 + i * 135, 0); ctx.lineTo(118 + i * 135, 0); ctx.lineTo(42 + i * 135, H); ctx.lineTo(-10 + i * 135, H); ctx.closePath(); ctx.fill();
+      // Phông cảnh Rạn San Hô Sâu + Xác tàu đắm nghệ thuật chi tiết cao + chuyển sắc cảnh!
+      if (imgOk(bgCoral)) {
+        ctx.drawImage(bgCoral, 0, 0, W, H);
+        if (sceneIdx === 1) { ctx.fillStyle = "rgba(13, 148, 136, 0.28)"; ctx.fillRect(0, 0, W, H); }
+        else if (sceneIdx === 2) { ctx.fillStyle = "rgba(15, 23, 42, 0.48)"; ctx.fillRect(0, 0, W, H); }
+      } else {
+        const bfSc = BF_SCENES[sceneIdx] || BF_SCENES[0];
+        const sea = ctx.createLinearGradient(0, 0, 0, H); sea.addColorStop(0, bfSc.c0); sea.addColorStop(1, bfSc.c2);
+        ctx.fillStyle = sea; ctx.fillRect(0, 0, W, H);
       }
-      // Đáy cát san hô & rong biển rực rỡ
-      const sand = ctx.createLinearGradient(0, H - 36, 0, H);
-      sand.addColorStop(0, "#FDE68A"); sand.addColorStop(1, "#D97706");
-      ctx.fillStyle = sand; ctx.fillRect(0, H - 24, W, 24);
-      if (imgOk(imgShell)) { ctx.drawImage(imgShell, 80, H - 46, 36, 36); ctx.drawImage(imgShell, 620, H - 44, 34, 34); }
-      for (let i = 0; i < 9; i++) {
-        const sx = 35 + i * 88;
-        ctx.strokeStyle = i % 3 === 0 ? "#10B981" : (i % 3 === 1 ? "#F472B6" : "#FB923C");
-        ctx.lineWidth = 7; ctx.lineCap = "round";
-        ctx.beginPath(); ctx.moveTo(sx, H - 18); ctx.quadraticCurveTo(sx + Math.sin(tSec * 2 + i) * 14, H - 56, sx + Math.cos(tSec * 1.7 + i) * 10, H - 82); ctx.stroke();
-      }
+      if (imgOk(imgShell)) { ctx.drawImage(imgShell, 86, H - 52, 38, 38); ctx.drawImage(imgShell, 624, H - 50, 36, 36); }
 
       ctx.strokeStyle = "rgba(255,255,255,0.45)"; ctx.lineWidth = 1.6;
       bubbles.forEach((b) => { ctx.beginPath(); ctx.arc(b.x, b.y, b.r, 0, Math.PI * 2); ctx.stroke(); });

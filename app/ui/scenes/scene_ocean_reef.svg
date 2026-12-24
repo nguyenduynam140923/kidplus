@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 500" preserveAspectRatio="none">
+  <defs>
+    <linearGradient id="ocSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#0284C7"/><stop offset="55%" stop-color="#7DD3FC"/><stop offset="100%" stop-color="#FEF3C7"/></linearGradient>
+    <linearGradient id="ocSea" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#06B6D4"/><stop offset="32%" stop-color="#0284C7"/><stop offset="72%" stop-color="#0369A1"/><stop offset="100%" stop-color="#082F49"/></linearGradient>
+    <radialGradient id="ocSun" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#FFFFFF"/><stop offset="45%" stop-color="#FEF08A"/><stop offset="100%" stop-color="#FACC15" stop-opacity="0"/></radialGradient>
+    <linearGradient id="ocSand" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#FDE68A"/><stop offset="45%" stop-color="#F59E0B"/><stop offset="100%" stop-color="#B45309"/></linearGradient>
+    <linearGradient id="ocRay" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.22"/><stop offset="100%" stop-color="#38BDF8" stop-opacity="0"/></linearGradient>
+  </defs>
+  <!-- Sky & Distant Horizon -->
+  <rect width="760" height="136" fill="url(#ocSky)"/>
+  <circle cx="660" cy="48" r="68" fill="url(#ocSun)"/>
+  <circle cx="660" cy="48" r="24" fill="#FFFBEB"/>
+  <!-- Soft Layered Clouds -->
+  <g fill="#FFFFFF" opacity="0.88">
+    <path d="M120 56 Q130 34 156 38 Q174 22 200 38 Q222 36 226 56 Z"/>
+    <path d="M402 44 Q414 26 436 30 Q452 16 476 28 Q496 28 498 44 Z" opacity="0.78"/>
+  </g>
+  <!-- Distant Tropical Islands -->
+  <path d="M0 134 Q68 96 154 134 Z" fill="#16A34A" opacity="0.72"/>
+  <path d="M620 134 Q700 102 760 124 V134 Z" fill="#0D9488" opacity="0.55"/>
+  <!-- Deep Layered Ocean -->
+  <rect y="132" width="760" height="368" fill="url(#ocSea)"/>
+  <!-- Volumetric Sunbeams -->
+  <polygon points="75,132 165,132 70,500 0,500" fill="url(#ocRay)"/>
+  <polygon points="240,132 345,132 230,500 140,500" fill="url(#ocRay)"/>
+  <polygon points="445,132 545,132 455,500 355,500" fill="url(#ocRay)"/>
+  <polygon points="615,132 700,132 650,500 560,500" fill="url(#ocRay)"/>
+  <!-- Distant Underwater Reef Canyon Silhouettes -->
+  <path d="M0 390 Q90 315 185 375 T375 360 T580 385 T760 330 V500 H0 Z" fill="#0C4A6E" opacity="0.52"/>
+  <path d="M0 432 Q120 376 245 424 T490 402 T760 426 V500 H0 Z" fill="#075985" opacity="0.65"/>
+  <!-- Lush Coral Formations (Left & Right) -->
+  <g opacity="0.92">
+    <path d="M36 472 C24 438 14 418 28 394 C38 378 52 396 48 418 C60 392 78 396 74 422 C84 410 96 426 84 472 Z" fill="#F43F5E"/>
+    <path d="M126 476 C116 446 124 422 142 428 C154 410 172 424 164 446 C178 440 184 462 172 476 Z" fill="#A855F7"/>
+    <path d="M624 476 C614 438 634 406 654 424 C668 396 694 408 684 442 C702 426 718 448 704 476 Z" fill="#FB7185"/>
+    <path d="M698 474 C692 436 714 412 732 428 C746 410 756 436 748 474 Z" fill="#F97316"/>
+    <!-- Swaying Kelp Fronds -->
+    <path d="M88 480 Q72 436 96 392 Q112 362 94 334" fill="none" stroke="#10B981" stroke-width="10" stroke-linecap="round"/>
+    <path d="M106 480 Q122 442 104 406 Q92 380 110 356" fill="none" stroke="#34D399" stroke-width="7" stroke-linecap="round"/>
+    <path d="M588 482 Q574 438 596 396 Q612 368 594 342" fill="none" stroke="#10B981" stroke-width="9" stroke-linecap="round"/>
+    <path d="M604 482 Q618 446 600 412" fill="none" stroke="#34D399" stroke-width="6.5" stroke-linecap="round"/>
+  </g>
+  <!-- Sculpted Golden Sandy Ocean Floor -->
+  <path d="M0 462 Q130 438 270 460 T560 454 T760 462 V500 H0 Z" fill="url(#ocSand)"/>
+  <ellipse cx="220" cy="476" rx="46" ry="8" fill="#FEF3C7" opacity="0.45"/>
+  <ellipse cx="520" cy="472" rx="58" ry="9" fill="#FEF3C7" opacity="0.4"/>
+  <!-- Surface Wave Crests -->
+  <path d="M0 132 Q38 122 76 132 T152 132 T228 132 T304 132 T380 132 T456 132 T532 132 T608 132 T684 132 T760 132 V144 H0 Z" fill="#BAE6FD" opacity="0.55"/>
+</svg>
