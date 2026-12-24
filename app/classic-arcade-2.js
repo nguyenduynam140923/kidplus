@@ -45,11 +45,16 @@
     ];
 
     const PLANTS = [
-      { id: "sun",    name: "Hướng Dương", icon: "🌻", cost: 50,  hp: 90,  bg: "#FEF9C3" },
-      { id: "pea",    name: "Đậu Bắn Xanh",icon: "🌱", cost: 100, hp: 100, bg: "#DCFCE7" },
-      { id: "nut",    name: "Dừa Khiên",   icon: "🥥", cost: 50,  hp: 460, bg: "#FFEDD5" },
-      { id: "ice",    name: "Đậu Băng Giá",icon: "❄️", cost: 150, hp: 105, bg: "#E0F2FE" },
-      { id: "cherry", name: "Bom Anh Đào", icon: "🍒", cost: 150, hp: 999, bg: "#FFE4E6" }
+      { id: "sun",    name: "Hướng Dương", cost: 50,  hp: 90,  bg: "#FEF9C3",
+        art: `<svg viewBox="0 0 56 56"><circle cx="28" cy="24" r="17" fill="#F59E0B"/><circle cx="28" cy="24" r="14" fill="#FEF08A" stroke="#D97706" stroke-width="3" stroke-dasharray="5 3"/><circle cx="28" cy="24" r="9.5" fill="#78350F"/><circle cx="24.5" cy="23" r="2" fill="#FFF"/><circle cx="31.5" cy="23" r="2" fill="#FFF"/><path d="M24 28 Q28 31 32 28" fill="none" stroke="#FEF08A" stroke-width="2" stroke-linecap="round"/><rect x="26" y="38" width="4" height="12" fill="#16A34A"/><ellipse cx="20" cy="48" rx="8" ry="3.5" fill="#22C55E"/><ellipse cx="36" cy="48" rx="8" ry="3.5" fill="#22C55E"/></svg>` },
+      { id: "pea",    name: "Đậu Xanh",    cost: 100, hp: 100, bg: "#DCFCE7",
+        art: `<svg viewBox="0 0 56 56"><ellipse cx="20" cy="48" rx="9" ry="4" fill="#15803D"/><ellipse cx="36" cy="48" rx="9" ry="4" fill="#15803D"/><path d="M28 48 Q24 36 28 24" fill="none" stroke="#22C55E" stroke-width="5"/><circle cx="26" cy="21" r="13" fill="#4ADE80" stroke="#15803D" stroke-width="2"/><ellipse cx="41" cy="22" rx="7" ry="8" fill="#22C55E" stroke="#15803D" stroke-width="2"/><ellipse cx="43" cy="22" rx="3" ry="5" fill="#052E16"/><circle cx="29" cy="17" r="3" fill="#0F172A"/><circle cx="30" cy="16" r="1.2" fill="#FFF"/></svg>` },
+      { id: "nut",    name: "Dừa Khiên",   cost: 50,  hp: 460, bg: "#FFEDD5",
+        art: `<svg viewBox="0 0 56 56"><ellipse cx="28" cy="30" rx="16" ry="20" fill="#B45309" stroke="#78350F" stroke-width="2.5"/><ellipse cx="25" cy="24" rx="10" ry="12" fill="#D97706" opacity="0.65"/><circle cx="22" cy="26" r="4" fill="#FFF" stroke="#451A03" stroke-width="1.4"/><circle cx="34" cy="26" r="4" fill="#FFF" stroke="#451A03" stroke-width="1.4"/><circle cx="23" cy="26" r="1.8" fill="#0F172A"/><circle cx="35" cy="26" r="1.8" fill="#0F172A"/><path d="M23 36 Q28 40 33 36" fill="none" stroke="#451A03" stroke-width="2.2" stroke-linecap="round"/></svg>` },
+      { id: "ice",    name: "Đậu Băng",    cost: 150, hp: 105, bg: "#E0F2FE",
+        art: `<svg viewBox="0 0 56 56"><ellipse cx="20" cy="48" rx="9" ry="4" fill="#0369A1"/><ellipse cx="36" cy="48" rx="9" ry="4" fill="#0369A1"/><path d="M28 48 Q24 36 28 24" fill="none" stroke="#38BDF8" stroke-width="5"/><polygon points="14,16 6,10 15,22" fill="#BAE6FD"/><polygon points="17,11 11,4 22,12" fill="#E0F2FE"/><circle cx="26" cy="21" r="13" fill="#7DD3FC" stroke="#0284C7" stroke-width="2"/><ellipse cx="41" cy="22" rx="7" ry="8" fill="#38BDF8" stroke="#0284C7" stroke-width="2"/><ellipse cx="43" cy="22" rx="3" ry="5" fill="#082F49"/><circle cx="29" cy="17" r="3" fill="#0F172A"/><circle cx="30" cy="16" r="1.2" fill="#FFF"/></svg>` },
+      { id: "cherry", name: "Bom Anh Đào", cost: 150, hp: 999, bg: "#FFE4E6",
+        art: `<svg viewBox="0 0 56 56"><path d="M19 32 Q28 12 30 10 Q34 14 38 32" fill="none" stroke="#16A34A" stroke-width="3.2" stroke-linecap="round"/><circle cx="19" cy="36" r="12" fill="#DC2626" stroke="#7F1D1D" stroke-width="2"/><circle cx="37" cy="37" r="12" fill="#EF4444" stroke="#7F1D1D" stroke-width="2"/><path d="M14 33 L21 36 M32 36 L39 33" stroke="#0F172A" stroke-width="2.5" stroke-linecap="round"/><circle cx="17" cy="37" r="2" fill="#FEF08A"/><circle cx="35" cy="38" r="2" fill="#FEF08A"/></svg>` }
     ];
 
     const PVZ_SCENES = [
@@ -73,14 +78,16 @@
     }
 
     function syncHud() {
-      const el = (s) => container.querySelector(s);
-      if (el("#pvz-sun")) el("#pvz-sun").textContent = sun;
-      if (el("#pvz-wave")) el("#pvz-wave").textContent = `${killed}/${DIFFS[diffIdx].totalZ}`;
+      const total = DIFFS[diffIdx].totalZ;
+      container.querySelectorAll("#pvz-sun, .js-pvz-sun").forEach((n) => { n.textContent = sun; });
+      container.querySelectorAll("#pvz-wave, .js-pvz-wave").forEach((n) => { n.textContent = `${killed}/${total}`; });
+      const pf = container.querySelector("#pvz-prog-fill");
+      if (pf) pf.style.width = Math.min(100, Math.round((killed / Math.max(1, total)) * 100)) + "%";
       container.querySelectorAll("[data-pvz-card]").forEach((btn) => {
         const id = btn.dataset.pvzCard;
         const p = PLANTS.find((x) => x.id === id);
-        btn.classList.toggle("is-primary", selected === id);
-        if (p) btn.style.opacity = sun >= p.cost ? "1" : "0.52";
+        btn.classList.toggle("is-picked", selected === id);
+        if (p) btn.classList.toggle("is-low-sun", sun < p.cost);
       });
     }
 
@@ -89,14 +96,16 @@
       if (spawned >= df.totalZ) return;
       spawned += 1;
       const row = Math.floor(Math.random() * ROWS);
-      const isBucket = spawned > 11 && Math.random() < 0.25;
-      const isCone = !isBucket && spawned > 4 && Math.random() < 0.36;
+      const isFlag = spawned === Math.floor(df.totalZ * 0.5) || spawned === df.totalZ;
+      const isFootball = spawned > 10 && Math.random() < 0.2;
+      const isBucket = !isFootball && spawned > 8 && Math.random() < 0.26;
+      const isCone = !isFootball && !isBucket && spawned > 3 && Math.random() < 0.38;
+      const hp = isFootball ? 290 : (isBucket ? 245 : (isCone ? 150 : (isFlag ? 140 : 95)));
       zombies.push({
-        row, x: W + 26,
-        hp: isBucket ? 245 : (isCone ? 150 : 95),
-        maxHp: isBucket ? 245 : (isCone ? 150 : 95),
-        hat: isBucket ? "bucket" : (isCone ? "cone" : "normal"),
-        spd: (18 + Math.random() * 6) * df.zSpd,
+        row, x: W + 26, hp, maxHp: hp,
+        hat: isFootball ? "football" : (isBucket ? "bucket" : (isCone ? "cone" : "normal")),
+        flag: isFlag,
+        spd: ((isFootball ? 30 : 18) + Math.random() * 6) * df.zSpd,
         slowT: 0, walk: Math.random() * 6.28
       });
     }
@@ -470,7 +479,13 @@
         ctx.moveTo(-6, -10.5 + chomp * 0.75); ctx.lineTo(-4, -10.5); ctx.lineTo(-2, -10.5 + chomp * 0.75);
         ctx.fill();
 
-        // Mũ chóp giao thông (Conehead) hoặc Xô sắt móp (Buckethead)
+        // Mũ chóp giao thông (Conehead), Xô sắt móp (Buckethead) hoặc Mũ Bầu Dục Đỏ (Football Zombie) + Cờ Đợt Tấn Công!
+        if (z.flag) {
+          ctx.strokeStyle = "#78350F"; ctx.lineWidth = 3;
+          ctx.beginPath(); ctx.moveTo(-22, 0); ctx.lineTo(-22, -46); ctx.stroke();
+          ctx.fillStyle = "#DC2626";
+          ctx.beginPath(); ctx.moveTo(-22, -46); ctx.lineTo(6, -38 + stride * 3); ctx.lineTo(-22, -26); ctx.closePath(); ctx.fill();
+        }
         if (z.hat === "cone" && z.hp > z.maxHp * 0.45) {
           ctx.fillStyle = "#EA580C"; ctx.strokeStyle = "#7C2D12"; ctx.lineWidth = 2.2;
           ctx.beginPath(); ctx.moveTo(-16, -33); ctx.lineTo(16, -33); ctx.lineTo(1, -57); ctx.closePath(); ctx.fill(); ctx.stroke();
@@ -481,6 +496,16 @@
           ctx.fillStyle = bg; ctx.strokeStyle = "#0F172A"; ctx.lineWidth = 2.2;
           ctx.beginPath(); ctx.roundRect(-15, -50, 30, 20, 4); ctx.fill(); ctx.stroke();
           ctx.fillStyle = "#B91C1C"; ctx.fillRect(-10, -42, 9, 7);
+        } else if (z.hat === "football" && z.hp > z.maxHp * 0.38) {
+          ctx.fillStyle = "#DC2626"; ctx.strokeStyle = "#7F1D1D"; ctx.lineWidth = 2.4;
+          ctx.beginPath(); ctx.arc(0, -25, 19, Math.PI * 0.9, Math.PI * 2.15); ctx.fill(); ctx.stroke();
+          ctx.strokeStyle = "#E2E8F0"; ctx.lineWidth = 2.2;
+          ctx.beginPath(); ctx.moveTo(-17, -18); ctx.lineTo(-10, -14); ctx.moveTo(-17, -14); ctx.lineTo(-10, -10); ctx.stroke();
+        }
+        // Tinh thể băng bám dưới chân khi bị Đậu Băng bắn trúng!
+        if (frozen) {
+          ctx.fillStyle = "rgba(125, 211, 252, 0.72)";
+          ctx.beginPath(); ctx.moveTo(-14, 30); ctx.lineTo(-8, 16); ctx.lineTo(-2, 30); ctx.moveTo(2, 30); ctx.lineTo(9, 18); ctx.lineTo(15, 30); ctx.fill();
         }
 
         // 6. Cánh tay trước vươn vuốt rùng rợn
@@ -554,13 +579,28 @@
             <button class="k34-btn" data-pvz="reset">🔄 Chơi lại</button>
           </div>
         </div>
-        <div class="ap-stage" style="padding:12px;background:linear-gradient(180deg,#dcfce7,#86efac 32%,#15803d);border:4px solid #ffffff;box-shadow:0 18px 36px rgba(21,128,61,0.28);">
-          <div style="display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin-bottom:10px;">
-            ${PLANTS.map((p) => `<button class="k34-btn${selected === p.id ? " is-primary" : ""}" data-pvz-card="${p.id}" style="padding:7px 12px;background:${p.bg};color:#0f172a;">${p.icon} ${p.name} <b>(${p.cost}☀️)</b></button>`).join("")}
-            <button class="k34-btn${selected === "shovel" ? " is-primary" : ""}" data-pvz-card="shovel">🧹 Xẻng</button>
+        <div class="ap-stage pvz-garden-frame">
+          <div class="pvz-seed-bar">
+            <div class="pvz-sun-bank"><span>☀️</span><b class="js-pvz-sun">${sun}</b></div>
+            <div class="pvz-seed-deck">
+              ${PLANTS.map((p) => `<button class="pvz-seed-card${selected === p.id ? " is-picked" : ""}${sun < p.cost ? " is-low-sun" : ""}" data-pvz-card="${p.id}" style="--pk-bg:${p.bg}">
+                <div class="pvz-seed-art">${p.art}</div>
+                <span class="pvz-seed-name">${p.name}</span>
+                <em class="pvz-seed-cost">☀️ ${p.cost}</em>
+              </button>`).join("")}
+              <button class="pvz-seed-card is-shovel${selected === "shovel" ? " is-picked" : ""}" data-pvz-card="shovel">
+                <div class="pvz-seed-art"><img src="${assetUrl("/content/flashcards/tu-lieu/images/topics/Tools/shovel.svg")}" alt="" style="width:40px;height:40px;object-fit:contain;"></div>
+                <span class="pvz-seed-name">Xẻng Đào</span>
+                <em class="pvz-seed-cost">Nhổ cây</em>
+              </button>
+            </div>
+            <div class="pvz-wave-meter">
+              <span>🚩 Tiến độ: <b class="js-pvz-wave">${killed}/${DIFFS[diffIdx].totalZ}</b></span>
+              <div class="pvz-wave-track"><i id="pvz-prog-fill" style="width:${Math.min(100, Math.round((killed / Math.max(1, DIFFS[diffIdx].totalZ)) * 100))}%"></i></div>
+            </div>
           </div>
-          <canvas id="pvz-cv" width="${W}" height="${H}" style="width:100%;max-width:780px;height:auto;border-radius:20px;display:block;margin:0 auto;cursor:pointer;touch-action:none;box-shadow:0 12px 26px rgba(0,0,0,0.3);"></canvas>
-          <p style="text-align:center;color:#f0fdf4;font-weight:800;font-size:13px;margin:10px 0 0;">🌻 Chạm Mặt Trời ☀️ để gom điểm (mức Dễ tự gom!) · Chọn cây rồi chạm vào thảm cỏ để trồng bảo vệ ngôi nhà!</p>
+          <canvas id="pvz-cv" width="${W}" height="${H}" style="width:100%;max-width:780px;height:auto;border-radius:20px;display:block;margin:0 auto;cursor:pointer;touch-action:none;box-shadow:0 16px 32px rgba(0,0,0,0.36);"></canvas>
+          <p style="text-align:center;color:#fef9c3;font-weight:800;font-size:13px;margin:10px 0 0;">🌻 Chọn Thẻ Hạt Giống ở khay gỗ trên rồi chạm vào thảm cỏ để trồng bảo vệ ngôi nhà trước đội Zombie!</p>
         </div>
       </div>`;
       canvas = container.querySelector("#pvz-cv");

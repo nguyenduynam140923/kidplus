@@ -1,39 +1,60 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 740 428" preserveAspectRatio="none">
   <defs>
-    <linearGradient id="pzSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#0284C7"/><stop offset="100%" stop-color="#BAE6FD"/></linearGradient>
-    <linearGradient id="pzRoof" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#EF4444"/><stop offset="100%" stop-color="#991B1B"/></linearGradient>
-    <linearGradient id="pzPorch" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#FDE68A"/><stop offset="100%" stop-color="#FEF3C7"/></linearGradient>
+    <linearGradient id="pzSky2" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#0284C7"/><stop offset="60%" stop-color="#7DD3FC"/><stop offset="100%" stop-color="#E0F2FE"/></linearGradient>
+    <linearGradient id="pzRoof2" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#DC2626"/><stop offset="55%" stop-color="#B91C1C"/><stop offset="100%" stop-color="#7F1D1D"/></linearGradient>
+    <linearGradient id="pzWood" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#92400E"/><stop offset="50%" stop-color="#B45309"/><stop offset="100%" stop-color="#78350F"/></linearGradient>
+    <linearGradient id="pzStone" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#E7D7BE"/><stop offset="50%" stop-color="#F5EBDC"/><stop offset="100%" stop-color="#D4BC96"/></linearGradient>
+    <linearGradient id="pzHedge" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#22C55E"/><stop offset="55%" stop-color="#15803D"/><stop offset="100%" stop-color="#14532D"/></linearGradient>
   </defs>
-  <!-- Sky & Lush Tree Hedge Canopy Top -->
-  <rect width="740" height="48" fill="url(#pzSky)"/>
-  <g fill="#15803D" opacity="0.9">
-    <circle cx="110" cy="26" r="24"/><circle cx="145" cy="22" r="28"/><circle cx="186" cy="28" r="22"/>
-    <circle cx="320" cy="24" r="26"/><circle cx="360" cy="20" r="30"/><circle cx="404" cy="26" r="24"/>
-    <circle cx="556" cy="24" r="26"/><circle cx="600" cy="20" r="30"/><circle cx="646" cy="26" r="24"/><circle cx="705" cy="24" r="28"/>
+  <!-- Sunlit Morning Sky -->
+  <rect width="740" height="54" fill="url(#pzSky2)"/>
+  <!-- Rolling Lush Layered Tree & Bush Canopy Behind Fence -->
+  <g fill="#14532D">
+    <circle cx="98" cy="24" r="28"/><circle cx="152" cy="18" r="32"/><circle cx="212" cy="26" r="28"/>
+    <circle cx="280" cy="22" r="30"/><circle cx="348" cy="16" r="34"/><circle cx="418" cy="24" r="30"/>
+    <circle cx="490" cy="20" r="32"/><circle cx="562" cy="18" r="34"/><circle cx="635" cy="22" r="30"/><circle cx="704" cy="20" r="32"/>
   </g>
-  <g fill="#22C55E" opacity="0.85">
-    <circle cx="135" cy="20" r="18"/><circle cx="352" cy="18" r="20"/><circle cx="592" cy="18" r="20"/><circle cx="695" cy="20" r="18"/>
+  <g fill="url(#pzHedge)">
+    <circle cx="118" cy="26" r="22"/><circle cx="174" cy="22" r="24"/><circle cx="246" cy="28" r="22"/>
+    <circle cx="318" cy="22" r="26"/><circle cx="386" cy="26" r="22"/><circle cx="456" cy="22" r="25"/>
+    <circle cx="528" cy="24" r="24"/><circle cx="598" cy="22" r="26"/><circle cx="668" cy="26" r="24"/><circle cx="725" cy="26" r="20"/>
   </g>
-  <!-- Crisp White Garden Picket Fence -->
-  <g fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1">
-    <rect x="74" y="34" width="666" height="5"/>
-    <path d="M84 48 V24 L91 16 L98 24 V48 Z M110 48 V24 L117 16 L124 24 V48 Z M136 48 V24 L143 16 L150 24 V48 Z M162 48 V24 L169 16 L176 24 V48 Z M188 48 V24 L195 16 L202 24 V48 Z M214 48 V24 L221 16 L228 24 V48 Z M240 48 V24 L247 16 L254 24 V48 Z M266 48 V24 L273 16 L280 24 V48 Z M292 48 V24 L299 16 L306 24 V48 Z M318 48 V24 L325 16 L332 24 V48 Z M344 48 V24 L351 16 L358 24 V48 Z M370 48 V24 L377 16 L384 24 V48 Z M396 48 V24 L403 16 L410 24 V48 Z M422 48 V24 L429 16 L436 24 V48 Z M448 48 V24 L455 16 L462 24 V48 Z M474 48 V24 L481 16 L488 24 V48 Z M500 48 V24 L507 16 L514 24 V48 Z M526 48 V24 L533 16 L540 24 V48 Z M552 48 V24 L559 16 L566 24 V48 Z M578 48 V24 L585 16 L592 24 V48 Z M604 48 V24 L611 16 L618 24 V48 Z M630 48 V24 L637 16 L644 24 V48 Z M656 48 V24 L663 16 L670 24 V48 Z M682 48 V24 L689 16 L696 24 V48 Z M708 48 V24 L715 16 L722 24 V48 Z"/>
+  <!-- Sunlit Highlights on Leaves -->
+  <g fill="#4ADE80" opacity="0.65">
+    <circle cx="145" cy="14" r="12"/><circle cx="342" cy="12" r="14"/><circle cx="556" cy="13" r="14"/><circle cx="696" cy="15" r="12"/>
   </g>
-  <!-- Charming Cottage Porch & Flagstone Walkway on Left -->
-  <rect x="0" y="48" width="74" height="380" fill="url(#pzPorch)"/>
-  <g fill="#E5C896" stroke="#D4B07A" stroke-width="1.5">
-    <rect x="14" y="56" width="52" height="32" rx="5"/><rect x="14" y="96" width="52" height="32" rx="5"/>
-    <rect x="14" y="136" width="52" height="32" rx="5"/><rect x="14" y="176" width="52" height="32" rx="5"/>
-    <rect x="14" y="216" width="52" height="32" rx="5"/><rect x="14" y="256" width="52" height="32" rx="5"/>
-    <rect x="14" y="296" width="52" height="32" rx="5"/><rect x="14" y="336" width="52" height="32" rx="5"/>
-    <rect x="14" y="376" width="52" height="36" rx="5"/>
+  <!-- Wooden White Picket Fence with Depth Shadow -->
+  <rect x="74" y="42" width="666" height="8" fill="#14532D" opacity="0.45"/>
+  <g fill="#F8FAFC" stroke="#94A3B8" stroke-width="1.2">
+    <rect x="74" y="34" width="666" height="5" fill="#E2E8F0"/>
+    <rect x="74" y="23" width="666" height="4" fill="#F1F5F9"/>
+    <path d="M84 48 V22 L91 14 L98 22 V48 Z M110 48 V22 L117 14 L124 22 V48 Z M136 48 V22 L143 14 L150 22 V48 Z M162 48 V22 L169 14 L176 22 V48 Z M188 48 V22 L195 14 L202 22 V48 Z M214 48 V22 L221 14 L228 22 V48 Z M240 48 V22 L247 14 L254 22 V48 Z M266 48 V22 L273 14 L280 22 V48 Z M292 48 V22 L299 14 L306 22 V48 Z M318 48 V22 L325 14 L332 22 V48 Z M344 48 V22 L351 14 L358 22 V48 Z M370 48 V22 L377 14 L384 22 V48 Z M396 48 V22 L403 14 L410 22 V48 Z M422 48 V22 L429 14 L436 22 V48 Z M448 48 V22 L455 14 L462 22 V48 Z M474 48 V22 L481 14 L488 22 V48 Z M500 48 V22 L507 14 L514 22 V48 Z M526 48 V22 L533 14 L540 22 V48 Z M552 48 V22 L559 14 L566 22 V48 Z M578 48 V22 L585 14 L592 22 V48 Z M604 48 V22 L611 14 L618 22 V48 Z M630 48 V22 L637 14 L644 22 V48 Z M656 48 V22 L663 14 L670 22 V48 Z M682 48 V22 L689 14 L696 22 V48 Z M708 48 V22 L715 14 L722 22 V48 Z"/>
   </g>
-  <!-- House Wall Strip & Red Shingled Roof -->
-  <rect x="0" y="48" width="12" height="380" fill="#B45309"/>
-  <polygon points="0,0 82,0 74,48 0,48" fill="url(#pzRoof)"/>
-  <rect x="0" y="42" width="76" height="6" fill="#7F1D1D"/>
-  <!-- Blooming Little Flowers Along Top Fence -->
+  <!-- Blooming Hydrangeas & Marigolds Along Fence -->
   <g>
-    <circle cx="130" cy="44" r="4.5" fill="#F472B6"/><circle cx="280" cy="43" r="4.5" fill="#FACC15"/><circle cx="468" cy="44" r="4.5" fill="#FB7185"/><circle cx="628" cy="43" r="4.5" fill="#FDE047"/>
+    <circle cx="128" cy="43" r="6" fill="#F472B6"/><circle cx="136" cy="45" r="5" fill="#EC4899"/>
+    <circle cx="272" cy="44" r="6" fill="#FACC15"/><circle cx="281" cy="42" r="5" fill="#F59E0B"/>
+    <circle cx="464" cy="43" r="6" fill="#38BDF8"/><circle cx="472" cy="45" r="5" fill="#818CF8"/>
+    <circle cx="622" cy="44" r="6" fill="#FB7185"/><circle cx="631" cy="42" r="5" fill="#FDE047"/>
   </g>
+  <!-- Cozy Cottage Flagstone Porch & Brick House Edge on Left -->
+  <rect x="0" y="48" width="74" height="380" fill="url(#pzStone)"/>
+  <!-- Individual Shaded Cobblestone Paving Stones -->
+  <g fill="#DEC8A4" stroke="#B6996E" stroke-width="1.4">
+    <rect x="16" y="54" width="52" height="30" rx="6"/><rect x="16" y="92" width="52" height="30" rx="6"/>
+    <rect x="16" y="130" width="52" height="30" rx="6"/><rect x="16" y="168" width="52" height="30" rx="6"/>
+    <rect x="16" y="206" width="52" height="30" rx="6"/><rect x="16" y="244" width="52" height="30" rx="6"/>
+    <rect x="16" y="282" width="52" height="30" rx="6"/><rect x="16" y="320" width="52" height="30" rx="6"/>
+    <rect x="16" y="358" width="52" height="30" rx="6"/><rect x="16" y="394" width="52" height="28" rx="6"/>
+  </g>
+  <!-- Wooden Porch Wall & Warm Glowing Cottage Window & Welcome Mat -->
+  <rect x="0" y="48" width="14" height="380" fill="url(#pzWood)"/>
+  <rect x="2" y="188" width="10" height="44" rx="2" fill="#FEF08A" stroke="#78350F" stroke-width="1.5"/>
+  <rect x="2" y="284" width="10" height="44" rx="2" fill="#FEF08A" stroke="#78350F" stroke-width="1.5"/>
+  <!-- Red Shingled Cottage Roof with Shingle Lines -->
+  <polygon points="0,0 84,0 74,48 0,48" fill="url(#pzRoof2)"/>
+  <g stroke="#7F1D1D" stroke-width="1.4" opacity="0.65">
+    <line x1="0" y1="12" x2="81" y2="12"/><line x1="0" y1="24" x2="78" y2="24"/><line x1="0" y1="36" x2="76" y2="36"/>
+  </g>
+  <rect x="0" y="43" width="76" height="5" fill="#FEF3C7" opacity="0.88"/>
 </svg>
