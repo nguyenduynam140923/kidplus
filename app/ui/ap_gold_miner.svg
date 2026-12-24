@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240">
+  <defs>
+    <linearGradient id="gmSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#38BDF8"/><stop offset="100%" stop-color="#FEF3C7"/></linearGradient>
+    <linearGradient id="gmSoil" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#B45309"/><stop offset="100%" stop-color="#451A03"/></linearGradient>
+    <radialGradient id="gmGold" cx="35%" cy="30%" r="70%"><stop offset="0%" stop-color="#FEF9C3"/><stop offset="45%" stop-color="#FACC15"/><stop offset="100%" stop-color="#B45309"/></radialGradient>
+    <linearGradient id="gmDia" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#E0F2FE"/><stop offset="50%" stop-color="#38BDF8"/><stop offset="100%" stop-color="#0284C7"/></linearGradient>
+  </defs>
+  <rect width="240" height="240" rx="44" fill="url(#gmSoil)"/>
+  <path d="M0 44 A44 44 0 0 1 44 0 H196 A44 44 0 0 1 240 44 V82 H0 Z" fill="url(#gmSky)"/>
+  <rect y="74" width="240" height="14" fill="#22C55E"/>
+  <!-- Miner cart & cute miner -->
+  <rect x="82" y="54" width="76" height="26" rx="6" fill="#92400E" stroke="#FDE047" stroke-width="3"/>
+  <circle cx="120" cy="40" r="15" fill="#FDBA74"/>
+  <path d="M105 38 A15 15 0 0 1 135 38 Z" fill="#FACC15" stroke="#B45309" stroke-width="2"/>
+  <circle cx="115" cy="40" r="2.2" fill="#0F172A"/><circle cx="125" cy="40" r="2.2" fill="#0F172A"/>
+  <path d="M111 47 Q120 55 129 47 Z" fill="#FFFFFF"/>
+  <!-- Cable & claw -->
+  <line x1="120" y1="78" x2="148" y2="152" stroke="#F8FAFC" stroke-width="4"/>
+  <path d="M134 162 L148 150 L164 158" fill="none" stroke="#E2E8F0" stroke-width="5" stroke-linecap="round"/>
+  <!-- Giant gold nugget -->
+  <polygon points="124,180 138,154 168,150 190,172 178,204 136,206" fill="url(#gmGold)" stroke="#78350F" stroke-width="4"/>
+  <circle cx="148" cy="170" r="6" fill="#FFFFFF" opacity="0.85"/>
+  <!-- Sparkling diamond -->
+  <polygon points="64,132 84,152 64,178 44,152" fill="url(#gmDia)" stroke="#FFFFFF" stroke-width="3"/>
+  <!-- Small gold & sparkles -->
+  <polygon points="48,196 62,184 82,190 78,210 54,212" fill="url(#gmGold)" stroke="#78350F" stroke-width="3"/>
+  <g fill="#FEF08A">
+    <path d="M196 112 L200 122 L210 126 L200 130 L196 140 L192 130 L182 126 L192 122 Z"/>
+    <path d="M90 112 L93 119 L100 122 L93 125 L90 132 L87 125 L80 122 L87 119 Z"/>
+  </g>
+</svg>

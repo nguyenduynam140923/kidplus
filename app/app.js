@@ -2269,7 +2269,14 @@ function onAct(act, data) {
       kids56_grade1_math: "intro_grade1_math",
       kids56_space_science: "intro_space",
       kids34_othello: "intro_othello",
-      kids34_mahjong: "intro_mahjong"
+      kids34_mahjong: "intro_mahjong",
+      kids34_space_shooter: "intro_space_shooter",
+      kids34_mario_quest: "intro_mario_quest",
+      kids34_gold_miner: "intro_gold_miner",
+      kids34_fishing: "intro_fishing",
+      kids34_fruit_ninja: "intro_fruit_ninja",
+      kids34_zombie_defense: "intro_zombie_defense",
+      kids34_big_fish: "intro_big_fish"
     };
     const introClip = introMap[data.id];
     if (introClip && state.sound && state.lang !== "en") {

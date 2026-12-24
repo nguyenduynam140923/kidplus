@@ -1,0 +1,743 @@
+/* =====================================================================
+   KIDPlus — BỘ 2 SIÊU PHẨM KINH ĐIỂN ĐỒ HỌA THẬT & NHẠC NỀN RIÊNG (v7.4)
+   4. 🌻 Hoa Quả Nổi Giận — Plants vs Zombies Nhí (Vườn hoa cỏ chuẩn khung, quái Halloween minh họa thật, nhạc vườn vui!)
+   5. 🐟 Cá Lớn Nuốt Cá Bé — Feeding Frenzy (12 loài sinh vật biển minh họa thật, 5 cấp tiến hóa Cá Voi Thần!)
+   ===================================================================== */
+(function () {
+  "use strict";
+
+  const REG = window.KIDPLUS_KIDS34_GAMES;
+  const SH = window.KIDPLUS_KIDS34_SHARED;
+  const KIT = window.__kpArcadeKit;
+  if (!REG || !SH || !KIT) return;
+
+  const { loadArt, imgOk, tone, noiseBurst, chord, startThemeBgm, stopThemeBgm } = KIT;
+
+  /* =====================================================================
+     4. 🌻 HOA QUẢ NỔI GIẬN (PLANTS VS ZOMBIES NHÍ — ĐỒ HỌA MINH HỌA THẬT)
+     ===================================================================== */
+  function mountZombieDefense(container, helpers) {
+    const ROWS = 5, COLS = 9;
+    const GX = 74, GY = 48, CW = 74, CH = 76;
+    const W = GX + COLS * CW; // Khớp chuẩn 740px không hở mép!
+    const H = GY + ROWS * CH; // 428px
+    const { assetUrl } = helpers;
+
+    // Tài nguyên minh họa thật cho Zombie vui nhộn, Mũ nón giao thông, Bom anh đào, Hạt dẻ dừa, Xẻng!
+    const Z_ART = {
+      normal: loadArt(assetUrl, "/content/flashcards/tu-lieu/images/topics/Halloween/monster.svg"),
+      cone:   loadArt(assetUrl, "/content/flashcards/tu-lieu/images/topics/Halloween/mummy.svg"),
+      bucket: loadArt(assetUrl, "/content/flashcards/tu-lieu/images/topics/Halloween/vampire.svg"),
+      hatCone: loadArt(assetUrl, "/content/flashcards/tu-lieu/images/topics/Tools/traffic cone.svg")
+    };
+    const P_ART = {
+      nut:    loadArt(assetUrl, "/content/flashcards/tu-lieu/images/topics/Fruits/coconut.svg"),
+      cherry: loadArt(assetUrl, "/content/flashcards/tu-lieu/images/topics/Fruits/cherry.svg"),
+      shovel: loadArt(assetUrl, "/content/flashcards/tu-lieu/images/topics/Tools/shovel.svg"),
+      bush:   loadArt(assetUrl, "/content/flashcards/tu-lieu/images/topics/Park/bush.svg")
+    };
+
+    const DIFFS = [
+      { label: "🐢 Dễ · Bé chơi", startSun: 225, zSpd: 0.72, totalZ: 18, autoSun: true },
+      { label: "🌟 Vừa · Kinh điển", startSun: 150, zSpd: 1.0, totalZ: 28, autoSun: false },
+      { label: "🔥 Khó · Đại chiến", startSun: 125, zSpd: 1.28, totalZ: 40, autoSun: false }
+    ];
+
+    const PLANTS = [
+      { id: "sun",    name: "Hướng Dương", icon: "🌻", cost: 50,  hp: 90,  bg: "#FEF9C3" },
+      { id: "pea",    name: "Đậu Bắn Xanh",icon: "🌱", cost: 100, hp: 100, bg: "#DCFCE7" },
+      { id: "nut",    name: "Dừa Khiên",   icon: "🥥", cost: 50,  hp: 460, bg: "#FFEDD5" },
+      { id: "ice",    name: "Đậu Băng Giá",icon: "❄️", cost: 150, hp: 105, bg: "#E0F2FE" },
+      { id: "cherry", name: "Bom Anh Đào", icon: "🍒", cost: 150, hp: 999, bg: "#FFE4E6" }
+    ];
+
+    const PVZ_SCENES = [
+      { label: "☀️ Vườn Nắng",  sky0: "#0284C7", sky1: "#BAE6FD", gA: "#4ADE80", gB: "#22C55E", gC: "#16A34A" },
+      { label: "🌅 Hoàng Hôn", sky0: "#9A3412", sky1: "#FDBA74", gA: "#65A30D", gB: "#4D7C0F", gC: "#3F6212" },
+      { label: "🌙 Vườn Đêm",  sky0: "#0F172A", sky1: "#312E81", gA: "#166534", gB: "#14532D", gC: "#052E16" }
+    ];
+    let diffIdx = 0, sceneIdx = 0, sun = 225, selected = "sun", state = "play";
+    let grid = [], zombies = [], peas = [], suns = [], mowers = [], fx = [];
+    let spawned = 0, killed = 0, spawnTimer = 3.0, skySunTimer = 3.2;
+    let alive = true, rafId = 0, lastTs = 0, tSec = 0;
+    const soundOn = () => !helpers.soundOn || helpers.soundOn();
+
+    function resetGame() {
+      const df = DIFFS[diffIdx];
+      sun = df.startSun; selected = "sun"; state = "play";
+      grid = Array.from({ length: ROWS }, () => Array(COLS).fill(null));
+      zombies = []; peas = []; suns = []; fx = [];
+      mowers = Array.from({ length: ROWS }, (_, r) => ({ row: r, x: 34, active: false, used: false }));
+      spawned = 0; killed = 0; spawnTimer = 2.8; skySunTimer = 3.0;
+    }
+
+    function syncHud() {
+      const el = (s) => container.querySelector(s);
+      if (el("#pvz-sun")) el("#pvz-sun").textContent = sun;
+      if (el("#pvz-wave")) el("#pvz-wave").textContent = `${killed}/${DIFFS[diffIdx].totalZ}`;
+      container.querySelectorAll("[data-pvz-card]").forEach((btn) => {
+        const id = btn.dataset.pvzCard;
+        const p = PLANTS.find((x) => x.id === id);
+        btn.classList.toggle("is-primary", selected === id);
+        if (p) btn.style.opacity = sun >= p.cost ? "1" : "0.52";
+      });
+    }
+
+    function spawnZombie() {
+      const df = DIFFS[diffIdx];
+      if (spawned >= df.totalZ) return;
+      spawned += 1;
+      const row = Math.floor(Math.random() * ROWS);
+      const isBucket = spawned > 11 && Math.random() < 0.25;
+      const isCone = !isBucket && spawned > 4 && Math.random() < 0.36;
+      zombies.push({
+        row, x: W + 26,
+        hp: isBucket ? 245 : (isCone ? 150 : 95),
+        maxHp: isBucket ? 245 : (isCone ? 150 : 95),
+        hat: isBucket ? "bucket" : (isCone ? "cone" : "normal"),
+        spd: (18 + Math.random() * 6) * df.zSpd,
+        slowT: 0, walk: Math.random() * 6.28
+      });
+    }
+
+    function plantAt(r, c) {
+      if (state !== "play" || r < 0 || r >= ROWS || c < 0 || c >= COLS) return;
+      if (selected === "shovel") {
+        if (grid[r][c]) { grid[r][c] = null; tone(soundOn(), 260, 180, 0.1, "triangle", 0.12); }
+        return;
+      }
+      if (grid[r][c]) return;
+      const spec = PLANTS.find((p) => p.id === selected);
+      if (!spec || sun < spec.cost) { tone(soundOn(), 200, 150, 0.1, "sawtooth", 0.08); return; }
+      sun -= spec.cost;
+      if (spec.id === "cherry") {
+        const cx = GX + c * CW + CW / 2, cy = GY + r * CH + CH / 2;
+        fx.push({ x: cx, y: cy, r: 108, txt: "💥 BÙM ANH ĐÀO!", col: "#EF4444", life: 0.78 });
+        noiseBurst(soundOn(), 0.28, 420, 0.3);
+        for (let i = zombies.length - 1; i >= 0; i--) {
+          const z = zombies[i];
+          if (Math.abs(z.row - r) <= 1 && Math.abs(z.x - cx) <= CW * 1.7) { zombies.splice(i, 1); killed += 1; }
+        }
+        chord(soundOn(), [261, 392, 523]);
+      } else {
+        grid[r][c] = { id: spec.id, hp: spec.hp, maxHp: spec.hp, cd: spec.id === "sun" ? 4.8 : 1.0, bob: 0, recoil: 0 };
+        tone(soundOn(), 440, 700, 0.1, "sine", 0.14);
+      }
+      syncHud();
+    }
+
+    function update(dt) {
+      tSec += dt;
+      if (state !== "play") return;
+      const df = DIFFS[diffIdx];
+
+      skySunTimer -= dt;
+      if (skySunTimer <= 0) {
+        skySunTimer = 5.8;
+        suns.push({ x: GX + 40 + Math.random() * (COLS * CW - 80), y: 22, ty: GY + 40 + Math.random() * (ROWS * CH - 80), life: 9.5, autoT: 1.5 });
+      }
+
+      for (let r = 0; r < ROWS; r++) {
+        for (let c = 0; c < COLS; c++) {
+          const p = grid[r][c];
+          if (!p) continue;
+          p.bob += dt * 4.2;
+          if (p.recoil > 0) p.recoil = Math.max(0, p.recoil - dt * 5);
+          p.cd -= dt;
+          if (p.id === "sun" && p.cd <= 0) {
+            p.cd = 8.0;
+            suns.push({ x: GX + c * CW + CW / 2 + 10, y: GY + r * CH + 16, ty: GY + r * CH + 44, life: 9.5, autoT: 1.1 });
+          } else if ((p.id === "pea" || p.id === "ice") && p.cd <= 0) {
+            if (zombies.some((z) => z.row === r && z.x > GX + c * CW)) {
+              p.cd = 1.4; p.recoil = 1.0;
+              peas.push({ row: r, x: GX + c * CW + CW * 0.78, y: GY + r * CH + CH * 0.4, ice: p.id === "ice" });
+              tone(soundOn(), p.id === "ice" ? 780 : 540, 320, 0.06, "triangle", 0.08);
+            }
+          }
+        }
+      }
+
+      for (let i = suns.length - 1; i >= 0; i--) {
+        const s = suns[i];
+        if (s.y < s.ty) s.y = Math.min(s.ty, s.y + 72 * dt);
+        s.life -= dt;
+        if (df.autoSun) { s.autoT -= dt; if (s.autoT <= 0) { sun += 25; suns.splice(i, 1); syncHud(); continue; } }
+        if (s.life <= 0) suns.splice(i, 1);
+      }
+
+      spawnTimer -= dt;
+      if (spawnTimer <= 0 && spawned < df.totalZ) {
+        spawnZombie();
+        spawnTimer = Math.max(1.8, 5.0 - (spawned / df.totalZ) * 2.7);
+      }
+
+      for (let i = peas.length - 1; i >= 0; i--) {
+        const b = peas[i]; b.x += 350 * dt;
+        if (b.x > W + 20) { peas.splice(i, 1); continue; }
+        for (let j = zombies.length - 1; j >= 0; j--) {
+          const z = zombies[j];
+          if (z.row === b.row && Math.abs(z.x - b.x) < 26) {
+            z.hp -= 24; if (b.ice) z.slowT = 4.2;
+            fx.push({ x: b.x, y: b.y, r: 14, col: b.ice ? "#38BDF8" : "#86EFAC", life: 0.24 });
+            peas.splice(i, 1);
+            if (z.hp <= 0) {
+              zombies.splice(j, 1); killed += 1;
+              fx.push({ x: z.x, y: GY + z.row * CH + CH / 2, r: 28, txt: "⭐ +1", col: "#FDE047", life: 0.55 });
+              tone(soundOn(), 520, 860, 0.1, "sine", 0.12);
+              syncHud();
+            }
+            break;
+          }
+        }
+      }
+
+      for (let i = zombies.length - 1; i >= 0; i--) {
+        const z = zombies[i];
+        if (z.slowT > 0) z.slowT -= dt;
+        z.walk += dt * (z.slowT > 0 ? 3 : 6.2);
+        const col = Math.floor((z.x - GX) / CW);
+        if (col >= 0 && col < COLS && grid[z.row][col]) {
+          grid[z.row][col].hp -= 26 * dt;
+          if (grid[z.row][col].hp <= 0) grid[z.row][col] = null;
+        } else z.x -= (z.slowT > 0 ? z.spd * 0.48 : z.spd) * dt;
+
+        if (z.x <= GX - 6) {
+          const mw = mowers[z.row];
+          if (mw && !mw.used) { mw.active = true; mw.used = true; chord(soundOn(), [300, 420, 560]); }
+          else if (!mw || !mw.active) { state = "lose"; tone(soundOn(), 260, 110, 0.45, "sawtooth", 0.16); }
+        }
+      }
+
+      mowers.forEach((mw) => {
+        if (!mw.active) return;
+        mw.x += 450 * dt;
+        for (let i = zombies.length - 1; i >= 0; i--) {
+          if (zombies[i].row === mw.row && Math.abs(zombies[i].x - mw.x) < 36) { zombies.splice(i, 1); killed += 1; syncHud(); }
+        }
+        if (mw.x > W + 40) mw.active = false;
+      });
+      for (let i = fx.length - 1; i >= 0; i--) { fx[i].life -= dt; if (fx[i].life <= 0) fx.splice(i, 1); }
+      if (spawned >= df.totalZ && zombies.length === 0) { state = "win"; chord(soundOn(), [523, 659, 784, 1046, 1318]); syncHud(); }
+    }
+
+    function render(ctx) {
+      // Bầu trời xanh + Hàng rào trắng + Bụi hoa thật đổi theo cảnh (Sáng / Hoàng Hôn / Đêm Trăng)!
+      const pSc = PVZ_SCENES[sceneIdx] || PVZ_SCENES[0];
+      const sky = ctx.createLinearGradient(0, 0, 0, GY);
+      sky.addColorStop(0, pSc.sky0); sky.addColorStop(1, pSc.sky1);
+      ctx.fillStyle = sky; ctx.fillRect(0, 0, W, GY);
+      // Hàng rào gỗ trắng khu vườn
+      ctx.fillStyle = "#FFFFFF";
+      for (let x = GX + 6; x < W; x += 22) {
+        ctx.beginPath(); ctx.moveTo(x, GY); ctx.lineTo(x, 22); ctx.lineTo(x + 7, 14); ctx.lineTo(x + 14, 22); ctx.lineTo(x + 14, GY); ctx.closePath(); ctx.fill();
+      }
+      ctx.fillStyle = "#E2E8F0"; ctx.fillRect(GX, 30, W - GX, 5);
+      if (imgOk(P_ART.bush)) { ctx.drawImage(P_ART.bush, 130, 8, 54, 42); ctx.drawImage(P_ART.bush, 420, 8, 54, 42); ctx.drawImage(P_ART.bush, 650, 8, 54, 42); }
+
+      // Lối đi gạch lát trước hiên nhà bên trái
+      ctx.fillStyle = "#FEF3C7"; ctx.fillRect(0, GY, GX, ROWS * CH);
+      ctx.fillStyle = "#E5D3B3";
+      for (let y = GY; y < H; y += 38) { ctx.fillRect(8, y + 4, GX - 16, 30); }
+      // Mái ngói đỏ ngôi nhà bên trái
+      ctx.fillStyle = "#DC2626";
+      ctx.beginPath(); ctx.moveTo(0, 4); ctx.lineTo(GX + 8, 4); ctx.lineTo(GX, GY); ctx.lineTo(0, GY); ctx.closePath(); ctx.fill();
+      ctx.fillStyle = "#991B1B"; ctx.fillRect(0, GY - 5, GX + 2, 5);
+
+      // Thảm cỏ 5x9 chân thực đổi sắc theo cảnh
+      for (let r = 0; r < ROWS; r++) {
+        for (let c = 0; c < COLS; c++) {
+          const g = ctx.createLinearGradient(0, GY + r * CH, 0, GY + (r + 1) * CH);
+          if ((r + c) % 2 === 0) { g.addColorStop(0, pSc.gA); g.addColorStop(1, pSc.gB); }
+          else { g.addColorStop(0, pSc.gB); g.addColorStop(1, pSc.gC); }
+          ctx.fillStyle = g;
+          ctx.fillRect(GX + c * CW, GY + r * CH, CW, CH);
+        }
+      }
+
+      // Máy cắt cỏ 3D
+      mowers.forEach((mw) => {
+        if (!mw.used || mw.active) {
+          const my = GY + mw.row * CH + CH / 2;
+          ctx.save(); ctx.translate(mw.x, my);
+          ctx.fillStyle = "rgba(0,0,0,0.2)"; ctx.beginPath(); ctx.ellipse(0, 16, 22, 6, 0, 0, Math.PI * 2); ctx.fill();
+          ctx.fillStyle = "#DC2626"; ctx.beginPath(); ctx.roundRect(-20, -14, 38, 24, 8); ctx.fill();
+          ctx.strokeStyle = "#7F1D1D"; ctx.lineWidth = 2; ctx.stroke();
+          ctx.fillStyle = "#FACC15"; ctx.beginPath(); ctx.roundRect(-10, -10, 18, 10, 4); ctx.fill();
+          ctx.strokeStyle = "#475569"; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(-14, -12); ctx.lineTo(-24, -24); ctx.stroke();
+          ctx.fillStyle = "#0F172A"; ctx.beginPath(); ctx.arc(-11, 12, 6.5, 0, Math.PI * 2); ctx.arc(10, 12, 6.5, 0, Math.PI * 2); ctx.fill();
+          ctx.restore();
+        }
+      });
+
+      // Vẽ cây trồng sắc nét
+      for (let r = 0; r < ROWS; r++) {
+        for (let c = 0; c < COLS; c++) {
+          const p = grid[r][c];
+          if (!p) continue;
+          const cx = GX + c * CW + CW / 2 - p.recoil * 4;
+          const cy = GY + r * CH + CH / 2 + Math.sin(p.bob) * 2.4;
+          ctx.save(); ctx.translate(cx, cy);
+          ctx.fillStyle = "rgba(0,0,0,0.22)"; ctx.beginPath(); ctx.ellipse(0, 26, 22, 7, 0, 0, Math.PI * 2); ctx.fill();
+          if (p.id === "sun") {
+            ctx.strokeStyle = "#15803D"; ctx.lineWidth = 6; ctx.beginPath(); ctx.moveTo(0, 22); ctx.lineTo(0, 2); ctx.stroke();
+            for (let k = 0; k < 12; k++) {
+              const a = (k / 12) * Math.PI * 2 + Math.sin(p.bob * 0.5) * 0.1;
+              ctx.fillStyle = k % 2 ? "#FACC15" : "#FEF08A";
+              ctx.beginPath(); ctx.ellipse(Math.cos(a) * 19, -5 + Math.sin(a) * 19, 8, 4.5, a, 0, Math.PI * 2); ctx.fill();
+            }
+            ctx.fillStyle = "#92400E"; ctx.beginPath(); ctx.arc(0, -5, 14, 0, Math.PI * 2); ctx.fill();
+            ctx.fillStyle = "#FFFFFF"; ctx.beginPath(); ctx.arc(-5, -7, 3.3, 0, Math.PI * 2); ctx.arc(5, -7, 3.3, 0, Math.PI * 2); ctx.fill();
+            ctx.fillStyle = "#0F172A"; ctx.beginPath(); ctx.arc(-4.5, -7, 1.8, 0, Math.PI * 2); ctx.arc(5.5, -7, 1.8, 0, Math.PI * 2); ctx.fill();
+            ctx.strokeStyle = "#FEF08A"; ctx.lineWidth = 2.2; ctx.beginPath(); ctx.arc(0, -3, 6, 0.2, Math.PI - 0.2); ctx.stroke();
+          } else if (p.id === "pea" || p.id === "ice") {
+            const isIce = p.id === "ice";
+            ctx.fillStyle = isIce ? "#0284C7" : "#15803D";
+            ctx.beginPath(); ctx.ellipse(-10, 22, 12, 5.5, -0.3, 0, Math.PI * 2); ctx.ellipse(10, 22, 12, 5.5, 0.3, 0, Math.PI * 2); ctx.fill();
+            ctx.strokeStyle = isIce ? "#38BDF8" : "#22C55E"; ctx.lineWidth = 7; ctx.beginPath(); ctx.moveTo(0, 22); ctx.quadraticCurveTo(-5, 8, 0, -5); ctx.stroke();
+            const hg = ctx.createRadialGradient(-6, -15, 2, -2, -10, 18);
+            hg.addColorStop(0, isIce ? "#E0F2FE" : "#BBF7D0"); hg.addColorStop(1, isIce ? "#0284C7" : "#16A34A");
+            ctx.fillStyle = hg; ctx.beginPath(); ctx.arc(-2, -10, 17, 0, Math.PI * 2); ctx.fill();
+            ctx.strokeStyle = isIce ? "#0369A1" : "#14532D"; ctx.lineWidth = 2.4; ctx.stroke();
+            ctx.fillStyle = isIce ? "#38BDF8" : "#22C55E";
+            ctx.beginPath(); ctx.ellipse(16, -9, 10, 10.5, 0, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+            ctx.fillStyle = "#052E16"; ctx.beginPath(); ctx.ellipse(19, -9, 4.5, 6.2, 0, 0, Math.PI * 2); ctx.fill();
+            ctx.fillStyle = "#0F172A"; ctx.beginPath(); ctx.arc(2, -15, 4.2, 0, Math.PI * 2); ctx.fill();
+            ctx.fillStyle = "#FFFFFF"; ctx.beginPath(); ctx.arc(3.5, -16.5, 1.8, 0, Math.PI * 2); ctx.fill();
+          } else if (p.id === "nut") {
+            if (imgOk(P_ART.nut)) ctx.drawImage(P_ART.nut, -26, -24, 52, 52);
+          }
+          if (p.hp < p.maxHp) {
+            ctx.fillStyle = "#1E293B"; ctx.fillRect(-20, 27, 40, 5);
+            ctx.fillStyle = "#4ADE80"; ctx.fillRect(-20, 27, 40 * (p.hp / p.maxHp), 5);
+          }
+          ctx.restore();
+        }
+      }
+
+      // Đạn đậu phát sáng
+      peas.forEach((b) => {
+        ctx.save(); ctx.translate(b.x, b.y);
+        ctx.shadowColor = b.ice ? "#38BDF8" : "#4ADE80"; ctx.shadowBlur = 10;
+        ctx.fillStyle = b.ice ? "#7DD3FC" : "#86EFAC";
+        ctx.beginPath(); ctx.arc(0, 0, 9.5, 0, Math.PI * 2); ctx.fill();
+        ctx.strokeStyle = "#FFFFFF"; ctx.lineWidth = 2; ctx.stroke();
+        ctx.restore();
+      });
+
+      // Đội quân Zombie minh họa thật từ kho Halloween cực vui nhộn!
+      zombies.forEach((z) => {
+        const cy = GY + z.row * CH + CH / 2 + Math.sin(z.walk) * 3.5;
+        ctx.save(); ctx.translate(z.x, cy);
+        ctx.fillStyle = "rgba(0,0,0,0.22)"; ctx.beginPath(); ctx.ellipse(0, 26, 20, 6, 0, 0, Math.PI * 2); ctx.fill();
+        ctx.rotate(Math.sin(z.walk) * 0.08);
+        if (z.slowT > 0) { ctx.shadowColor = "#38BDF8"; ctx.shadowBlur = 14; }
+        const zImg = Z_ART[z.hat] || Z_ART.normal;
+        if (imgOk(zImg)) ctx.drawImage(zImg, -30, -34, 60, 62);
+        if (z.hat === "cone" && imgOk(Z_ART.hatCone)) ctx.drawImage(Z_ART.hatCone, -14, -46, 28, 26);
+        ctx.restore();
+        ctx.fillStyle = "rgba(15,23,42,0.55)"; ctx.fillRect(z.x - 20, cy + 28, 40, 5);
+        ctx.fillStyle = z.slowT > 0 ? "#38BDF8" : "#FACC15"; ctx.fillRect(z.x - 20, cy + 28, 40 * Math.max(0, z.hp / z.maxHp), 5);
+      });
+
+      // Mặt trời vàng xoay rạng rỡ
+      suns.forEach((s) => {
+        ctx.save(); ctx.translate(s.x, s.y); ctx.rotate(tSec * 1.4);
+        const sg = ctx.createRadialGradient(0, 0, 4, 0, 0, 26);
+        sg.addColorStop(0, "#FFFFFF"); sg.addColorStop(0.5, "#FDE047"); sg.addColorStop(1, "rgba(250,204,21,0)");
+        ctx.fillStyle = sg; ctx.beginPath(); ctx.arc(0, 0, 26, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = "#FACC15"; ctx.beginPath(); ctx.arc(0, 0, 14, 0, Math.PI * 2); ctx.fill();
+        ctx.strokeStyle = "#FFFFFF"; ctx.lineWidth = 2; ctx.stroke();
+        ctx.restore();
+      });
+
+      fx.forEach((f) => {
+        ctx.globalAlpha = Math.min(1, f.life * 2);
+        ctx.fillStyle = f.col; ctx.beginPath(); ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2); ctx.fill();
+        if (f.txt) { ctx.fillStyle = "#FFFFFF"; ctx.font = "900 22px sans-serif"; ctx.textAlign = "center"; ctx.fillText(f.txt, f.x, f.y); }
+      });
+      ctx.globalAlpha = 1;
+
+      if (state !== "play") {
+        ctx.fillStyle = "rgba(15,23,42,0.8)"; ctx.fillRect(0, 0, W, H);
+        ctx.fillStyle = "#FFFFFF"; ctx.textAlign = "center"; ctx.font = "900 34px sans-serif";
+        ctx.fillText(state === "win" ? "🏆 CHIẾN THẮNG BẢO VỆ KHU VƯỜN!" : "🌻 THỬ LẠI BẢO VỆ VƯỜN NHÉ!", W / 2, H / 2 - 22);
+        ctx.fillStyle = "#FEF08A"; ctx.font = "800 18px sans-serif";
+        ctx.fillText("Chạm màn hình để bắt đầu trận mới cực vui!", W / 2, H / 2 + 24);
+      }
+    }
+
+    let canvas = null, ctx = null;
+    function loop(ts) {
+      if (!alive) return;
+      const dt = Math.min(0.05, (ts - (lastTs || ts)) / 1000);
+      lastTs = ts; update(dt);
+      if (ctx) render(ctx);
+      rafId = requestAnimationFrame(loop);
+    }
+
+    function renderShell() {
+      container.innerHTML = `<div class="k34-shell ap-shell">
+        <div class="k34-topbar">
+          <div class="k34-top-group">
+            ${DIFFS.map((d, i) => `<button class="k34-btn${diffIdx === i ? " is-primary" : ""}" data-pvz="diff" data-i="${i}">${d.label}</button>`).join("")}
+            ${PVZ_SCENES.map((s, i) => `<button class="k34-btn${sceneIdx === i ? " is-primary" : ""}" data-pvz="scene" data-i="${i}">${s.label}</button>`).join("")}
+          </div>
+          <div class="k34-top-group">
+            <span class="k34-badge is-gold">☀️ <b id="pvz-sun">${sun}</b></span>
+            <span class="k34-badge">👾 Đợt: <b id="pvz-wave">${killed}/${DIFFS[diffIdx].totalZ}</b></span>
+            <button class="k34-btn aa-bgm-btn${SH.isGameBgmOn() ? " is-on" : ""}" data-pvz="bgm">${SH.isGameBgmOn() ? "🔊" : "🔇"}</button>
+            <button class="k34-btn" data-pvz="reset">🔄 Chơi lại</button>
+          </div>
+        </div>
+        <div class="ap-stage" style="padding:12px;background:linear-gradient(180deg,#dcfce7,#86efac 32%,#15803d);border:4px solid #ffffff;box-shadow:0 18px 36px rgba(21,128,61,0.28);">
+          <div style="display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin-bottom:10px;">
+            ${PLANTS.map((p) => `<button class="k34-btn${selected === p.id ? " is-primary" : ""}" data-pvz-card="${p.id}" style="padding:7px 12px;background:${p.bg};color:#0f172a;">${p.icon} ${p.name} <b>(${p.cost}☀️)</b></button>`).join("")}
+            <button class="k34-btn${selected === "shovel" ? " is-primary" : ""}" data-pvz-card="shovel">🧹 Xẻng</button>
+          </div>
+          <canvas id="pvz-cv" width="${W}" height="${H}" style="width:100%;max-width:780px;height:auto;border-radius:20px;display:block;margin:0 auto;cursor:pointer;touch-action:none;box-shadow:0 12px 26px rgba(0,0,0,0.3);"></canvas>
+          <p style="text-align:center;color:#f0fdf4;font-weight:800;font-size:13px;margin:10px 0 0;">🌻 Chạm Mặt Trời ☀️ để gom điểm (mức Dễ tự gom!) · Chọn cây rồi chạm vào thảm cỏ để trồng bảo vệ ngôi nhà!</p>
+        </div>
+      </div>`;
+      canvas = container.querySelector("#pvz-cv");
+      ctx = canvas.getContext("2d");
+      canvas.onpointerdown = (e) => {
+        e.preventDefault();
+        if (state !== "play") { resetGame(); renderShell(); return; }
+        const r = canvas.getBoundingClientRect();
+        const x = ((e.clientX - r.left) / r.width) * W, y = ((e.clientY - r.top) / r.height) * H;
+        for (let i = suns.length - 1; i >= 0; i--) {
+          if (Math.hypot(x - suns[i].x, y - suns[i].y) <= 34) {
+            suns.splice(i, 1); sun += 25; tone(soundOn(), 720, 1100, 0.1, "sine", 0.14); syncHud(); return;
+          }
+        }
+        plantAt(Math.floor((y - GY) / CH), Math.floor((x - GX) / CW));
+      };
+      syncHud();
+    }
+
+    container.onclick = (ev) => {
+      const card = ev.target.closest("[data-pvz-card]");
+      if (card) { selected = card.dataset.pvzCard; syncHud(); return; }
+      const b = ev.target.closest("[data-pvz]");
+      if (!b) return;
+      const a = b.dataset.pvz;
+      if (a === "diff") { diffIdx = Number(b.dataset.i) || 0; resetGame(); renderShell(); }
+      else if (a === "scene") { sceneIdx = Number(b.dataset.i) || 0; renderShell(); }
+      else if (a === "reset") { resetGame(); renderShell(); }
+      else if (a === "bgm") {
+        SH.toggleGameBgm(helpers);
+        if (SH.isGameBgmOn()) startThemeBgm("garden_pvz", helpers); else stopThemeBgm();
+        renderShell();
+      }
+    };
+    SH.setCleanup(() => { alive = false; cancelAnimationFrame(rafId); stopThemeBgm(); container.onclick = null; });
+    startThemeBgm("garden_pvz", helpers);
+    resetGame();
+    renderShell();
+    rafId = requestAnimationFrame(loop);
+  }
+
+  /* =====================================================================
+     5. 🐟 CÁ LỚN NUỐT CÁ BÉ — ĐẠI DƯƠNG SAN HÔ & 12 SINH VẬT BIỂN THẬT!
+     ===================================================================== */
+  function mountBigFish(container, helpers) {
+    const W = 760, H = 500;
+    const { assetUrl } = helpers;
+    const BEST_KEY = "kidplus-big-fish-best-v1";
+    const loadBest = () => { try { return Number(localStorage.getItem(BEST_KEY) || 0) || 0; } catch { return 0; } };
+    const saveBest = (v) => { try { localStorage.setItem(BEST_KEY, String(v)); } catch {} };
+
+    const A = (n) => loadArt(assetUrl, `/content/flashcards/tu-lieu/images/topics/Aquatic Animals/${n}.svg`);
+    const imgShell = loadArt(assetUrl, "/content/flashcards/tu-lieu/images/topics/Summer Holiday/seashell.svg");
+    const imgPearl = A("pearl oyster");
+
+    const DIFFS = [
+      { label: "🐢 Dễ · 4 tim", hp: 4, spdMul: 0.78, bigRate: 0.18 },
+      { label: "🌟 Vừa · 3 tim", hp: 3, spdMul: 1.0,  bigRate: 0.28 },
+      { label: "🔥 Khó · Cá Mập", hp: 2, spdMul: 1.25, bigRate: 0.36 }
+    ];
+
+    const TIERS = [
+      { lv: 1, name: "Cá Hề Nhí",         size: 56,  r: 20, need: 0,   img: A("clownfish") },
+      { lv: 2, name: "Cá Vàng Siêu Tốc",  size: 72,  r: 27, need: 90,  img: A("goldfish") },
+      { lv: 3, name: "Rùa Biển Dũng Cảm", size: 90,  r: 34, need: 230, img: A("sea turtle") },
+      { lv: 4, name: "Cá Heo Hoàng Gia",  size: 108, r: 42, need: 440, img: A("dolphin") },
+      { lv: 5, name: "Cá Voi Thần!",      size: 128, r: 52, need: 740, img: A("whale") }
+    ];
+
+    const NPC_BY_TIER = [
+      [A("guppy"), A("shrimp"), A("seahorse")],
+      [A("clownfish"), A("betta fish"), A("angelfish")],
+      [A("puffer fish"), A("crab"), A("sea turtle")],
+      [A("stingray"), A("octopus"), A("dolphin")],
+      [A("shark"), A("orca")]
+    ];
+
+    const BF_SCENES = [
+      { label: "🐠 San Hô Nắng", c0: "#38BDF8", c1: "#0284C7", c2: "#082F49" },
+      { label: "🏛️ Biển Ngọc",   c0: "#2DD4BF", c1: "#0D9488", c2: "#134E4A" },
+      { label: "🌌 Đại Dương Sâu",c0: "#1D4ED8", c1: "#1E1B4B", c2: "#020617" }
+    ];
+    let diffIdx = 0, sceneIdx = 0, best = loadBest(), score = 0, hp = 4, tier = 0, shieldT = 0, invulnT = 0, state = "play";
+    const pl = { x: W / 2, y: H / 2, tx: W / 2, ty: H / 2, dir: 1, wag: 0 };
+    let npcs = [], pearls = [], bubbles = [], popups = [], keys = {};
+    let alive = true, rafId = 0, lastTs = 0, tSec = 0;
+    const soundOn = () => !helpers.soundOn || helpers.soundOn();
+
+    function spawnNpc() {
+      const df = DIFFS[diffIdx];
+      let fTier = (Math.random() < df.bigRate && tier < 4) ? Math.min(4, tier + 1 + (Math.random() < 0.25 ? 1 : 0)) : Math.max(0, Math.floor(Math.random() * (tier + 1)));
+      const dir = Math.random() < 0.5 ? 1 : -1;
+      const sizes = [42, 58, 76, 98, 124];
+      const radii = [15, 22, 29, 39, 50];
+      const pool = NPC_BY_TIER[fTier];
+      npcs.push({
+        tier: fTier, size: sizes[fTier], r: radii[fTier],
+        img: pool[Math.floor(Math.random() * pool.length)],
+        x: dir > 0 ? -70 : W + 70, y: 56 + Math.random() * (H - 115),
+        dir, vx: (52 + Math.random() * 68) * df.spdMul * dir, wag: Math.random() * 6.28
+      });
+    }
+
+    function resetGame() {
+      score = 0; hp = DIFFS[diffIdx].hp; tier = 0; shieldT = 0; invulnT = 1.6; state = "play";
+      pl.x = W / 2; pl.y = H / 2; pl.tx = W / 2; pl.ty = H / 2; pl.dir = 1;
+      npcs = []; pearls = []; popups = []; bubbles = [];
+      for (let i = 0; i < 11; i++) spawnNpc();
+      for (let i = 0; i < 22; i++) bubbles.push({ x: Math.random() * W, y: Math.random() * H, r: 2 + Math.random() * 4.5, vy: 24 + Math.random() * 24 });
+    }
+    function syncHud() {
+      const el = (s) => container.querySelector(s);
+      if (el("#bf-score")) el("#bf-score").textContent = score;
+      if (el("#bf-lv")) el("#bf-lv").textContent = `Cấp ${tier + 1}: ${TIERS[tier].name}`;
+      if (el("#bf-hp")) el("#bf-hp").textContent = "❤️".repeat(Math.max(0, hp));
+      if (el("#bf-best")) el("#bf-best").textContent = best;
+    }
+
+    function update(dt) {
+      tSec += dt;
+      bubbles.forEach((b) => { b.y -= b.vy * dt; if (b.y < 10) { b.y = H - 10; b.x = Math.random() * W; } });
+      if (state !== "play") return;
+      if (shieldT > 0) shieldT = Math.max(0, shieldT - dt);
+      if (invulnT > 0) invulnT = Math.max(0, invulnT - dt);
+
+      const kSpd = 300;
+      if (keys.ArrowLeft || keys.KeyA) pl.tx -= kSpd * dt;
+      if (keys.ArrowRight || keys.KeyD) pl.tx += kSpd * dt;
+      if (keys.ArrowUp || keys.KeyW) pl.ty -= kSpd * dt;
+      if (keys.ArrowDown || keys.KeyS) pl.ty += kSpd * dt;
+      pl.tx = Math.max(30, Math.min(W - 30, pl.tx));
+      pl.ty = Math.max(36, Math.min(H - 42, pl.ty));
+
+      const dx = pl.tx - pl.x, dy = pl.ty - pl.y;
+      if (Math.abs(dx) > 2) pl.dir = dx >= 0 ? 1 : -1;
+      pl.x += dx * Math.min(1, dt * (shieldT > 0 ? 10 : 7.8));
+      pl.y += dy * Math.min(1, dt * (shieldT > 0 ? 10 : 7.8));
+      pl.wag += dt * 7;
+
+      if (pearls.length < 1 && Math.random() < 0.008) pearls.push({ x: 80 + Math.random() * (W - 160), y: H - 22, vy: -38 });
+      for (let i = pearls.length - 1; i >= 0; i--) {
+        const pr = pearls[i]; pr.y += pr.vy * dt;
+        if (Math.hypot(pl.x - pr.x, pl.y - pr.y) < TIERS[tier].r + 22) {
+          shieldT = 7.0; score += 45;
+          popups.push({ x: pr.x, y: pr.y, txt: "🫧 KHIÊN NGỌC TRAI!", col: "#67E8F9", life: 1.3 });
+          chord(soundOn(), [659, 880, 1174]); pearls.splice(i, 1); syncHud();
+        } else if (pr.y < -25) pearls.splice(i, 1);
+      }
+
+      const pr = TIERS[tier].r;
+      for (let i = npcs.length - 1; i >= 0; i--) {
+        const f = npcs[i]; f.x += f.vx * dt; f.wag += dt * 6;
+        if (f.x < -110 || f.x > W + 110) { npcs.splice(i, 1); continue; }
+        if (Math.hypot(pl.x - f.x, pl.y - f.y) < pr + f.r * 0.74) {
+          if (f.tier <= tier || shieldT > 0) {
+            const gain = 18 + f.tier * 22;
+            score += gain; if (score > best) { best = score; saveBest(best); }
+            popups.push({ x: f.x, y: f.y, txt: `😋 +${gain}`, col: "#FEF08A", life: 0.9 });
+            tone(soundOn(), 440, 820, 0.09, "sine", 0.14);
+            npcs.splice(i, 1);
+            const nextTier = TIERS.reduce((acc, t, idx) => (score >= t.need ? idx : acc), 0);
+            if (nextTier > tier) {
+              tier = nextTier;
+              popups.push({ x: pl.x, y: pl.y - 34, txt: `🌟 TIẾN HÓA: ${TIERS[tier].name}!`, col: "#34D399", life: 1.6 });
+              chord(soundOn(), [523, 659, 784, 1046]);
+            }
+            syncHud();
+          } else if (invulnT <= 0) {
+            hp -= 1; invulnT = 2.0;
+            popups.push({ x: pl.x, y: pl.y - 26, txt: "🦈 Á! Cá lớn cắn!", col: "#FDA4AF", life: 1.0 });
+            tone(soundOn(), 220, 110, 0.24, "sawtooth", 0.16);
+            if (hp <= 0) state = "over"; syncHud();
+          }
+        }
+      }
+      while (npcs.length < 13) spawnNpc();
+      for (let i = popups.length - 1; i >= 0; i--) { popups[i].y -= 42 * dt; popups[i].life -= dt; if (popups[i].life <= 0) popups.splice(i, 1); }
+    }
+
+    function drawRealFish(ctx, img, x, y, size, dir, wag, isDanger, isPlayer) {
+      ctx.save();
+      ctx.translate(x, y + Math.sin(wag) * 3.5);
+      if (isPlayer) {
+        ctx.strokeStyle = shieldT > 0 ? "#67E8F9" : "rgba(254,240,138,0.55)";
+        ctx.lineWidth = shieldT > 0 ? 4.5 : 2.5;
+        ctx.beginPath(); ctx.arc(0, 0, size * 0.56, 0, Math.PI * 2); ctx.stroke();
+      }
+      if (dir > 0) ctx.scale(-1, 1); // Lật theo đúng hướng bơi
+      if (imgOk(img)) {
+        ctx.shadowColor = isDanger ? "rgba(239,68,68,0.55)" : "rgba(12,74,110,0.45)";
+        ctx.shadowBlur = isDanger ? 14 : 8;
+        ctx.drawImage(img, -size / 2, -size / 2, size, size);
+      }
+      ctx.restore();
+      if (isDanger) {
+        ctx.fillStyle = "#FEF2F2"; ctx.strokeStyle = "#EF4444"; ctx.lineWidth = 2.5;
+        ctx.beginPath(); ctx.arc(x, y - size * 0.45 - 8, 12, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+        ctx.fillStyle = "#DC2626"; ctx.font = "900 15px sans-serif"; ctx.textAlign = "center"; ctx.textBaseline = "middle";
+        ctx.fillText("!", x, y - size * 0.45 - 7);
+      }
+    }
+
+    function render(ctx) {
+      const bfSc = BF_SCENES[sceneIdx] || BF_SCENES[0];
+      const sea = ctx.createLinearGradient(0, 0, 0, H);
+      sea.addColorStop(0, bfSc.c0); sea.addColorStop(0.4, bfSc.c1); sea.addColorStop(1, bfSc.c2);
+      ctx.fillStyle = sea; ctx.fillRect(0, 0, W, H);
+      // Tia sáng mặt trời xuyên đại dương
+      ctx.fillStyle = "rgba(255,255,255,0.08)";
+      for (let i = 0; i < 6; i++) {
+        ctx.beginPath(); ctx.moveTo(60 + i * 135, 0); ctx.lineTo(118 + i * 135, 0); ctx.lineTo(42 + i * 135, H); ctx.lineTo(-10 + i * 135, H); ctx.closePath(); ctx.fill();
+      }
+      // Đáy cát san hô & rong biển rực rỡ
+      const sand = ctx.createLinearGradient(0, H - 36, 0, H);
+      sand.addColorStop(0, "#FDE68A"); sand.addColorStop(1, "#D97706");
+      ctx.fillStyle = sand; ctx.fillRect(0, H - 24, W, 24);
+      if (imgOk(imgShell)) { ctx.drawImage(imgShell, 80, H - 46, 36, 36); ctx.drawImage(imgShell, 620, H - 44, 34, 34); }
+      for (let i = 0; i < 9; i++) {
+        const sx = 35 + i * 88;
+        ctx.strokeStyle = i % 3 === 0 ? "#10B981" : (i % 3 === 1 ? "#F472B6" : "#FB923C");
+        ctx.lineWidth = 7; ctx.lineCap = "round";
+        ctx.beginPath(); ctx.moveTo(sx, H - 18); ctx.quadraticCurveTo(sx + Math.sin(tSec * 2 + i) * 14, H - 56, sx + Math.cos(tSec * 1.7 + i) * 10, H - 82); ctx.stroke();
+      }
+
+      ctx.strokeStyle = "rgba(255,255,255,0.45)"; ctx.lineWidth = 1.6;
+      bubbles.forEach((b) => { ctx.beginPath(); ctx.arc(b.x, b.y, b.r, 0, Math.PI * 2); ctx.stroke(); });
+
+      pearls.forEach((pr) => {
+        if (imgOk(imgPearl)) ctx.drawImage(imgPearl, pr.x - 24, pr.y - 24, 48, 48);
+      });
+
+      npcs.forEach((f) => {
+        const danger = f.tier > tier && shieldT <= 0;
+        drawRealFish(ctx, f.img, f.x, f.y, f.size, f.dir, f.wag, danger, false);
+      });
+
+      if (invulnT <= 0 || Math.floor(invulnT * 10) % 2 === 0) {
+        const cur = TIERS[tier];
+        drawRealFish(ctx, cur.img, pl.x, pl.y, cur.size, pl.dir, pl.wag, false, true);
+      }
+
+      popups.forEach((p) => {
+        ctx.globalAlpha = Math.min(1, p.life * 1.4);
+        ctx.font = "900 20px sans-serif"; ctx.textAlign = "center";
+        ctx.strokeStyle = "#0F172A"; ctx.lineWidth = 4; ctx.strokeText(p.txt, p.x, p.y);
+        ctx.fillStyle = p.col; ctx.fillText(p.txt, p.x, p.y);
+      });
+      ctx.globalAlpha = 1;
+
+      if (state === "over") {
+        ctx.fillStyle = "rgba(12,74,110,0.82)"; ctx.fillRect(0, 0, W, H);
+        ctx.fillStyle = "#FFFFFF"; ctx.textAlign = "center"; ctx.font = "900 34px sans-serif";
+        ctx.fillText("🐟 HẾT TIM RỒI CHÚ CÁ NHỎ!", W / 2, H / 2 - 32);
+        ctx.fillStyle = "#FEF08A"; ctx.font = "900 22px sans-serif";
+        ctx.fillText(`Điểm số: ${score} · Kỷ lục: ${best} 🏆`, W / 2, H / 2 + 10);
+        ctx.fillStyle = "#BAE6FD"; ctx.font = "800 16px sans-serif";
+        ctx.fillText("Chạm màn hình để bơi ván mới nha!", W / 2, H / 2 + 48);
+      }
+    }
+
+    let canvas = null, ctx = null;
+    function loop(ts) {
+      if (!alive) return;
+      const dt = Math.min(0.05, (ts - (lastTs || ts)) / 1000);
+      lastTs = ts; update(dt);
+      if (ctx) render(ctx);
+      rafId = requestAnimationFrame(loop);
+    }
+
+    function renderShell() {
+      container.innerHTML = `<div class="k34-shell ap-shell">
+        <div class="k34-topbar">
+          <div class="k34-top-group">
+            ${DIFFS.map((d, i) => `<button class="k34-btn${diffIdx === i ? " is-primary" : ""}" data-bf="diff" data-i="${i}">${d.label}</button>`).join("")}
+            ${BF_SCENES.map((s, i) => `<button class="k34-btn${sceneIdx === i ? " is-primary" : ""}" data-bf="scene" data-i="${i}">${s.label}</button>`).join("")}
+          </div>
+          <div class="k34-top-group">
+            <span class="k34-badge is-gold">🐟 <b id="bf-score">${score}</b></span>
+            <span class="k34-badge"><b id="bf-lv">Cấp 1: ${TIERS[0].name}</b></span>
+            <span class="k34-badge"><b id="bf-hp">${"❤️".repeat(Math.max(0, hp))}</b></span>
+            <span class="k34-badge">🏆 <b id="bf-best">${best}</b></span>
+            <button class="k34-btn aa-bgm-btn${SH.isGameBgmOn() ? " is-on" : ""}" data-bf="bgm">${SH.isGameBgmOn() ? "🔊" : "🔇"}</button>
+            <button class="k34-btn" data-bf="reset">🔄 Chơi lại</button>
+          </div>
+        </div>
+        <div class="ap-stage" style="padding:12px;background:linear-gradient(180deg,#bae6fd,#38bdf8 30%,#0c4a6e);border:4px solid #ffffff;box-shadow:0 18px 36px rgba(12,74,110,0.3);">
+          <canvas id="bf-cv" width="${W}" height="${H}" style="width:100%;max-width:780px;height:auto;border-radius:22px;display:block;margin:0 auto;cursor:pointer;touch-action:none;box-shadow:0 12px 26px rgba(0,0,0,0.3);"></canvas>
+          <p style="text-align:center;color:#e0f2fe;font-weight:800;font-size:13.5px;margin:10px 0 0;">👆 Di chuột / chạm kéo để bơi ăn sinh vật nhỏ hơn, tiến hóa 5 cấp thành Cá Voi Thần! Né cá lớn có dấu ❗ nha!</p>
+        </div>
+      </div>`;
+      canvas = container.querySelector("#bf-cv");
+      ctx = canvas.getContext("2d");
+      const setTarget = (e) => { const r = canvas.getBoundingClientRect(); pl.tx = ((e.clientX - r.left) / r.width) * W; pl.ty = ((e.clientY - r.top) / r.height) * H; };
+      canvas.onpointermove = setTarget;
+      canvas.onpointerdown = (e) => { e.preventDefault(); if (state === "over") { resetGame(); renderShell(); return; } setTarget(e); };
+      syncHud();
+    }
+
+    container.onclick = (ev) => {
+      const b = ev.target.closest("[data-bf]");
+      if (!b) return;
+      const a = b.dataset.bf;
+      if (a === "diff") { diffIdx = Number(b.dataset.i) || 0; resetGame(); renderShell(); }
+      else if (a === "scene") { sceneIdx = Number(b.dataset.i) || 0; renderShell(); }
+      else if (a === "reset") { resetGame(); renderShell(); }
+      else if (a === "bgm") {
+        SH.toggleGameBgm(helpers);
+        if (SH.isGameBgmOn()) startThemeBgm("ocean_tropical", helpers); else stopThemeBgm();
+        renderShell();
+      }
+    };
+    const onKD = (e) => { keys[e.code] = true; };
+    const onKU = (e) => { keys[e.code] = false; };
+    window.addEventListener("keydown", onKD); window.addEventListener("keyup", onKU);
+    SH.setCleanup(() => { alive = false; cancelAnimationFrame(rafId); window.removeEventListener("keydown", onKD); window.removeEventListener("keyup", onKU); stopThemeBgm(); container.onclick = null; });
+    startThemeBgm("ocean_tropical", helpers);
+    resetGame();
+    renderShell();
+    rafId = requestAnimationFrame(loop);
+  }
+
+  REG.registerGame({
+    id: "kids34_zombie_defense",
+    family: true,
+    subject: "cungchoi",
+    kind: "zombie-defense",
+    mechanic: "match",
+    title: { vi: "Hoa Quả Nổi Giận (PvZ)", en: "Plants vs Goofy Zombies" },
+    tag: { vi: "Khu vườn sống động · 5 cây · Máy cắt cỏ", en: "Lush Garden · 5 Plants" },
+    desc: { vi: "Gom mặt trời trồng Hướng Dương, Đậu Xanh, Đậu Băng, Dừa Khiên & Bom Anh Đào bảo vệ ngôi nhà trước đội Zombie vui nhộn!", en: "Collect suns & plant heroes to defend your garden with lawnmowers!" },
+    bg: "#15803D", cardBg: "#DCFCE7", accent: "#16A34A", thumb: "/app/ui/ap_zombie_defense.svg", cursor: "🌻"
+  }, mountZombieDefense);
+
+  REG.registerGame({
+    id: "kids34_big_fish",
+    family: true,
+    subject: "cungchoi",
+    kind: "big-fish",
+    mechanic: "match",
+    title: { vi: "Cá Lớn Nuốt Cá Bé", en: "Big Fish Eat Small Fish" },
+    tag: { vi: "12 loài cá thật · 5 cấp Cá Voi Thần", en: "12 Real Sea Species · 5 Tiers" },
+    desc: { vi: "Bơi lội giữa rạn san hô ăn sinh vật biển nhỏ hơn để tiến hóa từ Cá Hề -> Cá Vàng -> Rùa Biển -> Cá Heo -> Cá Voi Thần!", en: "Swim in the coral reef and evolve across 5 real illustrated sea creatures!" },
+    bg: "#0284C7", cardBg: "#E0F2FE", accent: "#0EA5E9", thumb: "/app/ui/ap_big_fish.svg", cursor: "🐟"
+  }, mountBigFish);
+})();

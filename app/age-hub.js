@@ -70,8 +70,8 @@
       label: { vi: "Cả nhà cùng chơi", en: "Family Classics" },
       title: { vi: "Trò Chơi Phổ Biến · Cả Nhà Cùng Chơi", en: "Popular Classic Games for All Ages" },
       desc: {
-        vi: "16 siêu phẩm giải trí phổ biến nhất thế giới cho cả nhà & người lớn kèm 5 bản nhạc nền riêng: Bắn Bóng, Match-3, Pikachu Onet, Block Blast, 2048, Cờ Ca-rô, Cờ Lật Othello, Mạt Chược Đôi Hình, Dò Mìn, Rắn Săn Mồi, Phá Gạch, Chim Bay, Tetris, Ghép Dưa Hấu Suika, Đập Chuột Chũi & Lật Thẻ 3D!",
-        en: "16 world-famous classics with 5 custom BGM tracks: Bubble Shooter, Match-3, Onet Pikachu, Block Blast, 2048, Caro, Othello, Mahjong, Minesweeper, Snake, Brick Breaker, Flappy, Tetris, Suika Merge, Whack-a-Mole & 3D Memory Flip!"
+        vi: "23 siêu phẩm giải trí kinh điển cho cả nhà & người lớn kèm 5 bản nhạc nền riêng: Đào Vàng, Câu Cá, Hoa Quả Nổi Giận (PvZ), Cá Lớn Nuốt Cá Bé, Chém Hoa Quả, Nấm Mario, Bắn Máy Bay, Bắn Bóng, Match-3, Pikachu Onet, Block Blast, 2048, Cờ Ca-rô, Cờ Lật Othello, Mạt Chược, Dò Mìn, Rắn Săn Mồi, Phá Gạch, Chim Bay, Tetris, Suika, Đập Chuột & Lật Thẻ 3D!",
+        en: "23 world-famous classics: Gold Miner, Ocean Fishing, Plants vs Zombies, Big Fish Eat Small Fish, Fruit Slicer, Mario Adventure, Space Fighter, Bubble Shooter, Match-3, Onet, Block Blast, 2048, Caro, Othello, Mahjong, Minesweeper, Snake, Brick Breaker, Flappy, Tetris, Suika, Whack-a-Mole & 3D Memory!"
       },
       bg: "#FDF2F8",
       accent: "#EC4899",
@@ -156,6 +156,7 @@
       id: "kids45-curated",
       render: (helpers) => renderFilteredAgePack(helpers, AGE_GROUPS[2], [
         "kids45_maze", "kids45_patterns", "kids45_garden", "kids45_shape_builder",
+        "kids34_fishing", "kids34_big_fish", "kids34_fruit_ninja",
         "kids34_abc_trace", "kids34_math_fun", "kids34_jigsaw", "kids34_doctor", "kids34_storybook", "kids34_cooking", "kids34_sticker_draw", "kids34_sticker_album"
       ], true)
     });
@@ -163,6 +164,7 @@
       id: "kids56-curated",
       render: (helpers) => renderFilteredAgePack(helpers, AGE_GROUPS[3], [
         "kids56_clock", "kids56_spelling", "kids56_grade1_math", "kids56_space_science",
+        "kids34_gold_miner", "kids34_zombie_defense", "kids34_fruit_ninja", "kids34_big_fish",
         "kids45_maze", "kids45_patterns", "kids34_abc_trace", "kids34_math_fun", "kids34_jigsaw", "kids34_storybook", "kids34_sticker_album"
       ], false)
     });

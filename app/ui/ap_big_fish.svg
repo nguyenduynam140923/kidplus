@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240">
+  <defs>
+    <linearGradient id="bfBg" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#38BDF8"/><stop offset="55%" stop-color="#0284C7"/><stop offset="100%" stop-color="#0C4A6E"/></linearGradient>
+    <radialGradient id="bfHero" cx="40%" cy="35%" r="65%"><stop offset="0%" stop-color="#FDE047"/><stop offset="55%" stop-color="#FB923C"/><stop offset="100%" stop-color="#EA580C"/></radialGradient>
+  </defs>
+  <rect width="240" height="240" rx="44" fill="url(#bfBg)"/>
+  <!-- Light shafts & bubbles -->
+  <polygon points="48,0 96,0 44,240 0,240" fill="#FFFFFF" opacity="0.1"/>
+  <polygon points="140,0 186,0 132,240 90,240" fill="#FFFFFF" opacity="0.08"/>
+  <circle cx="192" cy="54" r="9" fill="none" stroke="#BAE6FD" stroke-width="2.5"/>
+  <circle cx="176" cy="76" r="5" fill="none" stroke="#BAE6FD" stroke-width="2"/>
+  <!-- Big Hero Fish -->
+  <g transform="translate(96,126)">
+    <polygon points="-38,0 -70,-28 -70,28" fill="#FACC15" stroke="#B45309" stroke-width="3"/>
+    <path d="M-12 -36 Q12 -60 28 -32 Z" fill="#FACC15" stroke="#B45309" stroke-width="3"/>
+    <ellipse rx="50" ry="36" fill="url(#bfHero)" stroke="#9A3412" stroke-width="3.5"/>
+    <path d="M-6 -35 Q6 0 -6 35" fill="none" stroke="#FFFFFF" stroke-width="10" opacity="0.88"/>
+    <circle cx="24" cy="-8" r="10" fill="#FFFFFF"/><circle cx="27" cy="-8" r="5" fill="#0F172A"/>
+    <path d="M36 6 Q46 12 36 18" fill="none" stroke="#7C2D12" stroke-width="3.5" stroke-linecap="round"/>
+  </g>
+  <!-- Cute tiny fish being chased -->
+  <g transform="translate(188,116)">
+    <polygon points="14,0 24,-8 24,8" fill="#F472B6"/>
+    <ellipse rx="15" ry="10" fill="#F472B6" stroke="#BE185D" stroke-width="2"/>
+    <circle cx="-6" cy="-2" r="3.5" fill="#FFFFFF"/><circle cx="-7" cy="-2" r="1.8" fill="#0F172A"/>
+  </g>
+  <g transform="translate(178,168)">
+    <polygon points="12,0 21,-7 21,7" fill="#34D399"/>
+    <ellipse rx="13" ry="9" fill="#34D399" stroke="#047857" stroke-width="2"/>
+    <circle cx="-5" cy="-2" r="3" fill="#FFFFFF"/><circle cx="-6" cy="-2" r="1.5" fill="#0F172A"/>
+  </g>
+</svg>
