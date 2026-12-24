@@ -163,7 +163,7 @@
       { label: "🌋 Hang Núi Lửa",sky0: "#7F1D1D", sky1: "#FDBA74", e0: "#7C2D12", e1: "#450A0A", e2: "#1C0505", grass: "#EA580C" }
     ];
     let diffIdx = 0, sceneIdx = 0, best = loadBest(), score = 0, level = 1, goal = 650, timeLeft = 75;
-    let tntCount = 3, strengthTime = 0, state = "play", alive = true, rafId = 0, lastTs = 0, animT = 0;
+    let tntCount = 3, strengthTime = 0, state = "play", alive = true, rafId = 0, lastTs = 0, animT = 0, shakeT = 0;
     let items = [], particles = [], popups = [];
     const hook = { ox: W / 2, oy: 108, angle: 0, dir: 1, len: 46, maxLen: 465, mode: "swing", caught: null };
     const soundOn = () => !helpers.soundOn || helpers.soundOn();
@@ -235,6 +235,7 @@
         particles.push({ x: hx, y: hy, vx: Math.cos(a) * s, vy: Math.sin(a) * s, r: 4 + Math.random() * 7, col: i % 2 ? "#F97316" : "#FEF08A", life: 0.6 });
       }
       popups.push({ x: hx, y: hy - 14, txt: "💥 BÙM! BAY ĐÁ!", col: "#FDE047", life: 1.0 });
+      shakeT = 0.32;
       hook.caught = null;
       noiseBurst(soundOn(), 0.3, 420, 0.32);
       syncHud();
@@ -252,6 +253,7 @@
       const el = (s) => container.querySelector(s);
       if (el("#gm-score")) el("#gm-score").textContent = score;
       if (el("#gm-goal")) el("#gm-goal").textContent = goal;
+      if (el("#gm-goal-fill")) el("#gm-goal-fill").style.width = Math.min(100, Math.round((score / Math.max(1, goal)) * 100)) + "%";
       if (el("#gm-lv")) el("#gm-lv").textContent = level;
       if (el("#gm-time")) el("#gm-time").textContent = Math.max(0, Math.ceil(timeLeft)) + "s";
       if (el("#gm-tnt")) el("#gm-tnt").textContent = tntCount;
@@ -260,6 +262,7 @@
 
     function update(dt) {
       animT += dt;
+      if (shakeT > 0) shakeT = Math.max(0, shakeT - dt);
       if (state !== "play") return;
       const df = DIFFS[diffIdx];
       timeLeft -= dt;
@@ -301,7 +304,7 @@
           hook.len = 46; hook.mode = "swing";
           if (hook.caught) {
             const it = hook.caught;
-            let gained = it.val, msg = `+${gained} 🪙`, col = "#FEF08A";
+            let gained = it.val, msg = `+${gained} 💰`, col = "#FEF08A";
             if (it.type === "bag") {
               const r = Math.random();
               if (r < 0.34) { strengthTime = 16; msg = "💪 NƯỚC TĂNG LỰC!"; col = "#34D399"; gained = 120; }
@@ -315,7 +318,7 @@
               const a = Math.random() * Math.PI * 2;
               particles.push({ x: hook.ox, y: hook.oy, vx: Math.cos(a) * 130, vy: Math.sin(a) * 130 - 40, r: 4 + Math.random() * 3, col, life: 0.6 });
             }
-            if (gained >= 250) chord(soundOn(), [587, 784, 1046]);
+            if (gained >= 250) { chord(soundOn(), [587, 784, 1046]); shakeT = 0.16; }
             else tone(soundOn(), 520, 760, 0.13, "sine", 0.14);
             hook.caught = null;
             syncHud();
@@ -428,6 +431,8 @@
     }
 
     function render(ctx) {
+      ctx.save();
+      if (shakeT > 0) ctx.translate((Math.random() - 0.5) * 10 * shakeT * 3, (Math.random() - 0.5) * 10 * shakeT * 3);
       // 1. Phông cảnh Hầm Mỏ nghệ thuật chi tiết cao + Phủ sắc cảnh (Mỏ Miền Tây / Động Băng / Hang Núi Lửa)
       const gmSc = GM_SCENES[sceneIdx] || GM_SCENES[0];
       if (imgOk(bgMine)) {
@@ -442,12 +447,18 @@
         earth.addColorStop(0, gmSc.e0); earth.addColorStop(0.45, gmSc.e1); earth.addColorStop(1, gmSc.e2);
         ctx.fillStyle = earth; ctx.fillRect(0, 122, W, H - 122);
       }
-      // Ánh đèn lồng mỏ lung linh theo nhịp thời gian
+      // Ánh đèn lồng mỏ lung linh & hạt bụi vàng lấp lánh trôi trong lòng mỏ!
       [62, W - 62].forEach((lx) => {
         const glow = ctx.createRadialGradient(lx, 158, 4, lx, 158, 72 + Math.sin(animT * 5) * 8);
-        glow.addColorStop(0, "rgba(254, 240, 138, 0.45)"); glow.addColorStop(1, "rgba(251, 146, 60, 0)");
+        glow.addColorStop(0, "rgba(254, 240, 138, 0.48)"); glow.addColorStop(1, "rgba(251, 146, 60, 0)");
         ctx.fillStyle = glow; ctx.beginPath(); ctx.arc(lx, 158, 82, 0, Math.PI * 2); ctx.fill();
       });
+      ctx.fillStyle = "rgba(254, 240, 138, 0.45)";
+      for (let m = 0; m < 12; m++) {
+        const mx = (m * 73 + Math.sin(animT + m) * 24) % W;
+        const my = 148 + ((m * 47 + animT * 12) % (H - 170));
+        ctx.beginPath(); ctx.arc(mx, my, 1.8 + (m % 2), 0, Math.PI * 2); ctx.fill();
+      }
 
       // 3. Trạm tời gỗ + Thợ mỏ đội mũ bảo hộ thật
       ctx.save();
@@ -498,6 +509,7 @@
         ctx.fillStyle = p.col; ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2); ctx.fill();
       });
       ctx.globalAlpha = 1;
+
       popups.forEach((p) => {
         ctx.globalAlpha = Math.min(1, p.life * 1.4);
         ctx.font = "900 22px sans-serif"; ctx.textAlign = "center";
@@ -517,10 +529,11 @@
         ctx.fillStyle = "#FFFFFF"; ctx.textAlign = "center"; ctx.font = "900 36px sans-serif";
         ctx.fillText(state === "levelclear" ? `🎉 QUA MÀN ${level}!` : "⏰ HẾT GIỜ ĐÀO VÀNG!", W / 2, H / 2 - 42);
         ctx.fillStyle = "#FDE047"; ctx.font = "900 22px sans-serif";
-        ctx.fillText(`Vàng đạt được: ${score} / Mục tiêu: ${goal} 🪙`, W / 2, H / 2 + 4);
+        ctx.fillText(`Vàng đạt được: ${score} / Mục tiêu: ${goal} 💰`, W / 2, H / 2 + 4);
         ctx.fillStyle = "#BAE6FD"; ctx.font = "800 17px sans-serif";
         ctx.fillText(state === "levelclear" ? "Chạm màn hình để sang Màn tiếp theo!" : "Chạm màn hình để thử sức đào thật nhiều vàng nha!", W / 2, H / 2 + 44);
       }
+      ctx.restore();
     }
 
     let canvas = null, ctx = null;
@@ -542,20 +555,25 @@
             ${GM_SCENES.map((s, i) => `<button class="k34-btn${sceneIdx === i ? " is-primary" : ""}" data-gm="scene" data-i="${i}">${s.label}</button>`).join("")}
           </div>
           <div class="k34-top-group">
-            <span class="k34-badge is-gold">🪙 <b id="gm-score">${score}</b> / <b id="gm-goal">${goal}</b></span>
-            <span class="k34-badge">⛰️ Màn <b id="gm-lv">${level}</b></span>
-            <span class="k34-badge">⏱️ <b id="gm-time">${Math.ceil(timeLeft)}s</b></span>
-            <span class="k34-badge">🏆 <b id="gm-best">${best}</b></span>
-            <button class="k34-btn aa-bgm-btn${SH.isGameBgmOn() ? " is-on" : ""}" data-gm="bgm">${SH.isGameBgmOn() ? "🔊" : "🔇"}</button>
+            <button class="k34-btn aa-bgm-btn${SH.isGameBgmOn() ? " is-on" : ""}" data-gm="bgm">${SH.isGameBgmOn() ? "🔊 Nhạc" : "🔇 Tắt"}</button>
             <button class="k34-btn" data-gm="reset">🔄 Chơi lại</button>
           </div>
         </div>
-        <div class="ap-stage" style="padding:12px;background:linear-gradient(180deg,#fef3c7,#fde68a 42%,#78350f);border:4px solid #ffffff;box-shadow:0 18px 36px rgba(120,53,15,0.28);">
-          <canvas id="gm-cv" width="${W}" height="${H}" style="width:100%;max-width:780px;height:auto;border-radius:22px;display:block;margin:0 auto;cursor:pointer;touch-action:none;box-shadow:0 12px 26px rgba(0,0,0,0.34);"></canvas>
-          <div style="display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:12px;">
-            <button class="k34-btn is-primary" style="font-size:16px;padding:10px 24px;" data-gm="shoot">🪝 THẢ MÓC ĐÀO VÀNG! (Space)</button>
-            <button class="k34-btn" style="background:#fff7ed;border-color:#f97316;color:#9a3412;" data-gm="tnt">💣 Ném Mìn TNT (<b id="gm-tnt">${tntCount}</b>)</button>
-            <button class="k34-btn" style="background:#dcfce7;border-color:#22c55e;color:#166534;" data-gm="str">💪 Tăng Lực Kéo (150🪙)</button>
+        <div class="ap-stage v9-frame-mine">
+          <div class="v9-hud-ribbon is-mine">
+            <div class="v9-prog-wrap">
+              <span>💰 Mục tiêu vàng: <b id="gm-score">${score}</b> / <b id="gm-goal">${goal}</b></span>
+              <div class="v9-prog-track"><i id="gm-goal-fill" style="width:${Math.min(100, Math.round((score / Math.max(1, goal)) * 100))}%"></i></div>
+            </div>
+            <span class="v9-pill">⛰️ Màn <b id="gm-lv">${level}</b></span>
+            <span class="v9-pill">⏱️ <b id="gm-time">${Math.ceil(timeLeft)}s</b></span>
+            <span class="v9-pill">🏆 <b id="gm-best">${best}</b></span>
+          </div>
+          <canvas id="gm-cv" width="${W}" height="${H}" class="v9-canvas"></canvas>
+          <div class="v9-ctrl-bar">
+            <button class="k34-btn is-primary v9-big-cta" data-gm="shoot">⛏️ THẢ MÓC ĐÀO VÀNG! (Space)</button>
+            <button class="k34-btn v9-tnt-btn" data-gm="tnt">💣 Ném Mìn TNT (<b id="gm-tnt">${tntCount}</b>)</button>
+            <button class="k34-btn v9-str-btn" data-gm="str">💪 Tăng Lực Kéo (150💰)</button>
           </div>
         </div>
       </div>`;
@@ -681,6 +699,9 @@
       const el = (s) => container.querySelector(s);
       if (el("#fi-score")) el("#fi-score").textContent = score;
       if (el("#fi-cnt")) el("#fi-cnt").textContent = caughtCount;
+      if (el("#fi-combo")) {
+        el("#fi-combo").textContent = combo >= 2 ? `🔥 Combo x${combo >= 3 ? 2 : 1}` : "🎣 Sẵn sàng";
+      }
       if (el("#fi-time")) el("#fi-time").textContent = Math.max(0, Math.ceil(timeLeft)) + "s";
       if (el("#fi-best")) el("#fi-best").textContent = best;
     }
@@ -771,6 +792,14 @@
       }
       if (imgOk(imgPalm)) ctx.drawImage(imgPalm, 2, 34, 78, 86);
       if (imgOk(imgShell)) { ctx.drawImage(imgShell, 650, H - 52, 38, 38); ctx.drawImage(imgShell, 148, H - 48, 32, 32); }
+      // Đàn hải âu trắng chao lượn trên bầu trời biển đảo!
+      ctx.strokeStyle = sceneIdx === 2 ? "rgba(224,242,254,0.6)" : "rgba(255,255,255,0.92)"; ctx.lineWidth = 2.4; ctx.lineCap = "round";
+      for (let g = 0; g < 3; g++) {
+        const gx = ((waveT * (32 + g * 9) + g * 230) % (W + 80)) - 40;
+        const gy = 30 + g * 18 + Math.sin(waveT * 4 + g) * 5;
+        const wing = Math.sin(waveT * 7 + g * 2) * 5;
+        ctx.beginPath(); ctx.moveTo(gx - 10, gy + wing); ctx.quadraticCurveTo(gx - 4, gy - 5, gx, gy); ctx.quadraticCurveTo(gx + 4, gy - 5, gx + 10, gy + wing); ctx.stroke();
+      }
 
       // Bong bóng nước
       ctx.strokeStyle = "rgba(255,255,255,0.48)"; ctx.lineWidth = 1.6;
@@ -853,20 +882,23 @@
             ${FI_SCENES.map((s, i) => `<button class="k34-btn${sceneIdx === i ? " is-primary" : ""}" data-fi="scene" data-i="${i}">${s.label}</button>`).join("")}
           </div>
           <div class="k34-top-group">
-            <span class="k34-badge is-gold">⭐ <b id="fi-score">${score}</b></span>
-            <span class="k34-badge">🐟 <b id="fi-cnt">${caughtCount}</b> con</span>
-            <span class="k34-badge">⏱️ <b id="fi-time">${Math.ceil(timeLeft)}s</b></span>
-            <span class="k34-badge">🏆 <b id="fi-best">${best}</b></span>
-            <button class="k34-btn aa-bgm-btn${SH.isGameBgmOn() ? " is-on" : ""}" data-fi="bgm">${SH.isGameBgmOn() ? "🔊" : "🔇"}</button>
+            <button class="k34-btn aa-bgm-btn${SH.isGameBgmOn() ? " is-on" : ""}" data-fi="bgm">${SH.isGameBgmOn() ? "🔊 Nhạc" : "🔇 Tắt"}</button>
             <button class="k34-btn" data-fi="reset">🔄 Chơi lại</button>
           </div>
         </div>
-        <div class="ap-stage" style="padding:12px;background:linear-gradient(180deg,#e0f2fe,#bae6fd 35%,#0369a1);border:4px solid #ffffff;box-shadow:0 18px 36px rgba(3,105,161,0.28);">
-          <canvas id="fi-cv" width="${W}" height="${H}" style="width:100%;max-width:780px;height:auto;border-radius:22px;display:block;margin:0 auto;cursor:pointer;touch-action:none;box-shadow:0 12px 26px rgba(0,0,0,0.28);"></canvas>
-          <div style="display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:12px;">
-            <button class="k34-btn" data-fi="left">◀ Lái Trái</button>
-            <button class="k34-btn is-primary" style="font-size:16px;padding:10px 26px;" data-fi="cast">🎣 THẢ CÂU NGAY!</button>
-            <button class="k34-btn" data-fi="right">Lái Phải ▶</button>
+        <div class="ap-stage v9-frame-ocean">
+          <div class="v9-hud-ribbon is-ocean">
+            <span class="v9-pill">⭐ Điểm: <b id="fi-score">${score}</b></span>
+            <span class="v9-pill">🐟 Đã câu: <b id="fi-cnt">${caughtCount}</b> con</span>
+            <span class="v9-pill is-hot" id="fi-combo">🎣 Sẵn sàng</span>
+            <span class="v9-pill">⏱️ <b id="fi-time">${Math.ceil(timeLeft)}s</b></span>
+            <span class="v9-pill">🏆 <b id="fi-best">${best}</b></span>
+          </div>
+          <canvas id="fi-cv" width="${W}" height="${H}" class="v9-canvas"></canvas>
+          <div class="v9-ctrl-bar">
+            <button class="k34-btn v9-nav-btn" data-fi="left">◀ Lái Trái</button>
+            <button class="k34-btn is-primary v9-big-cta" data-fi="cast">🎣 THẢ CÂU NGAY!</button>
+            <button class="k34-btn v9-nav-btn" data-fi="right">Lái Phải ▶</button>
           </div>
         </div>
       </div>`;
@@ -941,8 +973,8 @@
       { label: "🌸 Vườn Anh Đào", c0: "#BE185D", c1: "#9D174D", c2: "#500724" },
       { label: "🌴 Bãi Biển Xanh", c0: "#0284C7", c1: "#0369A1", c2: "#0C4A6E" }
     ];
-    let diffIdx = 0, sceneIdx = 0, best = loadBest(), score = 0, hp = 5, state = "play", freezeT = 0, spawnT = 0.5;
-    let objs = [], halves = [], splashes = [], drops = [], popups = [], trail = [];
+    let diffIdx = 0, sceneIdx = 0, best = loadBest(), score = 0, hp = 5, state = "play", freezeT = 0, spawnT = 0.5, shakeT = 0;
+    let objs = [], halves = [], splashes = [], drops = [], popups = [], trail = [], cutFlashes = [];
     let slicing = false, comboSlice = 0, comboTimer = 0, alive = true, rafId = 0, lastTs = 0;
     const soundOn = () => !helpers.soundOn || helpers.soundOn();
 
@@ -982,7 +1014,7 @@
         if (Math.hypot(x - o.x, y - o.y) <= o.r + 18) {
           objs.splice(i, 1);
           if (o.bomb) {
-            hp -= 1; noiseBurst(soundOn(), 0.34, 310, 0.34);
+            hp -= 1; shakeT = 0.35; noiseBurst(soundOn(), 0.34, 310, 0.34);
             for (let k = 0; k < 28; k++) {
               const a = Math.random() * Math.PI * 2;
               drops.push({ x: o.x, y: o.y, vx: Math.cos(a) * 250, vy: Math.sin(a) * 250, r: 6, col: k % 2 ? "#EF4444" : "#FDE047", life: 0.65 });
@@ -1001,6 +1033,8 @@
               tone(soundOn(), 640 + comboSlice * 75, 1020 + comboSlice * 60, 0.09, "triangle", 0.13);
             }
             score += o.pts; if (score > best) { best = score; saveBest(best); }
+            // Vệt chém sáng loáng ngang qua tâm quả vừa bổ đôi!
+            cutFlashes.push({ x: o.x, y: o.y, ang: (Math.random() - 0.5) * 1.1, life: 0.24 });
             // Bổ đôi thành 2 nửa RUỘT QUẢ THẬT xoay tung!
             halves.push({ ...o, side: -1, vx: o.vx - 110, vy: o.vy - 45, vr: -5.8, life: 1.45 });
             halves.push({ ...o, side: 1,  vx: o.vx + 110, vy: o.vy - 45, vr: 5.8,  life: 1.45 });
@@ -1016,6 +1050,8 @@
     }
 
     function update(dt) {
+      if (shakeT > 0) shakeT = Math.max(0, shakeT - dt);
+      for (let i = cutFlashes.length - 1; i >= 0; i--) { cutFlashes[i].life -= dt; if (cutFlashes[i].life <= 0) cutFlashes.splice(i, 1); }
       const slow = freezeT > 0 ? 0.46 : 1.0;
       if (freezeT > 0) freezeT = Math.max(0, freezeT - dt);
       const edt = dt * slow, g = DIFFS[diffIdx].grav;
@@ -1050,6 +1086,14 @@
       for (let i = splashes.length - 1; i >= 0; i--) { splashes[i].life -= dt; if (splashes[i].life <= 0) splashes.splice(i, 1); }
       for (let i = drops.length - 1; i >= 0; i--) { const d = drops[i]; d.x += d.vx * dt; d.y += d.vy * dt; d.vy += 380 * dt; d.life -= dt; if (d.life <= 0) drops.splice(i, 1); }
       for (let i = trail.length - 1; i >= 0; i--) { trail[i].life -= dt; if (trail[i].life <= 0) trail.splice(i, 1); }
+      // Tia lửa xì xèo bay ra từ ngòi nổ của bom khi đang bay
+      if (state === "play") {
+        objs.forEach((o) => {
+          if (o.bomb && Math.random() < 0.45) {
+            drops.push({ x: o.x + 14, y: o.y - o.r - 4, vx: (Math.random() - 0.5) * 70, vy: -50 - Math.random() * 50, r: 2.5, col: "#FEF08A", life: 0.22 });
+          }
+        });
+      }
       for (let i = popups.length - 1; i >= 0; i--) { popups[i].y -= 44 * dt; popups[i].life -= dt; if (popups[i].life <= 0) popups.splice(i, 1); }
     }
 
@@ -1088,6 +1132,8 @@
     }
 
     function render(ctx) {
+      ctx.save();
+      if (shakeT > 0) ctx.translate((Math.random() - 0.5) * 12 * shakeT * 3, (Math.random() - 0.5) * 12 * shakeT * 3);
       // Phông cảnh Võ Đường Gỗ Nhật / Vườn Anh Đào / Bãi Biển Nhiệt Đới cực sống động!
       const bgPick = sceneIdx === 2 ? bgBeach : bgDojo;
       if (imgOk(bgPick)) {
@@ -1143,6 +1189,15 @@
         }
       }
 
+      // Vệt chớp ánh kiếm trắng vàng chói lòa ngay vết bổ quả
+      cutFlashes.forEach((cf) => {
+        ctx.save(); ctx.translate(cf.x, cf.y); ctx.rotate(cf.ang);
+        ctx.globalAlpha = Math.min(1, cf.life * 4.5);
+        ctx.strokeStyle = "#FFFFFF"; ctx.lineWidth = 5; ctx.shadowColor = "#FEF08A"; ctx.shadowBlur = 14;
+        ctx.beginPath(); ctx.moveTo(-64, 0); ctx.lineTo(64, 0); ctx.stroke();
+        ctx.restore();
+      });
+
       popups.forEach((p) => {
         ctx.globalAlpha = Math.min(1, p.life * 1.4);
         ctx.font = "900 24px sans-serif"; ctx.textAlign = "center";
@@ -1160,6 +1215,7 @@
         ctx.fillStyle = "#BAE6FD"; ctx.font = "800 16px sans-serif";
         ctx.fillText("Chạm màn hình để chém hoa quả ván mới nha!", W / 2, H / 2 + 46);
       }
+      ctx.restore();
     }
 
     let canvas = null, ctx = null;
@@ -1180,16 +1236,18 @@
             ${FN_SCENES.map((s, i) => `<button class="k34-btn${sceneIdx === i ? " is-primary" : ""}" data-fn="scene" data-i="${i}">${s.label}</button>`).join("")}
           </div>
           <div class="k34-top-group">
-            <span class="k34-badge is-gold">🍉 <b id="fn-score">${score}</b></span>
-            <span class="k34-badge"><b id="fn-hp">${"❤️".repeat(Math.max(0, hp))}</b></span>
-            <span class="k34-badge">🏆 <b id="fn-best">${best}</b></span>
-            <button class="k34-btn aa-bgm-btn${SH.isGameBgmOn() ? " is-on" : ""}" data-fn="bgm">${SH.isGameBgmOn() ? "🔊" : "🔇"}</button>
+            <button class="k34-btn aa-bgm-btn${SH.isGameBgmOn() ? " is-on" : ""}" data-fn="bgm">${SH.isGameBgmOn() ? "🔊 Nhạc" : "🔇 Tắt"}</button>
             <button class="k34-btn" data-fn="reset">🔄 Chơi lại</button>
           </div>
         </div>
-        <div class="ap-stage" style="padding:12px;background:linear-gradient(180deg,#ffedd5,#fed7aa 30%,#7c2d12);border:4px solid #ffffff;box-shadow:0 18px 36px rgba(124,45,18,0.28);">
-          <canvas id="fn-cv" width="${W}" height="${H}" style="width:100%;max-width:780px;height:auto;border-radius:22px;display:block;margin:0 auto;cursor:crosshair;touch-action:none;box-shadow:0 12px 26px rgba(0,0,0,0.34);"></canvas>
-          <p style="text-align:center;color:#fef3c7;font-weight:800;font-size:13.5px;margin:10px 0 0;">⚔️ Vuốt ngón tay hoặc rê chuột chém đôi hoa quả thật để ăn Combo x3 x4 — Tránh bom 💣 nha!</p>
+        <div class="ap-stage v9-frame-dojo">
+          <div class="v9-hud-ribbon is-dojo">
+            <span class="v9-pill">🍉 Điểm: <b id="fn-score">${score}</b></span>
+            <span class="v9-pill"><b id="fn-hp">${"❤️".repeat(Math.max(0, hp))}</b></span>
+            <span class="v9-pill">🏆 Kỷ lục: <b id="fn-best">${best}</b></span>
+          </div>
+          <canvas id="fn-cv" width="${W}" height="${H}" class="v9-canvas" style="cursor:crosshair;"></canvas>
+          <p class="v9-tip">⚔️ Vuốt kiếm cầu vồng chém đôi hoa quả thật tạo Combo x3 x4 — Ăn 🍌 Chuối Băng làm chậm thời gian, né Bom 💣 nha!</p>
         </div>
       </div>`;
       canvas = container.querySelector("#fn-cv");

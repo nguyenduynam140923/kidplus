@@ -549,14 +549,17 @@
         ctx.fillStyle = "#1E293B"; ctx.beginPath(); ctx.arc(fx + 75, 360, 22, Math.PI, 0); ctx.fill();
       }
 
-      // Xu lơ lửng xoay sáng
+      // Xu lơ lửng xoay sáng lấp lánh 3D
       coins.forEach((cn) => {
         if (cn.taken) return;
         const cx = cn.x - camX;
         if (cx < -20 || cx > W + 20) return;
         const wScale = Math.max(0.28, Math.abs(Math.cos(cn.phase)));
+        const bob = Math.sin(cn.phase * 1.4) * 3;
         ctx.fillStyle = "#FACC15"; ctx.strokeStyle = "#B45309"; ctx.lineWidth = 2.5;
-        ctx.beginPath(); ctx.ellipse(cx, cn.y, 12 * wScale, 15, 0, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+        ctx.beginPath(); ctx.ellipse(cx, cn.y + bob, 12 * wScale, 15, 0, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+        ctx.fillStyle = "#FEF9C3";
+        ctx.beginPath(); ctx.ellipse(cx - 2 * wScale, cn.y + bob - 4, 4 * wScale, 6, 0, 0, Math.PI * 2); ctx.fill();
       });
 
       // Nấm & Sao
@@ -647,8 +650,8 @@
           <span class="ap-hud-pill is-gold" id="mq-score">🪙 0 · ⭐ 0</span>
           <button class="kw-btn-lg is-green" id="mq-next-btn" data-mq="next-lvl" style="display:none;padding:6px 16px;font-size:14px">🚩 Sang Màn Tiếp Theo ➡️</button>
         </div>
-        <div class="ap-arc-wrap">
-          <canvas id="ap-mq-cv" class="ap-arc-cv" width="${W}" height="${H}"></canvas>
+        <div class="ap-arc-wrap v9-frame-mario">
+          <canvas id="ap-mq-cv" class="ap-arc-cv v9-canvas" width="${W}" height="${H}"></canvas>
         </div>
         <div class="ap-arc-pads">
           <div class="ap-pad-left">
@@ -685,7 +688,14 @@
       else if (act === "diff") { diffIdx = Number(btn.dataset.i) || 0; buildLevel(false); renderShell(); }
       else if (act === "reset") { buildLevel(false); renderShell(); }
       else if (act === "next-lvl") { lvlIdx = (lvlIdx + 1) % LEVELS.length; buildLevel(true); renderShell(); }
-      else if (act === "bgm") { SH.toggleGameBgm(helpers); renderShell(); }
+      else if (act === "bgm") {
+        SH.toggleGameBgm(helpers);
+        if (window.KIDPLUS_ARCADE_AUDIO) {
+          if (SH.isGameBgmOn()) window.KIDPLUS_ARCADE_AUDIO.start("mario_kingdom", helpers, SH.isGameBgmOn);
+          else window.KIDPLUS_ARCADE_AUDIO.stop();
+        }
+        renderShell();
+      }
     };
 
     const onKeyDown = (ev) => {
@@ -703,9 +713,15 @@
       window.removeEventListener("keydown", onKeyDown);
       window.removeEventListener("keyup", onKeyUp);
       SH.stopGameBgm();
+      if (window.KIDPLUS_ARCADE_AUDIO) window.KIDPLUS_ARCADE_AUDIO.stop();
       container.onclick = null;
     });
-    SH.startGameBgm(helpers, "arcade");
+    if (window.KIDPLUS_ARCADE_AUDIO) {
+      SH.stopGameBgm();
+      window.KIDPLUS_ARCADE_AUDIO.start("mario_kingdom", helpers, SH.isGameBgmOn);
+    } else {
+      SH.startGameBgm(helpers, "arcade");
+    }
     buildLevel(false);
     renderShell();
     rafId = requestAnimationFrame(loop);

@@ -685,8 +685,8 @@
       { label: "🌌 Đại Dương Sâu",c0: "#1D4ED8", c1: "#1E1B4B", c2: "#020617" }
     ];
     let diffIdx = 0, sceneIdx = 0, best = loadBest(), score = 0, hp = 4, tier = 0, shieldT = 0, invulnT = 0, state = "play";
-    const pl = { x: W / 2, y: H / 2, tx: W / 2, ty: H / 2, dir: 1, wag: 0 };
-    let npcs = [], pearls = [], bubbles = [], popups = [], keys = {};
+    const pl = { x: W / 2, y: H / 2, tx: W / 2, ty: H / 2, dir: 1, wag: 0, pitch: 0 };
+    let npcs = [], pearls = [], bubbles = [], tailBubbles = [], evoRings = [], popups = [], keys = {};
     let alive = true, rafId = 0, lastTs = 0, tSec = 0;
     const soundOn = () => !helpers.soundOn || helpers.soundOn();
 
@@ -707,8 +707,8 @@
 
     function resetGame() {
       score = 0; hp = DIFFS[diffIdx].hp; tier = 0; shieldT = 0; invulnT = 1.6; state = "play";
-      pl.x = W / 2; pl.y = H / 2; pl.tx = W / 2; pl.ty = H / 2; pl.dir = 1;
-      npcs = []; pearls = []; popups = []; bubbles = [];
+      pl.x = W / 2; pl.y = H / 2; pl.tx = W / 2; pl.ty = H / 2; pl.dir = 1; pl.pitch = 0;
+      npcs = []; pearls = []; popups = []; bubbles = []; tailBubbles = []; evoRings = [];
       for (let i = 0; i < 11; i++) spawnNpc();
       for (let i = 0; i < 22; i++) bubbles.push({ x: Math.random() * W, y: Math.random() * H, r: 2 + Math.random() * 4.5, vy: 24 + Math.random() * 24 });
     }
@@ -718,6 +718,11 @@
       if (el("#bf-lv")) el("#bf-lv").textContent = `Cấp ${tier + 1}: ${TIERS[tier].name}`;
       if (el("#bf-hp")) el("#bf-hp").textContent = "❤️".repeat(Math.max(0, hp));
       if (el("#bf-best")) el("#bf-best").textContent = best;
+      const curNeed = TIERS[tier].need;
+      const nxt = TIERS[tier + 1];
+      const pct = nxt ? Math.min(100, Math.max(4, Math.round(((score - curNeed) / Math.max(1, nxt.need - curNeed)) * 100))) : 100;
+      if (el("#bf-evo-fill")) el("#bf-evo-fill").style.width = pct + "%";
+      if (el("#bf-evo-lbl")) el("#bf-evo-lbl").textContent = nxt ? `Tiến hóa → ${nxt.name} (${score}/${nxt.need})` : "👑 Đạt đỉnh Cá Voi Thần!";
     }
 
     function update(dt) {
@@ -737,9 +742,23 @@
 
       const dx = pl.tx - pl.x, dy = pl.ty - pl.y;
       if (Math.abs(dx) > 2) pl.dir = dx >= 0 ? 1 : -1;
+      const targetPitch = Math.max(-0.42, Math.min(0.42, dy * 0.0045)) * pl.dir;
+      pl.pitch += (targetPitch - pl.pitch) * Math.min(1, dt * 10);
       pl.x += dx * Math.min(1, dt * (shieldT > 0 ? 10 : 7.8));
       pl.y += dy * Math.min(1, dt * (shieldT > 0 ? 10 : 7.8));
       pl.wag += dt * 7;
+      if (Math.hypot(dx, dy) > 12 && Math.random() < 0.42) {
+        const tailX = pl.x - pl.dir * (TIERS[tier].r * 0.95);
+        tailBubbles.push({ x: tailX, y: pl.y + (Math.random() - 0.5) * 10, r: 2.2 + Math.random() * 3.2, life: 0.75 });
+      }
+      for (let i = tailBubbles.length - 1; i >= 0; i--) {
+        tailBubbles[i].y -= 32 * dt; tailBubbles[i].life -= dt;
+        if (tailBubbles[i].life <= 0) tailBubbles.splice(i, 1);
+      }
+      for (let i = evoRings.length - 1; i >= 0; i--) {
+        evoRings[i].r += 240 * dt; evoRings[i].life -= dt;
+        if (evoRings[i].life <= 0) evoRings.splice(i, 1);
+      }
 
       if (pearls.length < 1 && Math.random() < 0.008) pearls.push({ x: 80 + Math.random() * (W - 160), y: H - 22, vy: -38 });
       for (let i = pearls.length - 1; i >= 0; i--) {
@@ -765,6 +784,7 @@
             const nextTier = TIERS.reduce((acc, t, idx) => (score >= t.need ? idx : acc), 0);
             if (nextTier > tier) {
               tier = nextTier;
+              evoRings.push({ x: pl.x, y: pl.y, r: 22, life: 0.72 });
               popups.push({ x: pl.x, y: pl.y - 34, txt: `🌟 TIẾN HÓA: ${TIERS[tier].name}!`, col: "#34D399", life: 1.6 });
               chord(soundOn(), [523, 659, 784, 1046]);
             }
@@ -781,11 +801,16 @@
       for (let i = popups.length - 1; i >= 0; i--) { popups[i].y -= 42 * dt; popups[i].life -= dt; if (popups[i].life <= 0) popups.splice(i, 1); }
     }
 
-    function drawRealFish(ctx, img, x, y, size, dir, wag, isDanger, isPlayer) {
+    function drawRealFish(ctx, img, x, y, size, dir, wag, isDanger, isPlayer, pitch) {
       ctx.save();
       ctx.translate(x, y + Math.sin(wag) * 3.5);
       if (isPlayer) {
-        ctx.strokeStyle = shieldT > 0 ? "#67E8F9" : "rgba(254,240,138,0.55)";
+        if (pitch) ctx.rotate(pitch);
+        const aura = ctx.createRadialGradient(0, 0, size * 0.2, 0, 0, size * 0.62);
+        aura.addColorStop(0, shieldT > 0 ? "rgba(103,232,249,0.28)" : "rgba(254,240,138,0.18)");
+        aura.addColorStop(1, "rgba(255,255,255,0)");
+        ctx.fillStyle = aura; ctx.beginPath(); ctx.arc(0, 0, size * 0.62, 0, Math.PI * 2); ctx.fill();
+        ctx.strokeStyle = shieldT > 0 ? "#67E8F9" : "rgba(254,240,138,0.68)";
         ctx.lineWidth = shieldT > 0 ? 4.5 : 2.5;
         ctx.beginPath(); ctx.arc(0, 0, size * 0.56, 0, Math.PI * 2); ctx.stroke();
       }
@@ -819,6 +844,16 @@
 
       ctx.strokeStyle = "rgba(255,255,255,0.45)"; ctx.lineWidth = 1.6;
       bubbles.forEach((b) => { ctx.beginPath(); ctx.arc(b.x, b.y, b.r, 0, Math.PI * 2); ctx.stroke(); });
+      tailBubbles.forEach((b) => {
+        ctx.save(); ctx.globalAlpha = Math.max(0, b.life * 1.1);
+        ctx.fillStyle = "rgba(224,242,254,0.75)";
+        ctx.beginPath(); ctx.arc(b.x, b.y, b.r, 0, Math.PI * 2); ctx.fill(); ctx.restore();
+      });
+      evoRings.forEach((rg) => {
+        ctx.save(); ctx.globalAlpha = Math.max(0, rg.life * 1.4);
+        ctx.strokeStyle = "#FDE047"; ctx.lineWidth = 6; ctx.shadowColor = "#34D399"; ctx.shadowBlur = 16;
+        ctx.beginPath(); ctx.arc(rg.x, rg.y, rg.r, 0, Math.PI * 2); ctx.stroke(); ctx.restore();
+      });
 
       pearls.forEach((pr) => {
         if (imgOk(imgPearl)) ctx.drawImage(imgPearl, pr.x - 24, pr.y - 24, 48, 48);
@@ -826,12 +861,12 @@
 
       npcs.forEach((f) => {
         const danger = f.tier > tier && shieldT <= 0;
-        drawRealFish(ctx, f.img, f.x, f.y, f.size, f.dir, f.wag, danger, false);
+        drawRealFish(ctx, f.img, f.x, f.y, f.size, f.dir, f.wag, danger, false, 0);
       });
 
       if (invulnT <= 0 || Math.floor(invulnT * 10) % 2 === 0) {
         const cur = TIERS[tier];
-        drawRealFish(ctx, cur.img, pl.x, pl.y, cur.size, pl.dir, pl.wag, false, true);
+        drawRealFish(ctx, cur.img, pl.x, pl.y, cur.size, pl.dir, pl.wag, false, true, pl.pitch);
       }
 
       popups.forEach((p) => {
@@ -870,17 +905,23 @@
             ${BF_SCENES.map((s, i) => `<button class="k34-btn${sceneIdx === i ? " is-primary" : ""}" data-bf="scene" data-i="${i}">${s.label}</button>`).join("")}
           </div>
           <div class="k34-top-group">
-            <span class="k34-badge is-gold">🐟 <b id="bf-score">${score}</b></span>
-            <span class="k34-badge"><b id="bf-lv">Cấp 1: ${TIERS[0].name}</b></span>
-            <span class="k34-badge"><b id="bf-hp">${"❤️".repeat(Math.max(0, hp))}</b></span>
-            <span class="k34-badge">🏆 <b id="bf-best">${best}</b></span>
-            <button class="k34-btn aa-bgm-btn${SH.isGameBgmOn() ? " is-on" : ""}" data-bf="bgm">${SH.isGameBgmOn() ? "🔊" : "🔇"}</button>
+            <button class="k34-btn aa-bgm-btn${SH.isGameBgmOn() ? " is-on" : ""}" data-bf="bgm">${SH.isGameBgmOn() ? "🔊 Nhạc" : "🔇 Tắt"}</button>
             <button class="k34-btn" data-bf="reset">🔄 Chơi lại</button>
           </div>
         </div>
-        <div class="ap-stage" style="padding:12px;background:linear-gradient(180deg,#bae6fd,#38bdf8 30%,#0c4a6e);border:4px solid #ffffff;box-shadow:0 18px 36px rgba(12,74,110,0.3);">
-          <canvas id="bf-cv" width="${W}" height="${H}" style="width:100%;max-width:780px;height:auto;border-radius:22px;display:block;margin:0 auto;cursor:pointer;touch-action:none;box-shadow:0 12px 26px rgba(0,0,0,0.3);"></canvas>
-          <p style="text-align:center;color:#e0f2fe;font-weight:800;font-size:13.5px;margin:10px 0 0;">👆 Di chuột / chạm kéo để bơi ăn sinh vật nhỏ hơn, tiến hóa 5 cấp thành Cá Voi Thần! Né cá lớn có dấu ❗ nha!</p>
+        <div class="ap-stage v9-frame-ocean">
+          <div class="v9-hud-ribbon is-ocean">
+            <div class="v9-prog-wrap">
+              <span id="bf-evo-lbl">Tiến hóa → Cá Vàng Siêu Tốc (0/90)</span>
+              <div class="v9-prog-track"><i id="bf-evo-fill" style="width:4%"></i></div>
+            </div>
+            <span class="v9-pill">🐟 <b id="bf-score">${score}</b></span>
+            <span class="v9-pill is-hot"><b id="bf-lv">Cấp 1: ${TIERS[0].name}</b></span>
+            <span class="v9-pill"><b id="bf-hp">${"❤️".repeat(Math.max(0, hp))}</b></span>
+            <span class="v9-pill">🏆 <b id="bf-best">${best}</b></span>
+          </div>
+          <canvas id="bf-cv" width="${W}" height="${H}" class="v9-canvas"></canvas>
+          <p class="v9-tip">👆 Di chuột / chạm kéo để bơi lặn uyển chuyển ăn cá nhỏ hơn, tiến hóa 5 cấp thành Cá Voi Thần! Né cá lớn có dấu ❗ nha!</p>
         </div>
       </div>`;
       canvas = container.querySelector("#bf-cv");

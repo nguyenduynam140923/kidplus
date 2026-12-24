@@ -691,8 +691,8 @@
           <span class="ap-hud-pill is-gold" id="ss-score">⭐ 0 (🏆 ${best})</span>
           <span class="ap-hud-pill is-sky" id="ss-wave">🌊 Đợt 1 · ⚡ Lv.1</span>
         </div>
-        <div class="ap-arc-wrap">
-          <canvas id="ap-ss-cv" class="ap-arc-cv" width="${W}" height="${H}"></canvas>
+        <div class="ap-arc-wrap v9-frame-space">
+          <canvas id="ap-ss-cv" class="ap-arc-cv v9-canvas" width="${W}" height="${H}"></canvas>
         </div>
         <div class="ap-arc-pads">
           <div class="ap-pad-left">

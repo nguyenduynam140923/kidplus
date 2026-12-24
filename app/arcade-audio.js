@@ -193,6 +193,20 @@
       chords: [
         [N.A3, N.C4, N.E4], [N.F3, N.A3, N.C4], [N.G3, N.B3, N.D4], [N.E3, N.G3, N.B3]
       ]
+    },
+    mario_kingdom: {
+      bpmMs: 158, wave: "triangle",
+      lead: [
+        N.E5, N.E5, 0, N.E5, 0, N.C5, N.E5, 0, N.G5, 0, 0, 0, N.G4, 0, 0, 0,
+        N.C5, 0, N.G4, 0, N.E4, 0, N.A4, N.B4, N.A4, N.G4, N.E5, N.G5, N.A5, N.F5, N.G5, 0
+      ],
+      bass: [
+        N.C3, 0, N.G3, 0, N.C3, 0, N.G3, 0, N.G3, 0, N.D3, 0, N.G3, 0, N.B3, 0,
+        N.C3, 0, N.G3, 0, N.A3, 0, N.F3, 0, N.F3, 0, N.C4, 0, N.G3, 0, N.C3, 0
+      ],
+      chords: [
+        [N.C4, N.E4, N.G4], [N.G3, N.B3, N.D4], [N.A3, N.C4, N.E4], [N.F4, N.A4, N.C5]
+      ]
     }
   };
 
