@@ -278,8 +278,9 @@
       if (bossWarnT > 0) bossWarnT -= dt;
       if (novaFlash > 0) novaFlash -= dt;
 
-      // Điều khiển chiến cơ mượt
-      const sp = 390;
+      // Điều khiển chiến cơ mượt kèm nghiêng cánh 3D thật khi rẽ trái/phải!
+      const prevX = player.x;
+      const sp = 410;
       if (dragActive) {
         player.x += (dragX - player.x) * Math.min(1, dt * 16);
         player.y += (dragY - player.y) * Math.min(1, dt * 16);
@@ -293,6 +294,17 @@
         player.y += dy * sp * dt;
       }
       player.x = Math.max(32, Math.min(W - 32, player.x));
+      const velX = (player.x - prevX) / Math.max(0.008, dt);
+      const targetBank = Math.max(-0.34, Math.min(0.34, velX / 900));
+      player.bank = (player.bank || 0) + (targetBank - (player.bank || 0)) * Math.min(1, dt * 14);
+      // Hạt vệt khói phản lực ở 2 đầu cánh & ống xả động cơ
+      if (Math.random() < 0.65) {
+        particles.push({
+          x: player.x + (Math.random() < 0.5 ? -8 : 8), y: player.y + 26,
+          vx: (Math.random() - 0.5) * 18, vy: 110 + Math.random() * 55,
+          r: 2.6 + Math.random() * 2.2, life: 0.22, maxLife: 0.22, col: "#38BDF8"
+        });
+      }
       player.y = Math.max(60, Math.min(H - 36, player.y));
 
       // Tự động bắn
@@ -427,47 +439,68 @@
     }
 
     function drawFighter(ctx, x, y, jet) {
+      const bank = player.bank || 0;
+      const rollScale = 1 - Math.abs(bank) * 0.45;
       ctx.save();
       ctx.translate(x, y);
+      ctx.rotate(bank * 0.65);
+      ctx.scale(rollScale, 1);
       if (player.invuln > 0 && Math.floor(player.invuln * 16) % 2 === 0) ctx.globalAlpha = 0.45;
-      // Lửa phản lực
-      const flameH = 16 + Math.random() * 12;
-      ctx.fillStyle = "#F97316";
-      ctx.beginPath(); ctx.moveTo(-9, 20); ctx.lineTo(0, 20 + flameH); ctx.lineTo(9, 20); ctx.fill();
-      ctx.fillStyle = "#FEF08A";
-      ctx.beginPath(); ctx.moveTo(-5, 20); ctx.lineTo(0, 20 + flameH * 0.65); ctx.lineTo(5, 20); ctx.fill();
-      // Đôi cánh
-      ctx.fillStyle = jet.wing;
-      ctx.strokeStyle = "#FFFFFF"; ctx.lineWidth = 2.5;
-      const jetImg = ssLoad(assetUrl, jet.art);
-      if (ssOk(jetImg)) {
-        // Lửa phản lực thật ở đuôi + hình máy bay/phi thuyền minh họa thật cực ngầu!
-        const flH = 18 + Math.random() * 14;
-        const fg = ctx.createLinearGradient(0, 20, 0, 20 + flH);
-        fg.addColorStop(0, "#FEF08A"); fg.addColorStop(0.5, "#F97316"); fg.addColorStop(1, "rgba(239,68,68,0)");
+
+      // 1. Hai ống xả lửa phản lực plasma cực mạnh (thẳng trục, nhấp nháy thật!)
+      const flH = 20 + Math.random() * 14;
+      [-9, 9].forEach((nx) => {
+        const fg = ctx.createLinearGradient(nx, 20, nx, 22 + flH);
+        fg.addColorStop(0, "#FFFFFF"); fg.addColorStop(0.32, "#FEF08A"); fg.addColorStop(0.7, "#38BDF8"); fg.addColorStop(1, "rgba(56,189,248,0)");
         ctx.fillStyle = fg;
-        ctx.beginPath(); ctx.moveTo(-10, 20); ctx.lineTo(0, 26 + flH); ctx.lineTo(10, 20); ctx.closePath(); ctx.fill();
-        ctx.shadowColor = jet.bullet; ctx.shadowBlur = 14;
-        ctx.drawImage(jetImg, -36, -36, 72, 72);
-        ctx.shadowBlur = 0;
-      } else {
-        ctx.beginPath();
-        ctx.moveTo(0, -24); ctx.lineTo(34, 14); ctx.lineTo(26, 22); ctx.lineTo(8, 14);
-        ctx.lineTo(-8, 14); ctx.lineTo(-26, 22); ctx.lineTo(-34, 14); ctx.closePath();
-        ctx.fill(); ctx.stroke();
-        ctx.fillStyle = jet.body;
-        ctx.beginPath();
-        ctx.moveTo(0, -34); ctx.quadraticCurveTo(14, -10, 10, 22); ctx.lineTo(-10, 22); ctx.quadraticCurveTo(-14, -10, 0, -34);
-        ctx.fill(); ctx.stroke();
-        ctx.fillStyle = jet.accent;
-        ctx.beginPath(); ctx.ellipse(0, -8, 6, 12, 0, 0, Math.PI * 2); ctx.fill();
-      }
-      // Khiên năng lượng
+        ctx.beginPath(); ctx.moveTo(nx - 5.5, 21); ctx.lineTo(nx, 24 + flH); ctx.lineTo(nx + 5.5, 21); ctx.closePath(); ctx.fill();
+      });
+
+      // 2. Chiến cơ 3D sắc nét hướng mũi thẳng đứng 100% trùng tia laser!
+      ctx.shadowColor = "rgba(15, 23, 42, 0.55)"; ctx.shadowBlur = 12; ctx.shadowOffsetY = 8;
+      // Cánh phụ đuôi
+      ctx.fillStyle = jet.wing; ctx.strokeStyle = "#E2E8F0"; ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.moveTo(0, 6); ctx.lineTo(22, 24); ctx.lineTo(16, 27); ctx.lineTo(-16, 27); ctx.lineTo(-22, 24); ctx.closePath(); ctx.fill(); ctx.stroke();
+
+      // Đôi cánh chính xuôi khí động học có khối sáng 3D
+      const wg = ctx.createLinearGradient(-38, 0, 38, 18);
+      wg.addColorStop(0, jet.wing); wg.addColorStop(0.5, jet.body); wg.addColorStop(1, jet.wing);
+      ctx.fillStyle = wg;
+      ctx.beginPath();
+      ctx.moveTo(0, -18); ctx.lineTo(38, 14); ctx.lineTo(34, 21); ctx.lineTo(11, 13);
+      ctx.lineTo(-11, 13); ctx.lineTo(-34, 21); ctx.lineTo(-38, 14); ctx.closePath();
+      ctx.fill(); ctx.stroke();
+
+      // Súng laser gắn 2 bên cánh
+      ctx.fillStyle = "#F8FAFC";
+      ctx.fillRect(-20, -2, 4, 14); ctx.fillRect(16, -2, 4, 14);
+      ctx.fillStyle = jet.bullet;
+      ctx.beginPath(); ctx.arc(-18, -3, 2.8, 0, Math.PI * 2); ctx.arc(18, -3, 2.8, 0, Math.PI * 2); ctx.fill();
+
+      // Thân máy bay vuốt nhọn nổi khối kim loại
+      const bg = ctx.createLinearGradient(-12, -34, 12, 24);
+      bg.addColorStop(0, "#FFFFFF"); bg.addColorStop(0.35, jet.body); bg.addColorStop(1, jet.wing);
+      ctx.fillStyle = bg; ctx.lineWidth = 2.2;
+      ctx.beginPath();
+      ctx.moveTo(0, -38); ctx.quadraticCurveTo(13, -12, 11, 22); ctx.lineTo(-11, 22); ctx.quadraticCurveTo(-13, -12, 0, -38);
+      ctx.fill(); ctx.stroke();
+      ctx.shadowBlur = 0; ctx.shadowOffsetY = 0;
+
+      // Buồng lái kính 3D phản chiếu ánh sáng
+      const cg = ctx.createLinearGradient(-5, -18, 5, 2);
+      cg.addColorStop(0, "#FFFFFF"); cg.addColorStop(0.45, "#38BDF8"); cg.addColorStop(1, "#0369A1");
+      ctx.fillStyle = cg; ctx.strokeStyle = "#E0F2FE"; ctx.lineWidth = 1.6;
+      ctx.beginPath(); ctx.ellipse(0, -10, 5.8, 12.5, 0, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+      ctx.fillStyle = "rgba(255,255,255,0.85)";
+      ctx.beginPath(); ctx.ellipse(-2, -14, 1.8, 4.5, -0.15, 0, Math.PI * 2); ctx.fill();
+
+      // Khiên năng lượng cầu vồng 3D
       if (player.shield > 0) {
+        ctx.scale(1 / rollScale, 1);
         ctx.strokeStyle = "rgba(56,189,248,0.92)";
         ctx.fillStyle = "rgba(56,189,248,0.18)";
         ctx.lineWidth = 3.5;
-        ctx.beginPath(); ctx.arc(0, 0, 42, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+        ctx.beginPath(); ctx.arc(0, 0, 44, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
       }
       ctx.restore();
     }

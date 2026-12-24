@@ -231,14 +231,27 @@
         ctx.fillStyle = sky; ctx.fillRect(0, 0, W, GY);
         ctx.fillStyle = "#FEF3C7"; ctx.fillRect(0, GY, GX, ROWS * CH);
       }
-      // Thảm cỏ 5x9 nhiều sắc độ tự nhiên + đom đóm đêm / nắng vàng
+      // Thảm cỏ 5x9 nhiều sắc độ tự nhiên + vân cỏ chi tiết & hoa cúc nhỏ rải rác!
       for (let r = 0; r < ROWS; r++) {
         for (let c = 0; c < COLS; c++) {
-          const g = ctx.createLinearGradient(0, GY + r * CH, 0, GY + (r + 1) * CH);
+          const x0 = GX + c * CW, y0 = GY + r * CH;
+          const g = ctx.createLinearGradient(0, y0, 0, y0 + CH);
           if ((r + c) % 2 === 0) { g.addColorStop(0, pSc.gA); g.addColorStop(1, pSc.gB); }
           else { g.addColorStop(0, pSc.gB); g.addColorStop(1, pSc.gC); }
           ctx.fillStyle = g;
-          ctx.fillRect(GX + c * CW, GY + r * CH, CW, CH);
+          ctx.fillRect(x0, y0, CW, CH);
+          // Ngọn cỏ mềm & hoa cúc nhỏ tự nhiên trên từng ô cỏ
+          ctx.strokeStyle = "rgba(255,255,255,0.14)"; ctx.lineWidth = 1.6; ctx.lineCap = "round";
+          ctx.beginPath();
+          ctx.moveTo(x0 + 16, y0 + 58); ctx.lineTo(x0 + 13, y0 + 50);
+          ctx.moveTo(x0 + 18, y0 + 58); ctx.lineTo(x0 + 21, y0 + 51);
+          ctx.moveTo(x0 + 54, y0 + 24); ctx.lineTo(x0 + 52, y0 + 17);
+          ctx.stroke();
+          if ((r * 7 + c * 3) % 5 === 0) {
+            ctx.fillStyle = "rgba(255,255,255,0.75)";
+            ctx.beginPath(); ctx.arc(x0 + 58, y0 + 60, 3, 0, Math.PI * 2); ctx.fill();
+            ctx.fillStyle = "#FACC15"; ctx.beginPath(); ctx.arc(x0 + 58, y0 + 60, 1.4, 0, Math.PI * 2); ctx.fill();
+          }
         }
       }
       if (sceneIdx === 1) { ctx.fillStyle = "rgba(234, 88, 12, 0.16)"; ctx.fillRect(0, 0, W, GY); }
@@ -253,73 +266,126 @@
         }
       }
 
-      // Máy cắt cỏ 3D
+      // Máy cắt cỏ 3D chi tiết cao (thân đỏ kim loại, động cơ bạc, tay đẩy chrome, bánh xe có vành!)
       mowers.forEach((mw) => {
         if (!mw.used || mw.active) {
           const my = GY + mw.row * CH + CH / 2;
           ctx.save(); ctx.translate(mw.x, my);
-          ctx.fillStyle = "rgba(0,0,0,0.2)"; ctx.beginPath(); ctx.ellipse(0, 16, 22, 6, 0, 0, Math.PI * 2); ctx.fill();
-          ctx.fillStyle = "#DC2626"; ctx.beginPath(); ctx.roundRect(-20, -14, 38, 24, 8); ctx.fill();
-          ctx.strokeStyle = "#7F1D1D"; ctx.lineWidth = 2; ctx.stroke();
-          ctx.fillStyle = "#FACC15"; ctx.beginPath(); ctx.roundRect(-10, -10, 18, 10, 4); ctx.fill();
-          ctx.strokeStyle = "#475569"; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(-14, -12); ctx.lineTo(-24, -24); ctx.stroke();
-          ctx.fillStyle = "#0F172A"; ctx.beginPath(); ctx.arc(-11, 12, 6.5, 0, Math.PI * 2); ctx.arc(10, 12, 6.5, 0, Math.PI * 2); ctx.fill();
+          ctx.fillStyle = "rgba(0,0,0,0.28)"; ctx.beginPath(); ctx.ellipse(0, 17, 23, 6.5, 0, 0, Math.PI * 2); ctx.fill();
+          // Tay đẩy inox
+          ctx.strokeStyle = "#CBD5E1"; ctx.lineWidth = 3.5; ctx.lineCap = "round";
+          ctx.beginPath(); ctx.moveTo(-14, -8); ctx.lineTo(-26, -24); ctx.lineTo(-20, -24); ctx.stroke();
+          // Thân vỏ đỏ bóng 3D
+          const mg = ctx.createLinearGradient(-20, -14, 20, 14);
+          mg.addColorStop(0, "#F87171"); mg.addColorStop(0.5, "#DC2626"); mg.addColorStop(1, "#7F1D1D");
+          ctx.fillStyle = mg; ctx.strokeStyle = "#450A0A"; ctx.lineWidth = 2;
+          ctx.beginPath(); ctx.roundRect(-20, -8, 40, 20, 7); ctx.fill(); ctx.stroke();
+          // Khối động cơ xám bạc & nắp vàng
+          ctx.fillStyle = "#64748B"; ctx.beginPath(); ctx.roundRect(-10, -16, 20, 11, 4); ctx.fill(); ctx.stroke();
+          ctx.fillStyle = "#FACC15"; ctx.beginPath(); ctx.roundRect(-7, -14, 14, 5, 2); ctx.fill();
+          // Hai bánh xe lốp đen có mâm bạc xoay khi chạy
+          [-12, 12].forEach((wx) => {
+            ctx.fillStyle = "#0F172A"; ctx.beginPath(); ctx.arc(wx, 12, 7.2, 0, Math.PI * 2); ctx.fill();
+            ctx.fillStyle = "#E2E8F0"; ctx.beginPath(); ctx.arc(wx, 12, 3.2, 0, Math.PI * 2); ctx.fill();
+          });
+          if (mw.active) {
+            ctx.fillStyle = "rgba(255,255,255,0.65)";
+            ctx.beginPath(); ctx.arc(-26, -4, 6, 0, Math.PI * 2); ctx.arc(-34, -10, 4.5, 0, Math.PI * 2); ctx.fill();
+          }
           ctx.restore();
         }
       });
 
-      // Vẽ cây trồng sắc nét
+      // Vẽ cây trồng 3D sắc nét có biểu cảm sinh động, lá có gân & chớp nòng khi bắn!
       for (let r = 0; r < ROWS; r++) {
         for (let c = 0; c < COLS; c++) {
           const p = grid[r][c];
           if (!p) continue;
-          const cx = GX + c * CW + CW / 2 - p.recoil * 4;
+          const cx = GX + c * CW + CW / 2 - p.recoil * 5;
           const cy = GY + r * CH + CH / 2 + Math.sin(p.bob) * 2.4;
           ctx.save(); ctx.translate(cx, cy);
-          ctx.fillStyle = "rgba(0,0,0,0.22)"; ctx.beginPath(); ctx.ellipse(0, 26, 22, 7, 0, 0, Math.PI * 2); ctx.fill();
+          ctx.fillStyle = "rgba(0,0,0,0.26)"; ctx.beginPath(); ctx.ellipse(0, 27, 23, 7, 0, 0, Math.PI * 2); ctx.fill();
           if (p.id === "sun") {
-            ctx.strokeStyle = "#15803D"; ctx.lineWidth = 6; ctx.beginPath(); ctx.moveTo(0, 22); ctx.lineTo(0, 2); ctx.stroke();
-            for (let k = 0; k < 12; k++) {
-              const a = (k / 12) * Math.PI * 2 + Math.sin(p.bob * 0.5) * 0.1;
-              ctx.fillStyle = k % 2 ? "#FACC15" : "#FEF08A";
-              ctx.beginPath(); ctx.ellipse(Math.cos(a) * 19, -5 + Math.sin(a) * 19, 8, 4.5, a, 0, Math.PI * 2); ctx.fill();
+            // Lá đáy 2 bên + Thân xanh nổi khối
+            ctx.fillStyle = "#16A34A"; ctx.strokeStyle = "#14532D"; ctx.lineWidth = 1.8;
+            ctx.beginPath(); ctx.ellipse(-11, 22, 12, 5.5, -0.25, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+            ctx.beginPath(); ctx.ellipse(11, 22, 12, 5.5, 0.25, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+            ctx.strokeStyle = "#22C55E"; ctx.lineWidth = 6.5; ctx.beginPath(); ctx.moveTo(0, 22); ctx.quadraticCurveTo(-3, 10, 0, -2); ctx.stroke();
+            // 2 lớp cánh hoa Hướng Dương 3D (lớp sau vàng cam, lớp trước vàng tươi)
+            for (let layer = 0; layer < 2; layer++) {
+              for (let k = 0; k < 12; k++) {
+                const a = (k / 12) * Math.PI * 2 + layer * 0.26 + Math.sin(p.bob * 0.5) * 0.1;
+                ctx.fillStyle = layer === 0 ? "#F59E0B" : "#FEF08A";
+                ctx.strokeStyle = "#B45309"; ctx.lineWidth = 1.2;
+                ctx.beginPath(); ctx.ellipse(Math.cos(a) * (layer === 0 ? 20 : 18), -6 + Math.sin(a) * (layer === 0 ? 20 : 18), 8.5, 4.5, a, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+              }
             }
-            ctx.fillStyle = "#92400E"; ctx.beginPath(); ctx.arc(0, -5, 14, 0, Math.PI * 2); ctx.fill();
-            ctx.fillStyle = "#FFFFFF"; ctx.beginPath(); ctx.arc(-5, -7, 3.3, 0, Math.PI * 2); ctx.arc(5, -7, 3.3, 0, Math.PI * 2); ctx.fill();
-            ctx.fillStyle = "#0F172A"; ctx.beginPath(); ctx.arc(-4.5, -7, 1.8, 0, Math.PI * 2); ctx.arc(5.5, -7, 1.8, 0, Math.PI * 2); ctx.fill();
-            ctx.strokeStyle = "#FEF08A"; ctx.lineWidth = 2.2; ctx.beginPath(); ctx.arc(0, -3, 6, 0.2, Math.PI - 0.2); ctx.stroke();
+            const sg = ctx.createRadialGradient(-4, -10, 2, 0, -6, 15);
+            sg.addColorStop(0, "#B45309"); sg.addColorStop(1, "#451A03");
+            ctx.fillStyle = sg; ctx.strokeStyle = "#78350F"; ctx.lineWidth = 2;
+            ctx.beginPath(); ctx.arc(0, -6, 14.5, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+            ctx.fillStyle = "#FFFFFF"; ctx.beginPath(); ctx.arc(-5, -8, 3.6, 0, Math.PI * 2); ctx.arc(5, -8, 3.6, 0, Math.PI * 2); ctx.fill();
+            ctx.fillStyle = "#0F172A"; ctx.beginPath(); ctx.arc(-4.5, -8, 2, 0, Math.PI * 2); ctx.arc(5.5, -8, 2, 0, Math.PI * 2); ctx.fill();
+            ctx.fillStyle = "#FB7185"; ctx.globalAlpha = 0.55; ctx.beginPath(); ctx.arc(-9, -4, 2.5, 0, Math.PI * 2); ctx.arc(9, -4, 2.5, 0, Math.PI * 2); ctx.fill(); ctx.globalAlpha = 1;
+            ctx.strokeStyle = "#FEF08A"; ctx.lineWidth = 2.2; ctx.lineCap = "round"; ctx.beginPath(); ctx.arc(0, -4, 6, 0.2, Math.PI - 0.2); ctx.stroke();
           } else if (p.id === "pea" || p.id === "ice") {
             const isIce = p.id === "ice";
-            ctx.fillStyle = isIce ? "#0284C7" : "#15803D";
-            ctx.beginPath(); ctx.ellipse(-10, 22, 12, 5.5, -0.3, 0, Math.PI * 2); ctx.ellipse(10, 22, 12, 5.5, 0.3, 0, Math.PI * 2); ctx.fill();
-            ctx.strokeStyle = isIce ? "#38BDF8" : "#22C55E"; ctx.lineWidth = 7; ctx.beginPath(); ctx.moveTo(0, 22); ctx.quadraticCurveTo(-5, 8, 0, -5); ctx.stroke();
-            const hg = ctx.createRadialGradient(-6, -15, 2, -2, -10, 18);
-            hg.addColorStop(0, isIce ? "#E0F2FE" : "#BBF7D0"); hg.addColorStop(1, isIce ? "#0284C7" : "#16A34A");
-            ctx.fillStyle = hg; ctx.beginPath(); ctx.arc(-2, -10, 17, 0, Math.PI * 2); ctx.fill();
-            ctx.strokeStyle = isIce ? "#0369A1" : "#14532D"; ctx.lineWidth = 2.4; ctx.stroke();
+            ctx.fillStyle = isIce ? "#0284C7" : "#15803D"; ctx.strokeStyle = isIce ? "#0C4A6E" : "#052E16"; ctx.lineWidth = 1.8;
+            ctx.beginPath(); ctx.ellipse(-11, 22, 13, 5.5, -0.3, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+            ctx.beginPath(); ctx.ellipse(11, 22, 13, 5.5, 0.3, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+            ctx.strokeStyle = isIce ? "#38BDF8" : "#22C55E"; ctx.lineWidth = 7.5; ctx.beginPath(); ctx.moveTo(0, 22); ctx.quadraticCurveTo(-5, 8, 0, -5); ctx.stroke();
+            // Chỏm lá sau đầu (hoặc tinh thể băng nhọn trên Đậu Băng!)
+            if (isIce) {
+              ctx.fillStyle = "#BAE6FD"; ctx.strokeStyle = "#0284C7"; ctx.lineWidth = 1.8;
+              ctx.beginPath(); ctx.moveTo(-16, -18); ctx.lineTo(-26, -24); ctx.lineTo(-14, -10); ctx.moveTo(-14, -22); ctx.lineTo(-22, -32); ctx.lineTo(-6, -22); ctx.fill(); ctx.stroke();
+            } else {
+              ctx.fillStyle = "#16A34A"; ctx.strokeStyle = "#14532D"; ctx.lineWidth = 1.8;
+              ctx.beginPath(); ctx.moveTo(-14, -16); ctx.quadraticCurveTo(-26, -22, -22, -10); ctx.closePath(); ctx.fill(); ctx.stroke();
+            }
+            const hg = ctx.createRadialGradient(-7, -16, 2, -2, -10, 19);
+            hg.addColorStop(0, isIce ? "#F0F9FF" : "#DCFCE7"); hg.addColorStop(0.45, isIce ? "#38BDF8" : "#4ADE80"); hg.addColorStop(1, isIce ? "#0369A1" : "#15803D");
+            ctx.fillStyle = hg; ctx.strokeStyle = isIce ? "#0C4A6E" : "#14532D"; ctx.lineWidth = 2.4;
+            ctx.beginPath(); ctx.arc(-2, -10, 17.5, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+            // Nòng bắn đậu 3D
             ctx.fillStyle = isIce ? "#38BDF8" : "#22C55E";
-            ctx.beginPath(); ctx.ellipse(16, -9, 10, 10.5, 0, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
-            ctx.fillStyle = "#052E16"; ctx.beginPath(); ctx.ellipse(19, -9, 4.5, 6.2, 0, 0, Math.PI * 2); ctx.fill();
-            ctx.fillStyle = "#0F172A"; ctx.beginPath(); ctx.arc(2, -15, 4.2, 0, Math.PI * 2); ctx.fill();
-            ctx.fillStyle = "#FFFFFF"; ctx.beginPath(); ctx.arc(3.5, -16.5, 1.8, 0, Math.PI * 2); ctx.fill();
+            ctx.beginPath(); ctx.ellipse(16, -9, 10.5, 11, 0, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+            ctx.fillStyle = "#052E16"; ctx.beginPath(); ctx.ellipse(19.5, -9, 4.8, 6.8, 0, 0, Math.PI * 2); ctx.fill();
+            // Chớp sáng khi vừa bắn đạn
+            if (p.recoil > 0.35) {
+              ctx.fillStyle = isIce ? "rgba(186,230,253,0.85)" : "rgba(254,240,138,0.85)";
+              ctx.beginPath(); ctx.arc(27, -9, 10 * p.recoil, 0, Math.PI * 2); ctx.fill();
+            }
+            // Mắt to quyết tâm + ánh sáng trắng
+            ctx.fillStyle = "#0F172A"; ctx.beginPath(); ctx.arc(2.5, -15, 4.6, 0, Math.PI * 2); ctx.fill();
+            ctx.fillStyle = "#FFFFFF"; ctx.beginPath(); ctx.arc(4, -16.8, 1.9, 0, Math.PI * 2); ctx.fill();
+            ctx.strokeStyle = isIce ? "#0C4A6E" : "#14532D"; ctx.lineWidth = 2.2; ctx.beginPath(); ctx.moveTo(-3, -21); ctx.lineTo(8, -19); ctx.stroke();
           } else if (p.id === "nut") {
-            if (imgOk(P_ART.nut)) ctx.drawImage(P_ART.nut, -26, -24, 52, 52);
+            // Dừa Khiên 3D có mắt mũi biểu cảm thay đổi theo lượng máu!
+            if (imgOk(P_ART.nut)) ctx.drawImage(P_ART.nut, -28, -26, 56, 56);
+            ctx.fillStyle = "#FFFFFF"; ctx.strokeStyle = "#451A03"; ctx.lineWidth = 1.6;
+            ctx.beginPath(); ctx.arc(-7, -4, 5.2, 0, Math.PI * 2); ctx.arc(7, -4, 5.2, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+            ctx.fillStyle = "#0F172A"; ctx.beginPath(); ctx.arc(-6, -4, 2.3, 0, Math.PI * 2); ctx.arc(8, -4, 2.3, 0, Math.PI * 2); ctx.fill();
+            ctx.strokeStyle = "#451A03"; ctx.lineWidth = 2.2;
+            if (p.hp > p.maxHp * 0.5) { ctx.beginPath(); ctx.arc(0, 7, 6, 0.15, Math.PI - 0.15); ctx.stroke(); }
+            else { ctx.beginPath(); ctx.arc(0, 12, 5.5, Math.PI + 0.2, -0.2); ctx.stroke(); }
           }
           if (p.hp < p.maxHp) {
-            ctx.fillStyle = "#1E293B"; ctx.fillRect(-20, 27, 40, 5);
-            ctx.fillStyle = "#4ADE80"; ctx.fillRect(-20, 27, 40 * (p.hp / p.maxHp), 5);
+            ctx.fillStyle = "#1E293B"; ctx.fillRect(-20, 28, 40, 5);
+            ctx.fillStyle = "#4ADE80"; ctx.fillRect(-20, 28, 40 * (p.hp / p.maxHp), 5);
           }
           ctx.restore();
         }
       }
 
-      // Đạn đậu phát sáng
+      // Đạn đậu 3D có vệt sáng & hiệu ứng băng tinh thể!
       peas.forEach((b) => {
         ctx.save(); ctx.translate(b.x, b.y);
-        ctx.shadowColor = b.ice ? "#38BDF8" : "#4ADE80"; ctx.shadowBlur = 10;
-        ctx.fillStyle = b.ice ? "#7DD3FC" : "#86EFAC";
-        ctx.beginPath(); ctx.arc(0, 0, 9.5, 0, Math.PI * 2); ctx.fill();
-        ctx.strokeStyle = "#FFFFFF"; ctx.lineWidth = 2; ctx.stroke();
+        const pg = ctx.createRadialGradient(-3, -3, 1, 0, 0, 10.5);
+        if (b.ice) { pg.addColorStop(0, "#FFFFFF"); pg.addColorStop(0.45, "#7DD3FC"); pg.addColorStop(1, "#0284C7"); }
+        else { pg.addColorStop(0, "#FEF9C3"); pg.addColorStop(0.45, "#4ADE80"); pg.addColorStop(1, "#15803D"); }
+        ctx.shadowColor = b.ice ? "#38BDF8" : "#4ADE80"; ctx.shadowBlur = 12;
+        ctx.fillStyle = pg; ctx.beginPath(); ctx.arc(0, 0, 10, 0, Math.PI * 2); ctx.fill();
+        ctx.strokeStyle = "#FFFFFF"; ctx.lineWidth = 1.6; ctx.stroke();
         ctx.restore();
       });
 
@@ -433,14 +499,19 @@
         ctx.fillStyle = frozen ? "#38BDF8" : "#EF4444"; ctx.fillRect(z.x - 22, cy + 34 + bobY, 44 * Math.max(0, z.hp / z.maxHp), 5);
       });
 
-      // Mặt trời vàng xoay rạng rỡ
+      // Mặt trời vàng 12 tia xoay rạng rỡ 3D
       suns.forEach((s) => {
         ctx.save(); ctx.translate(s.x, s.y); ctx.rotate(tSec * 1.4);
-        const sg = ctx.createRadialGradient(0, 0, 4, 0, 0, 26);
-        sg.addColorStop(0, "#FFFFFF"); sg.addColorStop(0.5, "#FDE047"); sg.addColorStop(1, "rgba(250,204,21,0)");
-        ctx.fillStyle = sg; ctx.beginPath(); ctx.arc(0, 0, 26, 0, Math.PI * 2); ctx.fill();
-        ctx.fillStyle = "#FACC15"; ctx.beginPath(); ctx.arc(0, 0, 14, 0, Math.PI * 2); ctx.fill();
-        ctx.strokeStyle = "#FFFFFF"; ctx.lineWidth = 2; ctx.stroke();
+        const sg = ctx.createRadialGradient(0, 0, 4, 0, 0, 28);
+        sg.addColorStop(0, "#FFFFFF"); sg.addColorStop(0.45, "#FDE047"); sg.addColorStop(1, "rgba(250,204,21,0)");
+        ctx.fillStyle = sg; ctx.beginPath(); ctx.arc(0, 0, 28, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = "#FACC15";
+        for (let k = 0; k < 12; k++) {
+          ctx.rotate(Math.PI / 6);
+          ctx.beginPath(); ctx.moveTo(-3.5, -13); ctx.lineTo(0, -23); ctx.lineTo(3.5, -13); ctx.closePath(); ctx.fill();
+        }
+        ctx.fillStyle = "#FEF08A"; ctx.strokeStyle = "#F59E0B"; ctx.lineWidth = 2;
+        ctx.beginPath(); ctx.arc(0, 0, 13.5, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
         ctx.restore();
       });
 

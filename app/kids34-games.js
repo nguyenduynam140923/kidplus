@@ -5296,11 +5296,58 @@
     let timerId = 0;
     let cookInterval = 0;
     let lastDroppedAt = 0;
+    let ovenPhase = "idle"; // idle | sliding | baking
+    let activeDrag = null;  // { item, startX, startY, moved, ghostEl }
 
     const getRec = () => COOK_RECIPES.find((r) => r.id === recipe) || COOK_RECIPES[0];
     const getMeta = (id) => DISH_META[id] || { station: "platter", badge: "🍽️ Bếp Bé", tag: "Món ngon tuyệt vời!", art: FIMG("pizza") };
 
-    // Âm thanh bếp chân thực bằng Web Audio (xèo xèo, tùng tùng cắt rau, chuông lò nướng ting!)
+    // Bàn tay đầu bếp minh họa 3D ấm áp (cổ tay áo bếp trắng) thực hiện mọi thao tác từ trên xuống!
+    function chefHandSvg(isMitt) {
+      if (isMitt) {
+        return `<svg viewBox="0 0 88 88" class="ck-hand-svg"><defs><linearGradient id="cmG" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#FB7185"/><stop offset="100%" stop-color="#BE123C"/></linearGradient></defs><rect x="20" y="2" width="48" height="18" rx="6" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="2.5"/><path d="M22 18 H66 V54 C66 72 56 82 44 82 C32 82 22 72 22 54 V46 L10 38 C5 34 7 25 14 25 L22 28 Z" fill="url(#cmG)" stroke="#881337" stroke-width="2.8"/><path d="M32 28 V68 M44 26 V72 M56 28 V68" stroke="rgba(255,255,255,0.28)" stroke-width="2" stroke-dasharray="4 4"/></svg>`;
+      }
+      return `<svg viewBox="0 0 92 92" class="ck-hand-svg"><defs><linearGradient id="chSkin" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#FDE6C4"/><stop offset="100%" stop-color="#F6BA86"/></linearGradient></defs><rect x="24" y="0" width="44" height="22" rx="6" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="2.5"/><circle cx="34" cy="11" r="2.5" fill="#94A3B8"/><path d="M26 20 H66 V48 C66 60 60 68 54 72 L52 78 C50 83 44 83 43 77 L42 64 L39 76 C37 82 31 80 31 74 L32 60 L26 68 C22 73 16 69 19 63 L26 48 L15 44 C10 42 12 34 18 35 L26 37 Z" fill="url(#chSkin)" stroke="#C27848" stroke-width="2.4" stroke-linejoin="round"/></svg>`;
+    }
+
+    // Hiệu ứng bàn tay thực hiện thao tác thật nổi ngay trên mặt bàn bếp (không bị cản bấm!)
+    function spawnHandFx(mode, opts) {
+      const layer = container.querySelector("#ck-hand-fx-layer");
+      if (!layer) return;
+      const el = document.createElement("div");
+      const assetUrl = helpers.assetUrl;
+      if (mode === "drop") {
+        const px = Math.max(16, Math.min(84, opts.x || 50));
+        const py = Math.max(20, Math.min(78, opts.y || 50));
+        el.className = "ck-fx-actor is-drop";
+        el.style.left = px + "%";
+        el.style.top = py + "%";
+        el.innerHTML = `${chefHandSvg(false)}<img class="ck-fx-held" src="${assetUrl(opts.img)}" alt=""><span class="ck-fx-burst">✨⭐✨</span>`;
+      } else if (mode === "sprinkle") {
+        const col = opts.color || "#EF4444";
+        const dots = Array.from({ length: 14 }, (_, k) => {
+          const dx = (Math.random() - 0.5) * 68;
+          const dl = (k * 0.04).toFixed(2);
+          const c = opts.rainbow ? ["#EF4444","#FACC15","#22C55E","#38BDF8","#EC4899","#A855F7"][k % 6] : col;
+          return `<i class="ck-grain" style="--dx:${dx.toFixed(1)}px;--dl:${dl}s;background:${c}"></i>`;
+        }).join("");
+        el.className = "ck-fx-actor is-sprinkle";
+        el.innerHTML = `${chefHandSvg(false)}<img class="ck-fx-bottle" src="${assetUrl(opts.img)}" alt=""><div class="ck-grains">${dots}</div>`;
+      } else if (mode === "prep") {
+        el.className = "ck-fx-actor is-prep";
+        el.innerHTML = `${chefHandSvg(false)}<img class="ck-fx-tool" src="${assetUrl(opts.img)}" alt=""><span class="ck-fx-burst">💫✨</span>`;
+      } else if (mode === "feed") {
+        el.className = "ck-fx-actor is-feed";
+        el.innerHTML = `<span class="ck-fx-spoon">🥄</span><img class="ck-fx-bite" src="${assetUrl(opts.img)}" alt="">`;
+      } else if (mode === "stove_knob") {
+        el.className = "ck-fx-actor is-knob";
+        el.innerHTML = `${chefHandSvg(false)}<span class="ck-fx-spark">⚡🔥 TÁCH — PHÙ!</span>`;
+      }
+      layer.appendChild(el);
+      setTimeout(() => { if (el.parentNode) el.parentNode.removeChild(el); }, 980);
+    }
+
+    // Âm thanh bếp chân thực bằng Web Audio (cắt rau, xèo xèo, lắc rắc gia vị, đánh lửa bếp ga, đóng cửa lò, chuông lò!)
     function playChefFx(kind) {
       if (helpers.soundOn && !helpers.soundOn()) return;
       try {
@@ -5310,50 +5357,62 @@
         if (ctx.state === "suspended") ctx.resume().catch(() => {});
         const now = ctx.currentTime;
         if (kind === "plop") {
-          const osc = ctx.createOscillator();
-          const g = ctx.createGain();
-          osc.type = "sine";
-          osc.frequency.setValueAtTime(340, now);
-          osc.frequency.exponentialRampToValueAtTime(680, now + 0.09);
-          g.gain.setValueAtTime(0.18, now);
-          g.gain.exponentialRampToValueAtTime(0.001, now + 0.12);
-          osc.connect(g); g.connect(ctx.destination);
-          osc.start(now); osc.stop(now + 0.13);
+          const osc = ctx.createOscillator(), g = ctx.createGain();
+          osc.type = "sine"; osc.frequency.setValueAtTime(340, now); osc.frequency.exponentialRampToValueAtTime(680, now + 0.09);
+          g.gain.setValueAtTime(0.18, now); g.gain.exponentialRampToValueAtTime(0.001, now + 0.12);
+          osc.connect(g); g.connect(ctx.destination); osc.start(now); osc.stop(now + 0.13);
+        } else if (kind === "sprinkle") {
+          [0, 0.14, 0.28, 0.42].forEach((off) => {
+            const len = Math.floor(ctx.sampleRate * 0.07);
+            const buf = ctx.createBuffer(1, len, ctx.sampleRate);
+            const d = buf.getChannelData(0);
+            for (let i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * Math.exp(-i / (len * 0.4));
+            const src = ctx.createBufferSource(); src.buffer = buf;
+            const hp = ctx.createBiquadFilter(); hp.type = "highpass"; hp.frequency.value = 3400;
+            const g = ctx.createGain(); g.gain.value = 0.18;
+            src.connect(hp); hp.connect(g); g.connect(ctx.destination); src.start(now + off);
+          });
+        } else if (kind === "gas_ignite") {
+          // Tiếng đánh lửa tạch tạch -> phù! bùng lửa bếp ga thật
+          [0, 0.11].forEach((off) => {
+            const o = ctx.createOscillator(), g = ctx.createGain();
+            o.type = "square"; o.frequency.setValueAtTime(1600, now + off); o.frequency.exponentialRampToValueAtTime(320, now + off + 0.03);
+            g.gain.setValueAtTime(0.16, now + off); g.gain.exponentialRampToValueAtTime(0.001, now + off + 0.035);
+            o.connect(g); g.connect(ctx.destination); o.start(now + off); o.stop(now + off + 0.04);
+          });
+          const len = Math.floor(ctx.sampleRate * 0.42);
+          const buf = ctx.createBuffer(1, len, ctx.sampleRate);
+          const d = buf.getChannelData(0);
+          for (let i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * Math.sin((i / len) * Math.PI) * 0.45;
+          const src = ctx.createBufferSource(); src.buffer = buf;
+          const lp = ctx.createBiquadFilter(); lp.type = "lowpass"; lp.frequency.value = 520;
+          const g = ctx.createGain(); g.gain.value = 0.25;
+          src.connect(lp); lp.connect(g); g.connect(ctx.destination); src.start(now + 0.18);
+        } else if (kind === "oven_door") {
+          const o = ctx.createOscillator(), g = ctx.createGain();
+          o.type = "triangle"; o.frequency.setValueAtTime(155, now); o.frequency.exponentialRampToValueAtTime(58, now + 0.11);
+          g.gain.setValueAtTime(0.28, now); g.gain.exponentialRampToValueAtTime(0.001, now + 0.13);
+          o.connect(g); g.connect(ctx.destination); o.start(now); o.stop(now + 0.14);
         } else if (kind === "oven_ding") {
           [1318.5, 1975.5, 2637].forEach((f, idx) => {
-            const osc = ctx.createOscillator();
-            const g = ctx.createGain();
-            osc.type = "sine";
-            osc.frequency.setValueAtTime(f, now);
-            g.gain.setValueAtTime(idx === 0 ? 0.22 : 0.09, now);
-            g.gain.exponentialRampToValueAtTime(0.0008, now + (idx === 0 ? 0.95 : 0.55));
-            osc.connect(g); g.connect(ctx.destination);
-            osc.start(now); osc.stop(now + 1.0);
+            const osc = ctx.createOscillator(), g = ctx.createGain();
+            osc.type = "sine"; osc.frequency.setValueAtTime(f, now);
+            g.gain.setValueAtTime(idx === 0 ? 0.22 : 0.09, now); g.gain.exponentialRampToValueAtTime(0.0008, now + (idx === 0 ? 0.95 : 0.55));
+            osc.connect(g); g.connect(ctx.destination); osc.start(now); osc.stop(now + 1.0);
           });
         } else if (kind === "sizzle") {
           const buf = ctx.createBuffer(1, Math.floor(ctx.sampleRate * 0.45), ctx.sampleRate);
           const data = buf.getChannelData(0);
           for (let i = 0; i < data.length; i++) data[i] = (Math.random() * 2 - 1) * 0.35;
-          const src = ctx.createBufferSource();
-          src.buffer = buf;
-          const flt = ctx.createBiquadFilter();
-          flt.type = "bandpass";
-          flt.frequency.setValueAtTime(2800, now);
-          const g = ctx.createGain();
-          g.gain.setValueAtTime(0.14, now);
-          g.gain.exponentialRampToValueAtTime(0.002, now + 0.44);
-          src.connect(flt); flt.connect(g); g.connect(ctx.destination);
-          src.start(now);
+          const src = ctx.createBufferSource(); src.buffer = buf;
+          const flt = ctx.createBiquadFilter(); flt.type = "bandpass"; flt.frequency.setValueAtTime(2800, now);
+          const g = ctx.createGain(); g.gain.setValueAtTime(0.14, now); g.gain.exponentialRampToValueAtTime(0.002, now + 0.44);
+          src.connect(flt); flt.connect(g); g.connect(ctx.destination); src.start(now);
         } else if (kind === "chop") {
-          const osc = ctx.createOscillator();
-          const g = ctx.createGain();
-          osc.type = "triangle";
-          osc.frequency.setValueAtTime(220, now);
-          osc.frequency.exponentialRampToValueAtTime(95, now + 0.07);
-          g.gain.setValueAtTime(0.22, now);
-          g.gain.exponentialRampToValueAtTime(0.001, now + 0.08);
-          osc.connect(g); g.connect(ctx.destination);
-          osc.start(now); osc.stop(now + 0.09);
+          const osc = ctx.createOscillator(), g = ctx.createGain();
+          osc.type = "triangle"; osc.frequency.setValueAtTime(220, now); osc.frequency.exponentialRampToValueAtTime(95, now + 0.07);
+          g.gain.setValueAtTime(0.22, now); g.gain.exponentialRampToValueAtTime(0.001, now + 0.08);
+          osc.connect(g); g.connect(ctx.destination); osc.start(now); osc.stop(now + 0.09);
         }
       } catch (_e) {}
     }
@@ -5541,16 +5600,17 @@
       helpers.playUrl(SFX(sfxName), true);
       if (prepHits === 3) helpers.playUrl(SFX("star1"), true);
       draw();
+      spawnHandFx("prep", { img: getRec().toolImg });
     }
 
-    function addIngredient(it) {
+    function addIngredient(it, customX, customY) {
       if (stage !== "prep") return;
       if (prepHits < 3) prepHits = 3;
       if (placed.length >= 10) return;
       const angle = placed.length * 1.42 + Math.random() * 0.25;
       const dist = placed.length === 0 ? 8 : Math.min(70, 26 + placed.length * 6.5);
-      const x = (recipe === "smoothie") ? (34 + (placed.length % 3) * 16) : (50 + Math.cos(angle) * (dist * 0.34));
-      const y = (recipe === "smoothie") ? (48 - Math.floor(placed.length / 3) * 10) : (50 + Math.sin(angle) * (dist * 0.28));
+      const x = typeof customX === "number" ? Math.max(18, Math.min(82, customX)) : ((recipe === "smoothie") ? (34 + (placed.length % 3) * 16) : (50 + Math.cos(angle) * (dist * 0.34)));
+      const y = typeof customY === "number" ? Math.max(22, Math.min(78, customY)) : ((recipe === "smoothie") ? (48 - Math.floor(placed.length / 3) * 10) : (50 + Math.sin(angle) * (dist * 0.28)));
       placed.push({ item: it, x, y, rot: Math.round((Math.random() - 0.5) * 22), isNew: true });
       lastDroppedAt = Date.now();
       if (it.color) liquidColor = it.color;
@@ -5558,15 +5618,19 @@
       helpers.playUrl(SFX("tap"), true);
       speakItem(helpers, it);
       draw();
+      // Bàn tay đầu bếp cầm chính nguyên liệu đưa từ trên xuống thả vào đúng tọa độ trên món ăn!
+      spawnHandFx("drop", { img: it.img, x, y });
     }
 
     function addSauce(sc) {
       if (stage !== "prep") return;
       if (prepHits < 3) prepHits = 3;
       if (!sauces.some((s) => s.id === sc.id)) sauces.push(sc);
-      playChefFx("plop");
+      playChefFx("sprinkle");
       helpers.playUrl(SFX("star1"), true);
       draw();
+      // Bàn tay đầu bếp cầm lọ gia vị / chai sốt nghiêng từ trên rắc lả tả xuống món ăn!
+      spawnHandFx("sprinkle", { img: sc.img, color: sc.color, rainbow: sc.id === "sprinkles" });
     }
 
     function runCookAction() {
@@ -5578,9 +5642,43 @@
       const rec = getRec();
       const meta = getMeta(recipe);
       stage = "cooking";
-      cookPct = 8;
+      cookPct = 6;
+
+      if (meta.station === "oven") {
+        // Pha 1: Đôi tay đeo găng bếp ĐƯA BÁNH TRƯỢT THẬT TỪ NGOÀI VÀO TRONG CỬA LÒ MỞ HÉ!
+        ovenPhase = "sliding";
+        draw();
+        timerId = setTimeout(() => {
+          ovenPhase = "baking";
+          playChefFx("oven_door"); // Tiếng đóng cửa lò cạch!
+          helpers.playUrl(SFX(rec.sfx || "flame"), true);
+          draw();
+          cookInterval = setInterval(() => {
+            cookPct = Math.min(100, cookPct + 10);
+            const fill = container.querySelector("#ck-cook-fill");
+            if (fill) fill.style.width = cookPct + "%";
+            const pctLbl = container.querySelector("#ck-cook-pct");
+            if (pctLbl) pctLbl.textContent = cookPct + "%";
+            if (cookPct >= 100) {
+              clearInterval(cookInterval);
+              ovenPhase = "idle";
+              stage = "serve";
+              if (recipe === "cake") candlesLit = false;
+              playChefFx("oven_ding");
+              helpers.playUrl(SFX("bell1"), true);
+              draw();
+            }
+          }, 185);
+        }, 950);
+        return;
+      }
+
+      ovenPhase = "baking";
       draw();
-      if (meta.station === "stove") playChefFx("sizzle");
+      if (meta.station === "stove") {
+        playChefFx("gas_ignite"); // Tiếng đánh lửa bếp ga tạch tạch — phù!
+        spawnHandFx("stove_knob", {});
+      }
       helpers.playUrl(SFX(rec.sfx || "flame"), true);
 
       cookInterval = setInterval(() => {
@@ -5589,11 +5687,11 @@
         if (fill) fill.style.width = cookPct + "%";
         const pctLbl = container.querySelector("#ck-cook-pct");
         if (pctLbl) pctLbl.textContent = cookPct + "%";
-        if (meta.station === "stove" && cookPct === 48) playChefFx("sizzle");
+        if (meta.station === "stove" && cookPct === 46) playChefFx("sizzle");
         if (cookPct >= 100) {
           clearInterval(cookInterval);
+          ovenPhase = "idle";
           stage = "serve";
-          if (recipe === "cake") candlesLit = false;
           playChefFx("oven_ding");
           helpers.playUrl(SFX("bell1"), true);
           draw();
@@ -5603,6 +5701,7 @@
 
     function feedBite() {
       if (stage !== "serve") return;
+      const rec = getRec();
       bitesLeft = Math.max(0, bitesLeft - 1);
       heartBurst = true;
       helpers.playUrl(SFX("eating"), true);
@@ -5614,6 +5713,7 @@
         helpers.onPackProgress("kids34_cooking", doneLevelCount(helpers.activeId, "kids34_cooking"), COOK_RECIPES.length);
       }
       draw();
+      if (stage === "serve") spawnHandFx("feed", { img: getMeta(recipe).art || rec.thumb });
       setTimeout(() => { heartBurst = false; }, 650);
     }
 
@@ -5781,31 +5881,34 @@
           </button>`
         : "";
 
-      // TRẠM LÒ NƯỚNG THẬT khi đang nướng (Stage 4 - Oven): Món ăn nằm BÊN TRONG CỬA KÍNH LÒ SÁNG RỰC!
+      // TRẠM LÒ NƯỚNG THẬT khi đang đưa vào lò (sliding) & đang nướng (baking)!
       if (stage === "cooking" && meta.station === "oven") {
+        const isSliding = ovenPhase === "sliding";
         return `<div class="ck-oven-baking-stage">
-          <div class="ck-oven-real-box">
+          <div class="ck-oven-real-box${isSliding ? " is-door-open" : ""}">
             <img class="ck-oven-real-img" src="${assetUrl(KIT_ART.oven)}" alt="">
             <div class="ck-oven-window-slot">
               <div class="ck-oven-heat-glow"></div>
-              <div class="ck-oven-inner-dish">
+              <div class="ck-oven-inner-dish${isSliding ? " is-sliding-in" : ""}">
                 ${renderDishVisualCore(rec, assetUrl, t, esc, true)}
+                ${isSliding ? `<div class="ck-oven-mitt-hands">${chefHandSvg(true)}${chefHandSvg(true)}</div>` : ""}
               </div>
             </div>
-            <div class="ck-oven-temp-pill">🔥 180°C · <span id="ck-cook-pct">${cookPct}%</span></div>
+            <div class="ck-oven-temp-pill">${isSliding ? "🧤 Đang đưa vào lò..." : `🔥 180°C · <span id="ck-cook-pct">${cookPct}%</span>`}</div>
           </div>
           <div class="ck-live-prog-bar">
-            <span>🔥 ${esc(t("Đang nướng trong lò sáng rực...", "Baking inside the glowing oven..."))}</span>
+            <span>${isSliding ? esc(t("🧤 Đôi tay đeo găng đang đưa khay bánh vào vỉ lò nướng!", "🧤 Sliding tray carefully into the oven!")) : esc(t("🔥 Cửa lò đóng kín! Bánh đang nướng phồng vàng giòn...", "🔥 Oven closed! Baking golden & crispy..."))}</span>
             <div class="ck-cook-bar"><div class="ck-cook-fill" id="ck-cook-fill" style="width:${cookPct}%"></div></div>
           </div>
         </div>`;
       }
 
-      // TRẠM BẾP GA THẬT (Station = stove): Nồi/Chảo/Tô mì đặt TRỰC TIẾP LÊN MẶT BẾP GA LỬA XANH!
+      // TRẠM BẾP GA THẬT (Station = stove): Nồi/Chảo/Tô mì đặt TRỰC TIẾP LÊN MẶT BẾP GA LỬA XANH + Tay khuấy đảo thật!
       if (meta.station === "stove") {
         const fireOn = prepHits >= 2 || stage === "cooking";
-        return `<div class="ck-dish-container ck-stove-station${stage === "serve" ? " is-feedable" : ""}${stage === "cooking" ? " is-cooking-hot" : ""}" style="--bite-s:${biteScale}" ${stage === "serve" ? `data-ck-act="feed"` : ""}>
+        return `<div class="ck-dish-container ck-stove-station${stage === "serve" ? " is-feedable" : ""}${stage === "cooking" ? " is-cooking-hot" : ""}" id="ck-drop-zone" style="--bite-s:${biteScale}" ${stage === "serve" ? `data-ck-act="feed"` : (stage === "prep" && prepHits < 3 ? `data-ck-act="prep-hit"` : "")}>
           ${(stage === "cooking" || stage === "serve") ? renderSteamSvg() : ""}
+          ${stage === "cooking" ? `<div class="ck-stir-hand">${chefHandSvg(false)}<img src="${assetUrl(rec.applianceImg)}" alt=""></div>` : ""}
           <div class="ck-stove-cookware">
             ${renderDishVisualCore(rec, assetUrl, t, esc, false)}
           </div>
@@ -5814,20 +5917,21 @@
             ${fireOn ? `<div class="ck-burner-aura"></div>` : ""}
           </div>
           ${prepToolHtml}
-          ${stage === "cooking" ? `<div class="ck-live-prog-bar"><span>🔥 ${esc(t("Bếp ga lửa xanh đang nấu sôi...", "Simmering on gas stove..."))} <b id="ck-cook-pct">${cookPct}%</b></span><div class="ck-cook-bar"><div class="ck-cook-fill" id="ck-cook-fill" style="width:${cookPct}%"></div></div></div>` : ""}
+          ${stage === "cooking" ? `<div class="ck-live-prog-bar"><span>🔥 ${esc(t("Bếp ga lửa xanh đang nấu sôi & đảo đều...", "Simmering & stirring on gas stove..."))} <b id="ck-cook-pct">${cookPct}%</b></span><div class="ck-cook-bar"><div class="ck-cook-fill" id="ck-cook-fill" style="width:${cookPct}%"></div></div></div>` : ""}
           ${stage === "serve" ? `<div class="ck-ready-halo">✨ ${esc(t("CHÍN RỒI! CHẠM ĐÚT ĂN!", "READY! TAP TO FEED!"))} ✨</div>` : ""}
         </div>`;
       }
 
       // TRẠM ĐĨA GỐM / BÁNH LÒ / MÁY XAY / QUẦY KEM
+      const ovenReady = meta.station === "oven" && stage === "prep" && prepHits >= 3 && placed.length >= 3;
       const ovenCornerProp = meta.station === "oven"
-        ? `<div class="ck-mini-oven-prop" title="${esc(t("Lò nướng sẵn sàng!", "Oven ready!"))}">
+        ? `<button class="ck-mini-oven-prop${ovenReady ? " is-ready-oven" : ""}" data-ck-act="cook" title="${esc(t("Bấm để đưa bánh vào lò nướng!", "Tap to slide dish into the oven!"))}">
             <img src="${assetUrl(KIT_ART.oven)}" alt="">
-            <span>🔥 ${esc(t("Lò Nướng", "Oven"))}</span>
-          </div>`
+            <span>${ovenReady ? "🧤 " + esc(t("Đưa Vào Lò!", "Bake Now!")) : "🔥 " + esc(t("Lò Nướng", "Oven"))}</span>
+          </button>`
         : "";
 
-      return `<div class="ck-dish-container${stage === "serve" ? " is-feedable" : ""}" style="--bite-s:${biteScale}" ${stage === "serve" ? `data-ck-act="feed"` : ""}>
+      return `<div class="ck-dish-container${stage === "serve" ? " is-feedable" : ""}" id="ck-drop-zone" style="--bite-s:${biteScale}" ${stage === "serve" ? `data-ck-act="feed"` : (stage === "prep" && prepHits < 3 ? `data-ck-act="prep-hit"` : "")}>
         ${ovenCornerProp}
         ${stage === "serve" ? `<div class="ck-ready-halo">✨ ${esc(t("HOÀN HẢO! CHẠM ĐÚT ĂN!", "PERFECT! TAP TO FEED!"))} ✨</div>` : ""}
         ${renderDishVisualCore(rec, assetUrl, t, esc, false)}
@@ -6008,8 +6112,9 @@
 
             <button class="ck-guide-strip ck-real-guide" data-ck-act="say-guide" title="${esc(t("Bấm để nghe lại giọng cô hướng dẫn", "Tap to replay voice guide"))}">🔊 ${esc(guideBanner)}</button>
 
-            <!-- Mặt bàn gỗ sồi thật đặt bếp ga, lò nướng & món ăn -->
+            <!-- Mặt bàn gỗ sồi thật đặt bếp ga, lò nướng & món ăn + lớp Bàn Tay Đầu Bếp tương tác! -->
             <div class="ck-counter-table ck-real-counter">
+              <div class="ck-hand-fx-layer" id="ck-hand-fx-layer" aria-hidden="true"></div>
               ${renderDishScene(rec, stepNum, assetUrl, t, esc)}
               ${sauceShelfHtml}
               ${mainAction ? `<div class="ck-action-row">
@@ -6028,7 +6133,7 @@
             </div>
             <div class="ck-fridge-interior">
               ${creamPicker}
-              <div class="ck-fridge-tip">${esc(stepNum === 2 ? t("⭐ Chạm món có sao vàng thả vào!", "⭐ Tap glowing ⭐ items!") : t("🧊 Mở tủ chọn nguyên liệu tươi", "🧊 Pick fresh ingredients"))}</div>
+              <div class="ck-fridge-tip">${esc(stepNum === 2 ? t("⭐ Chạm hoặc KÉO thả món có sao vào đĩa!", "⭐ Tap or DRAG ⭐ items to dish!") : t("🧊 Chạm hoặc KÉO nguyên liệu tươi vào bếp", "🧊 Tap or DRAG fresh ingredients"))}</div>
               <div class="ck-fridge-shelves">${shelvesHtml.join("")}</div>
               <div class="ck-fridge-crisper">🥬 ${esc(t("Ngăn rau củ & đồ tươi giữ lạnh", "Fresh Crisper Drawer"))}</div>
             </div>
@@ -6052,6 +6157,7 @@
       if (rBtn) { switchToRecipe(rBtn.dataset.ckRecipe); return; }
       const iBtn = ev.target.closest("[data-ck-ing]");
       if (iBtn) {
+        if (iBtn.dataset.justDragged === "1") { delete iBtn.dataset.justDragged; return; }
         const it = getRec().list[Number(iBtn.dataset.ckIng)];
         if (it) addIngredient(it);
         return;
@@ -6097,11 +6203,67 @@
       }
     };
 
+    // Kéo thả nguyên liệu thật từ Tủ Lạnh với Bàn Tay Đầu Bếp cầm theo ngón tay/chuột!
+    const onFridgeDown = (ev) => {
+      if (stage !== "prep") return;
+      const iBtn = ev.target.closest("[data-ck-ing]");
+      if (!iBtn) return;
+      const it = getRec().list[Number(iBtn.dataset.ckIng)];
+      if (!it) return;
+      activeDrag = { item: it, btn: iBtn, startX: ev.clientX, startY: ev.clientY, moved: false, ghostEl: null };
+    };
+    const onFridgeMove = (ev) => {
+      if (!activeDrag) return;
+      const dist = Math.hypot(ev.clientX - activeDrag.startX, ev.clientY - activeDrag.startY);
+      if (!activeDrag.moved && dist > 12) {
+        activeDrag.moved = true;
+        const g = document.createElement("div");
+        g.className = "ck-drag-ghost";
+        g.innerHTML = `${chefHandSvg(false)}<img src="${helpers.assetUrl(activeDrag.item.img)}" alt="">`;
+        document.body.appendChild(g);
+        activeDrag.ghostEl = g;
+        const dz = container.querySelector("#ck-drop-zone");
+        if (dz) dz.classList.add("is-drop-ready");
+      }
+      if (activeDrag.ghostEl) {
+        activeDrag.ghostEl.style.left = ev.clientX + "px";
+        activeDrag.ghostEl.style.top = ev.clientY + "px";
+      }
+    };
+    const onFridgeUp = (ev) => {
+      if (!activeDrag) return;
+      const drag = activeDrag;
+      activeDrag = null;
+      const dz = container.querySelector("#ck-drop-zone");
+      if (dz) dz.classList.remove("is-drop-ready");
+      if (drag.ghostEl && drag.ghostEl.parentNode) drag.ghostEl.parentNode.removeChild(drag.ghostEl);
+      if (drag.moved && dz) {
+        drag.btn.dataset.justDragged = "1";
+        const r = dz.getBoundingClientRect();
+        if (ev.clientX >= r.left - 40 && ev.clientX <= r.right + 40 && ev.clientY >= r.top - 40 && ev.clientY <= r.bottom + 40) {
+          const px = ((ev.clientX - r.left) / Math.max(1, r.width)) * 100;
+          const py = ((ev.clientY - r.top) / Math.max(1, r.height)) * 100;
+          addIngredient(drag.item, px, py);
+        }
+      }
+    };
+    container.addEventListener("pointerdown", onFridgeDown);
+    window.addEventListener("pointermove", onFridgeMove);
+    window.addEventListener("pointerup", onFridgeUp);
+
     const onCookKey = (ev) => {
       if (ev.key === "Escape" && showMenu) { showMenu = false; draw(); }
     };
     window.addEventListener("keydown", onCookKey);
-    activeCleanup = () => { clearCookTimers(); stopGameBgm(); window.removeEventListener("keydown", onCookKey); container.onclick = null; };
+    activeCleanup = () => {
+      clearCookTimers(); stopGameBgm();
+      window.removeEventListener("keydown", onCookKey);
+      container.removeEventListener("pointerdown", onFridgeDown);
+      window.removeEventListener("pointermove", onFridgeMove);
+      window.removeEventListener("pointerup", onFridgeUp);
+      if (activeDrag && activeDrag.ghostEl && activeDrag.ghostEl.parentNode) activeDrag.ghostEl.parentNode.removeChild(activeDrag.ghostEl);
+      container.onclick = null;
+    };
     startGameBgm(helpers, "cooking");
     pickOrder();
     draw();
