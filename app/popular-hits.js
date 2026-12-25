@@ -361,7 +361,7 @@
             <button class="k34-btn" data-tt-act="restart">🔄 ${esc(t("Chơi lại", "Reset"))}</button>
           </div>
         </div>
-        <div class="fm-stage is-brick">
+        <div class="fm-stage is-brick is-tetris-3d is-v15-3d" style="--v15-bg:url('${helpers.assetUrl("/app/ui/scenes/bg_tetris_cyber_v15.jpg")}')">
           <div class="tt-arena">
             <div class="tt-board-box">
               <canvas id="tt-canvas" class="tt-canvas" style="aspect-ratio:${W}/${H}"></canvas>
@@ -711,7 +711,7 @@
             <button class="k34-btn" data-sk-act="restart">🔄 ${esc(t("Chơi lại", "Reset"))}</button>
           </div>
         </div>
-        <div class="fm-stage is-suika">
+        <div class="fm-stage is-suika is-v15-3d" style="--v15-bg:url('${helpers.assetUrl("/app/ui/scenes/bg_suika_orchard_v15.jpg")}')">
           <div class="sk-arena">
             <div class="sk-canvas-box">
               <canvas id="sk-canvas" class="sk-canvas" style="aspect-ratio:${W}/${H}"></canvas>

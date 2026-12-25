@@ -408,7 +408,7 @@
           </div>
         </div>
 
-        <div class="fg-stage-card is-match3 m3-scene-${sceneId}">
+        <div class="fg-stage-card is-match3 is-v15-3d m3-scene-${sceneId}" style="--v15-bg:url('${helpers.assetUrl("/app/ui/scenes/bg_match3_palace_v15.jpg")}')">
           <div class="fg-subbar">
             <div class="fg-theme-row">${themes}</div>
             <div class="fg-theme-row">${scenes}</div>
@@ -782,7 +782,7 @@
           </div>
         </div>
 
-        <div class="fg-stage-card is-onet">
+        <div class="fg-stage-card is-onet is-v15-3d" style="--v15-bg:url('${helpers.assetUrl("/app/ui/scenes/bg_snake_forest_v15.jpg")}')">
           <div class="fg-subbar">
             <div class="fg-theme-row">${themes}</div>
             ${combo >= 2 ? `<span class="pr-combo-pill">🔥 Combo x${combo}</span>` : ""}
@@ -1049,7 +1049,7 @@
           </div>
         </div>
 
-        <div class="fg-stage-card is-blockblast">
+        <div class="fg-stage-card is-blockblast is-v15-3d" style="--v15-bg:url('${helpers.assetUrl("/app/ui/scenes/bg_breakout_arcade_v15.jpg")}')">
           ${cheer ? `<div class="fg-cheer-pill">${esc(cheer)}</div>` : ""}
           <div class="bb-layout">
             <div class="bb-board" id="bb-board">${cellsHtml}</div>

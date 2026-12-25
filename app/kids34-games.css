@@ -7080,6 +7080,101 @@ button, a, select, label, [role="button"], .k34-btn, .sg-key, .pr-key, .tm-tile,
 }
 
 /* =====================================================================
+   KIDPlus V15 — ALL-GAMES 3D PIXAR GRAND COLLECTION (7 SAN KHẤU 3D MỚI!)
+   ===================================================================== */
+.fg-stage-card.is-v15-3d,
+.fm-stage.is-v15-3d {
+  background-size: cover !important;
+  background-position: center !important;
+  background-repeat: no-repeat !important;
+}
+/* 1. Ghép 3 Kim Cương Hoàng Gia 3D (3 chế độ ánh sáng Cung Điện / Băng Tuyết / Kẹo Ngọt) */
+.fg-stage-card.is-match3.is-v15-3d.m3-scene-palace {
+  background-image: linear-gradient(180deg, rgba(59, 7, 100, 0.42), rgba(30, 27, 75, 0.56)), var(--v15-bg) !important;
+  border: 5px solid #facc15 !important;
+}
+.fg-stage-card.is-match3.is-v15-3d.m3-scene-crystal {
+  background-image: linear-gradient(180deg, rgba(2, 132, 199, 0.48), rgba(12, 74, 110, 0.64)), var(--v15-bg) !important;
+  border: 5px solid #67e8f9 !important;
+}
+.fg-stage-card.is-match3.is-v15-3d.m3-scene-candy {
+  background-image: linear-gradient(180deg, rgba(219, 39, 119, 0.44), rgba(131, 24, 67, 0.58)), var(--v15-bg) !important;
+  border: 5px solid #fef08a !important;
+}
+.fg-stage-card.is-match3.is-v15-3d .fg-foot-tip {
+  background: rgba(15, 23, 42, 0.58);
+  padding: 5px 14px;
+  border-radius: 999px;
+  backdrop-filter: blur(6px);
+}
+
+/* 2. Ghép Quả Dưa Hấu Suika — Vườn Trái Cây Vàng 3D */
+.fm-stage.is-suika.is-v15-3d {
+  background-image: linear-gradient(180deg, rgba(254, 243, 199, 0.16), rgba(120, 53, 15, 0.26)), var(--v15-bg) !important;
+  border: 5px solid #fde68a !important;
+  box-shadow: 0 22px 46px rgba(180, 83, 9, 0.34) !important;
+}
+.fm-stage.is-suika.is-v15-3d .sk-next-card,
+.fm-stage.is-suika.is-v15-3d .sk-evo-box {
+  background: rgba(255, 255, 255, 0.92) !important;
+  backdrop-filter: blur(8px);
+  box-shadow: 0 10px 24px rgba(120, 53, 15, 0.22);
+}
+
+/* 3. Xếp Gạch Tetris — Thành Phố Cyber Neon 3D */
+.fm-stage.is-brick.is-tetris-3d.is-v15-3d {
+  background-image: linear-gradient(180deg, rgba(15, 23, 42, 0.42), rgba(2, 6, 23, 0.62)), var(--v15-bg) !important;
+  border: 5px solid #38bdf8 !important;
+  box-shadow: 0 22px 48px rgba(14, 165, 233, 0.38), inset 0 0 30px rgba(56, 189, 248, 0.22) !important;
+}
+.fm-stage.is-tetris-3d.is-v15-3d .tt-mini-card {
+  background: rgba(15, 23, 42, 0.82) !important;
+  border-color: rgba(56, 189, 248, 0.55) !important;
+  backdrop-filter: blur(8px);
+}
+
+/* 4. Rắn Săn Mồi & Nối Hình Pikachu Onet — Khu Rừng Tiên Ánh Nắng 3D */
+.fm-stage.is-snake.is-v15-3d,
+.fg-stage-card.is-onet.is-v15-3d {
+  background-image: linear-gradient(180deg, rgba(6, 78, 59, 0.26), rgba(20, 83, 45, 0.44)), var(--v15-bg) !important;
+  border: 5px solid #86efac !important;
+  box-shadow: 0 22px 44px rgba(20, 83, 45, 0.36) !important;
+}
+.fm-stage.is-snake.is-v15-3d .sn-pad-panel {
+  background: rgba(255, 255, 255, 0.92) !important;
+  backdrop-filter: blur(8px);
+}
+.fg-stage-card.is-onet.is-v15-3d .on-board-outer {
+  background: rgba(255, 255, 255, 0.86) !important;
+  border: 4px solid #fef08a !important;
+  border-radius: 22px !important;
+  padding: 10px !important;
+  backdrop-filter: blur(6px);
+  box-shadow: 0 14px 32px rgba(6, 78, 59, 0.32);
+}
+.fg-stage-card.is-onet.is-v15-3d .fg-foot-tip {
+  color: #fef9c3 !important;
+  background: rgba(6, 78, 59, 0.72);
+  padding: 5px 14px;
+  border-radius: 999px;
+}
+
+/* 5. Phá Gạch Breakout & Xếp Khối Block Blast — Đấu Trường Pha Lê Laser 3D */
+.fm-stage.is-brick.is-v15-3d:not(.is-tetris-3d),
+.fg-stage-card.is-blockblast.is-v15-3d {
+  background-image: linear-gradient(180deg, rgba(15, 23, 42, 0.36), rgba(30, 27, 75, 0.56)), var(--v15-bg) !important;
+  border: 5px solid #818cf8 !important;
+  box-shadow: 0 22px 48px rgba(79, 70, 229, 0.42), inset 0 0 28px rgba(129, 140, 248, 0.24) !important;
+}
+.fg-stage-card.is-blockblast.is-v15-3d .bb-side {
+  background: rgba(15, 23, 42, 0.74) !important;
+  border-radius: 22px;
+  padding: 14px;
+  border: 2px solid rgba(129, 140, 248, 0.45);
+  backdrop-filter: blur(8px);
+}
+
+/* =====================================================================
    KIDPlus V13.2 — TỐI ƯU CHUẨN 4 THIẾT BỊ: PC · LAPTOP · IPAD · ĐIỆN THOẠI
    ===================================================================== */
 

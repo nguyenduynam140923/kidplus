@@ -126,7 +126,14 @@
         kids34_big_fish: "/app/ui/scenes/bg_coral_deep_v12.jpg",
         kids34_mario_quest: "/app/ui/scenes/bg_mario_kingdom_v12.jpg",
         kids34_space_shooter: "/app/ui/scenes/bg_space_galaxy_v12.jpg",
-        kids34_whack_mole: "/app/ui/scenes/bg_whack_meadow_v13.jpg"
+        kids34_whack_mole: "/app/ui/scenes/bg_whack_meadow_v13.jpg",
+        kids34_match3_swap: "/app/ui/scenes/bg_match3_palace_v15.jpg",
+        kids34_fruit_merge: "/app/ui/scenes/bg_suika_orchard_v15.jpg",
+        kids34_tetris: "/app/ui/scenes/bg_tetris_cyber_v15.jpg",
+        kids34_snake: "/app/ui/scenes/bg_snake_forest_v15.jpg",
+        kids34_onet_connect: "/app/ui/scenes/bg_snake_forest_v15.jpg",
+        kids34_brick_breaker: "/app/ui/scenes/bg_breakout_arcade_v15.jpg",
+        kids34_block_blast: "/app/ui/scenes/bg_breakout_arcade_v15.jpg"
       };
       const picked = ids.map((id) => window.KIDPLUS_KIDS34_GAMES.getGame(id)).filter(Boolean);
       const cardsHtml = coloringHtml + picked.map((g) => {

@@ -1172,7 +1172,7 @@
             <button class="k34-btn" data-sn-act="restart">🔄 ${esc(t("Lại", "Reset"))}</button>
           </div>
         </div>
-        <div class="fm-stage is-snake">
+        <div class="fm-stage is-snake is-v15-3d" style="--v15-bg:url('${helpers.assetUrl("/app/ui/scenes/bg_snake_forest_v15.jpg")}')">
           <div class="sn-layout">
             <div class="sn-canvas-box">
               <canvas id="sn-canvas" class="sn-canvas" style="aspect-ratio:${W}/${H}"></canvas>
@@ -1632,7 +1632,7 @@
             <button class="k34-btn" data-bk-act="restart">🔄 ${esc(t("Chơi lại", "Reset"))}</button>
           </div>
         </div>
-        <div class="fm-stage is-brick">
+        <div class="fm-stage is-brick is-v15-3d" style="--v15-bg:url('${helpers.assetUrl("/app/ui/scenes/bg_breakout_arcade_v15.jpg")}')">
           <div class="fm-tip-banner" style="background:rgba(255,255,255,0.14);color:#fef08a;border-color:rgba(255,255,255,0.28)">🧱 ${esc(t("Di chuột hoặc kéo tay để đỡ bóng · Hứng vật phẩm rơi xuống: ↔️ Thanh dài · ⚡ Đa bóng x3 · 🔥 Bóng lửa xuyên gạch!", "Move mouse or drag to steer paddle · Catch: ↔️ Wide · ⚡ Multi-ball · 🔥 Fireball!"))}</div>
           <div class="bk-canvas-box">
             <canvas id="bk-canvas" class="bk-canvas" style="aspect-ratio:${W}/${H}"></canvas>

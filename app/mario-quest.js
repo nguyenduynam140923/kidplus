@@ -127,6 +127,7 @@
     let mapCols = 60;
     let coins = [];
     let enemies = [];
+    let piranhas = [];
     let items = [];
     let popups = [];
     let bumps = [];
@@ -147,7 +148,7 @@
       if (!keepStats) { score = 0; coinCount = 0; lives = df.lives; }
       mapCols = lv.rows[0].length;
       grid = Array.from({ length: ROWS }, () => Array(mapCols).fill("."));
-      coins = []; enemies = []; items = []; popups = []; bumps = []; particles = [];
+      coins = []; enemies = []; piranhas = []; items = []; popups = []; bumps = []; particles = [];
       trauma = 0;
       flagX = (mapCols - 4) * TILE;
 
@@ -168,6 +169,18 @@
             grid[r][c] = "J";
           } else if (["#", "B", "?", "M", "S", "P"].includes(ch)) {
             grid[r][c] = ch;
+          }
+        }
+      }
+      // V15: Tự động đặt Cây Ăn Thịt Ống Cống (Piranha Plant) trên các ống cống xanh (sau cột 9)
+      for (let c = 9; c < mapCols - 5; c++) {
+        for (let r = 1; r < ROWS - 1; r++) {
+          if (grid[r][c] === "P" && grid[r - 1][c] !== "P" && grid[r + 1][c] === "P") {
+            piranhas.push({
+              c, r, x: c * TILE + TILE / 2, baseY: r * TILE,
+              phase: (c * 1.1) % (Math.PI * 2), rise: 0, dead: false
+            });
+            break;
           }
         }
       }
@@ -446,6 +459,34 @@
         }
       }
 
+      // V15: Cây Ăn Thịt Ống Cống (Piranha Plant) trồi lên thụt xuống nhịp nhàng!
+      for (let i = piranhas.length - 1; i >= 0; i--) {
+        const pp = piranhas[i];
+        if (pp.dead) continue;
+        const nearPipe = Math.abs((player.x + player.w / 2) - pp.x) < 42;
+        if (!(nearPipe && pp.rise < 0.08)) {
+          pp.phase += dt * 1.45;
+        }
+        const wave = Math.sin(pp.phase);
+        pp.rise = wave > 0.05 ? Math.min(1, (wave - 0.05) / 0.65) : 0;
+        if (pp.rise > 0.25) {
+          const ph = pp.rise * 36;
+          const px0 = pp.x - 13, py0 = pp.baseY - ph, pw = 26;
+          if (player.x < px0 + pw && player.x + player.w > px0 && player.y < pp.baseY && player.y + player.h > py0) {
+            if (player.starT > 0) {
+              pp.dead = true; score += 200;
+              trauma = Math.min(1, trauma + 0.3);
+              sfxStomp(helpers.soundOn());
+              spawnBurst(pp.x, py0 + 12, "#EF4444", 16, 185);
+              addPopup(pp.x, py0 - 8, "🌺 +200 ⭐", "#FDE047");
+              syncHud();
+            } else {
+              hurtPlayer();
+            }
+          }
+        }
+      }
+
       // Chạm Cột Cờ Chiến Thắng!
       if (player.x + player.w >= flagX) {
         score += 500;
@@ -612,6 +653,44 @@
           ctx.beginPath(); ctx.arc(px, py, 2.2 + (i % 2), 0, Math.PI * 2); ctx.fill();
         }
       }
+
+      // V15: Vẽ Cây Ăn Thịt Ống Cống (Piranha Plant) TRƯỚC khi vẽ miệng ống cống để nó trồi ra từ bên trong ống thật 3D!
+      piranhas.forEach((pp) => {
+        if (pp.dead || pp.rise <= 0.02) return;
+        const sx = Math.round(pp.x - camX);
+        if (sx < -40 || sx > W + 40) return;
+        const emerge = pp.rise * 36;
+        const topY = pp.baseY - emerge;
+        ctx.save();
+        ctx.beginPath();
+        ctx.rect(sx - 24, pp.baseY - 46, 48, 46);
+        ctx.clip();
+        // Cuống xanh & 2 chiếc lá 3D
+        ctx.fillStyle = "#16A34A"; ctx.strokeStyle = "#14532D"; ctx.lineWidth = 2;
+        ctx.fillRect(sx - 4, topY + 14, 8, emerge); ctx.strokeRect(sx - 4, topY + 14, 8, emerge);
+        ctx.beginPath(); ctx.ellipse(sx - 9, topY + 26, 7, 4, -0.45, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+        ctx.beginPath(); ctx.ellipse(sx + 9, topY + 26, 7, 4, 0.45, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+        // Đầu hoa ăn thịt đỏ chấm trắng + hàm răng nhọn đớp đớp!
+        const chomp = 0.22 + Math.abs(Math.sin(animT * 7.5 + pp.c)) * 0.42;
+        const hg = ctx.createRadialGradient(sx - 4, topY + 7, 2, sx, topY + 11, 16);
+        hg.addColorStop(0, "#F87171"); hg.addColorStop(0.6, "#DC2626"); hg.addColorStop(1, "#7F1D1D");
+        ctx.fillStyle = hg; ctx.strokeStyle = "#450A0A"; ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.arc(sx, topY + 11, 14, -Math.PI / 2 + chomp, Math.PI * 1.5 - chomp);
+        ctx.lineTo(sx, topY + 11);
+        ctx.closePath(); ctx.fill(); ctx.stroke();
+        // Môi trắng & răng nhọn
+        ctx.strokeStyle = "#FFFFFF"; ctx.lineWidth = 3;
+        ctx.beginPath();
+        ctx.moveTo(sx + Math.cos(-Math.PI / 2 + chomp) * 13, topY + 11 + Math.sin(-Math.PI / 2 + chomp) * 13);
+        ctx.lineTo(sx, topY + 11);
+        ctx.lineTo(sx + Math.cos(-Math.PI / 2 - chomp) * 13, topY + 11 + Math.sin(-Math.PI / 2 - chomp) * 13);
+        ctx.stroke();
+        // Chấm bi trắng đặc trưng trên bầu hoa
+        ctx.fillStyle = "#FFFFFF";
+        ctx.beginPath(); ctx.arc(sx - 6, topY + 14, 2.8, 0, Math.PI * 2); ctx.arc(sx + 6, topY + 15, 2.5, 0, Math.PI * 2); ctx.arc(sx, topY + 20, 2.4, 0, Math.PI * 2); ctx.fill();
+        ctx.restore();
+      });
 
       // 5. Vẽ các ô gạch 3D đổ bóng & chi tiết sắc nét!
       const c0 = Math.max(0, Math.floor(camX / TILE) - 1);

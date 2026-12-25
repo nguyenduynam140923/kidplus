@@ -189,6 +189,7 @@
         { type: "gold_med", count: 3 + (lv % 2), r: 22, val: 250, wt: 2.4 },
         { type: "gold_sm",  count: 4, r: 14, val: 100, wt: 1.3 },
         { type: "diamond",  count: 2 + Math.min(3, lv), r: 15, val: 650, wt: 1.05 },
+        { type: "ruby",     count: lv >= 3 ? 2 : 1, r: 17, val: 800, wt: 1.0 },
         { type: "bag",      count: 2, r: 21, val: 0, wt: 1.65 },
         { type: "rock",     count: 3 + Math.min(3, Math.floor(lv / 2)), r: 26, val: 25, wt: 4.8 },
         { type: "mole",     count: lv >= 2 ? 2 : 1, r: 20, val: 520, wt: 1.25 }
@@ -197,7 +198,7 @@
         for (let k = 0; k < sp.count; k++) {
           for (let tries = 0; tries < 45; tries++) {
             const x = 66 + Math.random() * (W - 132);
-            const yMin = sp.type === "gold_big" || sp.type === "diamond" ? 260 : 185;
+            const yMin = sp.type === "gold_big" || sp.type === "diamond" || sp.type === "ruby" ? 260 : 185;
             const y = yMin + Math.random() * (H - yMin - 44);
             if (!items.some((o) => Math.hypot(o.x - x, o.y - y) < o.r + sp.r + 18)) {
               items.push({
@@ -312,6 +313,7 @@
               else if (r < 0.6) { tntCount += 1; msg = "💣 +1 MÌN TNT!"; col = "#FB923C"; gained = 100; }
               else { gained = 380 + Math.floor(Math.random() * 440); msg = `🎁 KHO BÁU +${gained}!`; }
             } else if (it.type === "diamond") { msg = `💎 KIM CƯƠNG +${gained}!`; col = "#67E8F9"; }
+            else if (it.type === "ruby") { msg = `❤️ HỒNG NGỌC RUBY +${gained}!`; col = "#FB7185"; chord(soundOn(), [659, 880, 1175, 1568]); }
             score += gained;
             if (score > best) { best = score; saveBest(best); }
             popups.push({ x: hook.ox, y: hook.oy + 12, txt: msg, col, life: 1.25 });
@@ -403,6 +405,23 @@
         ctx.strokeStyle = "#E0F2FE"; ctx.lineWidth = 2; ctx.stroke();
         ctx.beginPath(); ctx.moveTo(-it.r, -it.r * 0.2); ctx.lineTo(it.r, -it.r * 0.2); ctx.moveTo(0, it.r * 1.05); ctx.lineTo(-it.r * 0.35, -it.r * 0.2); ctx.lineTo(0, -it.r * 0.85); ctx.lineTo(it.r * 0.35, -it.r * 0.2); ctx.lineTo(0, it.r * 1.05); ctx.stroke();
         drawSparkleStar(ctx, it.r * 0.45, -it.r * 0.65, 8 + Math.sin(it.spark) * 3, "#FFFFFF");
+      } else if (it.type === "ruby") {
+        // V15: Hồng Ngọc Ruby Đỏ Hoàng Gia (+800!) tỏa hào quang đỏ rực
+        const aura = ctx.createRadialGradient(0, 0, 2, 0, 0, it.r * 2.15);
+        aura.addColorStop(0, "rgba(251, 113, 133, 0.72)"); aura.addColorStop(0.55, "rgba(225, 29, 72, 0.28)"); aura.addColorStop(1, "rgba(225, 29, 72, 0)");
+        ctx.fillStyle = aura; ctx.beginPath(); ctx.arc(0, 0, it.r * 2.15, 0, Math.PI * 2); ctx.fill();
+        const rg = ctx.createLinearGradient(-it.r, -it.r, it.r, it.r);
+        rg.addColorStop(0, "#FFE4E6"); rg.addColorStop(0.28, "#FB7185"); rg.addColorStop(0.68, "#E11D48"); rg.addColorStop(1, "#881337");
+        ctx.fillStyle = rg;
+        ctx.beginPath();
+        ctx.moveTo(0, -it.r * 1.05); ctx.lineTo(it.r * 0.88, -it.r * 0.32);
+        ctx.lineTo(it.r * 0.64, it.r * 0.78); ctx.lineTo(0, it.r * 1.08);
+        ctx.lineTo(-it.r * 0.64, it.r * 0.78); ctx.lineTo(-it.r * 0.88, -it.r * 0.32);
+        ctx.closePath(); ctx.fill();
+        ctx.strokeStyle = "#FECDD3"; ctx.lineWidth = 2.2; ctx.stroke();
+        ctx.fillStyle = "rgba(255,255,255,0.42)";
+        ctx.beginPath(); ctx.moveTo(0, -it.r * 0.72); ctx.lineTo(it.r * 0.45, -it.r * 0.2); ctx.lineTo(0, it.r * 0.32); ctx.lineTo(-it.r * 0.45, -it.r * 0.2); ctx.closePath(); ctx.fill();
+        drawSparkleStar(ctx, -it.r * 0.42, -it.r * 0.58, 9 + Math.sin(it.spark * 1.3) * 3.5, "#FFF1F2");
       } else if (it.type === "rock") {
         const g = ctx.createRadialGradient(-it.r * 0.35, -it.r * 0.35, 3, 0, 0, it.r * 1.1);
         g.addColorStop(0, "#CBD5E1"); g.addColorStop(0.55, "#64748B"); g.addColorStop(1, "#1E293B");
@@ -1069,7 +1088,10 @@
         const vx = (W / 2 - x) * (0.35 + Math.random() * 0.45) + (Math.random() - 0.5) * 88;
         const vy = -(545 + Math.random() * 145);
         if (isBomb) objs.push({ bomb: true, x, y: H + 34, vx, vy, r: 30, rot: 0, vr: (Math.random() - 0.5) * 4.5 });
-        else {
+        else if (Math.random() < 0.065) {
+          // V15: Khế Vàng Huyền Thoại (+60 & kích hoạt Siêu Bão Hoa Quả!)
+          objs.push({ name: "Khế Vàng", starfruit: true, juice: "#FACC15", size: 78, r: 33, pts: 60, x, y: H + 34, vx, vy: vy * 1.04, rot: Math.random() * 6.28, vr: (Math.random() - 0.5) * 5.2 });
+        } else {
           const f = FRUITS[Math.random() < 0.09 ? 8 : Math.floor(Math.random() * 8)];
           objs.push({ ...f, x, y: H + 34, vx, vy, rot: Math.random() * 6.28, vr: (Math.random() - 0.5) * 4.5 });
         }
@@ -1103,8 +1125,14 @@
           } else {
             comboSlice += 1; comboTimer = 0.3;
             if (comboSlice > bestCombo) bestCombo = comboSlice;
-            const isCrit = !o.freeze && Math.random() < 0.16;
-            if (o.freeze) {
+            const isCrit = !o.freeze && !o.starfruit && Math.random() < 0.16;
+            if (o.starfruit) {
+              hitStop = 0.055; shakeT = 0.28;
+              frenzyT = Math.max(frenzyT, 5.5);
+              popups.push({ x: o.x, y: o.y - 22, txt: "🌟 KHẾ VÀNG +60 · SIÊU BÃO!", col: "#FEF08A", life: 1.55 });
+              if (window.KIDPLUS_ARCADE_AUDIO && window.KIDPLUS_ARCADE_AUDIO.sfxFanfare) window.KIDPLUS_ARCADE_AUDIO.sfxFanfare(soundOn());
+              else chord(soundOn(), [587, 784, 1046, 1318, 1568]);
+            } else if (o.freeze) {
               freezeT = 4.8;
               popups.push({ x: o.x, y: o.y - 16, txt: "❄️ CHẬM THỜI GIAN!", col: "#7DD3FC", life: 1.25 });
               chord(soundOn(), [784, 1046, 1318]);
@@ -1202,6 +1230,31 @@
         ctx.strokeStyle = "#FDBA74"; ctx.lineWidth = 3.5; ctx.beginPath(); ctx.moveTo(0, -o.r); ctx.quadraticCurveTo(10, -o.r - 12, 18, -o.r - 6); ctx.stroke();
         ctx.fillStyle = "#FEF08A"; ctx.beginPath(); ctx.arc(18, -o.r - 6, 6, 0, Math.PI * 2); ctx.fill();
         ctx.fillStyle = "#EF4444"; ctx.font = "900 22px sans-serif"; ctx.textAlign = "center"; ctx.textBaseline = "middle"; ctx.fillText("✕", 0, 2);
+      } else if (o.starfruit) {
+        // V15: Khế Vàng Huyền Thoại 5 cánh 3D phát sáng rực rỡ
+        const s = o.size;
+        if (halfSide !== 0) {
+          ctx.beginPath();
+          if (halfSide < 0) ctx.rect(-s, -s, s, s * 2);
+          else ctx.rect(0, -s, s, s * 2);
+          ctx.clip();
+        }
+        ctx.shadowColor = "#FACC15"; ctx.shadowBlur = 24;
+        const sg = ctx.createRadialGradient(-6, -8, 4, 0, 0, o.r * 1.18);
+        sg.addColorStop(0, "#FFFBEB"); sg.addColorStop(0.35, "#FEF08A"); sg.addColorStop(0.72, "#F59E0B"); sg.addColorStop(1, "#B45309");
+        ctx.fillStyle = sg;
+        ctx.beginPath();
+        for (let k = 0; k < 10; k++) {
+          const ang = (k * Math.PI) / 5 - Math.PI / 2;
+          const rad = k % 2 === 0 ? o.r * 1.15 : o.r * 0.56;
+          const px = Math.cos(ang) * rad, py = Math.sin(ang) * rad;
+          if (k === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+        }
+        ctx.closePath(); ctx.fill();
+        ctx.strokeStyle = "#FEF9C3"; ctx.lineWidth = 2.6; ctx.stroke();
+        // Lõi khế vàng óng lấp lánh
+        ctx.fillStyle = "rgba(255,255,255,0.62)";
+        ctx.beginPath(); ctx.arc(0, 0, o.r * 0.28, 0, Math.PI * 2); ctx.fill();
       } else {
         const s = o.size;
         if (o.freeze) {
