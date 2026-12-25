@@ -247,5 +247,39 @@
     [N.C5, N.E5, N.G5, N.C6].forEach((f, idx) => setTimeout(() => playPluck(f, 0.34, 0.14, "triangle", 5), idx * 75));
   }
 
-  window.KIDPLUS_ARCADE_AUDIO = { start, stop, playPluck, playChordPad, playKick, playShaker, sfxFanfare, getTheme: () => currentTheme };
+  function sfxSunCollect(on) {
+    if (!on) return;
+    [N.C5, N.E5, N.G5, N.C6].forEach((f, idx) => setTimeout(() => playPluck(f, 0.18, 0.09, "sine", 3), idx * 42));
+  }
+
+  function sfxArmorPop(on) {
+    if (!on) return;
+    playPluck(420, 0.11, 0.13, "triangle", 14);
+    setTimeout(() => playPluck(680, 0.09, 0.1, "sine", -8), 55);
+  }
+
+  function sfxCritSlice(on) {
+    if (!on) return;
+    playPluck(1174, 0.14, 0.14, "triangle", 9);
+    setTimeout(() => playPluck(1568, 0.18, 0.12, "sine", -6), 45);
+  }
+
+  function sfxSplash(on) {
+    if (!on) return;
+    playShaker(0.11);
+    playPluck(320, 0.12, 0.09, "sine", 0);
+    setTimeout(() => playPluck(540, 0.1, 0.08, "sine", 4), 55);
+  }
+
+  function sfxDash(on) {
+    if (!on) return;
+    playShaker(0.08);
+    playPluck(460, 0.14, 0.1, "triangle", 6);
+  }
+
+  window.KIDPLUS_ARCADE_AUDIO = {
+    start, stop, playPluck, playChordPad, playKick, playShaker,
+    sfxFanfare, sfxSunCollect, sfxArmorPop, sfxCritSlice, sfxSplash, sfxDash,
+    getTheme: () => currentTheme
+  };
 })();

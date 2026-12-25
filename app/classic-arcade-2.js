@@ -63,8 +63,9 @@
       { label: "🌙 Vườn Đêm",  sky0: "#0F172A", sky1: "#312E81", gA: "#166534", gB: "#14532D", gC: "#052E16" }
     ];
     let diffIdx = 0, sceneIdx = 0, sun = 225, selected = "sun", state = "play";
-    let grid = [], zombies = [], peas = [], suns = [], mowers = [], fx = [];
-    let spawned = 0, killed = 0, spawnTimer = 3.0, skySunTimer = 3.2;
+    let grid = [], zombies = [], peas = [], suns = [], flyingSuns = [], debris = [], mowers = [], fx = [], confetti = [];
+    let spawned = 0, killed = 0, spawnTimer = 3.0, skySunTimer = 3.2, trauma = 0, waveBannerT = 0, waveBannerTxt = "";
+    let hoverCell = null;
     let alive = true, rafId = 0, lastTs = 0, tSec = 0;
     const soundOn = () => !helpers.soundOn || helpers.soundOn();
 
@@ -72,9 +73,9 @@
       const df = DIFFS[diffIdx];
       sun = df.startSun; selected = "sun"; state = "play";
       grid = Array.from({ length: ROWS }, () => Array(COLS).fill(null));
-      zombies = []; peas = []; suns = []; fx = [];
+      zombies = []; peas = []; suns = []; flyingSuns = []; debris = []; fx = []; confetti = [];
       mowers = Array.from({ length: ROWS }, (_, r) => ({ row: r, x: 34, active: false, used: false }));
-      spawned = 0; killed = 0; spawnTimer = 2.8; skySunTimer = 3.0;
+      spawned = 0; killed = 0; spawnTimer = 2.8; skySunTimer = 3.0; trauma = 0; waveBannerT = 0; waveBannerTxt = ""; hoverCell = null;
     }
 
     function syncHud() {
@@ -96,7 +97,11 @@
       if (spawned >= df.totalZ) return;
       spawned += 1;
       const row = Math.floor(Math.random() * ROWS);
-      const isFlag = spawned === Math.floor(df.totalZ * 0.5) || spawned === df.totalZ;
+      const isHalf = spawned === Math.floor(df.totalZ * 0.5);
+      const isFinal = spawned === df.totalZ;
+      const isFlag = isHalf || isFinal;
+      if (isHalf) { waveBannerT = 2.6; waveBannerTxt = "🚨 MỘT ĐỢT ZOMBIE LỚN ĐANG TỚI!"; }
+      else if (isFinal) { waveBannerT = 2.8; waveBannerTxt = "🔥 ĐỢT TẤN CÔNG CUỐI CÙNG!"; }
       const isFootball = spawned > 10 && Math.random() < 0.2;
       const isBucket = !isFootball && spawned > 8 && Math.random() < 0.26;
       const isCone = !isFootball && !isBucket && spawned > 3 && Math.random() < 0.38;
@@ -104,6 +109,7 @@
       zombies.push({
         row, x: W + 26, hp, maxHp: hp,
         hat: isFootball ? "football" : (isBucket ? "bucket" : (isCone ? "cone" : "normal")),
+        hatDropped: false, hitT: 0,
         flag: isFlag,
         spd: ((isFootball ? 30 : 18) + Math.random() * 6) * df.zSpd,
         slowT: 0, walk: Math.random() * 6.28
@@ -113,31 +119,59 @@
     function plantAt(r, c) {
       if (state !== "play" || r < 0 || r >= ROWS || c < 0 || c >= COLS) return;
       if (selected === "shovel") {
-        if (grid[r][c]) { grid[r][c] = null; tone(soundOn(), 260, 180, 0.1, "triangle", 0.12); }
+        if (grid[r][c]) {
+          grid[r][c] = null;
+          fx.push({ x: GX + c * CW + CW / 2, y: GY + r * CH + CH / 2, r: 20, txt: "🪴 Đã nhổ!", col: "#94A3B8", life: 0.45 });
+          tone(soundOn(), 260, 180, 0.1, "triangle", 0.12);
+        }
         return;
       }
-      if (grid[r][c]) return;
       const spec = PLANTS.find((p) => p.id === selected);
-      if (!spec || sun < spec.cost) { tone(soundOn(), 200, 150, 0.1, "sawtooth", 0.08); return; }
+      if (!spec) return;
+      if (spec.id !== "cherry" && grid[r][c]) return;
+      if (sun < spec.cost) {
+        fx.push({ x: GX + c * CW + CW / 2, y: GY + r * CH + CH / 2, r: 16, txt: "☀️ Cần thêm Mặt Trời!", col: "#F59E0B", life: 0.65 });
+        tone(soundOn(), 200, 150, 0.1, "sawtooth", 0.08);
+        return;
+      }
       sun -= spec.cost;
       if (spec.id === "cherry") {
         const cx = GX + c * CW + CW / 2, cy = GY + r * CH + CH / 2;
-        fx.push({ x: cx, y: cy, r: 108, txt: "💥 BÙM ANH ĐÀO!", col: "#EF4444", life: 0.78 });
+        trauma = Math.min(1, trauma + 0.72);
+        fx.push({ x: cx, y: cy, r: 112, ring: true, txt: "💥 BÙM ANH ĐÀO!", col: "#EF4444", life: 0.78 });
+        for (let sp = 0; sp < 26; sp++) {
+          const a = Math.random() * Math.PI * 2, spd = 95 + Math.random() * 195;
+          debris.push({ kind: "spark", x: cx, y: cy, vx: Math.cos(a) * spd, vy: Math.sin(a) * spd - 45, rot: 0, vr: 0, col: sp % 2 ? "#FDE047" : "#F97316", r: 4 + Math.random() * 4, life: 0.58 });
+        }
         noiseBurst(soundOn(), 0.28, 420, 0.3);
         for (let i = zombies.length - 1; i >= 0; i--) {
           const z = zombies[i];
-          if (Math.abs(z.row - r) <= 1 && Math.abs(z.x - cx) <= CW * 1.7) { zombies.splice(i, 1); killed += 1; }
+          if (Math.abs(z.row - r) <= 1 && Math.abs(z.x - cx) <= CW * 1.85) { zombies.splice(i, 1); killed += 1; }
         }
         chord(soundOn(), [261, 392, 523]);
       } else {
-        grid[r][c] = { id: spec.id, hp: spec.hp, maxHp: spec.hp, cd: spec.id === "sun" ? 4.8 : 1.0, bob: 0, recoil: 0 };
+        grid[r][c] = { id: spec.id, hp: spec.hp, maxHp: spec.hp, cd: spec.id === "sun" ? 4.8 : 0.8, bob: 0, recoil: 0, pop: 1.0 };
         tone(soundOn(), 440, 700, 0.1, "sine", 0.14);
       }
       syncHud();
     }
 
+    function collectSunAt(s) {
+      flyingSuns.push({ x: s.x, y: s.y, sx: s.x, sy: s.y, t: 0 });
+      sun += 25;
+      if (window.KIDPLUS_ARCADE_AUDIO && window.KIDPLUS_ARCADE_AUDIO.sfxSunCollect) window.KIDPLUS_ARCADE_AUDIO.sfxSunCollect(soundOn());
+      else tone(soundOn(), 720, 1100, 0.1, "sine", 0.14);
+      syncHud();
+    }
+
     function update(dt) {
       tSec += dt;
+      if (trauma > 0) trauma = Math.max(0, trauma - dt * 1.8);
+      if (waveBannerT > 0) waveBannerT = Math.max(0, waveBannerT - dt);
+      for (let i = confetti.length - 1; i >= 0; i--) {
+        const cf = confetti[i]; cf.x += cf.vx * dt; cf.y += cf.vy * dt; cf.vy += 260 * dt; cf.rot += cf.vr * dt; cf.life -= dt;
+        if (cf.life <= 0) confetti.splice(i, 1);
+      }
       if (state !== "play") return;
       const df = DIFFS[diffIdx];
 
@@ -153,14 +187,15 @@
           if (!p) continue;
           p.bob += dt * 4.2;
           if (p.recoil > 0) p.recoil = Math.max(0, p.recoil - dt * 5);
+          if (p.pop > 0) p.pop = Math.max(0, p.pop - dt * 5.5);
           p.cd -= dt;
           if (p.id === "sun" && p.cd <= 0) {
             p.cd = 8.0;
             suns.push({ x: GX + c * CW + CW / 2 + 10, y: GY + r * CH + 16, ty: GY + r * CH + 44, life: 9.5, autoT: 1.1 });
           } else if ((p.id === "pea" || p.id === "ice") && p.cd <= 0) {
-            if (zombies.some((z) => z.row === r && z.x > GX + c * CW)) {
+            if (zombies.some((z) => z.row === r && z.x > GX + c * CW + 8)) {
               p.cd = 1.4; p.recoil = 1.0;
-              peas.push({ row: r, x: GX + c * CW + CW * 0.78, y: GY + r * CH + CH * 0.4, ice: p.id === "ice" });
+              peas.push({ row: r, x: GX + c * CW + CW * 0.56, y: GY + r * CH + CH * 0.4, ice: p.id === "ice" });
               tone(soundOn(), p.id === "ice" ? 780 : 540, 320, 0.06, "triangle", 0.08);
             }
           }
@@ -171,8 +206,17 @@
         const s = suns[i];
         if (s.y < s.ty) s.y = Math.min(s.ty, s.y + 72 * dt);
         s.life -= dt;
-        if (df.autoSun) { s.autoT -= dt; if (s.autoT <= 0) { sun += 25; suns.splice(i, 1); syncHud(); continue; } }
+        if (df.autoSun) { s.autoT -= dt; if (s.autoT <= 0) { collectSunAt(s); suns.splice(i, 1); continue; } }
         if (s.life <= 0) suns.splice(i, 1);
+      }
+      for (let i = flyingSuns.length - 1; i >= 0; i--) {
+        const fs = flyingSuns[i];
+        fs.t += dt * 2.4;
+        const u = Math.min(1, fs.t);
+        const ease = 1 - Math.pow(1 - u, 3);
+        fs.x = fs.sx + (42 - fs.sx) * ease;
+        fs.y = fs.sy + (18 - fs.sy) * ease - Math.sin(u * Math.PI) * 48;
+        if (fs.t >= 1) flyingSuns.splice(i, 1);
       }
 
       spawnTimer -= dt;
@@ -186,13 +230,25 @@
         if (b.x > W + 20) { peas.splice(i, 1); continue; }
         for (let j = zombies.length - 1; j >= 0; j--) {
           const z = zombies[j];
-          if (z.row === b.row && Math.abs(z.x - b.x) < 26) {
-            z.hp -= 24; if (b.ice) z.slowT = 4.2;
+          if (z.row === b.row && Math.abs(z.x - b.x) < 30) {
+            z.hp -= 24; z.hitT = 0.11; if (b.ice) z.slowT = 4.2;
+            const zcy = GY + z.row * CH + CH / 2;
+            // Bật văng mũ bảo hộ (Nón giao thông / Xô sắt / Mũ Bầu dục) bay xoay lên không trung cực thật!
+            const thr = z.hat === "football" ? 0.38 : 0.45;
+            if (!z.hatDropped && z.hat !== "normal" && z.hp <= z.maxHp * thr) {
+              z.hatDropped = true;
+              debris.push({ kind: z.hat, x: z.x, y: zcy - 38, vx: 55 + Math.random() * 45, vy: -185, rot: 0, vr: 7.5, life: 0.95 });
+              if (window.KIDPLUS_ARCADE_AUDIO && window.KIDPLUS_ARCADE_AUDIO.sfxArmorPop) window.KIDPLUS_ARCADE_AUDIO.sfxArmorPop(soundOn());
+            }
             fx.push({ x: b.x, y: b.y, r: 14, col: b.ice ? "#38BDF8" : "#86EFAC", life: 0.24 });
             peas.splice(i, 1);
             if (z.hp <= 0) {
               zombies.splice(j, 1); killed += 1;
-              fx.push({ x: z.x, y: GY + z.row * CH + CH / 2, r: 28, txt: "⭐ +1", col: "#FDE047", life: 0.55 });
+              for (let k = 0; k < 10; k++) {
+                const a = Math.random() * Math.PI * 2;
+                debris.push({ kind: "spark", x: z.x, y: zcy, vx: Math.cos(a) * 105, vy: Math.sin(a) * 105 - 30, rot: 0, vr: 0, col: k % 2 ? "#FEF08A" : "#A3E635", r: 4, life: 0.45 });
+              }
+              fx.push({ x: z.x, y: zcy, r: 28, txt: "⭐ +1", col: "#FDE047", life: 0.55 });
               tone(soundOn(), 520, 860, 0.1, "sine", 0.12);
               syncHud();
             }
@@ -204,11 +260,16 @@
       for (let i = zombies.length - 1; i >= 0; i--) {
         const z = zombies[i];
         if (z.slowT > 0) z.slowT -= dt;
+        if (z.hitT > 0) z.hitT = Math.max(0, z.hitT - dt);
         z.walk += dt * (z.slowT > 0 ? 3 : 6.2);
-        const col = Math.floor((z.x - GX) / CW);
-        if (col >= 0 && col < COLS && grid[z.row][col]) {
-          grid[z.row][col].hp -= 26 * dt;
-          if (grid[z.row][col].hp <= 0) grid[z.row][col] = null;
+        const biteCol = Math.floor((z.x - 16 - GX) / CW);
+        const plantTarget = (biteCol >= 0 && biteCol < COLS && z.x >= GX + biteCol * CW + 14) ? grid[z.row][biteCol] : null;
+        if (plantTarget) {
+          plantTarget.hp -= 26 * dt;
+          if (Math.random() < 0.14) {
+            debris.push({ kind: "spark", x: GX + biteCol * CW + CW * 0.55, y: GY + z.row * CH + CH * 0.45, vx: (Math.random() - 0.5) * 65, vy: -55 - Math.random() * 45, rot: 0, vr: 0, col: plantTarget.id === "nut" ? "#D97706" : "#4ADE80", r: 3, life: 0.35 });
+          }
+          if (plantTarget.hp <= 0) grid[z.row][biteCol] = null;
         } else z.x -= (z.slowT > 0 ? z.spd * 0.48 : z.spd) * dt;
 
         if (z.x <= GX - 6) {
@@ -226,11 +287,27 @@
         }
         if (mw.x > W + 40) mw.active = false;
       });
+      for (let i = debris.length - 1; i >= 0; i--) {
+        const d = debris[i]; d.x += d.vx * dt; d.y += d.vy * dt; d.vy += 480 * dt; d.rot += d.vr * dt; d.life -= dt;
+        if (d.life <= 0) debris.splice(i, 1);
+      }
       for (let i = fx.length - 1; i >= 0; i--) { fx[i].life -= dt; if (fx[i].life <= 0) fx.splice(i, 1); }
-      if (spawned >= df.totalZ && zombies.length === 0) { state = "win"; chord(soundOn(), [523, 659, 784, 1046, 1318]); syncHud(); }
+      if (spawned >= df.totalZ && zombies.length === 0) {
+        state = "win";
+        const cols = ["#FDE047", "#4ADE80", "#38BDF8", "#F472B6", "#FB923C"];
+        for (let k = 0; k < 55; k++) confetti.push({ x: Math.random() * W, y: -10 - Math.random() * 140, vx: (Math.random() - 0.5) * 140, vy: 60 + Math.random() * 120, rot: Math.random() * 6, vr: (Math.random() - 0.5) * 9, col: cols[k % cols.length], life: 3.4 });
+        if (window.KIDPLUS_ARCADE_AUDIO && window.KIDPLUS_ARCADE_AUDIO.sfxFanfare) window.KIDPLUS_ARCADE_AUDIO.sfxFanfare(soundOn());
+        else chord(soundOn(), [523, 659, 784, 1046, 1318]);
+        syncHud();
+      }
     }
 
     function render(ctx) {
+      ctx.save();
+      if (trauma > 0) {
+        const sh = trauma * trauma * 12;
+        ctx.translate((Math.random() * 2 - 1) * sh, (Math.random() * 2 - 1) * sh);
+      }
       // Phông cảnh Khu Vườn & Hiên Nhà Ngói Đỏ nghệ thuật chi tiết cao + Thảm cỏ 5x9 đổi sắc theo cảnh!
       const pSc = PVZ_SCENES[sceneIdx] || PVZ_SCENES[0];
       if (imgOk(P_ART.bg)) {
@@ -263,7 +340,17 @@
           }
         }
       }
-      if (sceneIdx === 1) { ctx.fillStyle = "rgba(234, 88, 12, 0.16)"; ctx.fillRect(0, 0, W, GY); }
+      if (sceneIdx === 0) {
+        // Nắng sớm dịu nhẹ chiếu xiên qua thảm cỏ Vườn Nắng!
+        ctx.save();
+        ctx.globalCompositeOperation = "screen";
+        const rg = ctx.createLinearGradient(0, 0, W * 0.65, H);
+        rg.addColorStop(0, "rgba(254, 249, 195, 0.16)"); rg.addColorStop(1, "rgba(254, 249, 195, 0)");
+        ctx.fillStyle = rg;
+        const sw = Math.sin(tSec * 0.7) * 24;
+        ctx.beginPath(); ctx.moveTo(110 + sw, 0); ctx.lineTo(290 + sw, 0); ctx.lineTo(520, H); ctx.lineTo(260, H); ctx.closePath(); ctx.fill();
+        ctx.restore();
+      } else if (sceneIdx === 1) { ctx.fillStyle = "rgba(234, 88, 12, 0.16)"; ctx.fillRect(0, 0, W, GY); }
       else if (sceneIdx === 2) {
         ctx.fillStyle = "rgba(15, 23, 42, 0.42)"; ctx.fillRect(0, 0, W, GY);
         // Đom đóm phát sáng bay trong khu vườn đêm
@@ -272,6 +359,24 @@
           const fx2 = GX + ((f * 97 + tSec * 18) % (W - GX));
           const fy2 = GY + 24 + ((f * 61 + Math.sin(tSec * 2 + f) * 18) % (H - GY - 40));
           ctx.beginPath(); ctx.arc(fx2, fy2, 2.8, 0, Math.PI * 2); ctx.fill();
+        }
+      }
+      // Khung sáng định vị ô cỏ + hình bóng mờ của cây sắp trồng!
+      if (hoverCell && state === "play") {
+        const { r: hr, c: hc } = hoverCell;
+        if (hr >= 0 && hr < ROWS && hc >= 0 && hc < COLS) {
+          const hx = GX + hc * CW, hy = GY + hr * CH;
+          const canPlace = selected === "shovel" ? !!grid[hr][hc] : (selected === "cherry" || !grid[hr][hc]);
+          ctx.save();
+          ctx.fillStyle = selected === "shovel" ? "rgba(239,68,68,0.24)" : (canPlace ? "rgba(254,240,138,0.24)" : "rgba(239,68,68,0.16)");
+          ctx.strokeStyle = selected === "shovel" ? "#FCA5A5" : (canPlace ? "#FEF08A" : "#F87171");
+          ctx.lineWidth = 2.6;
+          ctx.beginPath(); ctx.roundRect(hx + 2, hy + 2, CW - 4, CH - 4, 8); ctx.fill(); ctx.stroke();
+          if (selected === "cherry") {
+            ctx.fillStyle = "rgba(239,68,68,0.14)";
+            ctx.beginPath(); ctx.arc(hx + CW / 2, hy + CH / 2, CW * 1.45, 0, Math.PI * 2); ctx.fill();
+          }
+          ctx.restore();
         }
       }
 
@@ -312,7 +417,9 @@
           if (!p) continue;
           const cx = GX + c * CW + CW / 2 - p.recoil * 5;
           const cy = GY + r * CH + CH / 2 + Math.sin(p.bob) * 2.4;
-          ctx.save(); ctx.translate(cx, cy);
+          const pScaleX = p.pop ? 1 + Math.sin(p.pop * Math.PI) * 0.24 : 1;
+          const pScaleY = p.pop ? 1 - Math.sin(p.pop * Math.PI) * 0.16 : 1;
+          ctx.save(); ctx.translate(cx, cy); ctx.scale(pScaleX, pScaleY);
           ctx.fillStyle = "rgba(0,0,0,0.26)"; ctx.beginPath(); ctx.ellipse(0, 27, 23, 7, 0, 0, Math.PI * 2); ctx.fill();
           if (p.id === "sun") {
             // Lá đáy 2 bên + Thân xanh nổi khối
@@ -369,14 +476,33 @@
             ctx.fillStyle = "#FFFFFF"; ctx.beginPath(); ctx.arc(4, -16.8, 1.9, 0, Math.PI * 2); ctx.fill();
             ctx.strokeStyle = isIce ? "#0C4A6E" : "#14532D"; ctx.lineWidth = 2.2; ctx.beginPath(); ctx.moveTo(-3, -21); ctx.lineTo(8, -19); ctx.stroke();
           } else if (p.id === "nut") {
-            // Dừa Khiên 3D có mắt mũi biểu cảm thay đổi theo lượng máu!
-            if (imgOk(P_ART.nut)) ctx.drawImage(P_ART.nut, -28, -26, 56, 56);
+            // Dừa Khiên (Wall-nut) 3D màu nâu bóng khớp 100% thẻ bài + 3 cấp nứt vỏ theo lượng máu!
+            const ng = ctx.createRadialGradient(-7, -10, 4, 0, 2, 26);
+            ng.addColorStop(0, "#F59E0B"); ng.addColorStop(0.45, "#B45309"); ng.addColorStop(1, "#5C2408");
+            ctx.fillStyle = ng; ctx.strokeStyle = "#451A03"; ctx.lineWidth = 2.4;
+            ctx.beginPath(); ctx.ellipse(0, 2, 20, 24, 0, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+            // Ánh bóng 3D trên trán
+            ctx.fillStyle = "rgba(254,243,199,0.28)";
+            ctx.beginPath(); ctx.ellipse(-7, -11, 7, 10, -0.35, 0, Math.PI * 2); ctx.fill();
+            // Vết nứt vỏ khi bị Zombie cắn (cấp 2 & cấp 3!)
+            if (p.hp < p.maxHp * 0.66) {
+              ctx.strokeStyle = "#290F02"; ctx.lineWidth = 2;
+              ctx.beginPath(); ctx.moveTo(8, -16); ctx.lineTo(13, -8); ctx.lineTo(9, -3); ctx.stroke();
+            }
+            if (p.hp < p.maxHp * 0.34) {
+              ctx.strokeStyle = "#290F02"; ctx.lineWidth = 2.2;
+              ctx.beginPath(); ctx.moveTo(-14, -12); ctx.lineTo(-9, -4); ctx.lineTo(-14, 4); ctx.stroke();
+            }
+            // Mắt mũi biểu cảm sinh động
             ctx.fillStyle = "#FFFFFF"; ctx.strokeStyle = "#451A03"; ctx.lineWidth = 1.6;
             ctx.beginPath(); ctx.arc(-7, -4, 5.2, 0, Math.PI * 2); ctx.arc(7, -4, 5.2, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
             ctx.fillStyle = "#0F172A"; ctx.beginPath(); ctx.arc(-6, -4, 2.3, 0, Math.PI * 2); ctx.arc(8, -4, 2.3, 0, Math.PI * 2); ctx.fill();
-            ctx.strokeStyle = "#451A03"; ctx.lineWidth = 2.2;
-            if (p.hp > p.maxHp * 0.5) { ctx.beginPath(); ctx.arc(0, 7, 6, 0.15, Math.PI - 0.15); ctx.stroke(); }
-            else { ctx.beginPath(); ctx.arc(0, 12, 5.5, Math.PI + 0.2, -0.2); ctx.stroke(); }
+            ctx.strokeStyle = "#451A03"; ctx.lineWidth = 2.2; ctx.lineCap = "round";
+            if (p.hp > p.maxHp * 0.5) { ctx.beginPath(); ctx.arc(0, 7, 6.2, 0.15, Math.PI - 0.15); ctx.stroke(); }
+            else {
+              ctx.beginPath(); ctx.arc(0, 13, 5.5, Math.PI + 0.2, -0.2); ctx.stroke();
+              ctx.fillStyle = "#7DD3FC"; ctx.beginPath(); ctx.arc(14, -12, 3, 0, Math.PI * 2); ctx.fill();
+            }
           }
           if (p.hp < p.maxHp) {
             ctx.fillStyle = "#1E293B"; ctx.fillRect(-20, 28, 40, 5);
@@ -405,10 +531,11 @@
         const bobY = Math.abs(stride) * 3.8;
         const cy = GY + z.row * CH + CH / 2 - bobY;
         const frozen = z.slowT > 0;
-        const skinLight = frozen ? "#BFDBFE" : "#9CA88B";
-        const skinCol = frozen ? "#60A5FA" : "#6B7C59";
-        const skinDark = frozen ? "#1E40AF" : "#2D3822";
-        const coatCol = frozen ? "#312E81" : "#27272A";
+        const flash = z.hitT > 0;
+        const skinLight = flash ? "#FEF9C3" : (frozen ? "#BFDBFE" : "#9CA88B");
+        const skinCol = flash ? "#FDE047" : (frozen ? "#60A5FA" : "#6B7C59");
+        const skinDark = flash ? "#CA8A04" : (frozen ? "#1E40AF" : "#2D3822");
+        const coatCol = flash ? "#52525B" : (frozen ? "#312E81" : "#27272A");
 
         ctx.save();
         ctx.translate(z.x, cy);
@@ -497,15 +624,12 @@
           ctx.beginPath(); ctx.roundRect(-15, -50, 30, 20, 4); ctx.fill(); ctx.stroke();
           ctx.fillStyle = "#B91C1C"; ctx.fillRect(-10, -42, 9, 7);
         } else if (z.hat === "football" && z.hp > z.maxHp * 0.38) {
-          ctx.fillStyle = "#DC2626"; ctx.strokeStyle = "#7F1D1D"; ctx.lineWidth = 2.4;
-          ctx.beginPath(); ctx.arc(0, -25, 19, Math.PI * 0.9, Math.PI * 2.15); ctx.fill(); ctx.stroke();
+          // Mũ Bầu Dục Đỏ ngồi CAO trên đỉnh đầu + sọc trắng + khung bảo vệ hàm dưới mắt (KHÔNG che mắt!)
+          ctx.fillStyle = "#DC2626"; ctx.strokeStyle = "#7F1D1D"; ctx.lineWidth = 2.2;
+          ctx.beginPath(); ctx.arc(1, -29, 17, Math.PI * 1.05, Math.PI * 2.08); ctx.closePath(); ctx.fill(); ctx.stroke();
+          ctx.fillStyle = "#FFFFFF"; ctx.fillRect(-2, -45, 5, 14);
           ctx.strokeStyle = "#E2E8F0"; ctx.lineWidth = 2.2;
-          ctx.beginPath(); ctx.moveTo(-17, -18); ctx.lineTo(-10, -14); ctx.moveTo(-17, -14); ctx.lineTo(-10, -10); ctx.stroke();
-        }
-        // Tinh thể băng bám dưới chân khi bị Đậu Băng bắn trúng!
-        if (frozen) {
-          ctx.fillStyle = "rgba(125, 211, 252, 0.72)";
-          ctx.beginPath(); ctx.moveTo(-14, 30); ctx.lineTo(-8, 16); ctx.lineTo(-2, 30); ctx.moveTo(2, 30); ctx.lineTo(9, 18); ctx.lineTo(15, 30); ctx.fill();
+          ctx.beginPath(); ctx.moveTo(-16, -15); ctx.lineTo(-10, -15); ctx.moveTo(-16, -10); ctx.lineTo(-10, -10); ctx.moveTo(-14, -17); ctx.lineTo(-14, -8); ctx.stroke();
         }
 
         // 6. Cánh tay trước vươn vuốt rùng rợn
@@ -518,6 +642,11 @@
         ctx.beginPath(); ctx.moveTo(-29, -3); ctx.lineTo(-35, -5); ctx.moveTo(-30, 0); ctx.lineTo(-36, 1); ctx.moveTo(-29, 3); ctx.lineTo(-34, 6); ctx.stroke();
         ctx.restore();
         ctx.restore();
+        // Tinh thể băng đứng thẳng bám dưới chân Zombie khi bị Đậu Băng làm chậm!
+        if (frozen) {
+          ctx.fillStyle = "rgba(125, 211, 252, 0.78)"; ctx.strokeStyle = "#0284C7"; ctx.lineWidth = 1.4;
+          ctx.beginPath(); ctx.moveTo(-15, 32 + bobY); ctx.lineTo(-9, 17 + bobY); ctx.lineTo(-3, 32 + bobY); ctx.moveTo(2, 32 + bobY); ctx.lineTo(9, 19 + bobY); ctx.lineTo(15, 32 + bobY); ctx.fill(); ctx.stroke();
+        }
         ctx.restore();
 
         ctx.fillStyle = "rgba(15,23,42,0.7)"; ctx.fillRect(z.x - 22, cy + 34 + bobY, 44, 5);
@@ -540,20 +669,74 @@
         ctx.restore();
       });
 
+      // Mảnh mũ bảo hộ Zombie văng xoay trên không + Tia lửa Bom Anh Đào!
+      debris.forEach((d) => {
+        ctx.save(); ctx.translate(d.x, d.y); ctx.rotate(d.rot);
+        ctx.globalAlpha = Math.min(1, d.life * 2);
+        if (d.kind === "spark") {
+          ctx.fillStyle = d.col; ctx.beginPath(); ctx.arc(0, 0, d.r, 0, Math.PI * 2); ctx.fill();
+        } else if (d.kind === "cone") {
+          ctx.fillStyle = "#EA580C"; ctx.strokeStyle = "#7C2D12"; ctx.lineWidth = 2;
+          ctx.beginPath(); ctx.moveTo(-14, 8); ctx.lineTo(14, 8); ctx.lineTo(0, -16); ctx.closePath(); ctx.fill(); ctx.stroke();
+        } else if (d.kind === "bucket") {
+          ctx.fillStyle = "#94A3B8"; ctx.strokeStyle = "#0F172A"; ctx.lineWidth = 2;
+          ctx.beginPath(); ctx.roundRect(-13, -10, 26, 18, 4); ctx.fill(); ctx.stroke();
+        } else if (d.kind === "football") {
+          ctx.fillStyle = "#DC2626"; ctx.strokeStyle = "#7F1D1D"; ctx.lineWidth = 2;
+          ctx.beginPath(); ctx.arc(0, 0, 15, Math.PI, 0); ctx.closePath(); ctx.fill(); ctx.stroke();
+        }
+        ctx.restore();
+      });
+
+      // Mặt trời đang bay vút về Kho Mặt Trời!
+      flyingSuns.forEach((fs) => {
+        ctx.save(); ctx.translate(fs.x, fs.y);
+        const sc = 1 - fs.t * 0.42;
+        ctx.scale(sc, sc);
+        const sg = ctx.createRadialGradient(0, 0, 2, 0, 0, 22);
+        sg.addColorStop(0, "#FFFFFF"); sg.addColorStop(0.5, "#FDE047"); sg.addColorStop(1, "rgba(250,204,21,0)");
+        ctx.fillStyle = sg; ctx.beginPath(); ctx.arc(0, 0, 22, 0, Math.PI * 2); ctx.fill();
+        ctx.restore();
+      });
+
       fx.forEach((f) => {
+        ctx.save();
         ctx.globalAlpha = Math.min(1, f.life * 2);
-        ctx.fillStyle = f.col; ctx.beginPath(); ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2); ctx.fill();
-        if (f.txt) { ctx.fillStyle = "#FFFFFF"; ctx.font = "900 22px sans-serif"; ctx.textAlign = "center"; ctx.fillText(f.txt, f.x, f.y); }
+        if (f.ring) {
+          ctx.strokeStyle = "#FDE047"; ctx.lineWidth = 6;
+          ctx.beginPath(); ctx.arc(f.x, f.y, f.r * (1.2 - f.life * 0.8), 0, Math.PI * 2); ctx.stroke();
+        }
+        ctx.fillStyle = f.col; ctx.beginPath(); ctx.arc(f.x, f.y, f.r * (f.ring ? Math.min(1, f.life * 1.4) : 1), 0, Math.PI * 2); ctx.fill();
+        if (f.txt) { ctx.fillStyle = "#FFFFFF"; ctx.strokeStyle = "#0F172A"; ctx.lineWidth = 4; ctx.font = "900 22px sans-serif"; ctx.textAlign = "center"; ctx.strokeText(f.txt, f.x, f.y); ctx.fillText(f.txt, f.x, f.y); }
+        ctx.restore();
       });
       ctx.globalAlpha = 1;
 
+      if (waveBannerT > 0 && state === "play") {
+        ctx.save();
+        ctx.globalAlpha = Math.min(1, waveBannerT * 1.4);
+        ctx.fillStyle = "rgba(185, 28, 28, 0.88)";
+        ctx.fillRect(0, H / 2 - 34, W, 68);
+        ctx.strokeStyle = "#FDE047"; ctx.lineWidth = 3;
+        ctx.strokeRect(0, H / 2 - 34, W, 68);
+        ctx.fillStyle = "#FEF08A"; ctx.font = "900 24px sans-serif"; ctx.textAlign = "center"; ctx.textBaseline = "middle";
+        ctx.fillText(waveBannerTxt, W / 2, H / 2);
+        ctx.restore();
+      }
+
       if (state !== "play") {
         ctx.fillStyle = "rgba(15,23,42,0.8)"; ctx.fillRect(0, 0, W, H);
+        confetti.forEach((cf) => {
+          ctx.save(); ctx.translate(cf.x, cf.y); ctx.rotate(cf.rot);
+          ctx.fillStyle = cf.col; ctx.fillRect(-5, -3, 10, 6);
+          ctx.restore();
+        });
         ctx.fillStyle = "#FFFFFF"; ctx.textAlign = "center"; ctx.font = "900 34px sans-serif";
         ctx.fillText(state === "win" ? "🏆 CHIẾN THẮNG BẢO VỆ KHU VƯỜN!" : "🌻 THỬ LẠI BẢO VỆ VƯỜN NHÉ!", W / 2, H / 2 - 22);
         ctx.fillStyle = "#FEF08A"; ctx.font = "800 18px sans-serif";
         ctx.fillText("Chạm màn hình để bắt đầu trận mới cực vui!", W / 2, H / 2 + 24);
       }
+      ctx.restore();
     }
 
     let canvas = null, ctx = null;
@@ -605,14 +788,21 @@
       </div>`;
       canvas = container.querySelector("#pvz-cv");
       ctx = canvas.getContext("2d");
+      canvas.onpointermove = (e) => {
+        const r = canvas.getBoundingClientRect();
+        const x = ((e.clientX - r.left) / r.width) * W, y = ((e.clientY - r.top) / r.height) * H;
+        hoverCell = { r: Math.floor((y - GY) / CH), c: Math.floor((x - GX) / CW) };
+      };
+      canvas.onpointerleave = () => { hoverCell = null; };
       canvas.onpointerdown = (e) => {
         e.preventDefault();
         if (state !== "play") { resetGame(); renderShell(); return; }
         const r = canvas.getBoundingClientRect();
         const x = ((e.clientX - r.left) / r.width) * W, y = ((e.clientY - r.top) / r.height) * H;
+        // Luôn ưu tiên thu Mặt Trời (vùng bấm rộng 48px) trước khi trồng cây!
         for (let i = suns.length - 1; i >= 0; i--) {
-          if (Math.hypot(x - suns[i].x, y - suns[i].y) <= 34) {
-            suns.splice(i, 1); sun += 25; tone(soundOn(), 720, 1100, 0.1, "sine", 0.14); syncHud(); return;
+          if (Math.hypot(x - suns[i].x, y - suns[i].y) <= 48) {
+            collectSunAt(suns[i]); suns.splice(i, 1); return;
           }
         }
         plantAt(Math.floor((y - GY) / CH), Math.floor((x - GX) / CW));
@@ -622,7 +812,17 @@
 
     container.onclick = (ev) => {
       const card = ev.target.closest("[data-pvz-card]");
-      if (card) { selected = card.dataset.pvzCard; syncHud(); return; }
+      if (card) {
+        const id = card.dataset.pvzCard;
+        const sp = PLANTS.find((p) => p.id === id);
+        if (sp && sun < sp.cost) {
+          tone(soundOn(), 200, 150, 0.09, "sawtooth", 0.08);
+          return;
+        }
+        selected = id;
+        syncHud();
+        return;
+      }
       const b = ev.target.closest("[data-pvz]");
       if (!b) return;
       const a = b.dataset.pvz;
@@ -684,10 +884,10 @@
       { label: "🏛️ Biển Ngọc",   c0: "#2DD4BF", c1: "#0D9488", c2: "#134E4A" },
       { label: "🌌 Đại Dương Sâu",c0: "#1D4ED8", c1: "#1E1B4B", c2: "#020617" }
     ];
-    let diffIdx = 0, sceneIdx = 0, best = loadBest(), score = 0, hp = 4, tier = 0, shieldT = 0, invulnT = 0, state = "play";
-    const pl = { x: W / 2, y: H / 2, tx: W / 2, ty: H / 2, dir: 1, wag: 0, pitch: 0 };
-    let npcs = [], pearls = [], bubbles = [], tailBubbles = [], evoRings = [], popups = [], keys = {};
-    let alive = true, rafId = 0, lastTs = 0, tSec = 0;
+    let diffIdx = 0, sceneIdx = 0, best = loadBest(), score = 0, hp = 4, tier = 0, shieldT = 0, invulnT = 0, dashT = 0, dashCd = 0, state = "play";
+    const pl = { x: W / 2, y: H / 2, tx: W / 2, ty: H / 2, dir: 1, wag: 0, pitch: 0, chomp: 0 };
+    let npcs = [], pearls = [], bubbles = [], tailBubbles = [], evoRings = [], biteRings = [], popups = [], keys = {};
+    let alive = true, rafId = 0, lastTs = 0, tSec = 0, dangerProx = 0;
     const soundOn = () => !helpers.soundOn || helpers.soundOn();
 
     function spawnNpc() {
@@ -706,11 +906,19 @@
     }
 
     function resetGame() {
-      score = 0; hp = DIFFS[diffIdx].hp; tier = 0; shieldT = 0; invulnT = 1.6; state = "play";
-      pl.x = W / 2; pl.y = H / 2; pl.tx = W / 2; pl.ty = H / 2; pl.dir = 1; pl.pitch = 0;
-      npcs = []; pearls = []; popups = []; bubbles = []; tailBubbles = []; evoRings = [];
+      score = 0; hp = DIFFS[diffIdx].hp; tier = 0; shieldT = 0; invulnT = 1.6; dashT = 0; dashCd = 0; state = "play";
+      pl.x = W / 2; pl.y = H / 2; pl.tx = W / 2; pl.ty = H / 2; pl.dir = 1; pl.pitch = 0; pl.chomp = 0;
+      npcs = []; pearls = []; popups = []; bubbles = []; tailBubbles = []; evoRings = []; biteRings = []; dangerProx = 0;
       for (let i = 0; i < 11; i++) spawnNpc();
       for (let i = 0; i < 22; i++) bubbles.push({ x: Math.random() * W, y: Math.random() * H, r: 2 + Math.random() * 4.5, vy: 24 + Math.random() * 24 });
+    }
+    function triggerDash() {
+      if (state !== "play" || dashCd > 0) return;
+      dashT = 0.55; dashCd = 2.4;
+      if (window.KIDPLUS_ARCADE_AUDIO && window.KIDPLUS_ARCADE_AUDIO.sfxDash) window.KIDPLUS_ARCADE_AUDIO.sfxDash(soundOn());
+      for (let k = 0; k < 10; k++) {
+        tailBubbles.push({ x: pl.x - pl.dir * 20 + (Math.random() - 0.5) * 14, y: pl.y + (Math.random() - 0.5) * 16, r: 3 + Math.random() * 4, life: 0.7 });
+      }
     }
     function syncHud() {
       const el = (s) => container.querySelector(s);
@@ -731,8 +939,11 @@
       if (state !== "play") return;
       if (shieldT > 0) shieldT = Math.max(0, shieldT - dt);
       if (invulnT > 0) invulnT = Math.max(0, invulnT - dt);
+      if (dashT > 0) dashT = Math.max(0, dashT - dt);
+      if (dashCd > 0) dashCd = Math.max(0, dashCd - dt);
+      if (pl.chomp > 0) pl.chomp = Math.max(0, pl.chomp - dt * 5);
 
-      const kSpd = 300;
+      const kSpd = dashT > 0 ? 480 : 300;
       if (keys.ArrowLeft || keys.KeyA) pl.tx -= kSpd * dt;
       if (keys.ArrowRight || keys.KeyD) pl.tx += kSpd * dt;
       if (keys.ArrowUp || keys.KeyW) pl.ty -= kSpd * dt;
@@ -744,12 +955,13 @@
       if (Math.abs(dx) > 2) pl.dir = dx >= 0 ? 1 : -1;
       const targetPitch = Math.max(-0.42, Math.min(0.42, dy * 0.0045)) * pl.dir;
       pl.pitch += (targetPitch - pl.pitch) * Math.min(1, dt * 10);
-      pl.x += dx * Math.min(1, dt * (shieldT > 0 ? 10 : 7.8));
-      pl.y += dy * Math.min(1, dt * (shieldT > 0 ? 10 : 7.8));
-      pl.wag += dt * 7;
-      if (Math.hypot(dx, dy) > 12 && Math.random() < 0.42) {
+      const followSpd = dashT > 0 ? 15 : (shieldT > 0 ? 10 : 7.8);
+      pl.x += dx * Math.min(1, dt * followSpd);
+      pl.y += dy * Math.min(1, dt * followSpd);
+      pl.wag += dt * (dashT > 0 ? 14 : 7);
+      if ((Math.hypot(dx, dy) > 12 && Math.random() < 0.42) || dashT > 0) {
         const tailX = pl.x - pl.dir * (TIERS[tier].r * 0.95);
-        tailBubbles.push({ x: tailX, y: pl.y + (Math.random() - 0.5) * 10, r: 2.2 + Math.random() * 3.2, life: 0.75 });
+        tailBubbles.push({ x: tailX, y: pl.y + (Math.random() - 0.5) * 10, r: (dashT > 0 ? 3.5 : 2.2) + Math.random() * 3.2, life: 0.75 });
       }
       for (let i = tailBubbles.length - 1; i >= 0; i--) {
         tailBubbles[i].y -= 32 * dt; tailBubbles[i].life -= dt;
@@ -758,6 +970,10 @@
       for (let i = evoRings.length - 1; i >= 0; i--) {
         evoRings[i].r += 240 * dt; evoRings[i].life -= dt;
         if (evoRings[i].life <= 0) evoRings.splice(i, 1);
+      }
+      for (let i = biteRings.length - 1; i >= 0; i--) {
+        biteRings[i].r += 110 * dt; biteRings[i].life -= dt;
+        if (biteRings[i].life <= 0) biteRings.splice(i, 1);
       }
 
       if (pearls.length < 1 && Math.random() < 0.008) pearls.push({ x: 80 + Math.random() * (W - 160), y: H - 22, vy: -38 });
@@ -771,13 +987,18 @@
       }
 
       const pr = TIERS[tier].r;
+      dangerProx = 0;
       for (let i = npcs.length - 1; i >= 0; i--) {
         const f = npcs[i]; f.x += f.vx * dt; f.wag += dt * 6;
         if (f.x < -110 || f.x > W + 110) { npcs.splice(i, 1); continue; }
-        if (Math.hypot(pl.x - f.x, pl.y - f.y) < pr + f.r * 0.74) {
+        const dist = Math.hypot(pl.x - f.x, pl.y - f.y);
+        if (f.tier > tier && shieldT <= 0 && dist < 145) dangerProx = Math.max(dangerProx, 1 - dist / 145);
+        if (dist < pr + f.r * 0.74) {
           if (f.tier <= tier || shieldT > 0) {
             const gain = 18 + f.tier * 22;
             score += gain; if (score > best) { best = score; saveBest(best); }
+            pl.chomp = 1.0;
+            biteRings.push({ x: f.x, y: f.y, r: 10, life: 0.35 });
             popups.push({ x: f.x, y: f.y, txt: `😋 +${gain}`, col: "#FEF08A", life: 0.9 });
             tone(soundOn(), 440, 820, 0.09, "sine", 0.14);
             npcs.splice(i, 1);
@@ -806,12 +1027,16 @@
       ctx.translate(x, y + Math.sin(wag) * 3.5);
       if (isPlayer) {
         if (pitch) ctx.rotate(pitch);
+        if (pl.chomp > 0) {
+          const cs = Math.sin(pl.chomp * Math.PI) * 0.22;
+          ctx.scale(1 + cs, 1 - cs * 0.6);
+        }
         const aura = ctx.createRadialGradient(0, 0, size * 0.2, 0, 0, size * 0.62);
-        aura.addColorStop(0, shieldT > 0 ? "rgba(103,232,249,0.28)" : "rgba(254,240,138,0.18)");
+        aura.addColorStop(0, dashT > 0 ? "rgba(56,189,248,0.42)" : (shieldT > 0 ? "rgba(103,232,249,0.28)" : "rgba(254,240,138,0.18)"));
         aura.addColorStop(1, "rgba(255,255,255,0)");
         ctx.fillStyle = aura; ctx.beginPath(); ctx.arc(0, 0, size * 0.62, 0, Math.PI * 2); ctx.fill();
-        ctx.strokeStyle = shieldT > 0 ? "#67E8F9" : "rgba(254,240,138,0.68)";
-        ctx.lineWidth = shieldT > 0 ? 4.5 : 2.5;
+        ctx.strokeStyle = dashT > 0 ? "#38BDF8" : (shieldT > 0 ? "#67E8F9" : "rgba(254,240,138,0.68)");
+        ctx.lineWidth = (shieldT > 0 || dashT > 0) ? 4.5 : 2.5;
         ctx.beginPath(); ctx.arc(0, 0, size * 0.56, 0, Math.PI * 2); ctx.stroke();
       }
       if (dir > 0) ctx.scale(-1, 1); // Lật theo đúng hướng bơi
@@ -841,6 +1066,17 @@
         ctx.fillStyle = sea; ctx.fillRect(0, 0, W, H);
       }
       if (imgOk(imgShell)) { ctx.drawImage(imgShell, 86, H - 52, 38, 38); ctx.drawImage(imgShell, 624, H - 50, 36, 36); }
+      // Tia sáng mặt trời lung linh xuyên đáy đại dương (Volumetric Caustics!)
+      ctx.save();
+      ctx.globalCompositeOperation = "screen";
+      for (let ray = 0; ray < 4; ray++) {
+        const rx = 110 + ray * 180 + Math.sin(tSec * 0.8 + ray) * 28;
+        const rg = ctx.createLinearGradient(rx, 0, rx + 50, H);
+        rg.addColorStop(0, "rgba(186, 230, 253, 0.22)"); rg.addColorStop(1, "rgba(186, 230, 253, 0)");
+        ctx.fillStyle = rg;
+        ctx.beginPath(); ctx.moveTo(rx - 22, 0); ctx.lineTo(rx + 28, 0); ctx.lineTo(rx + 85, H); ctx.lineTo(rx - 35, H); ctx.closePath(); ctx.fill();
+      }
+      ctx.restore();
 
       ctx.strokeStyle = "rgba(255,255,255,0.45)"; ctx.lineWidth = 1.6;
       bubbles.forEach((b) => { ctx.beginPath(); ctx.arc(b.x, b.y, b.r, 0, Math.PI * 2); ctx.stroke(); });
@@ -848,6 +1084,11 @@
         ctx.save(); ctx.globalAlpha = Math.max(0, b.life * 1.1);
         ctx.fillStyle = "rgba(224,242,254,0.75)";
         ctx.beginPath(); ctx.arc(b.x, b.y, b.r, 0, Math.PI * 2); ctx.fill(); ctx.restore();
+      });
+      biteRings.forEach((br) => {
+        ctx.save(); ctx.globalAlpha = Math.max(0, br.life * 2.4);
+        ctx.strokeStyle = "#FEF08A"; ctx.lineWidth = 3;
+        ctx.beginPath(); ctx.arc(br.x, br.y, br.r, 0, Math.PI * 2); ctx.stroke(); ctx.restore();
       });
       evoRings.forEach((rg) => {
         ctx.save(); ctx.globalAlpha = Math.max(0, rg.life * 1.4);
@@ -877,6 +1118,12 @@
       });
       ctx.globalAlpha = 1;
 
+      if (dangerProx > 0.15 && state === "play") {
+        ctx.save();
+        ctx.strokeStyle = `rgba(239, 68, 68, ${dangerProx * 0.58 * (0.65 + Math.sin(tSec * 14) * 0.35)})`;
+        ctx.lineWidth = 14; ctx.strokeRect(7, 7, W - 14, H - 14);
+        ctx.restore();
+      }
       if (state === "over") {
         ctx.fillStyle = "rgba(12,74,110,0.82)"; ctx.fillRect(0, 0, W, H);
         ctx.fillStyle = "#FFFFFF"; ctx.textAlign = "center"; ctx.font = "900 34px sans-serif";
@@ -921,6 +1168,9 @@
             <span class="v9-pill">🏆 <b id="bf-best">${best}</b></span>
           </div>
           <canvas id="bf-cv" width="${W}" height="${H}" class="v9-canvas"></canvas>
+          <div class="v9-ctrl-bar">
+            <button class="k34-btn is-primary v9-big-cta" data-bf="dash">⚡ BƠI TĂNG TỐC! (Space / Chạm nhanh)</button>
+          </div>
           <p class="v9-tip">👆 Di chuột / chạm kéo để bơi lặn uyển chuyển ăn cá nhỏ hơn, tiến hóa 5 cấp thành Cá Voi Thần! Né cá lớn có dấu ❗ nha!</p>
         </div>
       </div>`;
@@ -928,7 +1178,7 @@
       ctx = canvas.getContext("2d");
       const setTarget = (e) => { const r = canvas.getBoundingClientRect(); pl.tx = ((e.clientX - r.left) / r.width) * W; pl.ty = ((e.clientY - r.top) / r.height) * H; };
       canvas.onpointermove = setTarget;
-      canvas.onpointerdown = (e) => { e.preventDefault(); if (state === "over") { resetGame(); renderShell(); return; } setTarget(e); };
+      canvas.onpointerdown = (e) => { e.preventDefault(); if (state === "over") { resetGame(); renderShell(); return; } setTarget(e); triggerDash(); };
       syncHud();
     }
 
@@ -939,13 +1189,14 @@
       if (a === "diff") { diffIdx = Number(b.dataset.i) || 0; resetGame(); renderShell(); }
       else if (a === "scene") { sceneIdx = Number(b.dataset.i) || 0; renderShell(); }
       else if (a === "reset") { resetGame(); renderShell(); }
+      else if (a === "dash") { triggerDash(); }
       else if (a === "bgm") {
         SH.toggleGameBgm(helpers);
         if (SH.isGameBgmOn()) startThemeBgm("ocean_tropical", helpers); else stopThemeBgm();
         renderShell();
       }
     };
-    const onKD = (e) => { keys[e.code] = true; };
+    const onKD = (e) => { keys[e.code] = true; if (e.code === "Space" || e.code === "ShiftLeft") { e.preventDefault(); triggerDash(); } };
     const onKU = (e) => { keys[e.code] = false; };
     window.addEventListener("keydown", onKD); window.addEventListener("keyup", onKU);
     SH.setCleanup(() => { alive = false; cancelAnimationFrame(rafId); window.removeEventListener("keydown", onKD); window.removeEventListener("keyup", onKU); stopThemeBgm(); container.onclick = null; });

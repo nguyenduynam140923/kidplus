@@ -128,6 +128,7 @@
       keys = {}; dragActive = false; holdDir = 0;
       fireCd = 0; spawnCd = 0.5;
       paused = false; state = "play";
+      player.trauma = 0; player.combo = 0; player.comboT = 0; player.rings = [];
       syncHud();
     }
 
@@ -183,6 +184,8 @@
       if (state !== "play" || paused || player.bombs <= 0) return;
       player.bombs--;
       novaFlash = 0.65;
+      player.trauma = 0.9;
+      if (player.rings) player.rings.push({ x: player.x, y: player.y, r: 22, maxR: 480, col: "#38BDF8", life: 0.65 });
       sfxBoom(helpers.soundOn(), true);
       eBullets = [];
       enemies.forEach((e) => {
@@ -202,6 +205,8 @@
     function defeatBoss() {
       if (!boss) return;
       score += 300 + wave * 60;
+      player.trauma = 0.85;
+      if (player.rings) player.rings.push({ x: boss.x, y: boss.y, r: 30, maxR: 320, col: "#FDE047", life: 0.6 });
       addExplosion(boss.x, boss.y, "#F43F5E", 42);
       addExplosion(boss.x - 36, boss.y + 10, "#FACC15", 26);
       addExplosion(boss.x + 36, boss.y + 10, "#38BDF8", 26);
@@ -229,6 +234,8 @@
       }
       player.hp--;
       player.invuln = 1.5;
+      player.trauma = 0.6;
+      player.combo = 0;
       player.weapon = Math.max(1, player.weapon - 1);
       addExplosion(player.x, player.y, "#EF4444", 24);
       sfxBoom(helpers.soundOn(), true);
@@ -275,6 +282,14 @@
       });
 
       if (player.invuln > 0) player.invuln -= dt;
+      if (player.trauma > 0) player.trauma = Math.max(0, player.trauma - dt * 1.9);
+      if (player.comboT > 0) { player.comboT -= dt; if (player.comboT <= 0) { player.combo = 0; syncHud(); } }
+      if (player.rings) {
+        for (let i = player.rings.length - 1; i >= 0; i--) {
+          const rg = player.rings[i]; rg.r += (rg.maxR - rg.r) * Math.min(1, dt * 8); rg.life -= dt;
+          if (rg.life <= 0) player.rings.splice(i, 1);
+        }
+      }
       if (bossWarnT > 0) bossWarnT -= dt;
       if (novaFlash > 0) novaFlash -= dt;
 
@@ -364,7 +379,10 @@
             hit = true;
             addExplosion(b.x, b.y, e.col, 5);
             if (e.hp <= 0) {
-              score += e.pts;
+              player.combo = (player.combo || 0) + 1;
+              player.comboT = 2.6;
+              const mult = player.combo >= 8 ? 3 : (player.combo >= 4 ? 2 : 1);
+              score += e.pts * mult;
               waveKills++;
               if (score > best) { best = score; saveBest(best); }
               addExplosion(e.x, e.y, e.col, 16);
@@ -551,6 +569,11 @@
       const cv = container.querySelector("#ap-ss-cv");
       if (!cv) return;
       const ctx = cv.getContext("2d");
+      ctx.save();
+      if (player && player.trauma > 0) {
+        const sh = player.trauma * player.trauma * 12;
+        ctx.translate((Math.random() * 2 - 1) * sh, (Math.random() * 2 - 1) * sh);
+      }
       const sc = SCENES[sceneIdx] || SCENES[0];
       if (sc.key === "galaxy" && ssOk(bgNebula)) {
         ctx.drawImage(bgNebula, 0, 0, W, H);
@@ -576,7 +599,11 @@
           ctx.beginPath(); ctx.ellipse(s.x, s.y, s.r * 14, s.r * 6, 0, 0, Math.PI * 2); ctx.fill();
         } else {
           ctx.fillStyle = sc.key === "mars" ? `rgba(253,186,116,${s.a})` : `rgba(255,255,255,${s.a})`;
-          ctx.beginPath(); ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2); ctx.fill();
+          if (s.sp > 75) {
+            ctx.fillRect(s.x - s.r * 0.5, s.y - s.sp * 0.08, s.r, s.sp * 0.12);
+          } else {
+            ctx.beginPath(); ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2); ctx.fill();
+          }
         }
       });
 
@@ -622,6 +649,16 @@
         ctx.restore();
       });
 
+      // Vòng sóng xung kích Plasma khi nổ Bom Siêu Thanh hoặc hạ Boss!
+      if (player && player.rings) {
+        player.rings.forEach((rg) => {
+          ctx.save(); ctx.globalAlpha = Math.max(0, rg.life * 1.5);
+          ctx.strokeStyle = rg.col; ctx.lineWidth = 7; ctx.shadowColor = rg.col; ctx.shadowBlur = 18;
+          ctx.beginPath(); ctx.arc(rg.x, rg.y, rg.r, 0, Math.PI * 2); ctx.stroke();
+          ctx.restore();
+        });
+      }
+
       // Chớp sóng Bom Siêu Thanh
       if (novaFlash > 0) {
         ctx.fillStyle = `rgba(254,240,138,${novaFlash * 0.65})`;
@@ -646,6 +683,7 @@
         ctx.fillStyle = "#38BDF8"; ctx.font = "800 18px system-ui";
         ctx.fillText("Bấm nút 🔄 Chơi lại bên dưới để tiếp tục chiến đấu!", W / 2, H / 2 + 46);
       }
+      ctx.restore();
     }
 
     function loop(ts) {
@@ -661,10 +699,12 @@
       const elScore = container.querySelector("#ss-score");
       const elWave = container.querySelector("#ss-wave");
       const elHp = container.querySelector("#ss-hp");
+      const elCombo = container.querySelector("#ss-combo");
       const elBomb = container.querySelector("#ss-bomb-btn");
       if (elScore) elScore.textContent = `⭐ ${score} (🏆 ${best})`;
       if (elWave) elWave.textContent = `🌊 Đợt ${wave} · ⚡ Lv.${player.weapon}`;
       if (elHp) elHp.textContent = "❤️".repeat(Math.max(0, player.hp)) + (player.shield > 0 ? "🛡️" : "");
+      if (elCombo) elCombo.textContent = player.combo >= 4 ? `🔥 Combo x${player.combo >= 8 ? 3 : 2} (${player.combo})` : "🚀 Sẵn sàng";
       if (elBomb) {
         elBomb.textContent = `💥 BOM SIÊU THANH (${player.bombs})`;
         elBomb.disabled = player.bombs <= 0 || state !== "play";
@@ -686,12 +726,13 @@
             <button class="kw-chip is-accent" data-ss="reset">🔄 Chơi lại</button>
           </div>
         </div>
-        <div class="ap-arc-hud">
-          <span class="ap-hud-pill" id="ss-hp">❤️❤️❤️❤️❤️</span>
-          <span class="ap-hud-pill is-gold" id="ss-score">⭐ 0 (🏆 ${best})</span>
-          <span class="ap-hud-pill is-sky" id="ss-wave">🌊 Đợt 1 · ⚡ Lv.1</span>
-        </div>
         <div class="ap-arc-wrap v9-frame-space">
+          <div class="v9-hud-ribbon is-space">
+            <span class="v9-pill" id="ss-hp">❤️❤️❤️❤️❤️</span>
+            <span class="v9-pill is-hot" id="ss-combo">🚀 Sẵn sàng</span>
+            <span class="v9-pill" id="ss-score">⭐ 0 (🏆 ${best})</span>
+            <span class="v9-pill" id="ss-wave">🌊 Đợt 1 · ⚡ Lv.1</span>
+          </div>
           <canvas id="ap-ss-cv" class="ap-arc-cv v9-canvas" width="${W}" height="${H}"></canvas>
         </div>
         <div class="ap-arc-pads">

@@ -335,7 +335,15 @@
         if (popups[i].life <= 0) popups.splice(i, 1);
       }
       if (timeLeft <= 0 || (items.every((it) => it.type === "rock") && hook.mode === "swing")) {
-        if (score >= goal) { state = "levelclear"; chord(soundOn(), [523, 659, 784, 1046, 1318]); }
+        if (score >= goal) {
+          state = "levelclear";
+          for (let k = 0; k < 42; k++) {
+            const a = Math.random() * Math.PI * 2, s = 90 + Math.random() * 220;
+            particles.push({ x: W / 2, y: H / 2, vx: Math.cos(a) * s, vy: Math.sin(a) * s - 80, r: 4 + Math.random() * 4, col: ["#FDE047", "#4ADE80", "#38BDF8", "#F472B6"][k % 4], life: 1.8 });
+          }
+          if (window.KIDPLUS_ARCADE_AUDIO && window.KIDPLUS_ARCADE_AUDIO.sfxFanfare) window.KIDPLUS_ARCADE_AUDIO.sfxFanfare(soundOn());
+          else chord(soundOn(), [523, 659, 784, 1046, 1318]);
+        }
         else if (timeLeft <= 0) { state = "gameover"; tone(soundOn(), 280, 130, 0.4, "sawtooth", 0.15); }
         syncHud();
       }
@@ -486,9 +494,26 @@
       // 4. Kho báu dưới đất
       items.forEach((it) => drawItem(ctx, it, it.x, it.y));
 
-      // 5. Dây cáp thép & Móc gắp sáng bóng
-      const hx = hook.ox + Math.sin(hook.angle) * hook.len;
+      // 5. Đường ngắm laser vàng đứt đoạn khi móc đang đung đưa (giúp bé ngắm chuẩn kim cương & vàng!)
+      if (hook.mode === "swing" && state === "play") {
+        ctx.save();
+        ctx.strokeStyle = "rgba(254, 240, 138, 0.42)";
+        ctx.lineWidth = 2.2;
+        ctx.setLineDash([7, 7]);
+        ctx.beginPath();
+        ctx.moveTo(hook.ox, hook.oy);
+        ctx.lineTo(hook.ox + Math.sin(hook.angle) * 285, hook.oy + Math.cos(hook.angle) * 285);
+        ctx.stroke();
+        ctx.restore();
+      }
+      // Dây cáp thép & Móc gắp sáng bóng (rung nhẹ khi kéo cục vàng/đá nặng!)
+      const heavyStrain = hook.mode === "pull" && hook.caught && hook.caught.wt >= 3.5;
+      const strainOff = heavyStrain ? Math.sin(animT * 42) * 2.4 : 0;
+      const hx = hook.ox + Math.sin(hook.angle) * hook.len + strainOff;
       const hy = hook.oy + Math.cos(hook.angle) * hook.len;
+      if (heavyStrain && Math.random() < 0.25) {
+        particles.push({ x: hook.ox + (Math.random() < 0.5 ? -18 : 18), y: 42, vx: (Math.random() - 0.5) * 60, vy: -65, r: 3.2, col: "#7DD3FC", life: 0.45 });
+      }
       ctx.strokeStyle = strengthTime > 0 ? "#34D399" : "#F8FAFC";
       ctx.lineWidth = 4;
       ctx.beginPath(); ctx.moveTo(hook.ox, hook.oy); ctx.lineTo(hx, hy); ctx.stroke();
@@ -525,13 +550,18 @@
         ctx.fillText(`💪 SIÊU KÉO: ${Math.ceil(strengthTime)}s`, 30, 37);
       }
       if (state !== "play") {
-        ctx.fillStyle = "rgba(15,23,42,0.78)"; ctx.fillRect(0, 0, W, H);
+        ctx.fillStyle = "rgba(15,23,42,0.8)"; ctx.fillRect(0, 0, W, H);
+        const stars = state === "levelclear" ? (score >= goal * 1.45 ? "⭐⭐⭐" : (score >= goal * 1.18 ? "⭐⭐" : "⭐")) : "";
+        if (stars) {
+          ctx.fillStyle = "#FDE047"; ctx.textAlign = "center"; ctx.font = "900 40px sans-serif";
+          ctx.fillText(stars, W / 2, H / 2 - 86);
+        }
         ctx.fillStyle = "#FFFFFF"; ctx.textAlign = "center"; ctx.font = "900 36px sans-serif";
-        ctx.fillText(state === "levelclear" ? `🎉 QUA MÀN ${level}!` : "⏰ HẾT GIỜ ĐÀO VÀNG!", W / 2, H / 2 - 42);
+        ctx.fillText(state === "levelclear" ? `🎉 QUA MÀN ${level}!` : "⏰ HẾT GIỜ ĐÀO VÀNG!", W / 2, H / 2 - 36);
         ctx.fillStyle = "#FDE047"; ctx.font = "900 22px sans-serif";
-        ctx.fillText(`Vàng đạt được: ${score} / Mục tiêu: ${goal} 💰`, W / 2, H / 2 + 4);
+        ctx.fillText(`Vàng đạt được: ${score} / Mục tiêu: ${goal} 💰`, W / 2, H / 2 + 8);
         ctx.fillStyle = "#BAE6FD"; ctx.font = "800 17px sans-serif";
-        ctx.fillText(state === "levelclear" ? "Chạm màn hình để sang Màn tiếp theo!" : "Chạm màn hình để thử sức đào thật nhiều vàng nha!", W / 2, H / 2 + 44);
+        ctx.fillText(state === "levelclear" ? "Chạm màn hình để sang Màn tiếp theo!" : "Chạm màn hình để thử sức đào thật nhiều vàng nha!", W / 2, H / 2 + 48);
       }
       ctx.restore();
     }
@@ -666,7 +696,7 @@
     ];
     let diffIdx = 0, sceneIdx = 0, best = loadBest(), score = 0, caughtCount = 0, combo = 0, timeLeft = 90, state = "play";
     let boatX = W / 2, boatTargetX = W / 2, lineLen = 0, lineMode = "idle", hooked = null;
-    let fishes = [], bubbles = [], splashes = [], popups = [], keys = {};
+    let fishes = [], bubbles = [], splashes = [], waterDrops = [], popups = [], keys = {};
     let alive = true, rafId = 0, lastTs = 0, waveT = 0;
     const soundOn = () => !helpers.soundOn || helpers.soundOn();
 
@@ -683,7 +713,7 @@
     function resetGame() {
       score = 0; caughtCount = 0; combo = 0; timeLeft = DIFFS[diffIdx].time; state = "play";
       boatX = W / 2; boatTargetX = W / 2; lineLen = 0; lineMode = "idle"; hooked = null;
-      fishes = []; popups = []; bubbles = []; splashes = [];
+      fishes = []; popups = []; bubbles = []; splashes = []; waterDrops = [];
       for (let i = 0; i < 12; i++) spawnFish(true);
       for (let i = 0; i < 22; i++) bubbles.push({ x: Math.random() * W, y: 150 + Math.random() * 340, r: 2 + Math.random() * 4.5, vy: 22 + Math.random() * 26 });
     }
@@ -691,8 +721,10 @@
       if (state === "over") { resetGame(); renderShell(); return; }
       if (lineMode === "idle") {
         lineMode = "down"; lineLen = 18;
-        splashes.push({ x: boatX + 42, y: 132, r: 8, life: 0.45 });
-        tone(soundOn(), 520, 260, 0.14, "sine", 0.14);
+        splashes.push({ x: boatX + 48, y: 132, r: 8, life: 0.45 });
+        for (let d = 0; d < 8; d++) waterDrops.push({ x: boatX + 48, y: 130, vx: (Math.random() - 0.5) * 110, vy: -80 - Math.random() * 80, r: 2.5 + Math.random() * 2, life: 0.5 });
+        if (window.KIDPLUS_ARCADE_AUDIO && window.KIDPLUS_ARCADE_AUDIO.sfxSplash) window.KIDPLUS_ARCADE_AUDIO.sfxSplash(soundOn());
+        else tone(soundOn(), 520, 260, 0.14, "sine", 0.14);
       }
     }
     function syncHud() {
@@ -710,6 +742,10 @@
       waveT += dt;
       bubbles.forEach((b) => { b.y -= b.vy * dt; if (b.y < 132) { b.y = H - 14; b.x = Math.random() * W; } });
       for (let i = splashes.length - 1; i >= 0; i--) { splashes[i].r += 58 * dt; splashes[i].life -= dt; if (splashes[i].life <= 0) splashes.splice(i, 1); }
+      for (let i = waterDrops.length - 1; i >= 0; i--) {
+        const wd = waterDrops[i]; wd.x += wd.vx * dt; wd.y += wd.vy * dt; wd.vy += 320 * dt; wd.life -= dt;
+        if (wd.life <= 0) waterDrops.splice(i, 1);
+      }
       if (state !== "play") return;
 
       timeLeft -= dt;
@@ -745,6 +781,8 @@
         if (lineLen <= 0) {
           lineLen = 0; lineMode = "idle";
           splashes.push({ x: rodX, y: 132, r: 10, life: 0.45 });
+          for (let d = 0; d < (hooked ? 14 : 6); d++) waterDrops.push({ x: rodX, y: 130, vx: (Math.random() - 0.5) * 145, vy: -100 - Math.random() * 115, r: 2.8 + Math.random() * 2.5, life: 0.55 });
+          if (hooked && window.KIDPLUS_ARCADE_AUDIO && window.KIDPLUS_ARCADE_AUDIO.sfxSplash) window.KIDPLUS_ARCADE_AUDIO.sfxSplash(soundOn());
           if (hooked) {
             if (hooked.boot) {
               combo = 0; score = Math.max(0, score + hooked.pts);
@@ -801,6 +839,19 @@
         ctx.beginPath(); ctx.moveTo(gx - 10, gy + wing); ctx.quadraticCurveTo(gx - 4, gy - 5, gx, gy); ctx.quadraticCurveTo(gx + 4, gy - 5, gx + 10, gy + wing); ctx.stroke();
       }
 
+      // Tia sáng mặt trời lung linh xuyên xuống đáy biển (Volumetric Sunbeams!)
+      if (sceneIdx !== 2) {
+        ctx.save();
+        ctx.globalCompositeOperation = "screen";
+        for (let ray = 0; ray < 4; ray++) {
+          const rx = 115 + ray * 175 + Math.sin(waveT * 0.9 + ray) * 24;
+          const rg = ctx.createLinearGradient(rx, 132, rx + 50, H);
+          rg.addColorStop(0, "rgba(224, 242, 254, 0.22)"); rg.addColorStop(1, "rgba(224, 242, 254, 0)");
+          ctx.fillStyle = rg;
+          ctx.beginPath(); ctx.moveTo(rx - 20, 132); ctx.lineTo(rx + 26, 132); ctx.lineTo(rx + 84, H); ctx.lineTo(rx - 30, H); ctx.closePath(); ctx.fill();
+        }
+        ctx.restore();
+      }
       // Bong bóng nước
       ctx.strokeStyle = "rgba(255,255,255,0.48)"; ctx.lineWidth = 1.6;
       bubbles.forEach((b) => { ctx.beginPath(); ctx.arc(b.x, b.y, b.r, 0, Math.PI * 2); ctx.stroke(); });
@@ -832,10 +883,16 @@
       ctx.strokeStyle = "#FDE047"; ctx.lineWidth = 3.2;
       ctx.beginPath(); ctx.arc(rodX + 4, hookY + 4, 6, 0, Math.PI); ctx.stroke();
 
-      // Vòng sóng nước bắn lên khi thả/kéo câu
+      // Vòng sóng nước & tia nước bắn tung tóe lên không trung khi thả/kéo câu!
       splashes.forEach((sp) => {
         ctx.strokeStyle = `rgba(255,255,255,${Math.max(0, sp.life * 2)})`; ctx.lineWidth = 3;
         ctx.beginPath(); ctx.ellipse(sp.x, sp.y, sp.r, sp.r * 0.35, 0, 0, Math.PI * 2); ctx.stroke();
+      });
+      waterDrops.forEach((wd) => {
+        ctx.save(); ctx.globalAlpha = Math.max(0, wd.life * 1.8);
+        ctx.fillStyle = "#E0F2FE";
+        ctx.beginPath(); ctx.arc(wd.x, wd.y, wd.r, 0, Math.PI * 2); ctx.fill();
+        ctx.restore();
       });
 
       // Bọt sóng mặt biển lấp lánh
@@ -973,9 +1030,9 @@
       { label: "🌸 Vườn Anh Đào", c0: "#BE185D", c1: "#9D174D", c2: "#500724" },
       { label: "🌴 Bãi Biển Xanh", c0: "#0284C7", c1: "#0369A1", c2: "#0C4A6E" }
     ];
-    let diffIdx = 0, sceneIdx = 0, best = loadBest(), score = 0, hp = 5, state = "play", freezeT = 0, spawnT = 0.5, shakeT = 0;
+    let diffIdx = 0, sceneIdx = 0, best = loadBest(), score = 0, hp = 5, state = "play", freezeT = 0, spawnT = 0.5, shakeT = 0, hitStop = 0;
     let objs = [], halves = [], splashes = [], drops = [], popups = [], trail = [], cutFlashes = [];
-    let slicing = false, comboSlice = 0, comboTimer = 0, alive = true, rafId = 0, lastTs = 0;
+    let slicing = false, comboSlice = 0, comboTimer = 0, bestCombo = 0, alive = true, rafId = 0, lastTs = 0;
     const soundOn = () => !helpers.soundOn || helpers.soundOn();
 
     function resetGame() {
@@ -1002,6 +1059,7 @@
       const el = (s) => container.querySelector(s);
       if (el("#fn-score")) el("#fn-score").textContent = score;
       if (el("#fn-hp")) el("#fn-hp").textContent = "❤️".repeat(Math.max(0, hp));
+      if (el("#fn-combo")) el("#fn-combo").textContent = comboSlice >= 2 ? `🔥 Combo x${comboSlice}` : (bestCombo >= 3 ? `⚔️ Max x${bestCombo}` : "⚔️ Sẵn sàng");
       if (el("#fn-best")) el("#fn-best").textContent = best;
     }
 
@@ -1023,18 +1081,25 @@
             if (hp <= 0) state = "over";
             syncHud();
           } else {
-            comboSlice += 1; comboTimer = 0.28;
+            comboSlice += 1; comboTimer = 0.3;
+            if (comboSlice > bestCombo) bestCombo = comboSlice;
+            const isCrit = !o.freeze && Math.random() < 0.16;
             if (o.freeze) {
               freezeT = 4.8;
               popups.push({ x: o.x, y: o.y - 16, txt: "❄️ CHẬM THỜI GIAN!", col: "#7DD3FC", life: 1.25 });
               chord(soundOn(), [784, 1046, 1318]);
+            } else if (isCrit) {
+              hitStop = 0.048; shakeT = 0.22;
+              popups.push({ x: o.x, y: o.y - 22, txt: "⚡ CHÍ MẠNG +30!", col: "#FDE047", life: 1.1 });
+              if (window.KIDPLUS_ARCADE_AUDIO && window.KIDPLUS_ARCADE_AUDIO.sfxCritSlice) window.KIDPLUS_ARCADE_AUDIO.sfxCritSlice(soundOn());
+              else chord(soundOn(), [880, 1175, 1568]);
             } else {
               noiseBurst(soundOn(), 0.08, 2200, 0.12);
               tone(soundOn(), 640 + comboSlice * 75, 1020 + comboSlice * 60, 0.09, "triangle", 0.13);
             }
-            score += o.pts; if (score > best) { best = score; saveBest(best); }
+            score += o.pts + (isCrit ? 30 : 0); if (score > best) { best = score; saveBest(best); }
             // Vệt chém sáng loáng ngang qua tâm quả vừa bổ đôi!
-            cutFlashes.push({ x: o.x, y: o.y, ang: (Math.random() - 0.5) * 1.1, life: 0.24 });
+            cutFlashes.push({ x: o.x, y: o.y, ang: (Math.random() - 0.5) * 1.1, life: isCrit ? 0.34 : 0.24, crit: isCrit });
             // Bổ đôi thành 2 nửa RUỘT QUẢ THẬT xoay tung!
             halves.push({ ...o, side: -1, vx: o.vx - 110, vy: o.vy - 45, vr: -5.8, life: 1.45 });
             halves.push({ ...o, side: 1,  vx: o.vx + 110, vy: o.vy - 45, vr: 5.8,  life: 1.45 });
@@ -1050,6 +1115,7 @@
     }
 
     function update(dt) {
+      if (hitStop > 0) { hitStop = Math.max(0, hitStop - dt); return; }
       if (shakeT > 0) shakeT = Math.max(0, shakeT - dt);
       for (let i = cutFlashes.length - 1; i >= 0; i--) { cutFlashes[i].life -= dt; if (cutFlashes[i].life <= 0) cutFlashes.splice(i, 1); }
       const slow = freezeT > 0 ? 0.46 : 1.0;
@@ -1193,8 +1259,13 @@
       cutFlashes.forEach((cf) => {
         ctx.save(); ctx.translate(cf.x, cf.y); ctx.rotate(cf.ang);
         ctx.globalAlpha = Math.min(1, cf.life * 4.5);
-        ctx.strokeStyle = "#FFFFFF"; ctx.lineWidth = 5; ctx.shadowColor = "#FEF08A"; ctx.shadowBlur = 14;
-        ctx.beginPath(); ctx.moveTo(-64, 0); ctx.lineTo(64, 0); ctx.stroke();
+        ctx.strokeStyle = "#FFFFFF"; ctx.lineWidth = cf.crit ? 8 : 5; ctx.shadowColor = cf.crit ? "#FACC15" : "#FEF08A"; ctx.shadowBlur = cf.crit ? 22 : 14;
+        const len = cf.crit ? 96 : 64;
+        ctx.beginPath(); ctx.moveTo(-len, 0); ctx.lineTo(len, 0); ctx.stroke();
+        if (cf.crit) {
+          ctx.strokeStyle = "#FDE047"; ctx.lineWidth = 3;
+          ctx.beginPath(); ctx.arc(0, 0, (0.36 - cf.life) * 210, 0, Math.PI * 2); ctx.stroke();
+        }
         ctx.restore();
       });
 
@@ -1243,6 +1314,7 @@
         <div class="ap-stage v9-frame-dojo">
           <div class="v9-hud-ribbon is-dojo">
             <span class="v9-pill">🍉 Điểm: <b id="fn-score">${score}</b></span>
+            <span class="v9-pill is-hot" id="fn-combo">⚔️ Sẵn sàng</span>
             <span class="v9-pill"><b id="fn-hp">${"❤️".repeat(Math.max(0, hp))}</b></span>
             <span class="v9-pill">🏆 Kỷ lục: <b id="fn-best">${best}</b></span>
           </div>
