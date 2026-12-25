@@ -7527,3 +7527,32 @@ button, a, select, label, [role="button"], .k34-btn, .sg-key, .pr-key, .tm-tile,
     font-size: 10.5px;
   }
 }
+
+/* =====================================================================
+   KIDPlus V16 — ĐÀO VÀNG LUXURY CABINET & ANGRY BIRDS 3D FRAME
+   ===================================================================== */
+.ap-stage.v9-frame-mine {
+  background: radial-gradient(circle at 50% 0%, #92400e 0%, #451a03 55%, #1c0a00 100%) !important;
+  border: 5px solid #facc15 !important;
+  box-shadow: 0 24px 52px rgba(69, 26, 3, 0.52), inset 0 0 38px rgba(250, 204, 21, 0.25) !important;
+}
+.v9-hud-ribbon.is-mine {
+  background: linear-gradient(90deg, rgba(69, 26, 3, 0.92), rgba(120, 53, 15, 0.92), rgba(69, 26, 3, 0.92)) !important;
+  border: 2.5px solid #facc15 !important;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(254, 240, 138, 0.45) !important;
+}
+.v9-frame-mine .v9-canvas {
+  border: 3px solid rgba(254, 240, 138, 0.72) !important;
+  box-shadow: 0 14px 34px rgba(0, 0, 0, 0.55) !important;
+}
+.ap-stage.v9-frame-angry {
+  background: radial-gradient(circle at 50% 0%, #0ea5e9 0%, #15803d 62%, #14532d 100%) !important;
+  border: 5px solid #fef08a !important;
+  border-radius: 28px !important;
+  padding: 10px !important;
+  box-shadow: 0 22px 48px rgba(20, 83, 45, 0.42), inset 0 0 32px rgba(254, 240, 138, 0.22) !important;
+}
+.v9-hud-ribbon.is-angry {
+  background: linear-gradient(90deg, rgba(20, 83, 45, 0.9), rgba(22, 101, 52, 0.92), rgba(12, 74, 110, 0.9)) !important;
+  border: 2.5px solid #fde047 !important;
+}

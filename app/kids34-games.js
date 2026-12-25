@@ -866,7 +866,8 @@
       kids34_snake: "/app/ui/scenes/bg_snake_forest_v15.jpg",
       kids34_onet_connect: "/app/ui/scenes/bg_snake_forest_v15.jpg",
       kids34_brick_breaker: "/app/ui/scenes/bg_breakout_arcade_v15.jpg",
-      kids34_block_blast: "/app/ui/scenes/bg_breakout_arcade_v15.jpg"
+      kids34_block_blast: "/app/ui/scenes/bg_breakout_arcade_v15.jpg",
+      kids34_angry_birds: "/app/ui/scenes/bg_whack_meadow_v13.jpg"
     };
 
     const renderOneCard = (g) => {

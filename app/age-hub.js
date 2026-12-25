@@ -133,7 +133,8 @@
         kids34_snake: "/app/ui/scenes/bg_snake_forest_v15.jpg",
         kids34_onet_connect: "/app/ui/scenes/bg_snake_forest_v15.jpg",
         kids34_brick_breaker: "/app/ui/scenes/bg_breakout_arcade_v15.jpg",
-        kids34_block_blast: "/app/ui/scenes/bg_breakout_arcade_v15.jpg"
+        kids34_block_blast: "/app/ui/scenes/bg_breakout_arcade_v15.jpg",
+        kids34_angry_birds: "/app/ui/scenes/bg_whack_meadow_v13.jpg"
       };
       const picked = ids.map((id) => window.KIDPLUS_KIDS34_GAMES.getGame(id)).filter(Boolean);
       const cardsHtml = coloringHtml + picked.map((g) => {
@@ -183,7 +184,7 @@
       id: "kids45-curated",
       render: (helpers) => renderFilteredAgePack(helpers, AGE_GROUPS[2], [
         "kids45_maze", "kids45_patterns", "kids45_garden", "kids45_shape_builder",
-        "kids34_fishing", "kids34_big_fish", "kids34_fruit_ninja",
+        "kids34_fishing", "kids34_big_fish", "kids34_fruit_ninja", "kids34_angry_birds",
         "kids34_abc_trace", "kids34_math_fun", "kids34_jigsaw", "kids34_doctor", "kids34_storybook", "kids34_cooking", "kids34_sticker_draw", "kids34_sticker_album"
       ], true)
     });
@@ -191,7 +192,7 @@
       id: "kids56-curated",
       render: (helpers) => renderFilteredAgePack(helpers, AGE_GROUPS[3], [
         "kids56_clock", "kids56_spelling", "kids56_grade1_math", "kids56_space_science",
-        "kids34_gold_miner", "kids34_zombie_defense", "kids34_fruit_ninja", "kids34_big_fish",
+        "kids34_gold_miner", "kids34_zombie_defense", "kids34_angry_birds", "kids34_fruit_ninja", "kids34_big_fish",
         "kids45_maze", "kids45_patterns", "kids34_abc_trace", "kids34_math_fun", "kids34_jigsaw", "kids34_storybook", "kids34_sticker_album"
       ], false)
     });

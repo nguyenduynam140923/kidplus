@@ -164,9 +164,9 @@
       { label: "🌋 Hang Núi Lửa",sky0: "#7F1D1D", sky1: "#FDBA74", e0: "#7C2D12", e1: "#450A0A", e2: "#1C0505", grass: "#EA580C" }
     ];
     let diffIdx = 0, sceneIdx = 0, best = loadBest(), score = 0, level = 1, goal = 650, timeLeft = 75;
-    let tntCount = 3, strengthTime = 0, state = "play", alive = true, rafId = 0, lastTs = 0, animT = 0, shakeT = 0;
-    let items = [], particles = [], popups = [];
-    const hook = { ox: W / 2, oy: 108, angle: 0, dir: 1, len: 46, maxLen: 465, mode: "swing", caught: null };
+    let tntCount = 3, strengthTime = 0, state = "play", alive = true, rafId = 0, lastTs = 0, animT = 0, shakeT = 0, comboStreak = 0;
+    let items = [], particles = [], popups = [], shockwaves = [], flyingCoins = [];
+    const hook = { ox: W / 2, oy: 112, angle: 0, dir: 1, len: 46, maxLen: 465, mode: "swing", caught: null };
     const soundOn = () => !helpers.soundOn || helpers.soundOn();
 
     // Tạo vân đá tầng hầm mỏ cố định cho chân thực
@@ -182,23 +182,25 @@
       const df = DIFFS[diffIdx];
       timeLeft = df.time;
       goal = Math.round((520 + lv * 340 + (lv - 1) * (lv - 1) * 80) * df.goalMul);
-      hook.mode = "swing"; hook.len = 46; hook.caught = null;
-      items = []; particles = []; popups = [];
+      hook.mode = "swing"; hook.len = 46; hook.caught = null; comboStreak = 0;
+      items = []; particles = []; popups = []; shockwaves = []; flyingCoins = [];
       const specs = [
         { type: "gold_big", count: 2 + Math.min(3, Math.floor(lv / 2)), r: 32, val: 500, wt: 4.1 },
         { type: "gold_med", count: 3 + (lv % 2), r: 22, val: 250, wt: 2.4 },
         { type: "gold_sm",  count: 4, r: 14, val: 100, wt: 1.3 },
         { type: "diamond",  count: 2 + Math.min(3, lv), r: 15, val: 650, wt: 1.05 },
         { type: "ruby",     count: lv >= 3 ? 2 : 1, r: 17, val: 800, wt: 1.0 },
-        { type: "bag",      count: 2, r: 21, val: 0, wt: 1.65 },
-        { type: "rock",     count: 3 + Math.min(3, Math.floor(lv / 2)), r: 26, val: 25, wt: 4.8 },
+        { type: "chest",    count: 1, r: 22, val: 900, wt: 2.8 },
+        { type: "tnt_keg",  count: lv >= 2 ? 2 : 1, r: 18, val: 0, wt: 1.0 },
+        { type: "bag",      count: 1, r: 20, val: 0, wt: 1.6 },
+        { type: "rock",     count: 3 + Math.min(2, Math.floor(lv / 2)), r: 25, val: 25, wt: 4.8 },
         { type: "mole",     count: lv >= 2 ? 2 : 1, r: 20, val: 520, wt: 1.25 }
       ];
       specs.forEach((sp) => {
         for (let k = 0; k < sp.count; k++) {
           for (let tries = 0; tries < 45; tries++) {
             const x = 66 + Math.random() * (W - 132);
-            const yMin = sp.type === "gold_big" || sp.type === "diamond" || sp.type === "ruby" ? 260 : 185;
+            const yMin = sp.type === "gold_big" || sp.type === "diamond" || sp.type === "ruby" || sp.type === "chest" ? 260 : 185;
             const y = yMin + Math.random() * (H - yMin - 44);
             if (!items.some((o) => Math.hypot(o.x - x, o.y - y) < o.r + sp.r + 18)) {
               items.push({
@@ -232,10 +234,12 @@
       tntCount -= 1;
       const hx = hook.ox + Math.sin(hook.angle) * hook.len;
       const hy = hook.oy + Math.cos(hook.angle) * hook.len;
-      for (let i = 0; i < 30; i++) {
-        const a = Math.random() * Math.PI * 2, s = 80 + Math.random() * 210;
-        particles.push({ x: hx, y: hy, vx: Math.cos(a) * s, vy: Math.sin(a) * s, r: 4 + Math.random() * 7, col: i % 2 ? "#F97316" : "#FEF08A", life: 0.6 });
+      for (let i = 0; i < 36; i++) {
+        const a = Math.random() * Math.PI * 2, s = 85 + Math.random() * 230;
+        particles.push({ x: hx, y: hy, vx: Math.cos(a) * s, vy: Math.sin(a) * s, r: 4 + Math.random() * 7, col: i % 2 ? "#F97316" : "#FEF08A", life: 0.65 });
       }
+      shockwaves.push({ x: hx, y: hy, r: 10, maxR: 115, col: "#FB923C", life: 0.42, maxLife: 0.42 });
+      shockwaves.push({ x: hx, y: hy, r: 6, maxR: 78, col: "#FEF08A", life: 0.32, maxLife: 0.32 });
       popups.push({ x: hx, y: hy - 14, txt: "💥 BÙM! BAY ĐÁ!", col: "#FDE047", life: 1.0 });
       shakeT = 0.32;
       hook.caught = null;
@@ -292,7 +296,39 @@
           for (let i = 0; i < items.length; i++) {
             const it = items[i];
             if (Math.hypot(hx - it.x, hy - it.y) <= it.r + 12) {
+              if (it.type === "tnt_keg") {
+                // V16: Thùng thuốc nổ dưới mỏ phát nổ dây chuyền thổi bay đá quanh vùng!
+                items.splice(i, 1);
+                hook.mode = "pull";
+                shakeT = 0.45;
+                shockwaves.push({ x: it.x, y: it.y, r: 12, maxR: 155, col: "#F97316", life: 0.48, maxLife: 0.48 });
+                shockwaves.push({ x: it.x, y: it.y, r: 8, maxR: 105, col: "#FEF08A", life: 0.36, maxLife: 0.36 });
+                for (let k = 0; k < 42; k++) {
+                  const a = Math.random() * Math.PI * 2, s = 90 + Math.random() * 250;
+                  particles.push({ x: it.x, y: it.y, vx: Math.cos(a) * s, vy: Math.sin(a) * s, r: 4 + Math.random() * 7, col: k % 2 ? "#EF4444" : "#FDE047", life: 0.72 });
+                }
+                let blasted = 0;
+                for (let j = items.length - 1; j >= 0; j--) {
+                  const o = items[j];
+                  if (o.type === "rock" && Math.hypot(o.x - it.x, o.y - it.y) < 165) {
+                    items.splice(j, 1); blasted++;
+                  }
+                }
+                score += 120 + blasted * 60;
+                if (score > best) { best = score; saveBest(best); }
+                popups.push({ x: it.x, y: it.y - 16, txt: blasted ? `💥 NỔ TNT! BAY ${blasted} ĐÁ!` : "💥 BÙM TNT +120!", col: "#FEF08A", life: 1.25 });
+                noiseBurst(soundOn(), 0.38, 340, 0.36);
+                syncHud();
+                break;
+              }
               hook.caught = it; items.splice(i, 1); hook.mode = "pull";
+              // Tia lửa kim loại & vòng sáng chấn động ngay điểm móc kẹp trúng kho báu!
+              const hitCol = it.type === "ruby" ? "#FB7185" : (it.type === "diamond" ? "#67E8F9" : (it.type === "rock" ? "#CBD5E1" : "#FDE047"));
+              shockwaves.push({ x: hx, y: hy, r: 8, maxR: it.r * 2.2 + 20, col: hitCol, life: 0.32, maxLife: 0.32 });
+              for (let s = 0; s < 14; s++) {
+                const a = Math.random() * Math.PI * 2, sp = 70 + Math.random() * 140;
+                particles.push({ x: hx, y: hy, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp, r: 2.5 + Math.random() * 3, col: hitCol, life: 0.38 });
+              }
               tone(soundOn(), it.type === "rock" ? 150 : 660, it.type === "rock" ? 95 : 990, 0.14, "triangle", 0.16);
               break;
             }
@@ -314,12 +350,33 @@
               else { gained = 380 + Math.floor(Math.random() * 440); msg = `🎁 KHO BÁU +${gained}!`; }
             } else if (it.type === "diamond") { msg = `💎 KIM CƯƠNG +${gained}!`; col = "#67E8F9"; }
             else if (it.type === "ruby") { msg = `❤️ HỒNG NGỌC RUBY +${gained}!`; col = "#FB7185"; chord(soundOn(), [659, 880, 1175, 1568]); }
+            else if (it.type === "chest") { msg = `👑 RƯƠNG KHO BÁU +${gained}!`; col = "#FDE047"; chord(soundOn(), [523, 659, 784, 1046, 1318]); }
+            if (it.type !== "rock") {
+              comboStreak += 1;
+              if (comboStreak >= 2) {
+                const cBonus = Math.min(250, comboStreak * 40);
+                gained += cBonus;
+                msg += ` 🔥x${comboStreak}`;
+              }
+            } else {
+              comboStreak = 0;
+            }
             score += gained;
             if (score > best) { best = score; saveBest(best); }
-            popups.push({ x: hook.ox, y: hook.oy + 12, txt: msg, col, life: 1.25 });
-            for (let p = 0; p < 18; p++) {
+            popups.push({ x: hook.ox, y: hook.oy + 12, txt: msg, col, life: 1.35 });
+            shockwaves.push({ x: hook.ox, y: hook.oy, r: 10, maxR: gained >= 400 ? 115 : 68, col, life: 0.42, maxLife: 0.42 });
+            // Đài phun đồng xu vàng 3D bay vút về thanh mục tiêu!
+            const coinCnt = gained >= 600 ? 14 : (gained >= 250 ? 9 : (gained >= 80 ? 5 : 0));
+            for (let c = 0; c < coinCnt; c++) {
+              flyingCoins.push({
+                x: hook.ox + (Math.random() - 0.5) * 32, y: hook.oy - 8,
+                vx: (Math.random() - 0.5) * 190, vy: -140 - Math.random() * 140,
+                tx: 135, ty: 24, t: 0, dur: 0.62 + c * 0.035, phase: Math.random() * 6.28
+              });
+            }
+            for (let p = 0; p < 24; p++) {
               const a = Math.random() * Math.PI * 2;
-              particles.push({ x: hook.ox, y: hook.oy, vx: Math.cos(a) * 130, vy: Math.sin(a) * 130 - 40, r: 4 + Math.random() * 3, col, life: 0.6 });
+              particles.push({ x: hook.ox, y: hook.oy, vx: Math.cos(a) * 165, vy: Math.sin(a) * 165 - 50, r: 3.5 + Math.random() * 4, col, life: 0.68 });
             }
             if (gained >= 250) { chord(soundOn(), [587, 784, 1046]); shakeT = 0.16; }
             else tone(soundOn(), 520, 760, 0.13, "sine", 0.14);
@@ -333,11 +390,24 @@
         const p = particles[i]; p.x += p.vx * dt; p.y += p.vy * dt; p.vy += 240 * dt; p.life -= dt;
         if (p.life <= 0) particles.splice(i, 1);
       }
+      for (let i = shockwaves.length - 1; i >= 0; i--) {
+        const sw = shockwaves[i]; sw.life -= dt; sw.r += (sw.maxR - sw.r) * Math.min(1, dt * 11);
+        if (sw.life <= 0) shockwaves.splice(i, 1);
+      }
+      for (let i = flyingCoins.length - 1; i >= 0; i--) {
+        const fc = flyingCoins[i]; fc.t += dt; fc.phase += dt * 14;
+        if (fc.t < 0.22) { fc.x += fc.vx * dt; fc.y += fc.vy * dt; fc.vy += 420 * dt; }
+        else {
+          fc.x += (fc.tx - fc.x) * Math.min(1, dt * 9);
+          fc.y += (fc.ty - fc.y) * Math.min(1, dt * 9);
+        }
+        if (fc.t >= fc.dur) flyingCoins.splice(i, 1);
+      }
       for (let i = popups.length - 1; i >= 0; i--) {
         popups[i].y -= 44 * dt; popups[i].life -= dt;
         if (popups[i].life <= 0) popups.splice(i, 1);
       }
-      if (timeLeft <= 0 || (items.every((it) => it.type === "rock") && hook.mode === "swing")) {
+      if (timeLeft <= 0 || (items.every((it) => it.type === "rock" || it.type === "tnt_keg") && hook.mode === "swing")) {
         if (score >= goal) {
           state = "levelclear";
           for (let k = 0; k < 42; k++) {
@@ -370,26 +440,55 @@
       ctx.beginPath(); ctx.ellipse(2, it.r * 0.55, it.r * 0.92, it.r * 0.42, 0, 0, Math.PI * 2); ctx.fill();
 
       if (it.type.startsWith("gold")) {
-        // Vàng khối 3D nhiều mặt cắt sáng loáng
-        const g = ctx.createRadialGradient(-it.r * 0.35, -it.r * 0.35, 2, 0, 0, it.r * 1.1);
-        g.addColorStop(0, "#FFFBEB"); g.addColorStop(0.32, "#FDE047"); g.addColorStop(0.72, "#EAB308"); g.addColorStop(1, "#92400E");
+        // V16: Quặng Vàng Ròng 3D phát hào quang ấm + nhiều mặt cắt kim loại ánh gương!
+        const aura = ctx.createRadialGradient(0, 0, 2, 0, 0, it.r * 1.65);
+        aura.addColorStop(0, "rgba(253, 224, 71, 0.42)"); aura.addColorStop(1, "rgba(250, 204, 21, 0)");
+        ctx.fillStyle = aura; ctx.beginPath(); ctx.arc(0, 0, it.r * 1.65, 0, Math.PI * 2); ctx.fill();
+        const g = ctx.createRadialGradient(-it.r * 0.35, -it.r * 0.35, 2, 0, 0, it.r * 1.15);
+        g.addColorStop(0, "#FFFBEB"); g.addColorStop(0.28, "#FEF08A"); g.addColorStop(0.62, "#F59E0B"); g.addColorStop(1, "#78350F");
         ctx.fillStyle = g;
         ctx.beginPath();
-        ctx.moveTo(-it.r * 0.88, it.r * 0.22);
-        ctx.lineTo(-it.r * 0.62, -it.r * 0.68);
-        ctx.lineTo(it.r * 0.18, -it.r * 0.88);
-        ctx.lineTo(it.r * 0.92, -it.r * 0.25);
+        ctx.moveTo(-it.r * 0.94, it.r * 0.24);
+        ctx.lineTo(-it.r * 0.72, -it.r * 0.54);
+        ctx.lineTo(-it.r * 0.14, -it.r * 0.92);
+        ctx.lineTo(it.r * 0.58, -it.r * 0.72);
+        ctx.lineTo(it.r * 0.96, -it.r * 0.08);
         ctx.lineTo(it.r * 0.72, it.r * 0.72);
-        ctx.lineTo(-it.r * 0.28, it.r * 0.84);
+        ctx.lineTo(-it.r * 0.28, it.r * 0.88);
         ctx.closePath(); ctx.fill();
-        ctx.lineWidth = 2.6; ctx.strokeStyle = "#713F12"; ctx.stroke();
-        // Mặt cắt sáng phản chiếu kim loại
-        ctx.fillStyle = "rgba(255,255,255,0.42)";
+        ctx.lineWidth = 2.6; ctx.strokeStyle = "#451A03"; ctx.stroke();
+        // Mặt cắt sáng phản chiếu & khe ánh đồng 3D
+        ctx.fillStyle = "rgba(255,255,255,0.52)";
         ctx.beginPath();
-        ctx.moveTo(-it.r * 0.48, -it.r * 0.48); ctx.lineTo(it.r * 0.14, -it.r * 0.72);
-        ctx.lineTo(it.r * 0.45, -it.r * 0.2); ctx.lineTo(-it.r * 0.18, -it.r * 0.08);
+        ctx.moveTo(-it.r * 0.56, -it.r * 0.42); ctx.lineTo(-it.r * 0.08, -it.r * 0.76);
+        ctx.lineTo(it.r * 0.42, -it.r * 0.26); ctx.lineTo(-it.r * 0.14, -it.r * 0.06);
         ctx.closePath(); ctx.fill();
-        if (Math.sin(it.spark) > 0.35) drawSparkleStar(ctx, -it.r * 0.35, -it.r * 0.42, it.r * 0.36, "#FFFFFF");
+        ctx.fillStyle = "rgba(120,53,15,0.28)";
+        ctx.beginPath(); ctx.moveTo(it.r * 0.1, it.r * 0.1); ctx.lineTo(it.r * 0.74, it.r * 0.52); ctx.lineTo(-it.r * 0.15, it.r * 0.72); ctx.closePath(); ctx.fill();
+        if (Math.sin(it.spark) > 0.2) drawSparkleStar(ctx, -it.r * 0.34, -it.r * 0.44, it.r * 0.42, "#FFFFFF");
+      } else if (it.type === "chest") {
+        // V16: Rương Kho Báu Hoàng Kim (+900!) tỏa ánh sáng vàng rực
+        const aura = ctx.createRadialGradient(0, 0, 2, 0, 0, it.r * 2.0);
+        aura.addColorStop(0, "rgba(253, 224, 71, 0.65)"); aura.addColorStop(1, "rgba(250, 204, 21, 0)");
+        ctx.fillStyle = aura; ctx.beginPath(); ctx.arc(0, 0, it.r * 2.0, 0, Math.PI * 2); ctx.fill();
+        const cg = ctx.createLinearGradient(-20, -16, 20, 18);
+        cg.addColorStop(0, "#B45309"); cg.addColorStop(1, "#451A03");
+        ctx.fillStyle = cg; ctx.strokeStyle = "#FACC15"; ctx.lineWidth = 3;
+        ctx.beginPath(); ctx.roundRect(-20, -13, 40, 28, 6); ctx.fill(); ctx.stroke();
+        ctx.fillStyle = "#FDE047"; ctx.fillRect(-20, -3, 40, 5);
+        ctx.fillStyle = "#F59E0B"; ctx.strokeStyle = "#78350F"; ctx.lineWidth = 1.8;
+        ctx.beginPath(); ctx.roundRect(-5, -5, 10, 12, 3); ctx.fill(); ctx.stroke();
+        drawSparkleStar(ctx, 14, -14, 9 + Math.sin(it.spark * 1.4) * 3, "#FFFBEB");
+      } else if (it.type === "tnt_keg") {
+        // V16: Thùng thuốc nổ TNT dưới lòng đất (chạm vào là nổ thổi bay đá!)
+        const tg = ctx.createLinearGradient(-16, -16, 16, 16);
+        tg.addColorStop(0, "#EF4444"); tg.addColorStop(1, "#7F1D1D");
+        ctx.fillStyle = tg; ctx.strokeStyle = "#450A0A"; ctx.lineWidth = 2.4;
+        ctx.beginPath(); ctx.roundRect(-16, -18, 32, 36, 6); ctx.fill(); ctx.stroke();
+        ctx.fillStyle = "#334155"; ctx.fillRect(-16, -13, 32, 4); ctx.fillRect(-16, 9, 32, 4);
+        ctx.fillStyle = "#FEF08A"; ctx.fillRect(-14, -7, 28, 14);
+        ctx.fillStyle = "#991B1B"; ctx.font = "900 11px sans-serif"; ctx.textAlign = "center"; ctx.textBaseline = "middle";
+        ctx.fillText("TNT", 0, 1);
       } else if (it.type === "diamond") {
         // Kim cương xanh cắt giác phát sáng rực rỡ
         const aura = ctx.createRadialGradient(0, 0, 2, 0, 0, it.r * 1.9);
@@ -505,45 +604,116 @@
         ctx.beginPath(); ctx.arc(mx, my, 1.8 + (m % 2), 0, Math.PI * 2); ctx.fill();
       }
 
-      // 3. Trạm tời gỗ + Thợ mỏ đội mũ bảo hộ thật
+      // 3. V16 ULTRA REMASTER: Trạm tời gỗ đồng thau 3D + Bác Thợ Mỏ Đèn Pha Chiếu Sáng + Đống Vàng Đầy Dần!
       ctx.save();
       ctx.translate(hook.ox, 82);
-      if (imgOk(imgShovel)) ctx.drawImage(imgShovel, 46, -12, 34, 34);
-      // Thân xe goòng sắt + gỗ
-      const cartG = ctx.createLinearGradient(-44, 0, 44, 30);
-      cartG.addColorStop(0, "#B45309"); cartG.addColorStop(1, "#78350F");
-      ctx.fillStyle = cartG; ctx.beginPath(); ctx.roundRect(-44, 6, 88, 26, 7); ctx.fill();
-      ctx.strokeStyle = "#FDE047"; ctx.lineWidth = 3; ctx.stroke();
-      // Thợ mỏ minh họa thật (Occupation/builder.svg) đứng trong xe goòng kéo tời!
-      if (imgOk(imgBuilder)) {
-        ctx.drawImage(imgBuilder, -34, -56, 68, 72);
-      } else {
-        ctx.fillStyle = "#FDBA74"; ctx.beginPath(); ctx.arc(-4, -8, 16, 0, Math.PI * 2); ctx.fill();
+      // Đường ray thép dưới xe goòng
+      ctx.fillStyle = "#334155"; ctx.fillRect(-76, 30, 152, 6);
+      ctx.fillStyle = "#94A3B8"; ctx.fillRect(-76, 30, 152, 2);
+      // Ánh đèn pha mũ bảo hộ quét xuống mỏ vàng
+      ctx.save(); ctx.globalCompositeOperation = "screen";
+      const beam = ctx.createRadialGradient(8, -42, 4, 48, 20, 110);
+      beam.addColorStop(0, "rgba(254, 249, 195, 0.55)"); beam.addColorStop(1, "rgba(254, 240, 138, 0)");
+      ctx.fillStyle = beam;
+      ctx.beginPath(); ctx.moveTo(6, -42); ctx.lineTo(95, 34); ctx.lineTo(20, 56); ctx.closePath(); ctx.fill();
+      ctx.restore();
+      // Đống vàng chất trong xe goòng lớn dần theo điểm số!
+      const goldPile = Math.min(6, Math.floor(score / 220));
+      for (let gIdx = 0; gIdx < goldPile; gIdx++) {
+        ctx.fillStyle = gIdx % 2 ? "#FDE047" : "#F59E0B"; ctx.strokeStyle = "#78350F"; ctx.lineWidth = 1.5;
+        ctx.beginPath(); ctx.arc(-28 + (gIdx % 3) * 11, 2 - Math.floor(gIdx / 3) * 8, 7, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
       }
-      // Bánh xe tời xoay theo móc
-      ctx.save(); ctx.translate(0, 26); ctx.rotate(hook.len * 0.06);
-      ctx.fillStyle = "#E2E8F0"; ctx.beginPath(); ctx.arc(0, 0, 14, 0, Math.PI * 2); ctx.fill();
-      ctx.strokeStyle = "#334155"; ctx.lineWidth = 3.5; ctx.stroke();
-      ctx.beginPath(); ctx.moveTo(-10, 0); ctx.lineTo(10, 0); ctx.moveTo(0, -10); ctx.lineTo(0, 10); ctx.stroke();
+      // Bác Thợ Mỏ 3D hoạt hình quay tời (cười tươi, râu bạc, mũ vàng đèn pha, khăn đỏ!)
+      const crankAng = hook.mode === "pull" ? animT * 12 : Math.sin(animT * 2.5) * 0.3;
+      const bodyBob = hook.mode === "pull" ? Math.sin(animT * 16) * 2.2 : Math.sin(animT * 2) * 1;
+      ctx.save(); ctx.translate(-4, -18 + bodyBob);
+      // Thân áo sơ mi xanh & dây đeo nâu
+      const shirtG = ctx.createLinearGradient(-16, -8, 16, 26);
+      shirtG.addColorStop(0, "#38BDF8"); shirtG.addColorStop(1, "#0369A1");
+      ctx.fillStyle = shirtG; ctx.strokeStyle = "#0F172A"; ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.roundRect(-16, -2, 32, 26, 8); ctx.fill(); ctx.stroke();
+      // Khăn quàng đỏ cao bồi
+      ctx.fillStyle = "#EF4444"; ctx.beginPath(); ctx.moveTo(-12, -2); ctx.lineTo(12, -2); ctx.lineTo(0, 10); ctx.closePath(); ctx.fill(); ctx.stroke();
+      // Mặt tròn 3D + râu trắng bồng bềnh
+      const faceG = ctx.createRadialGradient(-3, -18, 2, 0, -14, 16);
+      faceG.addColorStop(0, "#FFEDD5"); faceG.addColorStop(1, "#FB923C");
+      ctx.fillStyle = faceG; ctx.beginPath(); ctx.arc(0, -14, 14, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+      ctx.fillStyle = "#FFFFFF";
+      ctx.beginPath(); ctx.arc(-6, -5, 6, 0, Math.PI * 2); ctx.arc(0, -3, 7, 0, Math.PI * 2); ctx.arc(6, -5, 6, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = "#0F172A";
+      ctx.beginPath(); ctx.arc(-4.5, -16, 2.2, 0, Math.PI * 2); ctx.arc(5.5, -16, 2.2, 0, Math.PI * 2); ctx.fill();
+      // Mũ bảo hộ vàng sáng + đèn pha phát sáng!
+      const hatG = ctx.createLinearGradient(-16, -34, 16, -18);
+      hatG.addColorStop(0, "#FEF08A"); hatG.addColorStop(0.55, "#FACC15"); hatG.addColorStop(1, "#B45309");
+      ctx.fillStyle = hatG; ctx.strokeStyle = "#713F12"; ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.arc(0, -21, 15, Math.PI, 0); ctx.closePath(); ctx.fill(); ctx.stroke();
+      ctx.beginPath(); ctx.roundRect(-19, -23, 38, 5, 3); ctx.fill(); ctx.stroke();
+      ctx.fillStyle = "#FFFBEB"; ctx.strokeStyle = "#334155"; ctx.lineWidth = 1.6;
+      ctx.beginPath(); ctx.arc(7, -28, 5, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+      // Cánh tay quay cần tời
+      ctx.strokeStyle = "#0369A1"; ctx.lineWidth = 7; ctx.lineCap = "round";
+      ctx.beginPath(); ctx.moveTo(12, 4); ctx.lineTo(24 + Math.cos(crankAng) * 7, 14 + Math.sin(crankAng) * 7); ctx.stroke();
+      ctx.fillStyle = "#FDBA74"; ctx.beginPath(); ctx.arc(24 + Math.cos(crankAng) * 7, 14 + Math.sin(crankAng) * 7, 4.5, 0, Math.PI * 2); ctx.fill();
+      ctx.restore();
+      // Thân xe goòng gỗ sồi + viền đồng thau đinh tán 3D
+      const cartG = ctx.createLinearGradient(-52, 2, 52, 32);
+      cartG.addColorStop(0, "#D97706"); cartG.addColorStop(0.5, "#92400E"); cartG.addColorStop(1, "#451A03");
+      ctx.fillStyle = cartG; ctx.beginPath(); ctx.roundRect(-52, 4, 104, 28, 8); ctx.fill();
+      ctx.strokeStyle = "#FACC15"; ctx.lineWidth = 3; ctx.stroke();
+      [-38, 0, 38].forEach((rx) => { ctx.fillStyle = "#FEF08A"; ctx.beginPath(); ctx.arc(rx, 10, 2.5, 0, Math.PI * 2); ctx.fill(); });
+      // Bánh xe goòng 2 bên + bánh răng tời đồng vàng chính giữa
+      [-34, 34].forEach((wx) => {
+        ctx.fillStyle = "#475569"; ctx.strokeStyle = "#0F172A"; ctx.lineWidth = 2.4;
+        ctx.beginPath(); ctx.arc(wx, 31, 8, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+      });
+      ctx.save(); ctx.translate(0, 28); ctx.rotate(hook.len * 0.075);
+      const wg = ctx.createRadialGradient(-4, -4, 2, 0, 0, 16);
+      wg.addColorStop(0, "#FEF08A"); wg.addColorStop(0.6, "#D97706"); wg.addColorStop(1, "#78350F");
+      ctx.fillStyle = wg; ctx.beginPath(); ctx.arc(0, 0, 15, 0, Math.PI * 2); ctx.fill();
+      ctx.strokeStyle = "#451A03"; ctx.lineWidth = 3; ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(-11, 0); ctx.lineTo(11, 0); ctx.moveTo(0, -11); ctx.lineTo(0, 11); ctx.stroke();
       ctx.restore();
       ctx.restore();
 
-      // 4. Kho báu dưới đất
-      items.forEach((it) => drawItem(ctx, it, it.x, it.y));
+      // 4. Kho báu dưới đất + Khóa mục tiêu phát sáng khi tia ngắm quét qua vàng/kim cương/ruby!
+      let lockedItem = null;
+      if (hook.mode === "swing" && state === "play") {
+        const dx = Math.sin(hook.angle), dy = Math.cos(hook.angle);
+        let bestDist = 9999;
+        items.forEach((it) => {
+          const vx = it.x - hook.ox, vy = it.y - hook.oy;
+          const proj = vx * dx + vy * dy;
+          if (proj > 30 && proj < hook.maxLen) {
+            const perp = Math.abs(vx * dy - vy * dx);
+            if (perp <= it.r + 11 && proj < bestDist) { bestDist = proj; lockedItem = it; }
+          }
+        });
+      }
+      items.forEach((it) => {
+        drawItem(ctx, it, it.x, it.y);
+        if (it === lockedItem && it.type !== "rock") {
+          ctx.save();
+          ctx.strokeStyle = it.type === "tnt_keg" ? "#EF4444" : "#FEF08A";
+          ctx.lineWidth = 3;
+          ctx.setLineDash([6, 4]);
+          ctx.beginPath(); ctx.arc(it.x, it.y, it.r + 9 + Math.sin(animT * 12) * 3, 0, Math.PI * 2); ctx.stroke();
+          ctx.restore();
+        }
+      });
 
-      // 5. Đường ngắm laser vàng đứt đoạn khi móc đang đung đưa (giúp bé ngắm chuẩn kim cương & vàng!)
+      // 5. Đường ngắm laser vàng đứt đoạn phát sáng (sáng rực xanh vàng khi khóa trúng báu vật!)
       if (hook.mode === "swing" && state === "play") {
         ctx.save();
-        ctx.strokeStyle = "rgba(254, 240, 138, 0.42)";
-        ctx.lineWidth = 2.2;
+        ctx.strokeStyle = lockedItem && lockedItem.type !== "rock" ? "rgba(253, 224, 71, 0.85)" : "rgba(254, 240, 138, 0.42)";
+        ctx.lineWidth = lockedItem && lockedItem.type !== "rock" ? 3 : 2.2;
         ctx.setLineDash([7, 7]);
         ctx.beginPath();
         ctx.moveTo(hook.ox, hook.oy);
-        ctx.lineTo(hook.ox + Math.sin(hook.angle) * 285, hook.oy + Math.cos(hook.angle) * 285);
+        ctx.lineTo(hook.ox + Math.sin(hook.angle) * 310, hook.oy + Math.cos(hook.angle) * 310);
         ctx.stroke();
         ctx.restore();
       }
-      // Dây cáp thép & Móc gắp sáng bóng (rung nhẹ khi kéo cục vàng/đá nặng!)
+      // Dây cáp thép & Móc gắp 3D đồng vàng sáng bóng (rung + bắn tia điện xanh khi bật Siêu Kéo!)
       const heavyStrain = hook.mode === "pull" && hook.caught && hook.caught.wt >= 3.5;
       const strainOff = heavyStrain ? Math.sin(animT * 42) * 2.4 : 0;
       const hx = hook.ox + Math.sin(hook.angle) * hook.len + strainOff;
@@ -551,19 +721,40 @@
       if (heavyStrain && Math.random() < 0.25) {
         particles.push({ x: hook.ox + (Math.random() < 0.5 ? -18 : 18), y: 42, vx: (Math.random() - 0.5) * 60, vy: -65, r: 3.2, col: "#7DD3FC", life: 0.45 });
       }
-      ctx.strokeStyle = strengthTime > 0 ? "#34D399" : "#F8FAFC";
-      ctx.lineWidth = 4;
+      ctx.save();
+      if (strengthTime > 0) { ctx.shadowColor = "#34D399"; ctx.shadowBlur = 12; }
+      ctx.strokeStyle = strengthTime > 0 ? "#34D399" : "#E2E8F0";
+      ctx.lineWidth = 4.5;
       ctx.beginPath(); ctx.moveTo(hook.ox, hook.oy); ctx.lineTo(hx, hy); ctx.stroke();
+      ctx.restore();
       if (hook.caught) {
         drawItem(ctx, hook.caught, hx + Math.sin(hook.angle) * (hook.caught.r * 0.72), hy + Math.cos(hook.angle) * (hook.caught.r * 0.72));
       }
       ctx.save();
       ctx.translate(hx, hy); ctx.rotate(-hook.angle);
-      ctx.strokeStyle = "#E2E8F0"; ctx.lineWidth = 5; ctx.lineCap = "round";
-      ctx.beginPath(); ctx.moveTo(-14, 13); ctx.lineTo(0, 0); ctx.lineTo(14, 13); ctx.stroke();
-      ctx.beginPath(); ctx.moveTo(-14, 13); ctx.lineTo(-8, 22); ctx.moveTo(14, 13); ctx.lineTo(8, 22); ctx.stroke();
-      ctx.fillStyle = "#FACC15"; ctx.beginPath(); ctx.arc(0, 0, 5, 0, Math.PI * 2); ctx.fill();
+      const clawSpread = hook.caught ? 0.85 : 1.15;
+      ctx.strokeStyle = "#CBD5E1"; ctx.lineWidth = 5.5; ctx.lineCap = "round";
+      ctx.beginPath(); ctx.moveTo(-15 * clawSpread, 13); ctx.lineTo(0, 0); ctx.lineTo(15 * clawSpread, 13); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(-15 * clawSpread, 13); ctx.lineTo(-8 * clawSpread, 23); ctx.moveTo(15 * clawSpread, 13); ctx.lineTo(8 * clawSpread, 23); ctx.stroke();
+      ctx.fillStyle = "#FACC15"; ctx.strokeStyle = "#78350F"; ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.arc(0, 0, 6.5, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
       ctx.restore();
+
+      // Vòng sóng xung kích (Shockwaves) & Đài phun đồng xu 3D bay lên!
+      shockwaves.forEach((sw) => {
+        ctx.save(); ctx.globalAlpha = Math.max(0, sw.life / sw.maxLife);
+        ctx.strokeStyle = sw.col; ctx.lineWidth = 5 * (sw.life / sw.maxLife);
+        ctx.beginPath(); ctx.arc(sw.x, sw.y, sw.r, 0, Math.PI * 2); ctx.stroke();
+        ctx.restore();
+      });
+      flyingCoins.forEach((fc) => {
+        const wSc = Math.max(0.28, Math.abs(Math.cos(fc.phase)));
+        ctx.save(); ctx.translate(fc.x, fc.y);
+        ctx.fillStyle = "#FACC15"; ctx.strokeStyle = "#92400E"; ctx.lineWidth = 2;
+        ctx.beginPath(); ctx.ellipse(0, 0, 9 * wSc, 11, 0, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+        ctx.fillStyle = "#FEF9C3"; ctx.beginPath(); ctx.ellipse(-1.5 * wSc, -2, 3 * wSc, 4.5, 0, 0, Math.PI * 2); ctx.fill();
+        ctx.restore();
+      });
 
       // Hạt lấp lánh & Điểm số bay lên
       particles.forEach((p) => {
