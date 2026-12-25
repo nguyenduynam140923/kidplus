@@ -149,7 +149,8 @@
     const imgBuilder = loadArt(assetUrl, "/content/flashcards/tu-lieu/images/topics/Occupation/builder.svg");
     const imgMole = loadArt(assetUrl, "/content/flashcards/tu-lieu/images/topics/Wild Animals/squirrel.svg");
     const imgShovel = loadArt(assetUrl, "/content/flashcards/tu-lieu/images/topics/Tools/shovel.svg");
-    const bgMine = loadArt(assetUrl, "/app/ui/scenes/scene_gold_mine.svg");
+    const bgMine = loadArt(assetUrl, "/app/ui/scenes/bg_gold_mine_v12.jpg");
+    const bgIce = loadArt(assetUrl, "/app/ui/scenes/bg_gold_ice_v13.jpg");
 
     const DIFFS = [
       { label: "🐢 Dễ · Bé chơi", time: 75, swingSpd: 1.25, goalMul: 0.78, startTnt: 3 },
@@ -441,12 +442,13 @@
     function render(ctx) {
       ctx.save();
       if (shakeT > 0) ctx.translate((Math.random() - 0.5) * 10 * shakeT * 3, (Math.random() - 0.5) * 10 * shakeT * 3);
-      // 1. Phông cảnh Hầm Mỏ nghệ thuật chi tiết cao + Phủ sắc cảnh (Mỏ Miền Tây / Động Băng / Hang Núi Lửa)
+      // 1. Phông cảnh Hầm Mỏ 3D Pixar (Mỏ Miền Tây 3D / Động Băng Frozen 3D / Hang Núi Lửa) + Thời tiết sống động!
       const gmSc = GM_SCENES[sceneIdx] || GM_SCENES[0];
-      if (imgOk(bgMine)) {
-        ctx.drawImage(bgMine, 0, 0, W, H);
-        if (sceneIdx === 1) { ctx.fillStyle = "rgba(14, 165, 233, 0.34)"; ctx.fillRect(0, 122, W, H - 122); ctx.fillStyle = "rgba(224, 242, 254, 0.25)"; ctx.fillRect(0, 0, W, 122); }
-        else if (sceneIdx === 2) { ctx.fillStyle = "rgba(220, 38, 38, 0.3)"; ctx.fillRect(0, 0, W, H); }
+      const mineArt = (sceneIdx === 1 && imgOk(bgIce)) ? bgIce : bgMine;
+      if (imgOk(mineArt)) {
+        ctx.drawImage(mineArt, 0, 0, W, H);
+        if (sceneIdx === 1 && mineArt !== bgIce) { ctx.fillStyle = "rgba(14, 165, 233, 0.34)"; ctx.fillRect(0, 122, W, H - 122); }
+        else if (sceneIdx === 2) { ctx.fillStyle = "rgba(185, 28, 28, 0.34)"; ctx.fillRect(0, 0, W, H); }
       } else {
         const sky = ctx.createLinearGradient(0, 0, 0, 122);
         sky.addColorStop(0, gmSc.sky0); sky.addColorStop(1, gmSc.sky1);
@@ -455,11 +457,27 @@
         earth.addColorStop(0, gmSc.e0); earth.addColorStop(0.45, gmSc.e1); earth.addColorStop(1, gmSc.e2);
         ctx.fillStyle = earth; ctx.fillRect(0, 122, W, H - 122);
       }
-      // Ánh đèn lồng mỏ lung linh & hạt bụi vàng lấp lánh trôi trong lòng mỏ!
-      [62, W - 62].forEach((lx) => {
-        const glow = ctx.createRadialGradient(lx, 158, 4, lx, 158, 72 + Math.sin(animT * 5) * 8);
-        glow.addColorStop(0, "rgba(254, 240, 138, 0.48)"); glow.addColorStop(1, "rgba(251, 146, 60, 0)");
-        ctx.fillStyle = glow; ctx.beginPath(); ctx.arc(lx, 158, 82, 0, Math.PI * 2); ctx.fill();
+      // Thời tiết V13: Tuyết rơi ở Động Băng & Than lửa bốc lên ở Hang Núi Lửa!
+      if (sceneIdx === 1) {
+        ctx.fillStyle = "rgba(255, 255, 255, 0.85)";
+        for (let s = 0; s < 24; s++) {
+          const sx = (s * 43 + Math.sin(animT * 1.4 + s) * 28 + W) % W;
+          const sy = (s * 31 + animT * (26 + (s % 4) * 9)) % H;
+          ctx.beginPath(); ctx.arc(sx, sy, 1.6 + (s % 3) * 0.9, 0, Math.PI * 2); ctx.fill();
+        }
+      } else if (sceneIdx === 2) {
+        for (let e = 0; e < 22; e++) {
+          const ex = (e * 53 + Math.sin(animT * 2.2 + e) * 26 + W) % W;
+          const ey = H - ((e * 37 + animT * (38 + (e % 4) * 14)) % (H - 110));
+          ctx.fillStyle = e % 2 ? "rgba(253, 224, 71, 0.82)" : "rgba(249, 115, 22, 0.78)";
+          ctx.beginPath(); ctx.arc(ex, ey, 2 + (e % 3) * 0.8, 0, Math.PI * 2); ctx.fill();
+        }
+      }
+      // Ánh đèn lồng mỏ 3D lung linh & hạt bụi vàng lấp lánh trôi trong lòng mỏ!
+      [104, W - 104].forEach((lx) => {
+        const glow = ctx.createRadialGradient(lx, 204, 6, lx, 204, 82 + Math.sin(animT * 5) * 9);
+        glow.addColorStop(0, "rgba(254, 240, 138, 0.44)"); glow.addColorStop(1, "rgba(251, 146, 60, 0)");
+        ctx.fillStyle = glow; ctx.beginPath(); ctx.arc(lx, 204, 92, 0, Math.PI * 2); ctx.fill();
       });
       ctx.fillStyle = "rgba(254, 240, 138, 0.45)";
       for (let m = 0; m < 12; m++) {
@@ -670,7 +688,7 @@
     const imgPalm = loadArt(assetUrl, "/content/flashcards/tu-lieu/images/topics/Summer Holiday/coconut tree.svg");
     const imgShell = loadArt(assetUrl, "/content/flashcards/tu-lieu/images/topics/Summer Holiday/seashell.svg");
     const imgBoot = loadArt(assetUrl, "/content/flashcards/tu-lieu/images/topics/Clothes/boots.svg");
-    const bgOcean = loadArt(assetUrl, "/app/ui/scenes/scene_ocean_reef.svg");
+    const bgOcean = loadArt(assetUrl, "/app/ui/scenes/bg_ocean_fishing_v12.jpg");
 
     const DIFFS = [
       { label: "🐢 Dễ · 90 giây", time: 90, fishSpd: 0.78, bootRatio: 0.08 },
@@ -828,8 +846,10 @@
         const sea = ctx.createLinearGradient(0, 130, 0, H); sea.addColorStop(0, fSc.sea0); sea.addColorStop(1, fSc.sea2);
         ctx.fillStyle = sea; ctx.fillRect(0, 130, W, H - 130);
       }
-      if (imgOk(imgPalm)) ctx.drawImage(imgPalm, 2, 34, 78, 86);
-      if (imgOk(imgShell)) { ctx.drawImage(imgShell, 650, H - 52, 38, 38); ctx.drawImage(imgShell, 148, H - 48, 32, 32); }
+      if (!imgOk(bgOcean)) {
+        if (imgOk(imgPalm)) ctx.drawImage(imgPalm, 2, 34, 78, 86);
+        if (imgOk(imgShell)) { ctx.drawImage(imgShell, 650, H - 52, 38, 38); ctx.drawImage(imgShell, 148, H - 48, 32, 32); }
+      }
       // Đàn hải âu trắng chao lượn trên bầu trời biển đảo!
       ctx.strokeStyle = sceneIdx === 2 ? "rgba(224,242,254,0.6)" : "rgba(255,255,255,0.92)"; ctx.lineWidth = 2.4; ctx.lineCap = "round";
       for (let g = 0; g < 3; g++) {
@@ -1004,8 +1024,8 @@
 
     const FW = (n) => loadArt(assetUrl, `/content/flashcards/tu-lieu/images/topics/Fruits/${n}.svg`);
     const FI = (n) => loadArt(assetUrl, `/content/flashcards/tu-lieu/images/topics/Fruits/inside/${n}.svg`);
-    const bgDojo = loadArt(assetUrl, "/app/ui/scenes/scene_dojo_wood.svg");
-    const bgBeach = loadArt(assetUrl, "/app/ui/scenes/scene_ocean_reef.svg");
+    const bgDojo = loadArt(assetUrl, "/app/ui/scenes/bg_fruit_dojo_v12.jpg");
+    const bgBeach = loadArt(assetUrl, "/app/ui/scenes/bg_ocean_fishing_v12.jpg");
 
     const DIFFS = [
       { label: "🐢 Dễ · 5 tim", hp: 5, spawnInt: 1.35, bombRate: 0.08, grav: 440 },
@@ -1030,21 +1050,21 @@
       { label: "🌸 Vườn Anh Đào", c0: "#BE185D", c1: "#9D174D", c2: "#500724" },
       { label: "🌴 Bãi Biển Xanh", c0: "#0284C7", c1: "#0369A1", c2: "#0C4A6E" }
     ];
-    let diffIdx = 0, sceneIdx = 0, best = loadBest(), score = 0, hp = 5, state = "play", freezeT = 0, spawnT = 0.5, shakeT = 0, hitStop = 0;
+    let diffIdx = 0, sceneIdx = 0, best = loadBest(), score = 0, hp = 5, state = "play", freezeT = 0, frenzyT = 0, nextFrenzy = 150, spawnT = 0.5, shakeT = 0, hitStop = 0;
     let objs = [], halves = [], splashes = [], drops = [], popups = [], trail = [], cutFlashes = [];
     let slicing = false, comboSlice = 0, comboTimer = 0, bestCombo = 0, alive = true, rafId = 0, lastTs = 0;
     const soundOn = () => !helpers.soundOn || helpers.soundOn();
 
     function resetGame() {
-      score = 0; hp = DIFFS[diffIdx].hp; state = "play"; freezeT = 0; spawnT = 0.4;
+      score = 0; hp = DIFFS[diffIdx].hp; state = "play"; freezeT = 0; frenzyT = 0; nextFrenzy = 150; spawnT = 0.4;
       objs = []; halves = []; splashes = []; drops = []; popups = []; trail = [];
       comboSlice = 0; comboTimer = 0;
     }
     function spawnWave() {
       const df = DIFFS[diffIdx];
-      const count = 2 + Math.floor(Math.random() * 3);
+      const count = frenzyT > 0 ? 4 : (2 + Math.floor(Math.random() * 3));
       for (let i = 0; i < count; i++) {
-        const isBomb = Math.random() < df.bombRate;
+        const isBomb = frenzyT > 0 ? false : (Math.random() < df.bombRate);
         const x = 95 + Math.random() * (W - 190);
         const vx = (W / 2 - x) * (0.35 + Math.random() * 0.45) + (Math.random() - 0.5) * 88;
         const vy = -(545 + Math.random() * 145);
@@ -1098,6 +1118,11 @@
               tone(soundOn(), 640 + comboSlice * 75, 1020 + comboSlice * 60, 0.09, "triangle", 0.13);
             }
             score += o.pts + (isCrit ? 30 : 0); if (score > best) { best = score; saveBest(best); }
+            if (score >= nextFrenzy && frenzyT <= 0) {
+              frenzyT = 5.5; nextFrenzy = score + 180;
+              popups.push({ x: W / 2, y: 110, txt: "🔥 SIÊU BÃO HOA QUẢ! KHÔNG CÓ BOM!", col: "#FDE047", life: 1.8 });
+              chord(soundOn(), [523, 659, 784, 1046, 1318]);
+            }
             // Vệt chém sáng loáng ngang qua tâm quả vừa bổ đôi!
             cutFlashes.push({ x: o.x, y: o.y, ang: (Math.random() - 0.5) * 1.1, life: isCrit ? 0.34 : 0.24, crit: isCrit });
             // Bổ đôi thành 2 nửa RUỘT QUẢ THẬT xoay tung!
@@ -1120,6 +1145,7 @@
       for (let i = cutFlashes.length - 1; i >= 0; i--) { cutFlashes[i].life -= dt; if (cutFlashes[i].life <= 0) cutFlashes.splice(i, 1); }
       const slow = freezeT > 0 ? 0.46 : 1.0;
       if (freezeT > 0) freezeT = Math.max(0, freezeT - dt);
+      if (frenzyT > 0) frenzyT = Math.max(0, frenzyT - dt);
       const edt = dt * slow, g = DIFFS[diffIdx].grav;
 
       if (comboTimer > 0) {
@@ -1136,7 +1162,7 @@
       }
       if (state === "play") {
         spawnT -= edt;
-        if (spawnT <= 0) { spawnWave(); spawnT = DIFFS[diffIdx].spawnInt * (0.85 + Math.random() * 0.35); }
+        if (spawnT <= 0) { spawnWave(); spawnT = (frenzyT > 0 ? 0.52 : DIFFS[diffIdx].spawnInt) * (0.85 + Math.random() * 0.35); }
       }
       for (let i = objs.length - 1; i >= 0; i--) {
         const o = objs[i]; o.x += o.vx * edt; o.y += o.vy * edt; o.vy += g * edt; o.rot += o.vr * edt;
@@ -1277,6 +1303,16 @@
       });
       ctx.globalAlpha = 1;
 
+      if (frenzyT > 0 && state === "play") {
+        ctx.save();
+        ctx.strokeStyle = `rgba(250, 204, 21, ${0.55 + Math.sin(nowS * 12) * 0.3})`;
+        ctx.lineWidth = 12; ctx.strokeRect(6, 6, W - 12, H - 12);
+        ctx.fillStyle = "rgba(234, 88, 12, 0.9)";
+        ctx.beginPath(); ctx.roundRect(W / 2 - 118, 14, 236, 30, 12); ctx.fill();
+        ctx.fillStyle = "#FEF08A"; ctx.font = "900 14px sans-serif"; ctx.textAlign = "center";
+        ctx.fillText(`🔥 BÃO HOA QUẢ: ${Math.ceil(frenzyT)}s`, W / 2, 34);
+        ctx.restore();
+      }
       if (state === "over") {
         ctx.fillStyle = "rgba(15,23,42,0.8)"; ctx.fillRect(0, 0, W, H);
         ctx.fillStyle = "#FFFFFF"; ctx.textAlign = "center"; ctx.font = "900 36px sans-serif";

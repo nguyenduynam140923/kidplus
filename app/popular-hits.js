@@ -934,7 +934,7 @@
             <button class="k34-btn" data-wm-act="start">🔄 ${esc(t("Chơi lại", "Restart"))}</button>
           </div>
         </div>
-        <div class="fm-stage is-whack">
+        <div class="fm-stage is-whack is-whack-3d" style="--wm-bg:url('${helpers.assetUrl("/app/ui/scenes/bg_whack_meadow_v13.jpg")}')">
           <div class="wm-time-track"><div class="wm-time-fill" id="wm-time-fill" style="width:${Math.min(100, (timeLeft / 45) * 100)}%"></div></div>
           <div class="wm-grid">${holesHtml}</div>
           ${overlay}

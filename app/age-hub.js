@@ -117,15 +117,35 @@
           <p>${esc(t("250+ tranh đa chủ đề, chế độ Chạm tô luôn 1 bấm và Bình xịt kim tuyến có giọng đọc 17 màu!", "250+ coloring pages with 1-tap fill and glitter spray!"))}</p>
         </div>
       </button>` : "";
+      const CINEMA_3D_COVERS = {
+        kids34_cooking: "/app/ui/kitchen/bistro_bg.jpg",
+        kids34_zombie_defense: "/app/ui/scenes/bg_pvz_garden_v12.jpg",
+        kids34_gold_miner: "/app/ui/scenes/bg_gold_mine_v12.jpg",
+        kids34_fishing: "/app/ui/scenes/bg_ocean_fishing_v12.jpg",
+        kids34_fruit_ninja: "/app/ui/scenes/bg_fruit_dojo_v12.jpg",
+        kids34_big_fish: "/app/ui/scenes/bg_coral_deep_v12.jpg",
+        kids34_mario_quest: "/app/ui/scenes/bg_mario_kingdom_v12.jpg",
+        kids34_space_shooter: "/app/ui/scenes/bg_space_galaxy_v12.jpg",
+        kids34_whack_mole: "/app/ui/scenes/bg_whack_meadow_v13.jpg"
+      };
       const picked = ids.map((id) => window.KIDPLUS_KIDS34_GAMES.getGame(id)).filter(Boolean);
-      const cardsHtml = coloringHtml + picked.map((g) => `<button class="mc-pack-card" style="--mc-card-bg:${g.cardBg};--mc-accent:${g.accent}" data-act="lesson" data-id="${esc(g.id)}">
-        <img class="mc-pack-art" src="${assetUrl(g.thumb)}" alt="">
-        <div class="mc-pack-meta">
-          <div class="mc-pack-top"><span class="mc-pack-tag">${g.cursor} ${esc(t(g.tag.vi, g.tag.en))}</span></div>
-          <h3>${esc(t(g.title.vi, g.title.en))}</h3>
-          <p>${esc(t(g.desc.vi, g.desc.en))}</p>
-        </div>
-      </button>`).join("");
+      const cardsHtml = coloringHtml + picked.map((g) => {
+        const cover3d = CINEMA_3D_COVERS[g.id];
+        const artHtml = cover3d
+          ? `<div class="mc-pack-art is-cinema3d-art" style="background-image:url('${assetUrl(cover3d)}')">
+              <span class="mc-cinema-badge">✨ 3D</span>
+              <span class="mc-cinema-title">${g.cursor} ${esc(t(g.title.vi, g.title.en))}</span>
+            </div>`
+          : `<img class="mc-pack-art" src="${assetUrl(g.thumb)}" alt="">`;
+        return `<button class="mc-pack-card${cover3d ? " is-cinema3d" : ""}" style="--mc-card-bg:${g.cardBg};--mc-accent:${g.accent}" data-act="lesson" data-id="${esc(g.id)}">
+          ${artHtml}
+          <div class="mc-pack-meta">
+            <div class="mc-pack-top"><span class="mc-pack-tag">${g.cursor} ${esc(t(g.tag.vi, g.tag.en))}</span></div>
+            <h3>${esc(t(g.title.vi, g.title.en))}</h3>
+            <p>${esc(t(g.desc.vi, g.desc.en))}</p>
+          </div>
+        </button>`;
+      }).join("");
       const matching = (helpers.lessons || [])
         .filter((l) => group.diffs.includes(l.difficulty) && group.subjects.includes(l.subject))
         .slice(0, 8);

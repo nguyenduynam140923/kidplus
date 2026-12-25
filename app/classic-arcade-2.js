@@ -35,7 +35,7 @@
       cherry: loadArt(assetUrl, "/content/flashcards/tu-lieu/images/topics/Fruits/cherry.svg"),
       shovel: loadArt(assetUrl, "/content/flashcards/tu-lieu/images/topics/Tools/shovel.svg"),
       bush:   loadArt(assetUrl, "/content/flashcards/tu-lieu/images/topics/Park/bush.svg"),
-      bg:     loadArt(assetUrl, "/app/ui/scenes/scene_pvz_garden.svg")
+      bg:     loadArt(assetUrl, "/app/ui/scenes/bg_pvz_garden_v12.jpg")
     };
 
     const DIFFS = [
@@ -62,7 +62,7 @@
       { label: "🌅 Hoàng Hôn", sky0: "#9A3412", sky1: "#FDBA74", gA: "#65A30D", gB: "#4D7C0F", gC: "#3F6212" },
       { label: "🌙 Vườn Đêm",  sky0: "#0F172A", sky1: "#312E81", gA: "#166534", gB: "#14532D", gC: "#052E16" }
     ];
-    let diffIdx = 0, sceneIdx = 0, sun = 225, selected = "sun", state = "play";
+    let diffIdx = 0, sceneIdx = 0, sun = 225, selected = "sun", state = "play", speedMul = 1;
     let grid = [], zombies = [], peas = [], suns = [], flyingSuns = [], debris = [], mowers = [], fx = [], confetti = [];
     let spawned = 0, killed = 0, spawnTimer = 3.0, skySunTimer = 3.2, trauma = 0, waveBannerT = 0, waveBannerTxt = "";
     let hoverCell = null;
@@ -101,17 +101,18 @@
       const isFinal = spawned === df.totalZ;
       const isFlag = isHalf || isFinal;
       if (isHalf) { waveBannerT = 2.6; waveBannerTxt = "🚨 MỘT ĐỢT ZOMBIE LỚN ĐANG TỚI!"; }
-      else if (isFinal) { waveBannerT = 2.8; waveBannerTxt = "🔥 ĐỢT TẤN CÔNG CUỐI CÙNG!"; }
-      const isFootball = spawned > 10 && Math.random() < 0.2;
-      const isBucket = !isFootball && spawned > 8 && Math.random() < 0.26;
-      const isCone = !isFootball && !isBucket && spawned > 3 && Math.random() < 0.38;
-      const hp = isFootball ? 290 : (isBucket ? 245 : (isCone ? 150 : (isFlag ? 140 : 95)));
+      else if (isFinal) { waveBannerT = 3.2; waveBannerTxt = "👑 BOSS ZOMBIE KHỔNG LỒ XUẤT HIỆN!"; trauma = Math.min(1, trauma + 0.55); }
+      const isFootball = !isFinal && spawned > 10 && Math.random() < 0.2;
+      const isBucket = !isFinal && !isFootball && spawned > 8 && Math.random() < 0.26;
+      const isCone = !isFinal && !isFootball && !isBucket && spawned > 3 && Math.random() < 0.38;
+      const hp = isFinal ? 460 : (isFootball ? 290 : (isBucket ? 245 : (isCone ? 150 : (isFlag ? 140 : 95))));
       zombies.push({
         row, x: W + 26, hp, maxHp: hp,
-        hat: isFootball ? "football" : (isBucket ? "bucket" : (isCone ? "cone" : "normal")),
+        boss: isFinal,
+        hat: isFinal ? "boss" : (isFootball ? "football" : (isBucket ? "bucket" : (isCone ? "cone" : "normal"))),
         hatDropped: false, hitT: 0,
         flag: isFlag,
-        spd: ((isFootball ? 30 : 18) + Math.random() * 6) * df.zSpd,
+        spd: ((isFinal ? 15 : (isFootball ? 30 : 18)) + Math.random() * 5) * df.zSpd,
         slowT: 0, walk: Math.random() * 6.28
       });
     }
@@ -195,7 +196,11 @@
           } else if ((p.id === "pea" || p.id === "ice") && p.cd <= 0) {
             if (zombies.some((z) => z.row === r && z.x > GX + c * CW + 8)) {
               p.cd = 1.4; p.recoil = 1.0;
-              peas.push({ row: r, x: GX + c * CW + CW * 0.56, y: GY + r * CH + CH * 0.4, ice: p.id === "ice" });
+              const px = GX + c * CW + CW * 0.56, py = GY + r * CH + CH * 0.4;
+              peas.push({ row: r, x: px, y: py, ice: p.id === "ice" });
+              if (Math.random() < 0.18) {
+                peas.push({ row: r, x: px - 22, y: py, ice: p.id === "ice" });
+              }
               tone(soundOn(), p.id === "ice" ? 780 : 540, 320, 0.06, "triangle", 0.08);
             }
           }
@@ -308,35 +313,33 @@
         const sh = trauma * trauma * 12;
         ctx.translate((Math.random() * 2 - 1) * sh, (Math.random() * 2 - 1) * sh);
       }
-      // Phông cảnh Khu Vườn & Hiên Nhà Ngói Đỏ nghệ thuật chi tiết cao + Thảm cỏ 5x9 đổi sắc theo cảnh!
+      // Phông cảnh Khu Vườn 3D Pixar (hiên nhà gỗ mái ngói đỏ + hàng rào trắng + bãi cỏ nắng thật 100%)!
       const pSc = PVZ_SCENES[sceneIdx] || PVZ_SCENES[0];
-      if (imgOk(P_ART.bg)) {
+      const has3dBg = imgOk(P_ART.bg);
+      if (has3dBg) {
         ctx.drawImage(P_ART.bg, 0, 0, W, H);
+        // Phủ sắc Hoàng Hôn / Vườn Đêm lên toàn bộ thế giới 3D!
+        if (sceneIdx === 1) { ctx.fillStyle = "rgba(234, 88, 12, 0.26)"; ctx.fillRect(0, 0, W, H); }
+        else if (sceneIdx === 2) { ctx.fillStyle = "rgba(15, 23, 42, 0.56)"; ctx.fillRect(0, 0, W, H); }
       } else {
         const sky = ctx.createLinearGradient(0, 0, 0, GY); sky.addColorStop(0, pSc.sky0); sky.addColorStop(1, pSc.sky1);
         ctx.fillStyle = sky; ctx.fillRect(0, 0, W, GY);
         ctx.fillStyle = "#FEF3C7"; ctx.fillRect(0, GY, GX, ROWS * CH);
       }
-      // Thảm cỏ 5x9 nhiều sắc độ tự nhiên + vân cỏ chi tiết & hoa cúc nhỏ rải rác!
+      // Lưới ô trồng 5x9 tinh tế: trong suốt nhẹ để bãi cỏ 3D Pixar thật tỏa sáng phía dưới mà bé vẫn nhìn rõ từng ô!
       for (let r = 0; r < ROWS; r++) {
         for (let c = 0; c < COLS; c++) {
           const x0 = GX + c * CW, y0 = GY + r * CH;
-          const g = ctx.createLinearGradient(0, y0, 0, y0 + CH);
-          if ((r + c) % 2 === 0) { g.addColorStop(0, pSc.gA); g.addColorStop(1, pSc.gB); }
-          else { g.addColorStop(0, pSc.gB); g.addColorStop(1, pSc.gC); }
-          ctx.fillStyle = g;
-          ctx.fillRect(x0, y0, CW, CH);
-          // Ngọn cỏ mềm & hoa cúc nhỏ tự nhiên trên từng ô cỏ
-          ctx.strokeStyle = "rgba(255,255,255,0.14)"; ctx.lineWidth = 1.6; ctx.lineCap = "round";
-          ctx.beginPath();
-          ctx.moveTo(x0 + 16, y0 + 58); ctx.lineTo(x0 + 13, y0 + 50);
-          ctx.moveTo(x0 + 18, y0 + 58); ctx.lineTo(x0 + 21, y0 + 51);
-          ctx.moveTo(x0 + 54, y0 + 24); ctx.lineTo(x0 + 52, y0 + 17);
-          ctx.stroke();
-          if ((r * 7 + c * 3) % 5 === 0) {
-            ctx.fillStyle = "rgba(255,255,255,0.75)";
-            ctx.beginPath(); ctx.arc(x0 + 58, y0 + 60, 3, 0, Math.PI * 2); ctx.fill();
-            ctx.fillStyle = "#FACC15"; ctx.beginPath(); ctx.arc(x0 + 58, y0 + 60, 1.4, 0, Math.PI * 2); ctx.fill();
+          if (has3dBg) {
+            ctx.fillStyle = (r + c) % 2 === 0 ? "rgba(255, 255, 255, 0.08)" : "rgba(15, 45, 20, 0.14)";
+            ctx.fillRect(x0, y0, CW, CH);
+            ctx.strokeStyle = "rgba(255, 255, 255, 0.12)"; ctx.lineWidth = 1;
+            ctx.strokeRect(x0 + 0.5, y0 + 0.5, CW - 1, CH - 1);
+          } else {
+            const g = ctx.createLinearGradient(0, y0, 0, y0 + CH);
+            if ((r + c) % 2 === 0) { g.addColorStop(0, pSc.gA); g.addColorStop(1, pSc.gB); }
+            else { g.addColorStop(0, pSc.gB); g.addColorStop(1, pSc.gC); }
+            ctx.fillStyle = g; ctx.fillRect(x0, y0, CW, CH);
           }
         }
       }
@@ -352,13 +355,19 @@
         ctx.restore();
       } else if (sceneIdx === 1) { ctx.fillStyle = "rgba(234, 88, 12, 0.16)"; ctx.fillRect(0, 0, W, GY); }
       else if (sceneIdx === 2) {
-        ctx.fillStyle = "rgba(15, 23, 42, 0.42)"; ctx.fillRect(0, 0, W, GY);
-        // Đom đóm phát sáng bay trong khu vườn đêm
-        ctx.fillStyle = "rgba(254, 240, 138, 0.85)";
-        for (let f = 0; f < 10; f++) {
+        // Trăng rằm bạc phát sáng, sao lấp lánh, ánh đèn hiên ấm áp & đàn đom đóm Vườn Đêm!
+        const moonG = ctx.createRadialGradient(W - 86, 26, 4, W - 86, 26, 46);
+        moonG.addColorStop(0, "rgba(254, 249, 195, 0.96)"); moonG.addColorStop(0.5, "rgba(186, 230, 253, 0.35)"); moonG.addColorStop(1, "rgba(186, 230, 253, 0)");
+        ctx.fillStyle = moonG; ctx.beginPath(); ctx.arc(W - 86, 26, 46, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = "#FEF9C3"; ctx.beginPath(); ctx.arc(W - 86, 26, 15, 0, Math.PI * 2); ctx.fill();
+        const porchG = ctx.createRadialGradient(42, 160, 8, 42, 160, 150);
+        porchG.addColorStop(0, "rgba(251, 191, 36, 0.32)"); porchG.addColorStop(1, "rgba(251, 191, 36, 0)");
+        ctx.fillStyle = porchG; ctx.beginPath(); ctx.arc(42, 160, 150, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = "rgba(254, 240, 138, 0.88)";
+        for (let f = 0; f < 14; f++) {
           const fx2 = GX + ((f * 97 + tSec * 18) % (W - GX));
           const fy2 = GY + 24 + ((f * 61 + Math.sin(tSec * 2 + f) * 18) % (H - GY - 40));
-          ctx.beginPath(); ctx.arc(fx2, fy2, 2.8, 0, Math.PI * 2); ctx.fill();
+          ctx.beginPath(); ctx.arc(fx2, fy2, 2.4 + Math.sin(tSec * 5 + f) * 0.9, 0, Math.PI * 2); ctx.fill();
         }
       }
       // Khung sáng định vị ô cỏ + hình bóng mờ của cây sắp trồng!
@@ -539,6 +548,7 @@
 
         ctx.save();
         ctx.translate(z.x, cy);
+        if (z.boss) ctx.scale(1.32, 1.32);
         // Bóng đổ u ám dưới chân
         ctx.fillStyle = "rgba(0,0,0,0.38)";
         ctx.beginPath(); ctx.ellipse(0, 32 + bobY, 24, 7, 0, 0, Math.PI * 2); ctx.fill();
@@ -623,6 +633,13 @@
           ctx.fillStyle = bg; ctx.strokeStyle = "#0F172A"; ctx.lineWidth = 2.2;
           ctx.beginPath(); ctx.roundRect(-15, -50, 30, 20, 4); ctx.fill(); ctx.stroke();
           ctx.fillStyle = "#B91C1C"; ctx.fillRect(-10, -42, 9, 7);
+        } else if (z.hat === "boss") {
+          // Vương miện Vàng Đỏ phát sáng của BOSS ZOMBIE KHỔNG LỒ!
+          ctx.fillStyle = "#FACC15"; ctx.strokeStyle = "#92400E"; ctx.lineWidth = 2;
+          ctx.beginPath();
+          ctx.moveTo(-14, -33); ctx.lineTo(-16, -49); ctx.lineTo(-6, -40); ctx.lineTo(0, -53); ctx.lineTo(6, -40); ctx.lineTo(16, -49); ctx.lineTo(14, -33);
+          ctx.closePath(); ctx.fill(); ctx.stroke();
+          ctx.fillStyle = "#EF4444"; ctx.beginPath(); ctx.arc(0, -39, 3, 0, Math.PI * 2); ctx.fill();
         } else if (z.hat === "football" && z.hp > z.maxHp * 0.38) {
           // Mũ Bầu Dục Đỏ ngồi CAO trên đỉnh đầu + sọc trắng + khung bảo vệ hàm dưới mắt (KHÔNG che mắt!)
           ctx.fillStyle = "#DC2626"; ctx.strokeStyle = "#7F1D1D"; ctx.lineWidth = 2.2;
@@ -743,7 +760,7 @@
     function loop(ts) {
       if (!alive) return;
       const dt = Math.min(0.05, (ts - (lastTs || ts)) / 1000);
-      lastTs = ts; update(dt);
+      lastTs = ts; update(dt * speedMul);
       if (ctx) render(ctx);
       rafId = requestAnimationFrame(loop);
     }
@@ -758,6 +775,7 @@
           <div class="k34-top-group">
             <span class="k34-badge is-gold">☀️ <b id="pvz-sun">${sun}</b></span>
             <span class="k34-badge">👾 Đợt: <b id="pvz-wave">${killed}/${DIFFS[diffIdx].totalZ}</b></span>
+            <button class="k34-btn${speedMul > 1 ? " is-primary" : ""}" data-pvz="spd">${speedMul > 1 ? "⏩ Tốc độ x2" : "▶️ Tốc độ x1"}</button>
             <button class="k34-btn aa-bgm-btn${SH.isGameBgmOn() ? " is-on" : ""}" data-pvz="bgm">${SH.isGameBgmOn() ? "🔊" : "🔇"}</button>
             <button class="k34-btn" data-pvz="reset">🔄 Chơi lại</button>
           </div>
@@ -828,6 +846,7 @@
       const a = b.dataset.pvz;
       if (a === "diff") { diffIdx = Number(b.dataset.i) || 0; resetGame(); renderShell(); }
       else if (a === "scene") { sceneIdx = Number(b.dataset.i) || 0; renderShell(); }
+      else if (a === "spd") { speedMul = speedMul === 1 ? 2 : 1; renderShell(); }
       else if (a === "reset") { resetGame(); renderShell(); }
       else if (a === "bgm") {
         SH.toggleGameBgm(helpers);
@@ -855,7 +874,7 @@
     const A = (n) => loadArt(assetUrl, `/content/flashcards/tu-lieu/images/topics/Aquatic Animals/${n}.svg`);
     const imgShell = loadArt(assetUrl, "/content/flashcards/tu-lieu/images/topics/Summer Holiday/seashell.svg");
     const imgPearl = A("pearl oyster");
-    const bgCoral = loadArt(assetUrl, "/app/ui/scenes/scene_coral_deep.svg");
+    const bgCoral = loadArt(assetUrl, "/app/ui/scenes/bg_coral_deep_v12.jpg");
 
     const DIFFS = [
       { label: "🐢 Dễ · 4 tim", hp: 4, spdMul: 0.78, bigRate: 0.18 },
@@ -1065,7 +1084,7 @@
         const sea = ctx.createLinearGradient(0, 0, 0, H); sea.addColorStop(0, bfSc.c0); sea.addColorStop(1, bfSc.c2);
         ctx.fillStyle = sea; ctx.fillRect(0, 0, W, H);
       }
-      if (imgOk(imgShell)) { ctx.drawImage(imgShell, 86, H - 52, 38, 38); ctx.drawImage(imgShell, 624, H - 50, 36, 36); }
+      if (!imgOk(bgCoral) && imgOk(imgShell)) { ctx.drawImage(imgShell, 86, H - 52, 38, 38); ctx.drawImage(imgShell, 624, H - 50, 36, 36); }
       // Tia sáng mặt trời lung linh xuyên đáy đại dương (Volumetric Caustics!)
       ctx.save();
       ctx.globalCompositeOperation = "screen";

@@ -90,8 +90,8 @@
     const artDrone = ssLoad(assetUrl, "/content/flashcards/tu-lieu/images/topics/Specialized Vehicles/drone.svg");
     const artDragon = ssLoad(assetUrl, "/content/flashcards/tu-lieu/images/topics/Halloween/dragon.svg");
     const artStation = ssLoad(assetUrl, "/content/flashcards/tu-lieu/images/topics/Universe/space station.svg");
-    const bgNebula = ssLoad(assetUrl, "/app/ui/scenes/scene_space_nebula.svg");
-    const bgSkyClouds = ssLoad(assetUrl, "/app/ui/scenes/scene_sky_clouds.svg");
+    const bgNebula = ssLoad(assetUrl, "/app/ui/scenes/bg_space_galaxy_v12.jpg");
+    const bgSkyClouds = ssLoad(assetUrl, "/app/ui/scenes/bg_space_sky_v13.jpg");
     let diffIdx = 0;
     let jetIdx = 0;
     let sceneIdx = 0;
@@ -586,17 +586,19 @@
         if (sc.key === "mars" && ssOk(bgNebula)) { ctx.globalAlpha = 0.28; ctx.drawImage(bgNebula, 0, 0, W, H); ctx.globalAlpha = 1; }
       }
 
-      // Hành tinh / Mặt trời / Khinh khí cầu thật cuộn nền theo cảnh bé chọn!
-      const p1 = ssLoad(assetUrl, sc.p1);
-      const p2 = ssLoad(assetUrl, sc.p2);
-      if (ssOk(p1)) { ctx.globalAlpha = 0.72; ctx.drawImage(p1, W - 150, 34, 115, 115); ctx.globalAlpha = 1; }
-      if (ssOk(p2)) { ctx.globalAlpha = 0.6; ctx.drawImage(p2, 46, 120 + Math.sin(performance.now() * 0.001) * 14, 92, 92); ctx.globalAlpha = 1; }
+      // Hành tinh / Mặt trời / Khinh khí cầu thật cuộn nền theo cảnh bé chọn! (Ngân Hà & Bầu Trời Xanh đã có phông 3D Pixar Cinema!)
+      if (!((sc.key === "galaxy" && ssOk(bgNebula)) || (sc.key === "sky" && ssOk(bgSkyClouds)))) {
+        const p1 = ssLoad(assetUrl, sc.p1);
+        const p2 = ssLoad(assetUrl, sc.p2);
+        if (ssOk(p1)) { ctx.globalAlpha = 0.72; ctx.drawImage(p1, W - 150, 34, 115, 115); ctx.globalAlpha = 1; }
+        if (ssOk(p2)) { ctx.globalAlpha = 0.6; ctx.drawImage(p2, 46, 120 + Math.sin(performance.now() * 0.001) * 14, 92, 92); ctx.globalAlpha = 1; }
+      }
 
-      // Sao hoặc mây trắng cuộn mượt 60fps
+      // Sao tốc độ ánh sáng (Ngân Hà / Sao Hỏa) hoặc vệt gió lướt nhẹ trên mây 3D (Bầu Trời Xanh!)
       stars.forEach((s) => {
         if (sc.key === "sky") {
-          ctx.fillStyle = `rgba(255,255,255,${s.a * 0.48})`;
-          ctx.beginPath(); ctx.ellipse(s.x, s.y, s.r * 14, s.r * 6, 0, 0, Math.PI * 2); ctx.fill();
+          ctx.fillStyle = `rgba(255,255,255,${s.a * 0.28})`;
+          ctx.fillRect(s.x, s.y, 1.5, 8 + s.sp * 0.14);
         } else {
           ctx.fillStyle = sc.key === "mars" ? `rgba(253,186,116,${s.a})` : `rgba(255,255,255,${s.a})`;
           if (s.sp > 75) {
@@ -633,9 +635,20 @@
         ctx.beginPath(); ctx.arc(b.x, b.y, b.r, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
       });
 
-      // Quái & Trùm
+      // Quái & Trùm + Thanh máu Trùm Ngân Hà nổi bật trên đỉnh!
       enemies.forEach((e) => drawEnemy(ctx, e));
-      if (boss) drawBoss(ctx, boss);
+      if (boss) {
+        drawBoss(ctx, boss);
+        ctx.save();
+        ctx.fillStyle = "rgba(15, 23, 42, 0.78)";
+        ctx.beginPath(); ctx.roundRect(W / 2 - 165, 12, 330, 26, 13); ctx.fill();
+        ctx.strokeStyle = "#FACC15"; ctx.lineWidth = 2; ctx.stroke();
+        ctx.fillStyle = "#EF4444";
+        ctx.beginPath(); ctx.roundRect(W / 2 - 159, 17, 318 * Math.max(0, boss.hp / boss.maxHp), 16, 8); ctx.fill();
+        ctx.fillStyle = "#FFFFFF"; ctx.font = "900 12px system-ui"; ctx.textAlign = "center"; ctx.textBaseline = "middle";
+        ctx.fillText(`👑 TRÙM NGÂN HÀ · ${Math.max(0, boss.hp)} / ${boss.maxHp}`, W / 2, 25);
+        ctx.restore();
+      }
 
       // Chiến cơ người chơi
       drawFighter(ctx, player.x, player.y, JETS[jetIdx]);

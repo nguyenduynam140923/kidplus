@@ -113,6 +113,8 @@
   ];
 
   function mountMarioQuest(container, helpers) {
+    const bgMario = new Image();
+    bgMario.src = helpers.assetUrl("/app/ui/scenes/bg_mario_kingdom_v12.jpg");
     let lvlIdx = 0;
     let diffIdx = 0;
     let alive = true;
@@ -539,68 +541,76 @@
         ctx.translate((Math.random() * 2 - 1) * sh, (Math.random() * 2 - 1) * sh);
       }
 
-      // 1. Bầu trời 3 tầng + Mặt trời/Trăng phát sáng + Tia nắng xuyên mây (Volumetric Light Shafts!)
-      const g = ctx.createLinearGradient(0, 0, 0, H);
-      g.addColorStop(0, lv.skyTop); g.addColorStop(0.7, lv.skyBot); g.addColorStop(1, lvlIdx === 2 ? "#312E81" : "#FFFFFF");
-      ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+      // 1. Phông cảnh 3D Pixar Vương Quốc Nấm cuộn parallax mượt mà + Phủ sắc theo từng Màn (Đồng Cỏ / Hoàng Hôn / Lâu Đài Đêm)!
+      const has3dMario = bgMario && bgMario.complete && bgMario.naturalWidth > 0;
+      if (has3dMario) {
+        const panMax = Math.max(1, mapCols * TILE - W);
+        const panOff = Math.round((camX / panMax) * 90);
+        ctx.drawImage(bgMario, -panOff, 0, W + 96, H);
+        if (lvlIdx === 1) { ctx.fillStyle = "rgba(234, 88, 12, 0.34)"; ctx.fillRect(0, 0, W, H); }
+        else if (lvlIdx === 2) { ctx.fillStyle = "rgba(15, 23, 42, 0.64)"; ctx.fillRect(0, 0, W, H); }
+      } else {
+        const g = ctx.createLinearGradient(0, 0, 0, H);
+        g.addColorStop(0, lv.skyTop); g.addColorStop(0.7, lv.skyBot); g.addColorStop(1, lvlIdx === 2 ? "#312E81" : "#FFFFFF");
+        ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+      }
 
-      const sunX = W - 118, sunY = 74;
-      const sunHalo = ctx.createRadialGradient(sunX, sunY, 10, sunX, sunY, 92);
-      sunHalo.addColorStop(0, lvlIdx === 2 ? "rgba(254,249,195,0.95)" : "rgba(254,240,138,0.95)");
-      sunHalo.addColorStop(0.45, lvlIdx === 2 ? "rgba(196,181,253,0.35)" : "rgba(253,224,71,0.32)");
-      sunHalo.addColorStop(1, "rgba(255,255,255,0)");
-      ctx.fillStyle = sunHalo; ctx.beginPath(); ctx.arc(sunX, sunY, 92, 0, Math.PI * 2); ctx.fill();
-      ctx.fillStyle = lvlIdx === 2 ? "#FEF9C3" : "#FEF08A";
-      ctx.beginPath(); ctx.arc(sunX, sunY, 26, 0, Math.PI * 2); ctx.fill();
-
+      if (!has3dMario) {
+        const sunX = W - 118, sunY = 74;
+        const sunHalo = ctx.createRadialGradient(sunX, sunY, 10, sunX, sunY, 92);
+        sunHalo.addColorStop(0, lvlIdx === 2 ? "rgba(254,249,195,0.95)" : "rgba(254,240,138,0.95)");
+        sunHalo.addColorStop(0.45, lvlIdx === 2 ? "rgba(196,181,253,0.35)" : "rgba(253,224,71,0.32)");
+        sunHalo.addColorStop(1, "rgba(255,255,255,0)");
+        ctx.fillStyle = sunHalo; ctx.beginPath(); ctx.arc(sunX, sunY, 92, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = lvlIdx === 2 ? "#FEF9C3" : "#FEF08A";
+        ctx.beginPath(); ctx.arc(sunX, sunY, 26, 0, Math.PI * 2); ctx.fill();
+      }
       if (lvlIdx !== 2) {
         ctx.save();
         ctx.globalCompositeOperation = "screen";
-        const rayG = ctx.createLinearGradient(sunX, 0, sunX - 240, H);
-        rayG.addColorStop(0, "rgba(255,250,205,0.22)"); rayG.addColorStop(1, "rgba(255,250,205,0)");
+        const rayG = ctx.createLinearGradient(80, 0, 320, H);
+        rayG.addColorStop(0, "rgba(255,250,205,0.18)"); rayG.addColorStop(1, "rgba(255,250,205,0)");
         ctx.fillStyle = rayG;
         for (let r = 0; r < 3; r++) {
           const sway = Math.sin(animT * 0.9 + r) * 18;
           ctx.beginPath();
-          ctx.moveTo(sunX - 40 - r * 110 + sway, 0); ctx.lineTo(sunX + 20 - r * 110 + sway, 0);
-          ctx.lineTo(sunX - 180 - r * 130, H); ctx.lineTo(sunX - 260 - r * 130, H);
+          ctx.moveTo(40 + r * 140 + sway, 0); ctx.lineTo(100 + r * 140 + sway, 0);
+          ctx.lineTo(250 + r * 140, H); ctx.lineTo(170 + r * 140, H);
           ctx.closePath(); ctx.fill();
         }
         ctx.restore();
       }
 
-      // 2. Dãy núi xa parallax (0.18x)
-      ctx.fillStyle = lvlIdx === 0 ? "rgba(56,189,248,0.32)" : (lvlIdx === 1 ? "rgba(234,88,12,0.28)" : "rgba(76,29,149,0.5)");
-      for (let i = 0; i < 6; i++) {
-        const mx = ((i * 290 - camX * 0.18) % (W + 320) + W + 320) % (W + 320) - 160;
-        ctx.beginPath(); ctx.moveTo(mx - 130, H - 72); ctx.quadraticCurveTo(mx, H - 250 - (i % 2) * 45, mx + 130, H - 72); ctx.closePath(); ctx.fill();
-      }
-
-      // 3. Mây 3D bồng bềnh có bóng ấm / Sao lấp lánh parallax (0.32x)
-      for (let i = 0; i < 12; i++) {
-        const px = ((i * 190 - camX * 0.32) % (W + 180) + W + 180) % (W + 180) - 90;
-        const py = 44 + (i % 3) * 34;
-        if (lvlIdx === 2) {
-          ctx.fillStyle = `rgba(254,240,138,${0.55 + Math.sin(animT * 3 + i) * 0.35})`;
-          ctx.beginPath(); ctx.arc(px, py, 2.2 + (i % 2), 0, Math.PI * 2); ctx.fill();
-        } else {
+      // 2. Dãy núi, mây & đồi fallback (chỉ vẽ khi chưa có ảnh 3D Pixar; riêng Màn 3 vẫn vẽ sao lấp lánh!)
+      if (!has3dMario) {
+        ctx.fillStyle = lvlIdx === 0 ? "rgba(56,189,248,0.32)" : (lvlIdx === 1 ? "rgba(234,88,12,0.28)" : "rgba(76,29,149,0.5)");
+        for (let i = 0; i < 6; i++) {
+          const mx = ((i * 290 - camX * 0.18) % (W + 320) + W + 320) % (W + 320) - 160;
+          ctx.beginPath(); ctx.moveTo(mx - 130, H - 72); ctx.quadraticCurveTo(mx, H - 250 - (i % 2) * 45, mx + 130, H - 72); ctx.closePath(); ctx.fill();
+        }
+        for (let i = 0; i < 12; i++) {
+          const px = ((i * 190 - camX * 0.32) % (W + 180) + W + 180) % (W + 180) - 90;
+          const py = 44 + (i % 3) * 34;
           ctx.fillStyle = "rgba(186,230,253,0.55)";
           ctx.beginPath(); ctx.ellipse(px + 20, py + 12, 34, 9, 0, 0, Math.PI * 2); ctx.fill();
           ctx.fillStyle = "rgba(255,255,255,0.96)";
           ctx.beginPath(); ctx.arc(px, py + 2, 16, 0, Math.PI * 2); ctx.arc(px + 18, py - 6, 22, 0, Math.PI * 2); ctx.arc(px + 38, py + 2, 16, 0, Math.PI * 2); ctx.fill();
         }
-      }
-
-      // 4. Đồi Mario chấm tròn cổ điển + bụi cây parallax (0.5x)
-      for (let i = 0; i < 8; i++) {
-        const hx = ((i * 250 - camX * 0.5) % (W + 260) + W + 260) % (W + 260) - 130;
-        const hr = 82 + (i % 2) * 24;
-        const hg = ctx.createLinearGradient(hx, H - 72 - hr, hx, H - 72);
-        hg.addColorStop(0, lv.hillCol); hg.addColorStop(1, lv.groundTop);
-        ctx.fillStyle = hg; ctx.strokeStyle = "rgba(255,255,255,0.35)"; ctx.lineWidth = 3;
-        ctx.beginPath(); ctx.arc(hx, H - 72, hr, Math.PI, 0); ctx.fill(); ctx.stroke();
-        ctx.fillStyle = "rgba(255,255,255,0.22)";
-        ctx.beginPath(); ctx.ellipse(hx - 22, H - 108, 12, 7, -0.3, 0, Math.PI * 2); ctx.ellipse(hx + 24, H - 100, 10, 6, 0.3, 0, Math.PI * 2); ctx.fill();
+        for (let i = 0; i < 8; i++) {
+          const hx = ((i * 250 - camX * 0.5) % (W + 260) + W + 260) % (W + 260) - 130;
+          const hr = 82 + (i % 2) * 24;
+          const hg = ctx.createLinearGradient(hx, H - 72 - hr, hx, H - 72);
+          hg.addColorStop(0, lv.hillCol); hg.addColorStop(1, lv.groundTop);
+          ctx.fillStyle = hg; ctx.strokeStyle = "rgba(255,255,255,0.35)"; ctx.lineWidth = 3;
+          ctx.beginPath(); ctx.arc(hx, H - 72, hr, Math.PI, 0); ctx.fill(); ctx.stroke();
+        }
+      } else if (lvlIdx === 2) {
+        for (let i = 0; i < 18; i++) {
+          const px = ((i * 130 - camX * 0.25) % (W + 120) + W + 120) % (W + 120) - 60;
+          const py = 28 + (i % 4) * 34;
+          ctx.fillStyle = `rgba(254,240,138,${0.5 + Math.sin(animT * 3 + i) * 0.4})`;
+          ctx.beginPath(); ctx.arc(px, py, 2.2 + (i % 2), 0, Math.PI * 2); ctx.fill();
+        }
       }
 
       // 5. Vẽ các ô gạch 3D đổ bóng & chi tiết sắc nét!
