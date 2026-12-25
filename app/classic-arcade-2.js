@@ -1051,7 +1051,7 @@
   }
 
   /* =====================================================================
-     5. 🐟 CÁ LỚN NUỐT CÁ BÉ — ĐẠI DƯƠNG SAN HÔ & 12 SINH VẬT BIỂN THẬT!
+     5. 🐠 CÁ LỚN NUỐT CÁ BÉ V16.2 — FEEDING FRENZY 3D · 15 LOÀI CÁ HOẠT HÌNH · 4 SKIN · SIÊU BÃO ĂN CÁ!
      ===================================================================== */
   function mountBigFish(container, helpers) {
     const W = 760, H = 500;
@@ -1060,74 +1060,134 @@
     const loadBest = () => { try { return Number(localStorage.getItem(BEST_KEY) || 0) || 0; } catch { return 0; } };
     const saveBest = (v) => { try { localStorage.setItem(BEST_KEY, String(v)); } catch {} };
 
-    const A = (n) => loadArt(assetUrl, `/content/flashcards/tu-lieu/images/topics/Aquatic Animals/${n}.svg`);
-    const imgShell = loadArt(assetUrl, "/content/flashcards/tu-lieu/images/topics/Summer Holiday/seashell.svg");
-    const imgPearl = A("pearl oyster");
     const bgCoral = loadArt(assetUrl, "/app/ui/scenes/bg_coral_deep_v12.jpg");
+    const bgOcean = loadArt(assetUrl, "/app/ui/scenes/bg_ocean_fishing_v12.jpg");
 
     const DIFFS = [
-      { label: "🐢 Dễ · 4 tim", hp: 4, spdMul: 0.78, bigRate: 0.18 },
-      { label: "🌟 Vừa · 3 tim", hp: 3, spdMul: 1.0,  bigRate: 0.28 },
-      { label: "🔥 Khó · Cá Mập", hp: 2, spdMul: 1.25, bigRate: 0.36 }
+      { label: "🐢 Dễ · 4 tim", hp: 4, spdMul: 0.78, bigRate: 0.17 },
+      { label: "🌟 Vừa · 3 tim", hp: 3, spdMul: 1.0,  bigRate: 0.27 },
+      { label: "🔥 Khó · Cá Mập", hp: 2, spdMul: 1.24, bigRate: 0.36 }
+    ];
+
+    const HERO_SKINS = [
+      { key: "nemo",    label: "🧡 Cá Hề Nemo",    body: "#FB923C", dark: "#C2410C", fin: "#F97316", stripe: "#FFFFFF", shape: "clown" },
+      { key: "dory",    label: "💙 Cá Dory Xanh",   body: "#38BDF8", dark: "#1D4ED8", fin: "#FACC15", stripe: "#0F172A", shape: "tang" },
+      { key: "shark",   label: "🦈 Cá Mập Con",     body: "#94A3B8", dark: "#334155", fin: "#64748B", stripe: "#F8FAFC", shape: "shark" },
+      { key: "rainbow", label: "🐉 Cá Rồng Vàng",   body: "#FACC15", dark: "#D97706", fin: "#EC4899", stripe: "#FEF08A", shape: "dragon" }
     ];
 
     const TIERS = [
-      { lv: 1, name: "Cá Hề Nhí",         size: 56,  r: 20, need: 0,   img: A("clownfish") },
-      { lv: 2, name: "Cá Vàng Siêu Tốc",  size: 72,  r: 27, need: 90,  img: A("goldfish") },
-      { lv: 3, name: "Rùa Biển Dũng Cảm", size: 90,  r: 34, need: 230, img: A("sea turtle") },
-      { lv: 4, name: "Cá Heo Hoàng Gia",  size: 108, r: 42, need: 440, img: A("dolphin") },
-      { lv: 5, name: "Cá Voi Thần!",      size: 128, r: 52, need: 740, img: A("whale") }
+      { lv: 1, name: "Cá Nhí San Hô",    r: 19, need: 0 },
+      { lv: 2, name: "Cá Bơi Siêu Tốc",  r: 25, need: 95 },
+      { lv: 3, name: "Chiến Binh Biển",  r: 32, need: 230 },
+      { lv: 4, name: "Thủ Lĩnh Đại Dương", r: 40, need: 430 },
+      { lv: 5, name: "Cá Mập Hoàng Gia", r: 48, need: 700 },
+      { lv: 6, name: "👑 Bá Chủ Biển Cả!", r: 56, need: 1050 }
     ];
 
-    const NPC_BY_TIER = [
-      [A("guppy"), A("shrimp"), A("seahorse")],
-      [A("clownfish"), A("betta fish"), A("angelfish")],
-      [A("puffer fish"), A("crab"), A("sea turtle")],
-      [A("stingray"), A("octopus"), A("dolphin")],
-      [A("shark"), A("orca")]
+    // 15 Loài Sinh Vật Biển 3D Hoạt Hình Đa Dạng Chia 5 Cấp!
+    const SPECIES_BY_TIER = [
+      [
+        { id: "neon",    name: "Cá Neon",    body: "#38BDF8", dark: "#0284C7", fin: "#F43F5E", stripe: "#67E8F9", shape: "slim" },
+        { id: "shrimp",  name: "Tép Đỏ",     body: "#FB7185", dark: "#E11D48", fin: "#FDA4AF", stripe: "#FFF1F2", shape: "shrimp" },
+        { id: "guppy",   name: "Cá Bảy Màu", body: "#C084FC", dark: "#7E22CE", fin: "#FACC15", stripe: "#38BDF8", shape: "fancy" }
+      ],
+      [
+        { id: "clown",   name: "Cá Hề",      body: "#FB923C", dark: "#C2410C", fin: "#F97316", stripe: "#FFFFFF", shape: "clown" },
+        { id: "butter",  name: "Cá Bướm",    body: "#FDE047", dark: "#CA8A04", fin: "#FEF08A", stripe: "#1E293B", shape: "angel" },
+        { id: "angel",   name: "Cá Thiên Thần", body: "#A855F7", dark: "#581C87", fin: "#38BDF8", stripe: "#FDE047", shape: "angel" }
+      ],
+      [
+        { id: "puffer",  name: "Cá Nóc Gai", body: "#FBBF24", dark: "#B45309", fin: "#FEF3C7", stripe: "#78350F", shape: "puffer" },
+        { id: "tang",    name: "Cá Dory",    body: "#2563EB", dark: "#1E3A8A", fin: "#FACC15", stripe: "#0F172A", shape: "tang" },
+        { id: "turtle",  name: "Rùa Biển",   body: "#22C55E", dark: "#15803D", fin: "#4ADE80", stripe: "#14532D", shape: "turtle" }
+      ],
+      [
+        { id: "sword",   name: "Cá Kiếm",    body: "#60A5FA", dark: "#1E40AF", fin: "#93C5FD", stripe: "#E0F2FE", shape: "sword" },
+        { id: "dolphin", name: "Cá Heo",     body: "#38BDF8", dark: "#0369A1", fin: "#7DD3FC", stripe: "#E0F2FE", shape: "dolphin" },
+        { id: "squid",   name: "Mực Phát Sáng", body: "#EC4899", dark: "#9D174D", fin: "#F472B6", stripe: "#FDE047", shape: "squid" }
+      ],
+      [
+        { id: "shark",   name: "Cá Mập Trắng", body: "#64748B", dark: "#1E293B", fin: "#475569", stripe: "#F1F5F9", shape: "shark" },
+        { id: "orca",    name: "Cá Voi Sát Thủ", body: "#1E293B", dark: "#020617", fin: "#0F172A", stripe: "#FFFFFF", shape: "orca" },
+        { id: "dragon",  name: "Cá Rồng Biển", body: "#EF4444", dark: "#7F1D1D", fin: "#FACC15", stripe: "#FEF08A", shape: "dragon" }
+      ]
     ];
 
     const BF_SCENES = [
       { label: "🐠 San Hô Nắng", c0: "#38BDF8", c1: "#0284C7", c2: "#082F49" },
       { label: "🏛️ Biển Ngọc",   c0: "#2DD4BF", c1: "#0D9488", c2: "#134E4A" },
-      { label: "🌌 Đại Dương Sâu",c0: "#1D4ED8", c1: "#1E1B4B", c2: "#020617" }
+      { label: "🌌 Biển Phát Sáng", c0: "#1D4ED8", c1: "#1E1B4B", c2: "#020617" }
     ];
-    let diffIdx = 0, sceneIdx = 0, best = loadBest(), score = 0, hp = 4, tier = 0, shieldT = 0, invulnT = 0, dashT = 0, dashCd = 0, state = "play";
+
+    let diffIdx = 0, sceneIdx = 0, skinIdx = 0, best = loadBest(), score = 0, hp = 4, tier = 0;
+    let shieldT = 0, magnetT = 0, frenzyT = 0, invulnT = 0, dashT = 0, dashCd = 0, shakeT = 0, combo = 0, comboT = 0, state = "play";
     const pl = { x: W / 2, y: H / 2, tx: W / 2, ty: H / 2, dir: 1, wag: 0, pitch: 0, chomp: 0 };
-    let npcs = [], pearls = [], bubbles = [], tailBubbles = [], evoRings = [], biteRings = [], popups = [], keys = {};
+    let npcs = [], pickups = [], bubbles = [], particles = [], evoRings = [], biteRings = [], popups = [], keys = {};
     let alive = true, rafId = 0, lastTs = 0, tSec = 0, dangerProx = 0;
     const soundOn = () => !helpers.soundOn || helpers.soundOn();
 
+    // Rong biển 3D uốn lượn dưới đáy + đàn cá nhỏ trang trí chiều sâu đại dương
+    const seaweeds = Array.from({ length: 11 }, (_, i) => ({
+      x: 34 + i * 70 + (i % 3) * 8, h: 48 + (i % 4) * 20, phase: i * 0.9, col: i % 2 ? "#10B981" : "#14B8A6"
+    }));
+    const bgMinnows = Array.from({ length: 14 }, (_, i) => ({
+      x: (i * 63) % W, y: 75 + (i * 37) % 270, sp: 24 + (i % 4) * 9, sz: 4 + (i % 3) * 1.5
+    }));
+
     function spawnNpc() {
       const df = DIFFS[diffIdx];
-      let fTier = (Math.random() < df.bigRate && tier < 4) ? Math.min(4, tier + 1 + (Math.random() < 0.25 ? 1 : 0)) : Math.max(0, Math.floor(Math.random() * (tier + 1)));
+      const maxNpcTier = Math.min(4, tier);
+      let fTier = (Math.random() < df.bigRate && tier < 4) ? Math.min(4, tier + 1 + (Math.random() < 0.22 ? 1 : 0)) : Math.max(0, Math.floor(Math.random() * (maxNpcTier + 1)));
       const dir = Math.random() < 0.5 ? 1 : -1;
-      const sizes = [42, 58, 76, 98, 124];
-      const radii = [15, 22, 29, 39, 50];
-      const pool = NPC_BY_TIER[fTier];
+      const radii = [14, 21, 28, 37, 47];
+      const pool = SPECIES_BY_TIER[fTier];
+      const sp = pool[Math.floor(Math.random() * pool.length)];
       npcs.push({
-        tier: fTier, size: sizes[fTier], r: radii[fTier],
-        img: pool[Math.floor(Math.random() * pool.length)],
-        x: dir > 0 ? -70 : W + 70, y: 56 + Math.random() * (H - 115),
-        dir, vx: (52 + Math.random() * 68) * df.spdMul * dir, wag: Math.random() * 6.28
+        tier: fTier, r: radii[fTier], sp,
+        x: dir > 0 ? -75 : W + 75, y: 58 + Math.random() * (H - 122),
+        dir, vx: (56 + Math.random() * 76) * df.spdMul * dir,
+        wag: Math.random() * 6.28, bobSpd: 2.2 + Math.random() * 1.8
       });
     }
 
-    function resetGame() {
-      score = 0; hp = DIFFS[diffIdx].hp; tier = 0; shieldT = 0; invulnT = 1.6; dashT = 0; dashCd = 0; state = "play";
-      pl.x = W / 2; pl.y = H / 2; pl.tx = W / 2; pl.ty = H / 2; pl.dir = 1; pl.pitch = 0; pl.chomp = 0;
-      npcs = []; pearls = []; popups = []; bubbles = []; tailBubbles = []; evoRings = []; biteRings = []; dangerProx = 0;
-      for (let i = 0; i < 11; i++) spawnNpc();
-      for (let i = 0; i < 22; i++) bubbles.push({ x: Math.random() * W, y: Math.random() * H, r: 2 + Math.random() * 4.5, vy: 24 + Math.random() * 24 });
+    function spawnPickup() {
+      const roll = Math.random();
+      const kind = roll < 0.42 ? "pearl" : (roll < 0.76 ? "magnet" : "turbo");
+      const meta = kind === "pearl"
+        ? { ico: "🛡️", lbl: "KHIÊN", col: "#67E8F9" }
+        : (kind === "magnet" ? { ico: "⭐", lbl: "HÚT CÁ", col: "#FACC15" } : { ico: "⚡", lbl: "TĂNG TỐC", col: "#A855F7" });
+      pickups.push({ kind, ...meta, x: 76 + Math.random() * (W - 152), y: H - 22, vy: -40, phase: Math.random() * 6.28 });
     }
-    function triggerDash() {
-      if (state !== "play" || dashCd > 0) return;
-      dashT = 0.55; dashCd = 2.4;
-      if (window.KIDPLUS_ARCADE_AUDIO && window.KIDPLUS_ARCADE_AUDIO.sfxDash) window.KIDPLUS_ARCADE_AUDIO.sfxDash(soundOn());
-      for (let k = 0; k < 10; k++) {
-        tailBubbles.push({ x: pl.x - pl.dir * 20 + (Math.random() - 0.5) * 14, y: pl.y + (Math.random() - 0.5) * 16, r: 3 + Math.random() * 4, life: 0.7 });
+
+    function burstWater(x, y, col, cnt) {
+      for (let k = 0; k < (cnt || 14); k++) {
+        const a = Math.random() * Math.PI * 2, s = 45 + Math.random() * 155;
+        particles.push({
+          x, y, vx: Math.cos(a) * s, vy: Math.sin(a) * s - 25,
+          r: 2.5 + Math.random() * 4.5, col: k % 3 === 0 ? "#FFFFFF" : (k % 3 === 1 ? "#BAE6FD" : col),
+          life: 0.45 + Math.random() * 0.35, maxLife: 0.8, bubble: k % 2 === 0
+        });
       }
     }
+
+    function resetGame() {
+      score = 0; hp = DIFFS[diffIdx].hp; tier = 0;
+      shieldT = 0; magnetT = 0; frenzyT = 0; invulnT = 1.6; dashT = 0; dashCd = 0; shakeT = 0; combo = 0; comboT = 0; state = "play";
+      pl.x = W / 2; pl.y = H / 2; pl.tx = W / 2; pl.ty = H / 2; pl.dir = 1; pl.pitch = 0; pl.chomp = 0;
+      npcs = []; pickups = []; popups = []; bubbles = []; particles = []; evoRings = []; biteRings = []; dangerProx = 0;
+      for (let i = 0; i < 14; i++) spawnNpc();
+      for (let i = 0; i < 28; i++) bubbles.push({ x: Math.random() * W, y: Math.random() * H, r: 2 + Math.random() * 4.8, vy: 22 + Math.random() * 28 });
+    }
+
+    function triggerDash() {
+      if (state !== "play" || dashCd > 0) return;
+      dashT = 0.62; dashCd = 2.0;
+      if (window.KIDPLUS_ARCADE_AUDIO && window.KIDPLUS_ARCADE_AUDIO.sfxDash) window.KIDPLUS_ARCADE_AUDIO.sfxDash(soundOn());
+      burstWater(pl.x - pl.dir * TIERS[tier].r, pl.y, "#38BDF8", 14);
+      biteRings.push({ x: pl.x - pl.dir * 16, y: pl.y, r: 8, col: "#38BDF8", life: 0.35 });
+    }
+
     function syncHud() {
       const el = (s) => container.querySelector(s);
       if (el("#bf-score")) el("#bf-score").textContent = score;
@@ -1138,20 +1198,26 @@
       const nxt = TIERS[tier + 1];
       const pct = nxt ? Math.min(100, Math.max(4, Math.round(((score - curNeed) / Math.max(1, nxt.need - curNeed)) * 100))) : 100;
       if (el("#bf-evo-fill")) el("#bf-evo-fill").style.width = pct + "%";
-      if (el("#bf-evo-lbl")) el("#bf-evo-lbl").textContent = nxt ? `Tiến hóa → ${nxt.name} (${score}/${nxt.need})` : "👑 Đạt đỉnh Cá Voi Thần!";
+      if (el("#bf-evo-lbl")) el("#bf-evo-lbl").textContent = nxt ? `Tiến hóa → ${nxt.name} (${score}/${nxt.need})` : "👑 Đạt đỉnh Bá Chủ Biển Cả!";
     }
 
     function update(dt) {
       tSec += dt;
       bubbles.forEach((b) => { b.y -= b.vy * dt; if (b.y < 10) { b.y = H - 10; b.x = Math.random() * W; } });
+      bgMinnows.forEach((m) => { m.x += m.sp * dt; if (m.x > W + 20) m.x = -20; });
+      if (shakeT > 0) shakeT = Math.max(0, shakeT - dt);
       if (state !== "play") return;
+
       if (shieldT > 0) shieldT = Math.max(0, shieldT - dt);
+      if (magnetT > 0) magnetT = Math.max(0, magnetT - dt);
+      if (frenzyT > 0) frenzyT = Math.max(0, frenzyT - dt);
       if (invulnT > 0) invulnT = Math.max(0, invulnT - dt);
       if (dashT > 0) dashT = Math.max(0, dashT - dt);
       if (dashCd > 0) dashCd = Math.max(0, dashCd - dt);
-      if (pl.chomp > 0) pl.chomp = Math.max(0, pl.chomp - dt * 5);
+      if (comboT > 0) { comboT -= dt; if (comboT <= 0) combo = 0; }
+      if (pl.chomp > 0) pl.chomp = Math.max(0, pl.chomp - dt * 5.2);
 
-      const kSpd = dashT > 0 ? 480 : 300;
+      const kSpd = dashT > 0 || frenzyT > 0 ? 490 : 320;
       if (keys.ArrowLeft || keys.KeyA) pl.tx -= kSpd * dt;
       if (keys.ArrowRight || keys.KeyD) pl.tx += kSpd * dt;
       if (keys.ArrowUp || keys.KeyW) pl.ty -= kSpd * dt;
@@ -1163,160 +1229,425 @@
       if (Math.abs(dx) > 2) pl.dir = dx >= 0 ? 1 : -1;
       const targetPitch = Math.max(-0.42, Math.min(0.42, dy * 0.0045)) * pl.dir;
       pl.pitch += (targetPitch - pl.pitch) * Math.min(1, dt * 10);
-      const followSpd = dashT > 0 ? 15 : (shieldT > 0 ? 10 : 7.8);
+      const followSpd = dashT > 0 ? 16 : (frenzyT > 0 || shieldT > 0 ? 11.2 : 8.2);
       pl.x += dx * Math.min(1, dt * followSpd);
       pl.y += dy * Math.min(1, dt * followSpd);
-      pl.wag += dt * (dashT > 0 ? 14 : 7);
-      if ((Math.hypot(dx, dy) > 12 && Math.random() < 0.42) || dashT > 0) {
-        const tailX = pl.x - pl.dir * (TIERS[tier].r * 0.95);
-        tailBubbles.push({ x: tailX, y: pl.y + (Math.random() - 0.5) * 10, r: (dashT > 0 ? 3.5 : 2.2) + Math.random() * 3.2, life: 0.75 });
+      pl.wag += dt * (dashT > 0 || frenzyT > 0 ? 16 : 8.5);
+
+      if ((Math.hypot(dx, dy) > 10 && Math.random() < 0.5) || dashT > 0 || frenzyT > 0) {
+        const tailX = pl.x - pl.dir * (TIERS[tier].r * 1.15);
+        particles.push({
+          x: tailX, y: pl.y + (Math.random() - 0.5) * 12,
+          vx: -pl.dir * 35, vy: -28 - Math.random() * 20,
+          r: (dashT > 0 || frenzyT > 0 ? 3.8 : 2.2) + Math.random() * 3,
+          col: frenzyT > 0 ? "#FDE047" : "#BAE6FD", life: 0.6, maxLife: 0.6, bubble: true
+        });
       }
-      for (let i = tailBubbles.length - 1; i >= 0; i--) {
-        tailBubbles[i].y -= 32 * dt; tailBubbles[i].life -= dt;
-        if (tailBubbles[i].life <= 0) tailBubbles.splice(i, 1);
+
+      for (let i = particles.length - 1; i >= 0; i--) {
+        const p = particles[i]; p.x += p.vx * dt; p.y += p.vy * dt; p.life -= dt;
+        if (p.life <= 0) particles.splice(i, 1);
       }
       for (let i = evoRings.length - 1; i >= 0; i--) {
-        evoRings[i].r += 240 * dt; evoRings[i].life -= dt;
+        evoRings[i].r += 270 * dt; evoRings[i].life -= dt;
         if (evoRings[i].life <= 0) evoRings.splice(i, 1);
       }
       for (let i = biteRings.length - 1; i >= 0; i--) {
-        biteRings[i].r += 110 * dt; biteRings[i].life -= dt;
+        biteRings[i].r += 130 * dt; biteRings[i].life -= dt;
         if (biteRings[i].life <= 0) biteRings.splice(i, 1);
       }
 
-      if (pearls.length < 1 && Math.random() < 0.008) pearls.push({ x: 80 + Math.random() * (W - 160), y: H - 22, vy: -38 });
-      for (let i = pearls.length - 1; i >= 0; i--) {
-        const pr = pearls[i]; pr.y += pr.vy * dt;
-        if (Math.hypot(pl.x - pr.x, pl.y - pr.y) < TIERS[tier].r + 22) {
-          shieldT = 7.0; score += 45;
-          popups.push({ x: pr.x, y: pr.y, txt: "🫧 KHIÊN NGỌC TRAI!", col: "#67E8F9", life: 1.3 });
-          chord(soundOn(), [659, 880, 1174]); pearls.splice(i, 1); syncHud();
-        } else if (pr.y < -25) pearls.splice(i, 1);
+      // Vật phẩm đại dương (Khiên Ngọc Trai / Sao Nam Châm Hút Cá / Tia Chớp Tăng Tốc)
+      if (pickups.length < 2 && Math.random() < 0.012) spawnPickup();
+      for (let i = pickups.length - 1; i >= 0; i--) {
+        const pr = pickups[i]; pr.y += pr.vy * dt; pr.phase += dt * 4;
+        if (Math.hypot(pl.x - pr.x, pl.y - pr.y) < TIERS[tier].r + 26) {
+          if (pr.kind === "pearl") {
+            shieldT = 7.5; score += 50;
+            popups.push({ x: pr.x, y: pr.y, txt: "🛡️ KHIÊN NGỌC TRAI 7s!", col: "#67E8F9", life: 1.35 });
+          } else if (pr.kind === "magnet") {
+            magnetT = 7.5; score += 50;
+            popups.push({ x: pr.x, y: pr.y, txt: "⭐ NAM CHÂM HÚT CÁ!", col: "#FDE047", life: 1.35 });
+          } else {
+            dashCd = 0; dashT = 1.4; score += 80;
+            popups.push({ x: pr.x, y: pr.y, txt: "⚡ SIÊU TĂNG TỐC +80!", col: "#C084FC", life: 1.35 });
+          }
+          burstWater(pr.x, pr.y, pr.col, 18);
+          evoRings.push({ x: pr.x, y: pr.y, r: 14, col: pr.col, life: 0.45 });
+          chord(soundOn(), [659, 880, 1174]);
+          pickups.splice(i, 1);
+          syncHud();
+        } else if (pr.y < -30) pickups.splice(i, 1);
       }
 
       const pr = TIERS[tier].r;
       dangerProx = 0;
       for (let i = npcs.length - 1; i >= 0; i--) {
-        const f = npcs[i]; f.x += f.vx * dt; f.wag += dt * 6;
-        if (f.x < -110 || f.x > W + 110) { npcs.splice(i, 1); continue; }
+        const f = npcs[i];
+        f.wag += dt * (7.5 + Math.abs(f.vx) * 0.02);
+        // Nam châm hút cá nhỏ lao vào miệng!
+        const edible = f.tier <= tier || shieldT > 0 || frenzyT > 0;
+        if (magnetT > 0 && edible) {
+          const md = Math.hypot(pl.x - f.x, pl.y - f.y);
+          if (md < 220 && md > 1) {
+            f.x += ((pl.x - f.x) / md) * 230 * dt;
+            f.y += ((pl.y - f.y) / md) * 230 * dt;
+          }
+        }
+        f.x += f.vx * dt;
+        f.y += Math.sin(tSec * f.bobSpd + f.wag * 0.2) * 14 * dt;
+        if (f.x < -120 || f.x > W + 120) { npcs.splice(i, 1); continue; }
+
         const dist = Math.hypot(pl.x - f.x, pl.y - f.y);
-        if (f.tier > tier && shieldT <= 0 && dist < 145) dangerProx = Math.max(dangerProx, 1 - dist / 145);
-        if (dist < pr + f.r * 0.74) {
-          if (f.tier <= tier || shieldT > 0) {
-            const gain = 18 + f.tier * 22;
+        if (!edible && dist < 155) dangerProx = Math.max(dangerProx, 1 - dist / 155);
+        if (dist < pr + f.r * 0.78) {
+          if (edible) {
+            combo += 1; comboT = 2.6;
+            const mult = frenzyT > 0 ? 2 : (combo >= 5 ? 2 : 1);
+            const gain = (20 + f.tier * 24) * mult;
             score += gain; if (score > best) { best = score; saveBest(best); }
             pl.chomp = 1.0;
-            biteRings.push({ x: f.x, y: f.y, r: 10, life: 0.35 });
-            popups.push({ x: f.x, y: f.y, txt: `😋 +${gain}`, col: "#FEF08A", life: 0.9 });
-            tone(soundOn(), 440, 820, 0.09, "sine", 0.14);
+            biteRings.push({ x: f.x, y: f.y, r: 10, col: frenzyT > 0 ? "#F472B6" : "#FEF08A", life: 0.36 });
+            burstWater(f.x, f.y, f.sp.body, 14);
+            popups.push({ x: f.x, y: f.y - 6, txt: combo >= 3 ? `😋 +${gain} 🔥x${combo}` : `😋 +${gain}`, col: frenzyT > 0 ? "#FDE047" : "#FEF9C3", life: 0.95 });
+            tone(soundOn(), 420 + Math.min(400, combo * 45), 860 + Math.min(300, combo * 30), 0.09, "sine", 0.14);
             npcs.splice(i, 1);
+
+            if (combo === 6 && frenzyT <= 0) {
+              frenzyT = 6.0; shakeT = 0.22;
+              evoRings.push({ x: pl.x, y: pl.y, r: 24, col: "#F472B6", life: 0.65 });
+              popups.push({ x: W / 2, y: 112, txt: "🔥 SIÊU BÃO ĂN CÁ x2 ĐIỂM! ĂN TẤT CẢ!", col: "#FDE047", life: 1.8 });
+              chord(soundOn(), [523, 659, 784, 1046, 1318]);
+            }
+
             const nextTier = TIERS.reduce((acc, t, idx) => (score >= t.need ? idx : acc), 0);
             if (nextTier > tier) {
-              tier = nextTier;
-              evoRings.push({ x: pl.x, y: pl.y, r: 22, life: 0.72 });
-              popups.push({ x: pl.x, y: pl.y - 34, txt: `🌟 TIẾN HÓA: ${TIERS[tier].name}!`, col: "#34D399", life: 1.6 });
-              chord(soundOn(), [523, 659, 784, 1046]);
+              tier = nextTier; shakeT = 0.32;
+              evoRings.push({ x: pl.x, y: pl.y, r: 20, col: "#34D399", life: 0.72 });
+              evoRings.push({ x: pl.x, y: pl.y, r: 10, col: "#FDE047", life: 0.56 });
+              burstWater(pl.x, pl.y, "#FDE047", 28);
+              popups.push({ x: pl.x, y: pl.y - 38, txt: `🌟 TIẾN HÓA CẤP ${tier + 1}: ${TIERS[tier].name}!`, col: "#34D399", life: 1.75 });
+              if (window.KIDPLUS_ARCADE_AUDIO && window.KIDPLUS_ARCADE_AUDIO.sfxFanfare) window.KIDPLUS_ARCADE_AUDIO.sfxFanfare(soundOn());
+              else chord(soundOn(), [523, 659, 784, 1046]);
             }
             syncHud();
           } else if (invulnT <= 0) {
-            hp -= 1; invulnT = 2.0;
-            popups.push({ x: pl.x, y: pl.y - 26, txt: "🦈 Á! Cá lớn cắn!", col: "#FDA4AF", life: 1.0 });
+            hp -= 1; invulnT = 2.0; combo = 0; shakeT = 0.35;
+            burstWater(pl.x, pl.y, "#EF4444", 18);
+            popups.push({ x: pl.x, y: pl.y - 28, txt: "🦈 Á! Cá lớn cắn!", col: "#FDA4AF", life: 1.05 });
             tone(soundOn(), 220, 110, 0.24, "sawtooth", 0.16);
-            if (hp <= 0) state = "over"; syncHud();
+            if (hp <= 0) state = "over";
+            syncHud();
           }
         }
       }
-      while (npcs.length < 13) spawnNpc();
+      while (npcs.length < 16) spawnNpc();
       for (let i = popups.length - 1; i >= 0; i--) { popups[i].y -= 42 * dt; popups[i].life -= dt; if (popups[i].life <= 0) popups.splice(i, 1); }
     }
 
-    function drawRealFish(ctx, img, x, y, size, dir, wag, isDanger, isPlayer, pitch) {
+    // Vẽ 15 loài sinh vật biển 3D Pixar có đuôi vẫy mềm mại, vây rung, mắt long lanh & miệng đớp!
+    function draw3dFish(ctx, sp, x, y, r, dir, wag, isDanger, isPlayer, pitch) {
       ctx.save();
-      ctx.translate(x, y + Math.sin(wag) * 3.5);
+      ctx.translate(x, y + Math.sin(wag * 0.5) * 3.5);
       if (isPlayer) {
         if (pitch) ctx.rotate(pitch);
         if (pl.chomp > 0) {
-          const cs = Math.sin(pl.chomp * Math.PI) * 0.22;
-          ctx.scale(1 + cs, 1 - cs * 0.6);
+          const cs = Math.sin(pl.chomp * Math.PI) * 0.24;
+          ctx.scale(1 + cs, 1 - cs * 0.55);
         }
-        const aura = ctx.createRadialGradient(0, 0, size * 0.2, 0, 0, size * 0.62);
-        aura.addColorStop(0, dashT > 0 ? "rgba(56,189,248,0.42)" : (shieldT > 0 ? "rgba(103,232,249,0.28)" : "rgba(254,240,138,0.18)"));
-        aura.addColorStop(1, "rgba(255,255,255,0)");
-        ctx.fillStyle = aura; ctx.beginPath(); ctx.arc(0, 0, size * 0.62, 0, Math.PI * 2); ctx.fill();
-        ctx.strokeStyle = dashT > 0 ? "#38BDF8" : (shieldT > 0 ? "#67E8F9" : "rgba(254,240,138,0.68)");
-        ctx.lineWidth = (shieldT > 0 || dashT > 0) ? 4.5 : 2.5;
-        ctx.beginPath(); ctx.arc(0, 0, size * 0.56, 0, Math.PI * 2); ctx.stroke();
+        // Hào quang Khiên / Siêu Bão Ăn Cá / Tăng Tốc quanh cá của bé!
+        const auraR = r * 1.65;
+        const auraCol = frenzyT > 0 ? "rgba(244,114,182,0.42)" : (dashT > 0 ? "rgba(56,189,248,0.44)" : (shieldT > 0 ? "rgba(103,232,249,0.36)" : "rgba(254,240,138,0.18)"));
+        const aura = ctx.createRadialGradient(0, 0, r * 0.3, 0, 0, auraR);
+        aura.addColorStop(0, auraCol); aura.addColorStop(1, "rgba(255,255,255,0)");
+        ctx.fillStyle = aura; ctx.beginPath(); ctx.arc(0, 0, auraR, 0, Math.PI * 2); ctx.fill();
+        if (shieldT > 0 || frenzyT > 0 || magnetT > 0) {
+          ctx.strokeStyle = frenzyT > 0 ? "#FDE047" : (shieldT > 0 ? "#67E8F9" : "#FACC15");
+          ctx.lineWidth = 3.5;
+          if (magnetT > 0 && shieldT <= 0 && frenzyT <= 0) ctx.setLineDash([7, 6]);
+          ctx.beginPath(); ctx.arc(0, 0, r * 1.42, 0, Math.PI * 2); ctx.stroke();
+          ctx.setLineDash([]);
+        }
       }
-      if (dir > 0) ctx.scale(-1, 1); // Lật theo đúng hướng bơi
-      if (imgOk(img)) {
-        ctx.shadowColor = isDanger ? "rgba(239,68,68,0.55)" : "rgba(12,74,110,0.45)";
-        ctx.shadowBlur = isDanger ? 14 : 8;
-        ctx.drawImage(img, -size / 2, -size / 2, size, size);
+
+      if (dir < 0) ctx.scale(-1, 1); // Mặc định vẽ đầu cá quay sang PHẢI (+X)
+      const tailSwing = Math.sin(wag) * (r * 0.34);
+      const finSwing = Math.sin(wag * 1.2) * 0.25;
+      ctx.shadowColor = isDanger ? "rgba(239,68,68,0.62)" : "rgba(2, 6, 23, 0.38)";
+      ctx.shadowBlur = isDanger ? 16 : 9;
+      ctx.shadowOffsetY = 5;
+
+      const shape = sp.shape || "clown";
+      const bg = ctx.createRadialGradient(r * 0.2, -r * 0.3, r * 0.12, 0, 0, r * 1.45);
+      bg.addColorStop(0, "#FFFFFF");
+      bg.addColorStop(0.22, sp.body);
+      bg.addColorStop(1, sp.dark);
+
+      if (shape === "turtle") {
+        // Rùa biển 3D mai lục giác & chân chèo vẫy
+        ctx.fillStyle = sp.fin; ctx.strokeStyle = sp.dark; ctx.lineWidth = 2;
+        ctx.save(); ctx.rotate(finSwing);
+        ctx.beginPath(); ctx.ellipse(r * 0.25, r * 0.52, r * 0.5, r * 0.22, 0.5, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+        ctx.beginPath(); ctx.ellipse(-r * 0.55, r * 0.42, r * 0.34, r * 0.18, -0.4, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+        ctx.restore();
+        ctx.fillStyle = sp.body; ctx.beginPath(); ctx.ellipse(r * 0.92, 0, r * 0.38, r * 0.28, 0, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+        ctx.fillStyle = bg;
+        ctx.beginPath(); ctx.ellipse(-r * 0.05, 0, r * 0.92, r * 0.64, 0, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+        ctx.strokeStyle = sp.stripe; ctx.lineWidth = 2;
+        ctx.beginPath(); ctx.ellipse(-r * 0.05, 0, r * 0.54, r * 0.36, 0, 0, Math.PI * 2); ctx.stroke();
+      } else if (shape === "squid") {
+        // Mực ống phát sáng 3D có xúc tu uốn lượn
+        ctx.strokeStyle = sp.fin; ctx.lineWidth = Math.max(2.5, r * 0.12); ctx.lineCap = "round";
+        for (let t = -2; t <= 2; t++) {
+          ctx.beginPath();
+          ctx.moveTo(-r * 0.5, t * r * 0.16);
+          ctx.quadraticCurveTo(-r * 1.0, t * r * 0.2 + tailSwing * 0.7, -r * 1.48, t * r * 0.18 - tailSwing * 0.5);
+          ctx.stroke();
+        }
+        ctx.fillStyle = bg; ctx.strokeStyle = sp.dark; ctx.lineWidth = 2;
+        ctx.beginPath(); ctx.moveTo(r * 1.25, 0); ctx.quadraticCurveTo(r * 0.3, -r * 0.72, -r * 0.65, -r * 0.45);
+        ctx.lineTo(-r * 0.65, r * 0.45); ctx.quadraticCurveTo(r * 0.3, r * 0.72, r * 1.25, 0); ctx.fill(); ctx.stroke();
+      } else {
+        // Đuôi cá uốn lượn 3D (xòe lớn ở Cá Bảy Màu / Cá Rồng, hình lưỡi liềm sắc bén ở Cá Mập / Cá Kiếm / Cá Heo!)
+        const tailW = (shape === "fancy" || shape === "dragon") ? r * 0.92 : r * 0.68;
+        ctx.fillStyle = sp.fin; ctx.strokeStyle = sp.dark; ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.moveTo(-r * 0.82, 0);
+        ctx.quadraticCurveTo(-r * 1.28, -tailW * 0.8 + tailSwing, -r * 1.55, -tailW + tailSwing);
+        ctx.quadraticCurveTo(-r * 1.15, tailSwing * 0.35, -r * 1.55, tailW + tailSwing);
+        ctx.quadraticCurveTo(-r * 1.28, tailW * 0.8 + tailSwing, -r * 0.82, 0);
+        ctx.closePath(); ctx.fill(); ctx.stroke();
+
+        // Vây lưng (vây lưng cao đặc trưng của Cá Mập / Orca / Thiên Thần!)
+        ctx.fillStyle = sp.fin;
+        ctx.beginPath();
+        if (shape === "shark" || shape === "orca" || shape === "dolphin") {
+          ctx.moveTo(-r * 0.25, -r * 0.52); ctx.quadraticCurveTo(r * 0.05, -r * 1.32, -r * 0.48, -r * 1.22); ctx.lineTo(-r * 0.58, -r * 0.48);
+        } else if (shape === "angel") {
+          ctx.moveTo(r * 0.15, -r * 0.65); ctx.quadraticCurveTo(-r * 0.45, -r * 1.48, -r * 0.95, -r * 1.05); ctx.lineTo(-r * 0.55, -r * 0.42);
+        } else {
+          ctx.moveTo(r * 0.35, -r * 0.55); ctx.quadraticCurveTo(-r * 0.05, -r * 1.08, -r * 0.58, -r * 0.55);
+        }
+        ctx.closePath(); ctx.fill(); ctx.stroke();
+
+        // Mũi kiếm dài cho Cá Kiếm
+        if (shape === "sword") {
+          ctx.fillStyle = "#E0F2FE"; ctx.strokeStyle = "#1E3A8A"; ctx.lineWidth = 2;
+          ctx.beginPath(); ctx.moveTo(r * 0.95, -r * 0.12); ctx.lineTo(r * 1.95, 0); ctx.lineTo(r * 0.95, r * 0.12); ctx.closePath(); ctx.fill(); ctx.stroke();
+        }
+
+        // Thân cá 3D căng tròn bóng sáng
+        const bodyRx = (shape === "shark" || shape === "orca" || shape === "sword" || shape === "dolphin") ? r * 1.28 : (shape === "puffer" || shape === "angel" ? r * 0.95 : r * 1.08);
+        const bodyRy = (shape === "puffer" || shape === "angel") ? r * 0.85 : (shape === "slim" || shape === "shrimp" ? r * 0.52 : r * 0.68);
+        ctx.fillStyle = bg; ctx.strokeStyle = sp.dark; ctx.lineWidth = 2.2;
+        ctx.beginPath(); ctx.ellipse(0, 0, bodyRx, bodyRy, 0, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+
+        // Bụng sáng / Hoa văn sọc cá cực đẹp!
+        ctx.save();
+        ctx.beginPath(); ctx.ellipse(0, 0, bodyRx - 1, bodyRy - 1, 0, 0, Math.PI * 2); ctx.clip();
+        if (shape === "shark" || shape === "orca" || shape === "dolphin") {
+          ctx.fillStyle = sp.stripe;
+          ctx.beginPath(); ctx.ellipse(r * 0.12, bodyRy * 0.68, bodyRx * 0.92, bodyRy * 0.55, 0, 0, Math.PI * 2); ctx.fill();
+          if (shape === "orca") {
+            ctx.beginPath(); ctx.ellipse(r * 0.42, -bodyRy * 0.25, r * 0.26, r * 0.13, -0.2, 0, Math.PI * 2); ctx.fill();
+          }
+          // Khe mang cá mập
+          if (shape === "shark") {
+            ctx.strokeStyle = "rgba(15,23,42,0.55)"; ctx.lineWidth = 2;
+            [0.12, -0.02, -0.16].forEach((gx) => { ctx.beginPath(); ctx.moveTo(r * gx, -r * 0.15); ctx.lineTo(r * gx, r * 0.22); ctx.stroke(); });
+          }
+        } else if (shape === "clown" || shape === "angel" || shape === "tang" || shape === "dragon") {
+          ctx.fillStyle = sp.stripe; ctx.globalAlpha = 0.88;
+          ctx.fillRect(r * 0.22, -bodyRy, r * 0.22, bodyRy * 2);
+          ctx.fillRect(-r * 0.34, -bodyRy, r * 0.22, bodyRy * 2);
+          ctx.globalAlpha = 1;
+        } else if (shape === "slim") {
+          ctx.fillStyle = sp.stripe;
+          ctx.fillRect(-bodyRx, -r * 0.12, bodyRx * 2, r * 0.24);
+        }
+        // Dải sáng specular trên lưng cá
+        ctx.fillStyle = "rgba(255,255,255,0.34)";
+        ctx.beginPath(); ctx.ellipse(r * 0.1, -bodyRy * 0.45, bodyRx * 0.62, bodyRy * 0.24, 0, 0, Math.PI * 2); ctx.fill();
+        ctx.restore();
+
+        // Gai nhọn quanh Cá Nóc
+        if (shape === "puffer") {
+          ctx.fillStyle = "#FEF3C7"; ctx.strokeStyle = "#92400E"; ctx.lineWidth = 1.5;
+          for (let s = 0; s < 10; s++) {
+            const ang = (s / 10) * Math.PI * 2;
+            ctx.beginPath();
+            ctx.moveTo(Math.cos(ang - 0.12) * bodyRx * 0.92, Math.sin(ang - 0.12) * bodyRy * 0.92);
+            ctx.lineTo(Math.cos(ang) * (bodyRx + 6), Math.sin(ang) * (bodyRy + 6));
+            ctx.lineTo(Math.cos(ang + 0.12) * bodyRx * 0.92, Math.sin(ang + 0.12) * bodyRy * 0.92);
+            ctx.closePath(); ctx.fill(); ctx.stroke();
+          }
+        }
+
+        // Vây ngực bơi phấp phới
+        ctx.save(); ctx.translate(r * 0.05, r * 0.24); ctx.rotate(finSwing);
+        ctx.fillStyle = sp.fin; ctx.strokeStyle = sp.dark; ctx.lineWidth = 1.6;
+        ctx.beginPath(); ctx.ellipse(0, 0, r * 0.36, r * 0.18, 0.4, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+        ctx.restore();
+      }
+
+      // Mắt Pixar long lanh + Miệng cười / Hàm răng Cá Mập sắc nhọn!
+      ctx.shadowBlur = 0; ctx.shadowOffsetY = 0;
+      const eyeX = shape === "turtle" ? r * 0.98 : r * 0.56;
+      const eyeY = -r * 0.16;
+      const eyeR = Math.max(3.6, r * 0.21);
+      ctx.fillStyle = "#FFFFFF"; ctx.strokeStyle = "#0F172A"; ctx.lineWidth = 1.5;
+      ctx.beginPath(); ctx.arc(eyeX, eyeY, eyeR, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+      ctx.fillStyle = "#0F172A";
+      ctx.beginPath(); ctx.arc(eyeX + eyeR * 0.24, eyeY, eyeR * 0.52, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = "#FFFFFF";
+      ctx.beginPath(); ctx.arc(eyeX + eyeR * 0.42, eyeY - eyeR * 0.3, eyeR * 0.22, 0, Math.PI * 2); ctx.fill();
+
+      // Miệng mở khi đớp cá hoặc hàm răng cá mập!
+      if (shape === "shark" || isDanger) {
+        ctx.fillStyle = "#7F1D1D";
+        ctx.beginPath(); ctx.ellipse(r * 0.78, r * 0.22, r * 0.28, r * 0.14, 0.1, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = "#FFFFFF";
+        for (let z = 0; z < 4; z++) {
+          ctx.beginPath(); ctx.moveTo(r * (0.58 + z * 0.12), r * 0.14); ctx.lineTo(r * (0.64 + z * 0.12), r * 0.28); ctx.lineTo(r * (0.7 + z * 0.12), r * 0.14); ctx.fill();
+        }
+      } else if (isPlayer && pl.chomp > 0.15) {
+        ctx.fillStyle = "#BE123C";
+        ctx.beginPath(); ctx.arc(r * 0.88, r * 0.14, r * 0.22 * pl.chomp, 0, Math.PI * 2); ctx.fill();
+      }
+
+      // Vương miện vàng Hoàng Gia khi bé tiến hóa Cấp 5-6!
+      if (isPlayer && tier >= 4) {
+        ctx.fillStyle = "#FACC15"; ctx.strokeStyle = "#B45309"; ctx.lineWidth = 1.8;
+        ctx.beginPath();
+        ctx.moveTo(r * 0.25, -r * 0.65); ctx.lineTo(r * 0.2, -r * 1.05); ctx.lineTo(r * 0.42, -r * 0.82);
+        ctx.lineTo(r * 0.56, -r * 1.12); ctx.lineTo(r * 0.7, -r * 0.82); ctx.lineTo(r * 0.86, -r * 1.02);
+        ctx.lineTo(r * 0.82, -r * 0.65); ctx.closePath(); ctx.fill(); ctx.stroke();
       }
       ctx.restore();
+
+      // Cảnh báo đỏ rực trên đầu cá săn mồi lớn hơn
       if (isDanger) {
+        ctx.save();
+        const bob = Math.sin(tSec * 10) * 3;
         ctx.fillStyle = "#FEF2F2"; ctx.strokeStyle = "#EF4444"; ctx.lineWidth = 2.5;
-        ctx.beginPath(); ctx.arc(x, y - size * 0.45 - 8, 12, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
-        ctx.fillStyle = "#DC2626"; ctx.font = "900 15px sans-serif"; ctx.textAlign = "center"; ctx.textBaseline = "middle";
-        ctx.fillText("!", x, y - size * 0.45 - 7);
+        ctx.beginPath(); ctx.roundRect(x - 24, y - r - 28 + bob, 48, 20, 999); ctx.fill(); ctx.stroke();
+        ctx.fillStyle = "#DC2626"; ctx.font = "900 11.5px sans-serif"; ctx.textAlign = "center"; ctx.textBaseline = "middle";
+        ctx.fillText("❗ NÉ!", x, y - r - 18 + bob);
+        ctx.restore();
       }
     }
 
     function render(ctx) {
-      // Phông cảnh Rạn San Hô Sâu + Xác tàu đắm nghệ thuật chi tiết cao + chuyển sắc cảnh!
-      if (imgOk(bgCoral)) {
-        ctx.drawImage(bgCoral, 0, 0, W, H);
+      ctx.save();
+      if (shakeT > 0) ctx.translate((Math.random() - 0.5) * 14 * shakeT * 2.4, (Math.random() - 0.5) * 14 * shakeT * 2.4);
+
+      const bgPick = sceneIdx === 1 && imgOk(bgOcean) ? bgOcean : bgCoral;
+      if (imgOk(bgPick)) {
+        ctx.drawImage(bgPick, 0, 0, W, H);
         if (sceneIdx === 1) { ctx.fillStyle = "rgba(13, 148, 136, 0.28)"; ctx.fillRect(0, 0, W, H); }
-        else if (sceneIdx === 2) { ctx.fillStyle = "rgba(15, 23, 42, 0.48)"; ctx.fillRect(0, 0, W, H); }
+        else if (sceneIdx === 2) { ctx.fillStyle = "rgba(15, 23, 42, 0.54)"; ctx.fillRect(0, 0, W, H); }
       } else {
         const bfSc = BF_SCENES[sceneIdx] || BF_SCENES[0];
         const sea = ctx.createLinearGradient(0, 0, 0, H); sea.addColorStop(0, bfSc.c0); sea.addColorStop(1, bfSc.c2);
         ctx.fillStyle = sea; ctx.fillRect(0, 0, W, H);
       }
-      if (!imgOk(bgCoral) && imgOk(imgShell)) { ctx.drawImage(imgShell, 86, H - 52, 38, 38); ctx.drawImage(imgShell, 624, H - 50, 36, 36); }
-      // Tia sáng mặt trời lung linh xuyên đáy đại dương (Volumetric Caustics!)
+
+      // Đàn cá nhỏ nền xa bơi tạo chiều sâu Pixar
+      ctx.fillStyle = "rgba(186, 230, 253, 0.28)";
+      bgMinnows.forEach((m) => {
+        ctx.beginPath(); ctx.ellipse(m.x, m.y + Math.sin(tSec * 2 + m.x * 0.03) * 4, m.sz * 1.5, m.sz * 0.7, 0, 0, Math.PI * 2); ctx.fill();
+      });
+
+      // Tia sáng mặt trời volumetric xuyên nước + gợn sóng mặt biển trên đỉnh
       ctx.save();
       ctx.globalCompositeOperation = "screen";
-      for (let ray = 0; ray < 4; ray++) {
-        const rx = 110 + ray * 180 + Math.sin(tSec * 0.8 + ray) * 28;
-        const rg = ctx.createLinearGradient(rx, 0, rx + 50, H);
-        rg.addColorStop(0, "rgba(186, 230, 253, 0.22)"); rg.addColorStop(1, "rgba(186, 230, 253, 0)");
+      for (let ray = 0; ray < 5; ray++) {
+        const rx = 70 + ray * 165 + Math.sin(tSec * 0.85 + ray) * 32;
+        const rg = ctx.createLinearGradient(rx, 0, rx + 55, H);
+        rg.addColorStop(0, frenzyT > 0 ? "rgba(254, 240, 138, 0.34)" : "rgba(186, 230, 253, 0.24)");
+        rg.addColorStop(1, "rgba(186, 230, 253, 0)");
         ctx.fillStyle = rg;
-        ctx.beginPath(); ctx.moveTo(rx - 22, 0); ctx.lineTo(rx + 28, 0); ctx.lineTo(rx + 85, H); ctx.lineTo(rx - 35, H); ctx.closePath(); ctx.fill();
+        ctx.beginPath(); ctx.moveTo(rx - 22, 0); ctx.lineTo(rx + 28, 0); ctx.lineTo(rx + 92, H); ctx.lineTo(rx - 36, H); ctx.closePath(); ctx.fill();
       }
       ctx.restore();
 
-      ctx.strokeStyle = "rgba(255,255,255,0.45)"; ctx.lineWidth = 1.6;
+      // Rong biển uốn lượn mềm mại dưới đáy đại dương
+      seaweeds.forEach((sw) => {
+        ctx.save();
+        ctx.strokeStyle = sw.col; ctx.lineWidth = 7; ctx.lineCap = "round"; ctx.globalAlpha = 0.72;
+        const sway = Math.sin(tSec * 2.2 + sw.phase) * 14;
+        ctx.beginPath();
+        ctx.moveTo(sw.x, H);
+        ctx.quadraticCurveTo(sw.x + sway, H - sw.h * 0.55, sw.x - sway * 0.6, H - sw.h);
+        ctx.stroke();
+        ctx.restore();
+      });
+
+      // Bong bóng nổi & vòng sóng
+      ctx.strokeStyle = "rgba(255,255,255,0.48)"; ctx.lineWidth = 1.6;
       bubbles.forEach((b) => { ctx.beginPath(); ctx.arc(b.x, b.y, b.r, 0, Math.PI * 2); ctx.stroke(); });
-      tailBubbles.forEach((b) => {
-        ctx.save(); ctx.globalAlpha = Math.max(0, b.life * 1.1);
-        ctx.fillStyle = "rgba(224,242,254,0.75)";
-        ctx.beginPath(); ctx.arc(b.x, b.y, b.r, 0, Math.PI * 2); ctx.fill(); ctx.restore();
+      particles.forEach((p) => {
+        ctx.save(); ctx.globalAlpha = Math.max(0, p.life / p.maxLife);
+        if (p.bubble) {
+          ctx.strokeStyle = p.col; ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2); ctx.stroke();
+        } else {
+          ctx.fillStyle = p.col; ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2); ctx.fill();
+        }
+        ctx.restore();
       });
       biteRings.forEach((br) => {
-        ctx.save(); ctx.globalAlpha = Math.max(0, br.life * 2.4);
-        ctx.strokeStyle = "#FEF08A"; ctx.lineWidth = 3;
+        ctx.save(); ctx.globalAlpha = Math.max(0, br.life * 2.5);
+        ctx.strokeStyle = br.col || "#FEF08A"; ctx.lineWidth = 3.5;
         ctx.beginPath(); ctx.arc(br.x, br.y, br.r, 0, Math.PI * 2); ctx.stroke(); ctx.restore();
       });
       evoRings.forEach((rg) => {
         ctx.save(); ctx.globalAlpha = Math.max(0, rg.life * 1.4);
-        ctx.strokeStyle = "#FDE047"; ctx.lineWidth = 6; ctx.shadowColor = "#34D399"; ctx.shadowBlur = 16;
+        ctx.strokeStyle = rg.col || "#FDE047"; ctx.lineWidth = 6.5; ctx.shadowColor = rg.col || "#34D399"; ctx.shadowBlur = 18;
         ctx.beginPath(); ctx.arc(rg.x, rg.y, rg.r, 0, Math.PI * 2); ctx.stroke(); ctx.restore();
       });
 
-      pearls.forEach((pr) => {
-        if (imgOk(imgPearl)) ctx.drawImage(imgPearl, pr.x - 24, pr.y - 24, 48, 48);
+      // Vẽ 3 loại báu vật đại dương dạng bong bóng pha lê phát sáng!
+      pickups.forEach((pr) => {
+        ctx.save();
+        ctx.translate(pr.x + Math.sin(pr.phase) * 7, pr.y);
+        ctx.shadowColor = pr.col; ctx.shadowBlur = 16;
+        const g = ctx.createRadialGradient(-5, -5, 2, 0, 0, 22);
+        g.addColorStop(0, "#FFFFFF"); g.addColorStop(0.45, pr.col); g.addColorStop(1, "rgba(15,23,42,0.85)");
+        ctx.fillStyle = g; ctx.strokeStyle = "#FFFFFF"; ctx.lineWidth = 2.6;
+        ctx.beginPath(); ctx.arc(0, 0, 22, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+        ctx.shadowBlur = 0;
+        ctx.font = "18px sans-serif"; ctx.textAlign = "center"; ctx.textBaseline = "middle";
+        ctx.fillText(pr.ico, 0, -2);
+        ctx.fillStyle = "#FFFFFF"; ctx.font = "900 8.5px sans-serif";
+        ctx.fillText(pr.lbl, 0, 12);
+        ctx.restore();
       });
 
+      // Vẽ toàn bộ 15 loài sinh vật biển NPC 3D
       npcs.forEach((f) => {
-        const danger = f.tier > tier && shieldT <= 0;
-        drawRealFish(ctx, f.img, f.x, f.y, f.size, f.dir, f.wag, danger, false, 0);
+        const danger = f.tier > tier && shieldT <= 0 && frenzyT <= 0;
+        draw3dFish(ctx, f.sp, f.x, f.y, f.r, f.dir, f.wag, danger, false, 0);
       });
 
-      if (invulnT <= 0 || Math.floor(invulnT * 10) % 2 === 0) {
+      // Vẽ Cá Anh Hùng của người chơi (4 Skin + tiến hóa kích thước + Vương miện!)
+      if (invulnT <= 0 || Math.floor(invulnT * 12) % 2 === 0) {
         const cur = TIERS[tier];
-        drawRealFish(ctx, cur.img, pl.x, pl.y, cur.size, pl.dir, pl.wag, false, true, pl.pitch);
+        const hero = HERO_SKINS[skinIdx] || HERO_SKINS[0];
+        draw3dFish(ctx, hero, pl.x, pl.y, cur.r, pl.dir, pl.wag, false, true, pl.pitch);
       }
+
+      // Thanh trạng thái hiệu ứng đang bật góc trên trái!
+      let statusY = 14;
+      const drawBuff = (txt, bg) => {
+        ctx.fillStyle = bg; ctx.beginPath(); ctx.roundRect(14, statusY, 178, 28, 999); ctx.fill();
+        ctx.strokeStyle = "#FFFFFF"; ctx.lineWidth = 2; ctx.stroke();
+        ctx.fillStyle = "#FFFFFF"; ctx.font = "900 12.5px sans-serif"; ctx.textAlign = "left"; ctx.textBaseline = "middle";
+        ctx.fillText(txt, 26, statusY + 14);
+        statusY += 34;
+      };
+      if (frenzyT > 0) drawBuff(`🔥 SIÊU BÃO x2: ${Math.ceil(frenzyT)}s`, "rgba(236,72,153,0.92)");
+      if (shieldT > 0) drawBuff(`🛡️ KHIÊN NGỌC: ${Math.ceil(shieldT)}s`, "rgba(14,165,233,0.9)");
+      if (magnetT > 0) drawBuff(`⭐ HÚT CÁ: ${Math.ceil(magnetT)}s`, "rgba(234,179,8,0.92)");
 
       popups.forEach((p) => {
         ctx.globalAlpha = Math.min(1, p.life * 1.4);
@@ -1341,6 +1672,7 @@
         ctx.fillStyle = "#BAE6FD"; ctx.font = "800 16px sans-serif";
         ctx.fillText("Chạm màn hình để bơi ván mới nha!", W / 2, H / 2 + 48);
       }
+      ctx.restore();
     }
 
     let canvas = null, ctx = null;
@@ -1353,9 +1685,11 @@
     }
 
     function renderShell() {
+      const skinOpts = HERO_SKINS.map((s, i) => `<option value="${i}"${i === skinIdx ? " selected" : ""}>${s.label}</option>`).join("");
       container.innerHTML = `<div class="k34-shell ap-shell">
         <div class="k34-topbar">
           <div class="k34-top-group">
+            <select class="pr-select" id="bf-skin-sel" title="Chọn cá nhân vật 3D">${skinOpts}</select>
             ${DIFFS.map((d, i) => `<button class="k34-btn${diffIdx === i ? " is-primary" : ""}" data-bf="diff" data-i="${i}">${d.label}</button>`).join("")}
             ${BF_SCENES.map((s, i) => `<button class="k34-btn${sceneIdx === i ? " is-primary" : ""}" data-bf="scene" data-i="${i}">${s.label}</button>`).join("")}
           </div>
@@ -1367,7 +1701,7 @@
         <div class="ap-stage v9-frame-ocean">
           <div class="v9-hud-ribbon is-ocean">
             <div class="v9-prog-wrap">
-              <span id="bf-evo-lbl">Tiến hóa → Cá Vàng Siêu Tốc (0/90)</span>
+              <span id="bf-evo-lbl">Tiến hóa → ${TIERS[1].name} (0/${TIERS[1].need})</span>
               <div class="v9-prog-track"><i id="bf-evo-fill" style="width:4%"></i></div>
             </div>
             <span class="v9-pill">🐟 <b id="bf-score">${score}</b></span>
@@ -1379,11 +1713,13 @@
           <div class="v9-ctrl-bar">
             <button class="k34-btn is-primary v9-big-cta" data-bf="dash">⚡ BƠI TĂNG TỐC! (Space / Chạm nhanh)</button>
           </div>
-          <p class="v9-tip">👆 Di chuột / chạm kéo để bơi lặn uyển chuyển ăn cá nhỏ hơn, tiến hóa 5 cấp thành Cá Voi Thần! Né cá lớn có dấu ❗ nha!</p>
+          <p class="v9-tip">👆 Di chuột / chạm kéo để bơi ăn 15 loài cá 3D, gom 🛡️ Khiên · ⭐ Nam Châm Hút Cá · ⚡ Tăng Tốc &amp; kích hoạt 🔥 Siêu Bão Ăn Cá x2!</p>
         </div>
       </div>`;
       canvas = container.querySelector("#bf-cv");
       ctx = canvas.getContext("2d");
+      const sel = container.querySelector("#bf-skin-sel");
+      if (sel) sel.onchange = () => { skinIdx = Number(sel.value) || 0; };
       const setTarget = (e) => { const r = canvas.getBoundingClientRect(); pl.tx = ((e.clientX - r.left) / r.width) * W; pl.ty = ((e.clientY - r.top) / r.height) * H; };
       canvas.onpointermove = setTarget;
       canvas.onpointerdown = (e) => { e.preventDefault(); if (state === "over") { resetGame(); renderShell(); return; } setTarget(e); triggerDash(); };
