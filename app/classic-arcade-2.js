@@ -39,9 +39,9 @@
     };
 
     const DIFFS = [
-      { label: "🐢 Dễ · Bé chơi", startSun: 225, zSpd: 0.72, totalZ: 18, autoSun: true },
-      { label: "🌟 Vừa · Kinh điển", startSun: 150, zSpd: 1.0, totalZ: 28, autoSun: false },
-      { label: "🔥 Khó · Đại chiến", startSun: 125, zSpd: 1.28, totalZ: 40, autoSun: false }
+      { label: "🐢 Dễ · Bé chơi", startSun: 225, zSpd: 0.72, totalZ: 20, autoSun: true },
+      { label: "🌟 Vừa · Kinh điển", startSun: 150, zSpd: 1.0, totalZ: 30, autoSun: false },
+      { label: "🔥 Khó · Đại chiến", startSun: 125, zSpd: 1.28, totalZ: 42, autoSun: false }
     ];
 
     const PLANTS = [
@@ -100,19 +100,47 @@
       const isHalf = spawned === Math.floor(df.totalZ * 0.5);
       const isFinal = spawned === df.totalZ;
       const isFlag = isHalf || isFinal;
-      if (isHalf) { waveBannerT = 2.6; waveBannerTxt = "🚨 MỘT ĐỢT ZOMBIE LỚN ĐANG TỚI!"; }
-      else if (isFinal) { waveBannerT = 3.2; waveBannerTxt = "👑 BOSS ZOMBIE KHỔNG LỒ XUẤT HIỆN!"; trauma = Math.min(1, trauma + 0.55); }
-      const isFootball = !isFinal && spawned > 10 && Math.random() < 0.2;
-      const isBucket = !isFinal && !isFootball && spawned > 8 && Math.random() < 0.26;
-      const isCone = !isFinal && !isFootball && !isBucket && spawned > 3 && Math.random() < 0.38;
-      const hp = isFinal ? 460 : (isFootball ? 290 : (isBucket ? 245 : (isCone ? 150 : (isFlag ? 140 : 95))));
+      if (isHalf) { waveBannerT = 2.6; waveBannerTxt = "🚨 ĐỢT ZOMBIE MA QUÁI KHỔNG LỒ ĐANG TỚI!"; }
+      else if (isFinal) { waveBannerT = 3.2; waveBannerTxt = "👑 CHÚA TỂ ZOMBIE KHỔNG LỒ XUẤT HIỆN!"; trauma = Math.min(1, trauma + 0.6); }
+
+      // Đa dạng 9 chủng loại Zombie rùng rợn xuất hiện xen kẽ cuốn hút ngay từ đầu trận!
+      let kind = "normal";
+      if (isFinal) kind = "boss";
+      else if (spawned === 1) kind = "normal";
+      else if (spawned === 2) kind = "cone";
+      else if (spawned === 3) kind = "mummy";
+      else if (spawned === 4) kind = "newspaper";
+      else if (spawned === 5) kind = "vampire";
+      else if (spawned === 6) kind = "bucket";
+      else if (spawned === 7) kind = "witch";
+      else if (spawned === 8) kind = "football";
+      else {
+        const pool = ["normal", "cone", "mummy", "newspaper", "vampire", "bucket", "witch", "football"];
+        kind = pool[Math.floor(Math.random() * pool.length)];
+      }
+
+      const SPECS = {
+        normal:    { hp: 100, spd: 18, scale: 1.12 },
+        cone:      { hp: 160, spd: 18, scale: 1.13 },
+        mummy:     { hp: 175, spd: 19, scale: 1.14 },
+        newspaper: { hp: 185, spd: 16, scale: 1.13 },
+        vampire:   { hp: 195, spd: 26, scale: 1.15 },
+        bucket:    { hp: 255, spd: 17, scale: 1.15 },
+        witch:     { hp: 210, spd: 21, scale: 1.15 },
+        football:  { hp: 300, spd: 29, scale: 1.2 },
+        boss:      { hp: 520, spd: 14, scale: 1.42 }
+      };
+      const sp = SPECS[kind] || SPECS.normal;
+      const baseHp = sp.hp + (isFlag && !isFinal ? 35 : 0);
       zombies.push({
-        row, x: W + 26, hp, maxHp: hp,
-        boss: isFinal,
-        hat: isFinal ? "boss" : (isFootball ? "football" : (isBucket ? "bucket" : (isCone ? "cone" : "normal"))),
-        hatDropped: false, hitT: 0,
+        row, x: W + 28, hp: baseHp, maxHp: baseHp,
+        boss: kind === "boss",
+        kind,
+        hat: kind,
+        scale: sp.scale,
+        hatDropped: false, enraged: false, hitT: 0,
         flag: isFlag,
-        spd: ((isFinal ? 15 : (isFootball ? 30 : 18)) + Math.random() * 5) * df.zSpd,
+        spd: (sp.spd + Math.random() * 4.5) * df.zSpd,
         slowT: 0, walk: Math.random() * 6.28
       });
     }
@@ -235,25 +263,36 @@
         if (b.x > W + 20) { peas.splice(i, 1); continue; }
         for (let j = zombies.length - 1; j >= 0; j--) {
           const z = zombies[j];
-          if (z.row === b.row && Math.abs(z.x - b.x) < 30) {
-            z.hp -= 24; z.hitT = 0.11; if (b.ice) z.slowT = 4.2;
+          if (z.row === b.row && Math.abs(z.x - b.x) < 32) {
+            z.hp -= 24; z.hitT = 0.11; if (b.ice) z.slowT = z.kind === "witch" ? 2.4 : 4.2;
             const zcy = GY + z.row * CH + CH / 2;
-            // Bật văng mũ bảo hộ (Nón giao thông / Xô sắt / Mũ Bầu dục) bay xoay lên không trung cực thật!
-            const thr = z.hat === "football" ? 0.38 : 0.45;
-            if (!z.hatDropped && z.hat !== "normal" && z.hp <= z.maxHp * thr) {
+            // Bật văng mũ bảo hộ / Xé toạc tờ báo khiến Zombie Đọc Báo NỔI ĐIÊN lao vút tới!
+            const thr = z.kind === "newspaper" ? 0.56 : (z.kind === "football" ? 0.42 : 0.48);
+            if (!z.hatDropped && ["cone", "bucket", "football", "newspaper", "witch"].includes(z.kind) && z.hp <= z.maxHp * thr) {
               z.hatDropped = true;
-              debris.push({ kind: z.hat, x: z.x, y: zcy - 38, vx: 55 + Math.random() * 45, vy: -185, rot: 0, vr: 7.5, life: 0.95 });
-              if (window.KIDPLUS_ARCADE_AUDIO && window.KIDPLUS_ARCADE_AUDIO.sfxArmorPop) window.KIDPLUS_ARCADE_AUDIO.sfxArmorPop(soundOn());
+              if (z.kind === "newspaper") {
+                z.enraged = true;
+                z.spd *= 2.25;
+                fx.push({ x: z.x, y: zcy - 34, r: 20, txt: "💢 RÁCH BÁO! CUỒNG NỘ!", col: "#EF4444", life: 0.9 });
+                for (let p = 0; p < 8; p++) {
+                  debris.push({ kind: "paper", x: z.x - 16, y: zcy - 8, vx: (Math.random() - 0.5) * 140, vy: -120 - Math.random() * 90, rot: Math.random() * 6, vr: (Math.random() - 0.5) * 12, life: 0.9 });
+                }
+                tone(soundOn(), 220, 480, 0.22, "sawtooth", 0.16);
+              } else {
+                debris.push({ kind: z.kind, x: z.x, y: zcy - 38, vx: 55 + Math.random() * 45, vy: -185, rot: 0, vr: 7.5, life: 0.95 });
+                if (window.KIDPLUS_ARCADE_AUDIO && window.KIDPLUS_ARCADE_AUDIO.sfxArmorPop) window.KIDPLUS_ARCADE_AUDIO.sfxArmorPop(soundOn());
+              }
             }
             fx.push({ x: b.x, y: b.y, r: 14, col: b.ice ? "#38BDF8" : "#86EFAC", life: 0.24 });
             peas.splice(i, 1);
             if (z.hp <= 0) {
               zombies.splice(j, 1); killed += 1;
-              for (let k = 0; k < 10; k++) {
+              for (let k = 0; k < 14; k++) {
                 const a = Math.random() * Math.PI * 2;
-                debris.push({ kind: "spark", x: z.x, y: zcy, vx: Math.cos(a) * 105, vy: Math.sin(a) * 105 - 30, rot: 0, vr: 0, col: k % 2 ? "#FEF08A" : "#A3E635", r: 4, life: 0.45 });
+                const dCol = k % 3 === 0 ? "#A855F7" : (k % 3 === 1 ? "#84CC16" : "#FEF08A");
+                debris.push({ kind: "spark", x: z.x, y: zcy, vx: Math.cos(a) * 115, vy: Math.sin(a) * 115 - 35, rot: 0, vr: 0, col: dCol, r: 3.5 + Math.random() * 3, life: 0.52 });
               }
-              fx.push({ x: z.x, y: zcy, r: 28, txt: "⭐ +1", col: "#FDE047", life: 0.55 });
+              fx.push({ x: z.x, y: zcy, r: 28, txt: z.boss ? "👑 HẠ BOSS!" : "⭐ +1", col: "#FDE047", life: 0.65 });
               tone(soundOn(), 520, 860, 0.1, "sine", 0.12);
               syncHud();
             }
@@ -266,7 +305,13 @@
         const z = zombies[i];
         if (z.slowT > 0) z.slowT -= dt;
         if (z.hitT > 0) z.hitT = Math.max(0, z.hitT - dt);
-        z.walk += dt * (z.slowT > 0 ? 3 : 6.2);
+        z.walk += dt * (z.slowT > 0 ? 3 : (z.enraged ? 11.5 : 6.4));
+        // Hào quang ma quái rơi hạt phía sau Ma Cà Rồng, Phù Thủy, Xác Ướp & Chúa Tể Zombie!
+        if ((z.kind === "vampire" || z.kind === "witch" || z.boss || z.enraged) && Math.random() < 0.14) {
+          const zcy = GY + z.row * CH + CH / 2;
+          const mCol = z.enraged ? "#EF4444" : (z.kind === "witch" ? "#A3E635" : "#A855F7");
+          debris.push({ kind: "spark", x: z.x + 8, y: zcy + (Math.random() - 0.5) * 26, vx: 18, vy: -35 - Math.random() * 25, rot: 0, vr: 0, col: mCol, r: 2.8, life: 0.4 });
+        }
         const biteCol = Math.floor((z.x - 16 - GX) / CW);
         const plantTarget = (biteCol >= 0 && biteCol < COLS && z.x >= GX + biteCol * CW + 14) ? grid[z.row][biteCol] : null;
         if (plantTarget) {
@@ -533,141 +578,279 @@
         ctx.restore();
       });
 
-      // Đội quân Zombie PvZ NGẦU & RÙNG RỢN SẮC NÉT (bước chân khập khiễng, người khom, tay vuốt vươn tới, mắt sâu phát sáng, răng nanh & vết khâu!)
+      // ĐỘI QUÂN 9 CHỦNG LOẠI ZOMBIE 3D KINH DỊ SẮC NÉT (Cổ Điển · Nón · Xô Sắt · Xác Ướp · Đọc Báo Cuồng Nộ · Ma Cà Rồng · Phù Thủy · Bầu Dục · Chúa Tể Khổng Lồ!)
       zombies.forEach((z) => {
         const stride = Math.sin(z.walk);
         const oppStride = Math.sin(z.walk + Math.PI);
-        const bobY = Math.abs(stride) * 3.8;
+        const isVamp = z.kind === "vampire";
+        const isMummy = z.kind === "mummy";
+        const isWitch = z.kind === "witch";
+        const isNews = z.kind === "newspaper";
+        const isFoot = z.kind === "football";
+        const bobY = isVamp ? (6 + Math.sin(z.walk * 0.85) * 4.5) : Math.abs(stride) * 4.2;
         const cy = GY + z.row * CH + CH / 2 - bobY;
         const frozen = z.slowT > 0;
         const flash = z.hitT > 0;
-        const skinLight = flash ? "#FEF9C3" : (frozen ? "#BFDBFE" : "#9CA88B");
-        const skinCol = flash ? "#FDE047" : (frozen ? "#60A5FA" : "#6B7C59");
-        const skinDark = flash ? "#CA8A04" : (frozen ? "#1E40AF" : "#2D3822");
-        const coatCol = flash ? "#52525B" : (frozen ? "#312E81" : "#27272A");
+
+        // Tông màu da & trang phục riêng biệt cho từng loại quái vật kinh dị!
+        const skinLight = flash ? "#FEF9C3" : (frozen ? "#BFDBFE" : (isVamp ? "#EDE9FE" : (isMummy ? "#E7E5E4" : (isWitch ? "#A3E635" : (z.boss ? "#86EFAC" : "#9BB082")))));
+        const skinCol   = flash ? "#FDE047" : (frozen ? "#60A5FA" : (isVamp ? "#C4B5FD" : (isMummy ? "#A8A29E" : (isWitch ? "#4D7C0F" : (z.boss ? "#3F6212" : "#5E734B")))));
+        const skinDark  = flash ? "#CA8A04" : (frozen ? "#1E40AF" : (isVamp ? "#5B21B6" : (isMummy ? "#44403C" : (isWitch ? "#1A2E05" : "#222E19"))));
+        const coatCol   = flash ? "#52525B" : (frozen ? "#312E81" : (isVamp ? "#09090B" : (isMummy ? "#D6D3D1" : (isWitch ? "#3B0764" : (isFoot ? "#B91C1C" : (isNews ? "#475569" : (z.boss ? "#1C1917" : "#262626")))))));
 
         ctx.save();
         ctx.translate(z.x, cy);
-        if (z.boss) ctx.scale(1.32, 1.32);
-        // Bóng đổ u ám dưới chân
-        ctx.fillStyle = "rgba(0,0,0,0.38)";
-        ctx.beginPath(); ctx.ellipse(0, 32 + bobY, 24, 7, 0, 0, Math.PI * 2); ctx.fill();
+        const sc = z.scale || (z.boss ? 1.42 : 1.13);
+        ctx.scale(sc, sc);
 
-        // 1. Chân sau bước khập khiễng
-        ctx.save(); ctx.translate(5, 15); ctx.rotate(oppStride * 0.45);
-        ctx.fillStyle = "#1E293B"; ctx.strokeStyle = "#09090B"; ctx.lineWidth = 2;
-        ctx.beginPath(); ctx.roundRect(-4, 0, 9, 16, 3); ctx.fill(); ctx.stroke();
-        ctx.fillStyle = "#292524"; ctx.beginPath(); ctx.ellipse(-3, 17, 9, 4.5, 0, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+        // Sương mù ma quái tím/xanh độc quẩn quanh chân các quái vật tinh nhuệ & Boss!
+        if (isVamp || isWitch || z.boss || z.enraged) {
+          const mg = ctx.createRadialGradient(0, 26 + bobY * 0.6, 3, 0, 26 + bobY * 0.6, 30);
+          mg.addColorStop(0, z.enraged ? "rgba(239,68,68,0.45)" : (isWitch ? "rgba(132,204,22,0.42)" : "rgba(168,85,247,0.48)"));
+          mg.addColorStop(1, "rgba(0,0,0,0)");
+          ctx.fillStyle = mg; ctx.beginPath(); ctx.ellipse(0, 26 + bobY * 0.6, 30, 11, 0, 0, Math.PI * 2); ctx.fill();
+        }
+        // Bóng đổ sâu trên thảm cỏ 3D
+        ctx.fillStyle = "rgba(0,0,0,0.42)";
+        ctx.beginPath(); ctx.ellipse(0, 31 + bobY * 0.7, isVamp ? 17 : 23, 6.5, 0, 0, Math.PI * 2); ctx.fill();
+
+        // Áo choàng bay phần phật sau lưng Ma Cà Rồng / Phù Thủy / Chúa Tể Zombie!
+        if (isVamp || isWitch || z.boss) {
+          const flutter = Math.sin(z.walk * 1.4) * 5;
+          ctx.fillStyle = isVamp ? "#09090B" : (isWitch ? "#2E1065" : "#450A0A");
+          ctx.strokeStyle = isVamp ? "#991B1B" : "#09090B"; ctx.lineWidth = 2;
+          ctx.beginPath();
+          ctx.moveTo(-6, -12); ctx.lineTo(14, -10);
+          ctx.quadraticCurveTo(26 + flutter, 6, 22 + flutter, 25);
+          ctx.lineTo(8, 22); ctx.lineTo(-4, 24); ctx.closePath(); ctx.fill(); ctx.stroke();
+          if (isVamp) {
+            ctx.fillStyle = "#991B1B";
+            ctx.beginPath(); ctx.moveTo(-4, -12); ctx.lineTo(12, -24); ctx.lineTo(15, -8); ctx.closePath(); ctx.fill();
+          }
+        }
+        // Dải băng vải Xác Ướp phất phơ phía sau!
+        if (isMummy) {
+          ctx.strokeStyle = "#E7E5E4"; ctx.lineWidth = 3.2; ctx.lineCap = "round";
+          ctx.beginPath();
+          ctx.moveTo(10, -18); ctx.quadraticCurveTo(22, -16 + stride * 4, 29, -11 + oppStride * 4);
+          ctx.moveTo(9, 2); ctx.quadraticCurveTo(21, 5 + oppStride * 4, 27, 9 + stride * 3);
+          ctx.stroke();
+        }
+
+        // 1. Chân sau bước khập khiễng (trừ Ma Cà Rồng đang lơ lửng)
+        ctx.save(); ctx.translate(5, 14); ctx.rotate(isVamp ? 0.18 : oppStride * 0.48);
+        ctx.fillStyle = isMummy ? "#D6D3D1" : (isFoot ? "#F8FAFC" : "#1E293B"); ctx.strokeStyle = "#09090B"; ctx.lineWidth = 1.9;
+        ctx.beginPath(); ctx.roundRect(-4, 0, 8.5, 16, 3); ctx.fill(); ctx.stroke();
+        ctx.fillStyle = "#1C1917"; ctx.beginPath(); ctx.ellipse(-3, 17, 8.5, 4.2, 0, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
         ctx.restore();
 
-        // 2. Cánh tay sau xương xẩu vươn vuốt ra trước
-        ctx.save(); ctx.translate(-7, 0); ctx.rotate(0.22 + oppStride * 0.16);
-        ctx.fillStyle = coatCol; ctx.strokeStyle = "#09090B"; ctx.lineWidth = 2;
-        ctx.beginPath(); ctx.roundRect(-22, -4, 21, 7.5, 3); ctx.fill(); ctx.stroke();
-        ctx.fillStyle = skinCol; ctx.beginPath(); ctx.arc(-24, 0, 4.5, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
-        // Móng vuốt sắc
-        ctx.strokeStyle = skinDark; ctx.lineWidth = 1.8;
-        ctx.beginPath(); ctx.moveTo(-27, -2); ctx.lineTo(-32, -4); ctx.moveTo(-28, 1); ctx.lineTo(-33, 2); ctx.moveTo(-27, 4); ctx.lineTo(-31, 6); ctx.stroke();
+        // 2. Cánh tay sau xương xẩu vươn móng vuốt (hoặc cầm chùy gai của Boss!)
+        ctx.save(); ctx.translate(-7, -1); ctx.rotate(0.24 + oppStride * 0.18);
+        ctx.fillStyle = coatCol; ctx.strokeStyle = "#09090B"; ctx.lineWidth = 1.9;
+        ctx.beginPath(); ctx.roundRect(-21, -4, 20, 7, 3); ctx.fill(); ctx.stroke();
+        ctx.fillStyle = skinCol; ctx.beginPath(); ctx.arc(-23, 0, 4.2, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+        ctx.strokeStyle = "#09090B"; ctx.lineWidth = 1.6;
+        ctx.beginPath(); ctx.moveTo(-26, -2); ctx.lineTo(-32, -4); ctx.moveTo(-27, 1); ctx.lineTo(-33, 2); ctx.moveTo(-26, 3.5); ctx.lineTo(-31, 6); ctx.stroke();
         ctx.restore();
 
-        // 3. Chân trước bước rõ nét
-        ctx.save(); ctx.translate(-3, 15); ctx.rotate(stride * 0.5);
-        ctx.fillStyle = "#334155"; ctx.strokeStyle = "#09090B"; ctx.lineWidth = 2;
-        ctx.beginPath(); ctx.roundRect(-4.5, 0, 9.5, 16.5, 3); ctx.fill(); ctx.stroke();
-        ctx.fillStyle = "#3F2E21"; ctx.beginPath(); ctx.ellipse(-3, 17.5, 9, 4.8, 0, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+        // 3. Chân trước bước nặng nề
+        ctx.save(); ctx.translate(-3, 14); ctx.rotate(isVamp ? -0.1 : stride * 0.52);
+        ctx.fillStyle = isMummy ? "#E7E5E4" : (isFoot ? "#E2E8F0" : "#334155"); ctx.strokeStyle = "#09090B"; ctx.lineWidth = 1.9;
+        ctx.beginPath(); ctx.roundRect(-4.5, 0, 9, 16.5, 3); ctx.fill(); ctx.stroke();
+        ctx.fillStyle = "#292524"; ctx.beginPath(); ctx.ellipse(-3, 17.5, 8.5, 4.5, 0, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
         ctx.restore();
 
-        // 4. Thân khom về phía trước, áo vest rách tơi tả & cà vạt đỏ sẫm
-        ctx.save(); ctx.rotate(-0.14 + stride * 0.08);
-        ctx.fillStyle = coatCol; ctx.strokeStyle = "#09090B"; ctx.lineWidth = 2.4;
-        ctx.beginPath(); ctx.moveTo(-13, -7); ctx.lineTo(13, -7); ctx.lineTo(14, 19); ctx.lineTo(6, 15); ctx.lineTo(1, 20); ctx.lineTo(-6, 15); ctx.lineTo(-14, 19); ctx.closePath(); ctx.fill(); ctx.stroke();
-        ctx.fillStyle = "#CBD5E1"; ctx.beginPath(); ctx.moveTo(-7, -7); ctx.lineTo(2, -7); ctx.lineTo(-3, 6); ctx.closePath(); ctx.fill();
-        ctx.fillStyle = "#991B1B"; ctx.beginPath(); ctx.moveTo(-3, -4); ctx.lineTo(-7 + stride * 2.2, 13); ctx.lineTo(-3 + stride * 2.2, 18); ctx.lineTo(1 + stride * 2.2, 12); ctx.closePath(); ctx.fill();
-
-        // 5. Đầu Zombie hốc hác rùng rợn (da xanh xám tái, hốc mắt thâm sâu, tròng mắt vàng rực, chân mày cau dữ, vết khâu sẹo & hàm răng nanh!)
-        const hg = ctx.createRadialGradient(-4, -25, 3, 0, -19, 21);
-        hg.addColorStop(0, skinLight); hg.addColorStop(0.65, skinCol); hg.addColorStop(1, skinDark);
-        ctx.fillStyle = hg; ctx.strokeStyle = "#141A0F"; ctx.lineWidth = 2.5;
+        // 4. Thân khom rùng rợn với chi tiết áo rách, xương sườn lộ, giáp vai hoặc băng quấn xác ướp!
+        ctx.save(); ctx.rotate(-0.15 + stride * 0.08);
+        const bodyW = isFoot || z.boss ? 16 : 13;
+        const bgT = ctx.createLinearGradient(-bodyW, -8, bodyW, 20);
+        bgT.addColorStop(0, coatCol); bgT.addColorStop(1, "#09090B");
+        ctx.fillStyle = bgT; ctx.strokeStyle = "#09090B"; ctx.lineWidth = 2.2;
         ctx.beginPath();
-        ctx.moveTo(-14, -12); ctx.quadraticCurveTo(-19, -22, -13, -33); ctx.quadraticCurveTo(0, -40, 14, -32);
-        ctx.quadraticCurveTo(18, -20, 12, -10); ctx.lineTo(4, -5); ctx.lineTo(-11, -5); ctx.closePath();
+        ctx.moveTo(-bodyW, -8); ctx.lineTo(bodyW, -8); ctx.lineTo(bodyW + 1, 19);
+        ctx.lineTo(6, 15); ctx.lineTo(1, 20); ctx.lineTo(-6, 15); ctx.lineTo(-bodyW - 1, 19);
+        ctx.closePath(); ctx.fill(); ctx.stroke();
+
+        if (isMummy) {
+          // Băng vải chéo quanh thân Xác Ướp + vòng cổ vàng Ai Cập!
+          ctx.strokeStyle = "#78716C"; ctx.lineWidth = 1.5;
+          for (let ly = -3; ly <= 13; ly += 4.5) { ctx.beginPath(); ctx.moveTo(-12, ly); ctx.lineTo(12, ly + 2); ctx.stroke(); }
+          ctx.fillStyle = "#FACC15"; ctx.strokeStyle = "#92400E"; ctx.lineWidth = 1.4;
+          ctx.beginPath(); ctx.arc(0, -7, 9, 0.15, Math.PI - 0.15); ctx.fill(); ctx.stroke();
+        } else if (isFoot) {
+          // Vai giáp Bầu dục đỏ trắng đồ sộ + số áo 99!
+          ctx.fillStyle = "#DC2626"; ctx.strokeStyle = "#FFFFFF"; ctx.lineWidth = 2;
+          ctx.beginPath(); ctx.ellipse(-12, -5, 8, 6, -0.3, 0, Math.PI * 2); ctx.ellipse(12, -5, 8, 6, 0.3, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+          ctx.fillStyle = "#FFFFFF"; ctx.font = "900 10px sans-serif"; ctx.textAlign = "center"; ctx.fillText("99", 0, 8);
+        } else if (z.boss) {
+          // Gân tím phát sáng & chùy gỗ đóng đinh sắt sau vai Chúa Tể Zombie!
+          ctx.save(); ctx.translate(14, -12); ctx.rotate(0.5 + stride * 0.12);
+          ctx.fillStyle = "#78350F"; ctx.strokeStyle = "#290F02"; ctx.lineWidth = 2;
+          ctx.beginPath(); ctx.moveTo(-4, 18); ctx.lineTo(4, 18); ctx.lineTo(9, -24); ctx.lineTo(-9, -24); ctx.closePath(); ctx.fill(); ctx.stroke();
+          ctx.fillStyle = "#E2E8F0";
+          ctx.beginPath(); ctx.moveTo(-9, -18); ctx.lineTo(-15, -21); ctx.lineTo(-8, -13); ctx.moveTo(9, -14); ctx.lineTo(15, -16); ctx.lineTo(8, -9); ctx.fill();
+          ctx.restore();
+          ctx.strokeStyle = "#A855F7"; ctx.lineWidth = 1.8;
+          ctx.beginPath(); ctx.moveTo(-6, -4); ctx.lineTo(0, 6); ctx.lineTo(6, 12); ctx.stroke();
+        } else {
+          // Áo sơ mi rách lộ vệt xương sườn & cà vạt đỏ sẫm đung đưa
+          ctx.fillStyle = "#CBD5E1"; ctx.beginPath(); ctx.moveTo(-7, -8); ctx.lineTo(2, -8); ctx.lineTo(-3, 5); ctx.closePath(); ctx.fill();
+          ctx.fillStyle = isVamp ? "#DC2626" : "#991B1B";
+          ctx.beginPath(); ctx.moveTo(-3, -5); ctx.lineTo(-7 + stride * 2.2, 12); ctx.lineTo(-3 + stride * 2.2, 17); ctx.lineTo(1 + stride * 2.2, 11); ctx.closePath(); ctx.fill();
+          // Vết rách lộ 2 xương sườn trắng rợn
+          ctx.fillStyle = "#18181B"; ctx.beginPath(); ctx.ellipse(5, 6, 4.5, 5.5, 0, 0, Math.PI * 2); ctx.fill();
+          ctx.strokeStyle = "#E2E8F0"; ctx.lineWidth = 1.5;
+          ctx.beginPath(); ctx.moveTo(2, 4); ctx.lineTo(8, 4.5); ctx.moveTo(2, 7.5); ctx.lineTo(8, 8); ctx.stroke();
+        }
+
+        // 5. ĐẦU ZOMBIE 3D HỐC HÁC RÙNG RỢN (gò má lõm tím, mắt lồi bất đối xứng phát sáng đỏ/vàng, vết khâu sẹo, tóc lởm chởm & hàm răng nanh nhỏ dãi xanh!)
+        const hg = ctx.createRadialGradient(-5, -27, 2.5, 0, -20, 22);
+        hg.addColorStop(0, skinLight); hg.addColorStop(0.58, skinCol); hg.addColorStop(1, skinDark);
+        ctx.fillStyle = hg; ctx.strokeStyle = "#0F140A"; ctx.lineWidth = 2.2;
+        ctx.beginPath();
+        ctx.moveTo(-14, -12); ctx.quadraticCurveTo(-20, -23, -13, -34); ctx.quadraticCurveTo(0, -42, 14, -33);
+        ctx.quadraticCurveTo(18, -21, 12, -10); ctx.lineTo(4, -5); ctx.lineTo(-11, -5); ctx.closePath();
         ctx.fill(); ctx.stroke();
-        // Vết sẹo khâu trên trán
-        ctx.strokeStyle = "#3F1D1D"; ctx.lineWidth = 1.6;
-        ctx.beginPath(); ctx.moveTo(2, -31); ctx.lineTo(11, -26); ctx.moveTo(4, -32); ctx.lineTo(3, -28); ctx.moveTo(8, -30); ctx.lineTo(7, -26); ctx.stroke();
-        // Hốc mắt thâm sâu & đồng tử vàng đỏ phát sáng
-        ctx.fillStyle = "#18181B";
-        ctx.beginPath(); ctx.ellipse(-8, -21, 6.8, 5.8, -0.1, 0, Math.PI * 2); ctx.ellipse(4, -21, 5.5, 4.8, 0.1, 0, Math.PI * 2); ctx.fill();
-        ctx.fillStyle = frozen ? "#7DD3FC" : "#FDE047";
-        ctx.beginPath(); ctx.arc(-9, -21, 3.4, 0, Math.PI * 2); ctx.arc(3.5, -21, 2.8, 0, Math.PI * 2); ctx.fill();
-        ctx.fillStyle = "#DC2626";
-        ctx.beginPath(); ctx.arc(-9.5, -21, 1.5, 0, Math.PI * 2); ctx.arc(3, -21, 1.3, 0, Math.PI * 2); ctx.fill();
-        // Chân mày cau dữ tợn
-        ctx.strokeStyle = "#141A0F"; ctx.lineWidth = 2.8; ctx.lineCap = "round";
-        ctx.beginPath(); ctx.moveTo(-14, -27); ctx.lineTo(-3, -24); ctx.moveTo(10, -27); ctx.lineTo(0, -24); ctx.stroke();
-        // Hàm răng nanh gầm gừ há ngoạm theo nhịp bước
-        const chomp = 3 + Math.abs(stride) * 3.8;
-        ctx.fillStyle = "#2A0A0A"; ctx.strokeStyle = "#09090B"; ctx.lineWidth = 1.6;
-        ctx.beginPath(); ctx.ellipse(-4, -10.5, 9, chomp, 0, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
-        ctx.fillStyle = "#FEF9C3";
-        ctx.beginPath();
-        ctx.moveTo(-10, -10.5 - chomp * 0.7); ctx.lineTo(-8, -10.5 + chomp * 0.2); ctx.lineTo(-6, -10.5 - chomp * 0.7);
-        ctx.moveTo(-3, -10.5 - chomp * 0.7); ctx.lineTo(-1, -10.5 + chomp * 0.25); ctx.lineTo(1, -10.5 - chomp * 0.7);
-        ctx.moveTo(-6, -10.5 + chomp * 0.75); ctx.lineTo(-4, -10.5); ctx.lineTo(-2, -10.5 + chomp * 0.75);
-        ctx.fill();
 
-        // Mũ chóp giao thông (Conehead), Xô sắt móp (Buckethead) hoặc Mũ Bầu Dục Đỏ (Football Zombie) + Cờ Đợt Tấn Công!
+        // Gò má lõm thâm tím tăng chiều sâu kinh dị
+        ctx.fillStyle = "rgba(49, 16, 66, 0.34)";
+        ctx.beginPath(); ctx.ellipse(-11, -15, 4, 2.6, 0.3, 0, Math.PI * 2); ctx.ellipse(7, -15, 3.8, 2.5, -0.3, 0, Math.PI * 2); ctx.fill();
+
+        if (isMummy) {
+          // Băng vải quấn kín đầu Xác Ướp chỉ hở khe mắt tối sâu phát sáng xanh vàng!
+          ctx.strokeStyle = "#78716C"; ctx.lineWidth = 1.6;
+          ctx.beginPath(); ctx.moveTo(-14, -31); ctx.lineTo(13, -29); ctx.moveTo(-15, -14); ctx.lineTo(13, -12); ctx.stroke();
+          ctx.fillStyle = "#09090B"; ctx.fillRect(-14, -26, 25, 9);
+          ctx.fillStyle = frozen ? "#7DD3FC" : "#FACC15"; ctx.shadowColor = "#84CC16"; ctx.shadowBlur = 8;
+          ctx.beginPath(); ctx.arc(-8, -21.5, 3.2, 0, Math.PI * 2); ctx.arc(4, -21.5, 2.9, 0, Math.PI * 2); ctx.fill();
+          ctx.shadowBlur = 0;
+        } else {
+          // Tóc lởm chởm / Tóc vuốt ngược Ma Cà Rồng / Tóc bạc Ông Già Đọc Báo!
+          if (isVamp) {
+            ctx.fillStyle = "#09090B";
+            ctx.beginPath(); ctx.moveTo(-14, -31); ctx.quadraticCurveTo(0, -43, 14, -31); ctx.lineTo(4, -32); ctx.lineTo(-2, -26); ctx.lineTo(-7, -32); ctx.closePath(); ctx.fill();
+          } else if (isNews) {
+            ctx.fillStyle = "#E2E8F0";
+            ctx.beginPath(); ctx.arc(-13, -30, 5, 0, Math.PI * 2); ctx.arc(13, -29, 5, 0, Math.PI * 2); ctx.fill();
+          } else if (z.kind === "normal" || z.boss) {
+            ctx.strokeStyle = "#18181B"; ctx.lineWidth = 1.9;
+            ctx.beginPath(); ctx.moveTo(-4, -38); ctx.lineTo(-7, -45); ctx.moveTo(1, -39); ctx.lineTo(4, -46); ctx.moveTo(6, -37); ctx.lineTo(11, -42); ctx.stroke();
+          }
+          // Vết sẹo khâu rợn trên trán
+          ctx.strokeStyle = "#450A0A"; ctx.lineWidth = 1.6;
+          ctx.beginPath(); ctx.moveTo(2, -32); ctx.lineTo(11, -27); ctx.moveTo(4, -33); ctx.lineTo(3, -29); ctx.moveTo(8, -31); ctx.lineTo(7, -27); ctx.stroke();
+          // Hốc mắt thâm đen sâu & Đôi mắt lồi bất đối xứng phát sáng rùng rợn!
+          ctx.fillStyle = "#14081A";
+          ctx.beginPath(); ctx.ellipse(-8, -21.5, 7.2, 6.2, -0.1, 0, Math.PI * 2); ctx.ellipse(4.5, -21.5, 5.4, 4.6, 0.1, 0, Math.PI * 2); ctx.fill();
+          const eyeGlow = z.enraged || isVamp || z.boss ? "#EF4444" : (isWitch ? "#C084FC" : (frozen ? "#7DD3FC" : "#FEF08A"));
+          ctx.fillStyle = eyeGlow; ctx.shadowColor = eyeGlow; ctx.shadowBlur = z.enraged || z.boss ? 12 : 6;
+          ctx.beginPath(); ctx.arc(-9, -21.5, 4.0, 0, Math.PI * 2); ctx.arc(4, -21.5, 2.7, 0, Math.PI * 2); ctx.fill();
+          ctx.shadowBlur = 0;
+          ctx.fillStyle = z.enraged || z.boss ? "#FEF08A" : "#991B1B";
+          ctx.beginPath(); ctx.arc(-9.6, -21.5, 1.6, 0, Math.PI * 2); ctx.arc(3.6, -21.5, 1.2, 0, Math.PI * 2); ctx.fill();
+          // Kính lão cho Zombie Đọc Báo
+          if (isNews) {
+            ctx.strokeStyle = "#FACC15"; ctx.lineWidth = 1.6;
+            ctx.beginPath(); ctx.arc(-8.5, -21.5, 5.5, 0, Math.PI * 2); ctx.arc(4, -21.5, 4.5, 0, Math.PI * 2); ctx.moveTo(-3, -21.5); ctx.lineTo(-0.5, -21.5); ctx.stroke();
+          }
+          // Chân mày cau dữ tợn
+          ctx.strokeStyle = "#0F140A"; ctx.lineWidth = 2.6; ctx.lineCap = "round";
+          ctx.beginPath(); ctx.moveTo(-15, -28); ctx.lineTo(-3, -24.5); ctx.moveTo(10, -28); ctx.lineTo(0, -24.5); ctx.stroke();
+        }
+
+        // Hàm răng nanh nhọn hoắt há ngoạm + giọt dãi xanh độc nhỏ giọt!
+        const chomp = (z.enraged ? 5.2 : 3.2) + Math.abs(stride) * 3.8;
+        ctx.fillStyle = "#2A0505"; ctx.strokeStyle = "#09090B"; ctx.lineWidth = 1.6;
+        ctx.beginPath(); ctx.ellipse(-4, -10.5, 9.5, chomp, 0, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+        ctx.fillStyle = isVamp ? "#FFFFFF" : "#FEF9C3";
+        ctx.beginPath();
+        ctx.moveTo(-10.5, -10.5 - chomp * 0.72); ctx.lineTo(-8.2, -10.5 + chomp * (isVamp ? 0.65 : 0.25)); ctx.lineTo(-6, -10.5 - chomp * 0.72);
+        ctx.moveTo(-2.5, -10.5 - chomp * 0.72); ctx.lineTo(-0.2, -10.5 + chomp * (isVamp ? 0.65 : 0.28)); ctx.lineTo(2, -10.5 - chomp * 0.72);
+        ctx.moveTo(-6.5, -10.5 + chomp * 0.75); ctx.lineTo(-4.5, -10.5); ctx.lineTo(-2.5, -10.5 + chomp * 0.75);
+        ctx.fill();
+        if (!isMummy && !isVamp && Math.sin(z.walk * 0.7) > 0.2) {
+          ctx.fillStyle = "#84CC16";
+          ctx.beginPath(); ctx.ellipse(-7, -5 + Math.sin(z.walk * 1.3) * 2.5, 1.8, 3.6, 0, 0, Math.PI * 2); ctx.fill();
+        }
+
+        // Mũ / Đạo cụ đặc trưng của từng chủng loại Zombie!
         if (z.flag) {
           ctx.strokeStyle = "#78350F"; ctx.lineWidth = 3;
-          ctx.beginPath(); ctx.moveTo(-22, 0); ctx.lineTo(-22, -46); ctx.stroke();
+          ctx.beginPath(); ctx.moveTo(-22, 0); ctx.lineTo(-22, -48); ctx.stroke();
           ctx.fillStyle = "#DC2626";
-          ctx.beginPath(); ctx.moveTo(-22, -46); ctx.lineTo(6, -38 + stride * 3); ctx.lineTo(-22, -26); ctx.closePath(); ctx.fill();
+          ctx.beginPath(); ctx.moveTo(-22, -48); ctx.lineTo(6, -40 + stride * 3); ctx.lineTo(-22, -28); ctx.closePath(); ctx.fill();
         }
-        if (z.hat === "cone" && z.hp > z.maxHp * 0.45) {
+        if (z.kind === "cone" && !z.hatDropped) {
           ctx.fillStyle = "#EA580C"; ctx.strokeStyle = "#7C2D12"; ctx.lineWidth = 2.2;
-          ctx.beginPath(); ctx.moveTo(-16, -33); ctx.lineTo(16, -33); ctx.lineTo(1, -57); ctx.closePath(); ctx.fill(); ctx.stroke();
-          ctx.fillStyle = "#FFFFFF"; ctx.beginPath(); ctx.moveTo(-9, -40); ctx.lineTo(9, -40); ctx.lineTo(6, -46); ctx.lineTo(-6, -46); ctx.closePath(); ctx.fill();
-        } else if (z.hat === "bucket" && z.hp > z.maxHp * 0.45) {
-          const bg = ctx.createLinearGradient(-15, -50, 15, -31);
-          bg.addColorStop(0, "#E2E8F0"); bg.addColorStop(0.5, "#64748B"); bg.addColorStop(1, "#1E293B");
+          ctx.beginPath(); ctx.moveTo(-16, -34); ctx.lineTo(16, -34); ctx.lineTo(2, -59); ctx.closePath(); ctx.fill(); ctx.stroke();
+          ctx.fillStyle = "#FFFFFF"; ctx.beginPath(); ctx.moveTo(-9, -41); ctx.lineTo(9, -41); ctx.lineTo(6.5, -47); ctx.lineTo(-6, -47); ctx.closePath(); ctx.fill();
+        } else if (z.kind === "bucket" && !z.hatDropped) {
+          const bg = ctx.createLinearGradient(-15, -52, 15, -32);
+          bg.addColorStop(0, "#F1F5F9"); bg.addColorStop(0.5, "#64748B"); bg.addColorStop(1, "#1E293B");
           ctx.fillStyle = bg; ctx.strokeStyle = "#0F172A"; ctx.lineWidth = 2.2;
-          ctx.beginPath(); ctx.roundRect(-15, -50, 30, 20, 4); ctx.fill(); ctx.stroke();
-          ctx.fillStyle = "#B91C1C"; ctx.fillRect(-10, -42, 9, 7);
-        } else if (z.hat === "boss") {
-          // Vương miện Vàng Đỏ phát sáng của BOSS ZOMBIE KHỔNG LỒ!
-          ctx.fillStyle = "#FACC15"; ctx.strokeStyle = "#92400E"; ctx.lineWidth = 2;
-          ctx.beginPath();
-          ctx.moveTo(-14, -33); ctx.lineTo(-16, -49); ctx.lineTo(-6, -40); ctx.lineTo(0, -53); ctx.lineTo(6, -40); ctx.lineTo(16, -49); ctx.lineTo(14, -33);
-          ctx.closePath(); ctx.fill(); ctx.stroke();
-          ctx.fillStyle = "#EF4444"; ctx.beginPath(); ctx.arc(0, -39, 3, 0, Math.PI * 2); ctx.fill();
-        } else if (z.hat === "football" && z.hp > z.maxHp * 0.38) {
-          // Mũ Bầu Dục Đỏ ngồi CAO trên đỉnh đầu + sọc trắng + khung bảo vệ hàm dưới mắt (KHÔNG che mắt!)
+          ctx.beginPath(); ctx.roundRect(-15, -52, 30, 21, 4); ctx.fill(); ctx.stroke();
+          // Vệt sơn đỏ nhỏ giọt rùng rợn trên xô sắt!
+          ctx.fillStyle = "#B91C1C";
+          ctx.beginPath(); ctx.roundRect(-11, -44, 11, 8, 3); ctx.arc(-9, -34, 2.5, 0, Math.PI * 2); ctx.arc(-3, -35, 2, 0, Math.PI * 2); ctx.fill();
+        } else if (z.kind === "witch" && !z.hatDropped) {
+          // Mũ Phù Thủy chóp nhọn cong + khóa vàng phát sáng!
+          ctx.fillStyle = "#2E1065"; ctx.strokeStyle = "#09090B"; ctx.lineWidth = 2;
+          ctx.beginPath(); ctx.ellipse(0, -34, 21, 5.5, -0.08, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+          ctx.beginPath(); ctx.moveTo(-13, -35); ctx.quadraticCurveTo(-2, -56, 12, -62); ctx.quadraticCurveTo(8, -46, 13, -35); ctx.closePath(); ctx.fill(); ctx.stroke();
+          ctx.fillStyle = "#A855F7"; ctx.fillRect(-11, -40, 22, 5);
+          ctx.fillStyle = "#FACC15"; ctx.fillRect(-4, -41, 8, 7);
+        } else if (z.kind === "boss") {
+          // Vương miện Chiến Binh có sừng & ngọc đỏ rực của CHÚA TỂ ZOMBIE!
+          ctx.fillStyle = "#E2E8F0"; ctx.strokeStyle = "#0F172A"; ctx.lineWidth = 1.8;
+          ctx.beginPath(); ctx.moveTo(-12, -37); ctx.quadraticCurveTo(-24, -46, -18, -58); ctx.quadraticCurveTo(-15, -48, -8, -39); ctx.fill(); ctx.stroke();
+          ctx.beginPath(); ctx.moveTo(12, -37); ctx.quadraticCurveTo(24, -46, 18, -58); ctx.quadraticCurveTo(15, -48, 8, -39); ctx.fill(); ctx.stroke();
+          ctx.fillStyle = "#FACC15"; ctx.strokeStyle = "#78350F"; ctx.lineWidth = 2;
+          ctx.beginPath(); ctx.moveTo(-14, -34); ctx.lineTo(-16, -50); ctx.lineTo(-6, -41); ctx.lineTo(0, -54); ctx.lineTo(6, -41); ctx.lineTo(16, -50); ctx.lineTo(14, -34); ctx.closePath(); ctx.fill(); ctx.stroke();
+          ctx.fillStyle = "#EF4444"; ctx.beginPath(); ctx.arc(0, -40, 3.2, 0, Math.PI * 2); ctx.fill();
+        } else if (z.kind === "football" && !z.hatDropped) {
           ctx.fillStyle = "#DC2626"; ctx.strokeStyle = "#7F1D1D"; ctx.lineWidth = 2.2;
-          ctx.beginPath(); ctx.arc(1, -29, 17, Math.PI * 1.05, Math.PI * 2.08); ctx.closePath(); ctx.fill(); ctx.stroke();
-          ctx.fillStyle = "#FFFFFF"; ctx.fillRect(-2, -45, 5, 14);
+          ctx.beginPath(); ctx.arc(1, -30, 17.5, Math.PI * 1.05, Math.PI * 2.08); ctx.closePath(); ctx.fill(); ctx.stroke();
+          ctx.fillStyle = "#FFFFFF"; ctx.fillRect(-2, -46, 5, 14);
           ctx.strokeStyle = "#E2E8F0"; ctx.lineWidth = 2.2;
           ctx.beginPath(); ctx.moveTo(-16, -15); ctx.lineTo(-10, -15); ctx.moveTo(-16, -10); ctx.lineTo(-10, -10); ctx.moveTo(-14, -17); ctx.lineTo(-14, -8); ctx.stroke();
         }
 
-        // 6. Cánh tay trước vươn vuốt rùng rợn
+        // 6. Cánh tay trước vươn vuốt (hoặc cầm Tờ Báo / Đèn Lồng Phù Thủy ma quái!)
         ctx.save(); ctx.translate(4, 1); ctx.rotate(-0.08 + stride * 0.18);
-        ctx.fillStyle = coatCol; ctx.strokeStyle = "#09090B"; ctx.lineWidth = 2.2;
-        ctx.beginPath(); ctx.roundRect(-25, -4, 25, 8.5, 3); ctx.fill(); ctx.stroke();
-        ctx.fillStyle = skinCol; ctx.strokeStyle = skinDark; ctx.lineWidth = 1.8;
-        ctx.beginPath(); ctx.arc(-26, 0, 5, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
-        ctx.strokeStyle = "#141A0F"; ctx.lineWidth = 1.9;
-        ctx.beginPath(); ctx.moveTo(-29, -3); ctx.lineTo(-35, -5); ctx.moveTo(-30, 0); ctx.lineTo(-36, 1); ctx.moveTo(-29, 3); ctx.lineTo(-34, 6); ctx.stroke();
+        ctx.fillStyle = coatCol; ctx.strokeStyle = "#09090B"; ctx.lineWidth = 2;
+        ctx.beginPath(); ctx.roundRect(-24, -4, 24, 8, 3); ctx.fill(); ctx.stroke();
+        ctx.fillStyle = skinCol; ctx.strokeStyle = skinDark; ctx.lineWidth = 1.6;
+        ctx.beginPath(); ctx.arc(-25, 0, 4.8, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+        ctx.strokeStyle = "#09090B"; ctx.lineWidth = 1.8;
+        ctx.beginPath(); ctx.moveTo(-28, -3); ctx.lineTo(-34, -5); ctx.moveTo(-29, 0); ctx.lineTo(-35, 1); ctx.moveTo(-28, 3); ctx.lineTo(-33, 6); ctx.stroke();
+        // Tờ Báo khiên chắn của Zombie Đọc Báo!
+        if (isNews && !z.hatDropped) {
+          ctx.fillStyle = "#F8FAFC"; ctx.strokeStyle = "#475569"; ctx.lineWidth = 2;
+          ctx.beginPath(); ctx.roundRect(-34, -18, 17, 26, 2); ctx.fill(); ctx.stroke();
+          ctx.fillStyle = "#0F172A"; ctx.fillRect(-31, -14, 11, 3.5);
+          ctx.fillStyle = "#64748B"; ctx.fillRect(-31, -8, 11, 2); ctx.fillRect(-31, -4, 9, 2); ctx.fillRect(-31, 0, 11, 2);
+        }
+        // Gậy đèn ma thuật xanh lục của Phù Thủy!
+        if (isWitch) {
+          ctx.strokeStyle = "#451A03"; ctx.lineWidth = 2.6;
+          ctx.beginPath(); ctx.moveTo(-25, -18); ctx.lineTo(-25, 22); ctx.stroke();
+          ctx.fillStyle = "#A3E635"; ctx.shadowColor = "#84CC16"; ctx.shadowBlur = 12;
+          ctx.beginPath(); ctx.arc(-25, -20, 5.5, 0, Math.PI * 2); ctx.fill(); ctx.shadowBlur = 0;
+        }
         ctx.restore();
         ctx.restore();
+
         // Tinh thể băng đứng thẳng bám dưới chân Zombie khi bị Đậu Băng làm chậm!
         if (frozen) {
-          ctx.fillStyle = "rgba(125, 211, 252, 0.78)"; ctx.strokeStyle = "#0284C7"; ctx.lineWidth = 1.4;
-          ctx.beginPath(); ctx.moveTo(-15, 32 + bobY); ctx.lineTo(-9, 17 + bobY); ctx.lineTo(-3, 32 + bobY); ctx.moveTo(2, 32 + bobY); ctx.lineTo(9, 19 + bobY); ctx.lineTo(15, 32 + bobY); ctx.fill(); ctx.stroke();
+          ctx.fillStyle = "rgba(125, 211, 252, 0.8)"; ctx.strokeStyle = "#0284C7"; ctx.lineWidth = 1.4;
+          ctx.beginPath(); ctx.moveTo(-15, 31 + bobY * 0.7); ctx.lineTo(-9, 16 + bobY * 0.7); ctx.lineTo(-3, 31 + bobY * 0.7); ctx.moveTo(2, 31 + bobY * 0.7); ctx.lineTo(9, 18 + bobY * 0.7); ctx.lineTo(15, 31 + bobY * 0.7); ctx.fill(); ctx.stroke();
         }
         ctx.restore();
 
-        ctx.fillStyle = "rgba(15,23,42,0.7)"; ctx.fillRect(z.x - 22, cy + 34 + bobY, 44, 5);
-        ctx.fillStyle = frozen ? "#38BDF8" : "#EF4444"; ctx.fillRect(z.x - 22, cy + 34 + bobY, 44 * Math.max(0, z.hp / z.maxHp), 5);
+        const barW = z.boss ? 56 : 44;
+        ctx.fillStyle = "rgba(15,23,42,0.75)"; ctx.fillRect(z.x - barW / 2, cy + 36 + bobY * 0.5, barW, 5.5);
+        ctx.fillStyle = z.boss ? "#FACC15" : (frozen ? "#38BDF8" : (z.enraged ? "#F97316" : "#EF4444"));
+        ctx.fillRect(z.x - barW / 2, cy + 36 + bobY * 0.5, barW * Math.max(0, z.hp / z.maxHp), 5.5);
       });
 
       // Mặt trời vàng 12 tia xoay rạng rỡ 3D
@@ -701,6 +884,12 @@
         } else if (d.kind === "football") {
           ctx.fillStyle = "#DC2626"; ctx.strokeStyle = "#7F1D1D"; ctx.lineWidth = 2;
           ctx.beginPath(); ctx.arc(0, 0, 15, Math.PI, 0); ctx.closePath(); ctx.fill(); ctx.stroke();
+        } else if (d.kind === "witch") {
+          ctx.fillStyle = "#2E1065"; ctx.strokeStyle = "#09090B"; ctx.lineWidth = 2;
+          ctx.beginPath(); ctx.moveTo(-14, 8); ctx.lineTo(14, 8); ctx.lineTo(2, -18); ctx.closePath(); ctx.fill(); ctx.stroke();
+        } else if (d.kind === "paper") {
+          ctx.fillStyle = "#F8FAFC"; ctx.strokeStyle = "#64748B"; ctx.lineWidth = 1.2;
+          ctx.fillRect(-6, -5, 12, 10); ctx.strokeRect(-6, -5, 12, 10);
         }
         ctx.restore();
       });
