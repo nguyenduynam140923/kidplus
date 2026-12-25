@@ -47,33 +47,130 @@
     { level: 8, vi: "Cấp 8 · Cao thủ Match-3!",  en: "Lv.8 · Master!",    size: 7, types: 6, target: 150 }
   ];
 
-  // 6 Viên Kim Cương 3D Cắt Giác Sắc Nét Hoàng Gia (Ruby, Sapphire, Emerald, Topaz, Amethyst, Rose Crystal)
+  // 6 Viên Kim Cương 3D Cắt Giác Hoàng Gia V16.4 (Đa giác cắt tinh xảo, ánh khúc xạ & tia lấp lánh!)
   const ROYAL_GEMS = [
     {
       name: "Ruby Đỏ",
-      svg: `<svg viewBox="0 0 80 80" class="m3-gem-svg"><defs><radialGradient id="gR" cx="35%" cy="28%" r="70%"><stop offset="0%" stop-color="#FECACA"/><stop offset="40%" stop-color="#EF4444"/><stop offset="100%" stop-color="#991B1B"/></radialGradient></defs><path d="M40 72 C14 54 8 36 12 22 C16 10 30 10 40 22 C50 10 64 10 68 22 C72 36 66 54 40 72 Z" fill="url(#gR)" stroke="#FEE2E2" stroke-width="2.5"/><path d="M40 26 L56 26 L60 38 L40 60 L20 38 L24 26 Z" fill="rgba(255,255,255,0.22)"/><circle cx="27" cy="24" r="5" fill="#FFFFFF" opacity="0.88"/></svg>`
+      color: "#F43F5E",
+      glow: "#FDA4AF",
+      svg: `<svg viewBox="0 0 90 90" class="m3-gem-svg"><defs>
+        <radialGradient id="m3g_r1" cx="34%" cy="24%" r="74%"><stop offset="0%" stop-color="#FFE4E6"/><stop offset="28%" stop-color="#FB7185"/><stop offset="65%" stop-color="#E11D48"/><stop offset="100%" stop-color="#881337"/></radialGradient>
+        <linearGradient id="m3g_r2" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.72"/><stop offset="100%" stop-color="#FDA4AF" stop-opacity="0.08"/></linearGradient>
+      </defs>
+      <path d="M45 82 C15 62 7 40 12 24 C17 10 33 10 45 23 C57 10 73 10 78 24 C83 40 75 62 45 82 Z" fill="url(#m3g_r1)" stroke="#FFE4E6" stroke-width="2.4"/>
+      <polygon points="45,28 64,22 72,38 45,70 18,38 26,22" fill="rgba(255,255,255,0.16)" stroke="rgba(255,255,255,0.34)" stroke-width="1.2"/>
+      <polygon points="45,32 58,28 62,40 45,60 28,40 32,28" fill="url(#m3g_r2)"/>
+      <polygon points="18,38 45,70 45,82 12,42" fill="rgba(136,19,55,0.42)"/>
+      <polygon points="72,38 45,70 45,82 78,42" fill="rgba(76,5,25,0.38)"/>
+      <path d="M27 19 L29 25 L35 27 L29 29 L27 35 L25 29 L19 27 L25 25 Z" fill="#FFFFFF" opacity="0.95"/>
+      <circle cx="60" cy="24" r="2.6" fill="#FFFFFF" opacity="0.75"/></svg>`
     },
     {
       name: "Kim Cương Xanh",
-      svg: `<svg viewBox="0 0 80 80" class="m3-gem-svg"><defs><linearGradient id="gB" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#E0F2FE"/><stop offset="40%" stop-color="#38BDF8"/><stop offset="100%" stop-color="#1D4ED8"/></linearGradient></defs><polygon points="22,12 58,12 72,30 40,72 8,30" fill="url(#gB)" stroke="#E0F2FE" stroke-width="2.5"/><polygon points="22,12 58,12 52,30 28,30" fill="rgba(255,255,255,0.42)"/><polygon points="28,30 52,30 40,72" fill="rgba(255,255,255,0.18)"/><circle cx="30" cy="21" r="4.5" fill="#FFFFFF" opacity="0.92"/></svg>`
+      color: "#38BDF8",
+      glow: "#BAE6FD",
+      svg: `<svg viewBox="0 0 90 90" class="m3-gem-svg"><defs>
+        <linearGradient id="m3g_b1" x1="15%" y1="5%" x2="88%" y2="95%"><stop offset="0%" stop-color="#F0F9FF"/><stop offset="28%" stop-color="#38BDF8"/><stop offset="68%" stop-color="#0284C7"/><stop offset="100%" stop-color="#1E3A8A"/></linearGradient>
+        <linearGradient id="m3g_b2" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.78"/><stop offset="100%" stop-color="#7DD3FC" stop-opacity="0.1"/></linearGradient>
+      </defs>
+      <polygon points="24,12 66,12 82,34 45,82 8,34" fill="url(#m3g_b1)" stroke="#E0F2FE" stroke-width="2.4"/>
+      <polygon points="24,12 66,12 58,34 32,34" fill="url(#m3g_b2)"/>
+      <polygon points="24,12 32,34 8,34" fill="rgba(255,255,255,0.34)"/>
+      <polygon points="66,12 82,34 58,34" fill="rgba(186,230,253,0.28)"/>
+      <polygon points="32,34 58,34 45,82" fill="rgba(255,255,255,0.22)" stroke="rgba(255,255,255,0.4)" stroke-width="1"/>
+      <polygon points="8,34 32,34 45,82" fill="rgba(30,58,138,0.34)"/>
+      <polygon points="58,34 82,34 45,82" fill="rgba(15,23,42,0.3)"/>
+      <path d="M32 16 L34 21 L39 23 L34 25 L32 30 L30 25 L25 23 L30 21 Z" fill="#FFFFFF" opacity="0.96"/>
+      <circle cx="56" cy="22" r="2.5" fill="#FFFFFF" opacity="0.8"/></svg>`
     },
     {
       name: "Ngọc Lục Bảo",
-      svg: `<svg viewBox="0 0 80 80" class="m3-gem-svg"><defs><linearGradient id="gG" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#D1FAE5"/><stop offset="42%" stop-color="#10B981"/><stop offset="100%" stop-color="#065F46"/></linearGradient></defs><polygon points="24,10 56,10 70,24 70,56 56,70 24,70 10,56 10,24" fill="url(#gG)" stroke="#D1FAE5" stroke-width="2.5"/><polygon points="28,20 52,20 60,28 60,52 52,60 28,60 20,52 20,28" fill="rgba(255,255,255,0.24)"/><circle cx="26" cy="24" r="4.5" fill="#FFFFFF" opacity="0.9"/></svg>`
+      color: "#10B981",
+      glow: "#A7F3D0",
+      svg: `<svg viewBox="0 0 90 90" class="m3-gem-svg"><defs>
+        <linearGradient id="m3g_e1" x1="12%" y1="8%" x2="88%" y2="92%"><stop offset="0%" stop-color="#ECFDF5"/><stop offset="28%" stop-color="#34D399"/><stop offset="68%" stop-color="#059669"/><stop offset="100%" stop-color="#064E3B"/></linearGradient>
+        <linearGradient id="m3g_e2" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.68"/><stop offset="100%" stop-color="#6EE7B7" stop-opacity="0.1"/></linearGradient>
+      </defs>
+      <polygon points="27,10 63,10 80,27 80,63 63,80 27,80 10,63 10,27" fill="url(#m3g_e1)" stroke="#D1FAE5" stroke-width="2.4"/>
+      <polygon points="27,10 63,10 56,22 34,22" fill="rgba(255,255,255,0.45)"/>
+      <polygon points="10,27 27,10 34,22 22,34" fill="rgba(255,255,255,0.32)"/>
+      <polygon points="80,63 63,80 56,68 68,56" fill="rgba(6,78,59,0.48)"/>
+      <polygon points="27,80 63,80 56,68 34,68" fill="rgba(6,78,59,0.42)"/>
+      <polygon points="34,22 56,22 68,34 68,56 56,68 34,68 22,56 22,34" fill="url(#m3g_e2)" stroke="rgba(255,255,255,0.45)" stroke-width="1.3"/>
+      <polygon points="38,29 52,29 61,38 61,52 52,61 38,61 29,52 29,38" fill="rgba(167,243,208,0.22)"/>
+      <path d="M29 19 L31 24 L36 26 L31 28 L29 33 L27 28 L22 26 L27 24 Z" fill="#FFFFFF" opacity="0.96"/></svg>`
     },
     {
       name: "Topaz Vàng",
-      svg: `<svg viewBox="0 0 80 80" class="m3-gem-svg"><defs><radialGradient id="gY" cx="35%" cy="30%" r="70%"><stop offset="0%" stop-color="#FEF9C3"/><stop offset="45%" stop-color="#FACC15"/><stop offset="100%" stop-color="#B45309"/></radialGradient></defs><polygon points="40,6 68,40 40,74 12,40" fill="url(#gY)" stroke="#FEF9C3" stroke-width="2.5"/><polygon points="40,18 56,40 40,62 24,40" fill="rgba(255,255,255,0.28)"/><circle cx="33" cy="30" r="4.5" fill="#FFFFFF" opacity="0.92"/></svg>`
+      color: "#FACC15",
+      glow: "#FEF08A",
+      svg: `<svg viewBox="0 0 90 90" class="m3-gem-svg"><defs>
+        <radialGradient id="m3g_t1" cx="35%" cy="26%" r="72%"><stop offset="0%" stop-color="#FEFCE8"/><stop offset="30%" stop-color="#FDE047"/><stop offset="68%" stop-color="#F59E0B"/><stop offset="100%" stop-color="#92400E"/></radialGradient>
+        <linearGradient id="m3g_t2" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.78"/><stop offset="100%" stop-color="#FDE047" stop-opacity="0.1"/></linearGradient>
+      </defs>
+      <polygon points="45,6 79,45 45,84 11,45" fill="url(#m3g_t1)" stroke="#FEF9C3" stroke-width="2.4"/>
+      <polygon points="45,6 79,45 62,45 45,22" fill="rgba(255,255,255,0.34)"/>
+      <polygon points="45,6 11,45 28,45 45,22" fill="rgba(255,255,255,0.48)"/>
+      <polygon points="45,84 79,45 62,45 45,68" fill="rgba(146,64,14,0.42)"/>
+      <polygon points="45,84 11,45 28,45 45,68" fill="rgba(180,83,9,0.28)"/>
+      <polygon points="45,22 62,45 45,68 28,45" fill="url(#m3g_t2)" stroke="rgba(255,255,255,0.52)" stroke-width="1.3"/>
+      <path d="M38 24 L40 30 L46 32 L40 34 L38 40 L36 34 L30 32 L36 30 Z" fill="#FFFFFF" opacity="0.96"/>
+      <circle cx="53" cy="36" r="2.4" fill="#FFFFFF" opacity="0.82"/></svg>`
     },
     {
       name: "Thạch Anh Tím",
-      svg: `<svg viewBox="0 0 80 80" class="m3-gem-svg"><defs><linearGradient id="gP" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#F3E8FF"/><stop offset="45%" stop-color="#A855F7"/><stop offset="100%" stop-color="#581C87"/></linearGradient></defs><polygon points="40,8 68,24 68,56 40,72 12,56 12,24" fill="url(#gP)" stroke="#F3E8FF" stroke-width="2.5"/><polygon points="40,18 58,29 58,51 40,62 22,51 22,29" fill="rgba(255,255,255,0.24)"/><circle cx="29" cy="27" r="4.5" fill="#FFFFFF" opacity="0.9"/></svg>`
+      color: "#A855F7",
+      glow: "#E9D5FF",
+      svg: `<svg viewBox="0 0 90 90" class="m3-gem-svg"><defs>
+        <linearGradient id="m3g_a1" x1="15%" y1="8%" x2="88%" y2="92%"><stop offset="0%" stop-color="#FAF5FF"/><stop offset="28%" stop-color="#C084FC"/><stop offset="68%" stop-color="#9333EA"/><stop offset="100%" stop-color="#4C1D95"/></linearGradient>
+        <linearGradient id="m3g_a2" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.72"/><stop offset="100%" stop-color="#D8B4FE" stop-opacity="0.1"/></linearGradient>
+      </defs>
+      <polygon points="45,8 78,26 78,64 45,82 12,64 12,26" fill="url(#m3g_a1)" stroke="#F3E8FF" stroke-width="2.4"/>
+      <polygon points="45,8 78,26 62,34 45,22" fill="rgba(255,255,255,0.34)"/>
+      <polygon points="45,8 12,26 28,34 45,22" fill="rgba(255,255,255,0.48)"/>
+      <polygon points="78,64 45,82 45,68 62,56" fill="rgba(76,29,149,0.48)"/>
+      <polygon points="12,64 45,82 45,68 28,56" fill="rgba(88,28,135,0.32)"/>
+      <polygon points="45,22 62,34 62,56 45,68 28,56 28,34" fill="url(#m3g_a2)" stroke="rgba(255,255,255,0.48)" stroke-width="1.3"/>
+      <line x1="45" y1="22" x2="45" y2="68" stroke="rgba(255,255,255,0.28)" stroke-width="1"/>
+      <line x1="28" y1="34" x2="62" y2="56" stroke="rgba(255,255,255,0.22)" stroke-width="1"/>
+      <path d="M34 22 L36 27 L41 29 L36 31 L34 36 L32 31 L27 29 L32 27 Z" fill="#FFFFFF" opacity="0.96"/></svg>`
     },
     {
       name: "Pha Lê Hồng",
-      svg: `<svg viewBox="0 0 80 80" class="m3-gem-svg"><defs><radialGradient id="gK" cx="38%" cy="30%" r="68%"><stop offset="0%" stop-color="#FCE7F3"/><stop offset="48%" stop-color="#EC4899"/><stop offset="100%" stop-color="#9D174D"/></radialGradient></defs><polygon points="40,8 50,28 72,30 56,46 60,68 40,58 20,68 24,46 8,30 30,28" fill="url(#gK)" stroke="#FCE7F3" stroke-width="2.5"/><circle cx="34" cy="30" r="4.5" fill="#FFFFFF" opacity="0.92"/></svg>`
+      color: "#EC4899",
+      glow: "#FBCFE8",
+      svg: `<svg viewBox="0 0 90 90" class="m3-gem-svg"><defs>
+        <radialGradient id="m3g_p1" cx="38%" cy="28%" r="70%"><stop offset="0%" stop-color="#FDF2F8"/><stop offset="30%" stop-color="#F472B6"/><stop offset="68%" stop-color="#DB2777"/><stop offset="100%" stop-color="#831843"/></radialGradient>
+        <linearGradient id="m3g_p2" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.74"/><stop offset="100%" stop-color="#F9A8D4" stop-opacity="0.12"/></linearGradient>
+      </defs>
+      <polygon points="45,7 57,30 83,33 64,51 69,78 45,65 21,78 26,51 7,33 33,30" fill="url(#m3g_p1)" stroke="#FCE7F3" stroke-width="2.4" stroke-linejoin="round"/>
+      <polygon points="45,24 54,39 45,56 36,39" fill="url(#m3g_p2)"/>
+      <polygon points="45,7 57,30 45,44 33,30" fill="rgba(255,255,255,0.34)"/>
+      <polygon points="7,33 33,30 45,44 26,51" fill="rgba(255,255,255,0.22)"/>
+      <polygon points="64,51 69,78 45,65 45,44" fill="rgba(131,24,67,0.36)"/>
+      <path d="M40 24 L42 29 L47 31 L42 33 L40 38 L38 33 L33 31 L38 29 Z" fill="#FFFFFF" opacity="0.96"/>
+      <circle cx="54" cy="36" r="2.2" fill="#FFFFFF" opacity="0.78"/></svg>`
     }
   ];
+
+  // Kim Cương Cầu Vồng Huyền Thoại (Match-5!) — Quét sạch toàn bộ 1 màu trên bàn!
+  const RAINBOW_PRISM_SVG = `<svg viewBox="0 0 90 90" class="m3-gem-svg m3-prism-svg"><defs>
+    <linearGradient id="m3g_rb1" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#F43F5E"/><stop offset="22%" stop-color="#FACC15"/>
+      <stop offset="46%" stop-color="#22C55E"/><stop offset="72%" stop-color="#38BDF8"/>
+      <stop offset="100%" stop-color="#A855F7"/>
+    </linearGradient>
+    <radialGradient id="m3g_rb2" cx="40%" cy="35%" r="60%">
+      <stop offset="0%" stop-color="#FFFFFF"/><stop offset="45%" stop-color="#FEF08A" stop-opacity="0.75"/><stop offset="100%" stop-color="#A855F7" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <circle cx="45" cy="45" r="36" fill="url(#m3g_rb1)" stroke="#FFFFFF" stroke-width="3"/>
+  <polygon points="45,10 55,34 80,45 55,56 45,80 35,56 10,45 35,34" fill="rgba(255,255,255,0.42)" stroke="#FFFFFF" stroke-width="1.5"/>
+  <polygon points="45,18 65,45 45,72 25,45" fill="url(#m3g_rb2)"/>
+  <circle cx="45" cy="45" r="12" fill="#FFFFFF" opacity="0.94"/>
+  <path d="M26 20 L28 25 L33 27 L28 29 L26 34 L24 29 L19 27 L24 25 Z" fill="#FFFFFF"/>
+  <path d="M64 56 L66 60 L70 62 L66 64 L64 68 L62 64 L58 62 L62 60 Z" fill="#FEF08A"/></svg>`;
+
   const M3_SCENES = [
     { id: "palace", label: "👑 Cung Điện Hoàng Gia" },
     { id: "crystal", label: "🌌 Hang Pha Lê Đêm" },
@@ -85,24 +182,313 @@
     let lvlIdx = 0;
     let themeId = "gems";
     let sceneId = "palace";
-    let grid = [];        // grid[r][c] = { type, power: "" | "bolt" | "bomb", popping: false }
+    let grid = [];        // grid[r][c] = { type, power: "" | "bolt" | "bomb" | "prism", popping, fresh, shaking }
     let paletteItems = [];
     let selected = null;  // { r, c }
     let hintPair = [];
     let score = 0;
     let combo = 0;
+    let maxCombo = 0;
+    let fever = 0;        // 0..100
+    let feverUntil = 0;   // performance.now() timestamp
+    let hammers = 3;      // Búa Pha Lê đập vỡ bất kỳ viên nào!
+    let hammerArmed = false;
     let locked = false;
     let won = false;
     let cheerMsg = "";
     let timers = [];
+    let destroyed = false;
+
+    // 60fps Particle, Lightning, Shockwave & Floating Text FX Engine (Overlay Canvas)
+    const fx = {
+      particles: [],
+      rings: [],
+      beams: [],
+      popups: [],
+      ambient: [],
+      raf: 0,
+      canvas: null,
+      ctx: null,
+      w: 0,
+      h: 0,
+      shakeUntil: 0,
+      shakeMag: 0
+    };
 
     const cfg = () => M3_LEVELS[Math.max(0, Math.min(lvlIdx, M3_LEVELS.length - 1))];
-    const pushTimer = (fn, ms) => { const id = setTimeout(fn, ms); timers.push(id); return id; };
+    const isFever = () => performance.now() < feverUntil;
+    const pushTimer = (fn, ms) => { const id = setTimeout(() => { if (!destroyed) fn(); }, ms); timers.push(id); return id; };
     const clearAllTimers = () => { timers.forEach(clearTimeout); timers = []; };
+
+    function gemColor(type) {
+      if (type < 0) return "#FDE047";
+      const g = ROYAL_GEMS[type % ROYAL_GEMS.length];
+      return g ? g.color : TILE_COLORS[type % TILE_COLORS.length];
+    }
+
+    function cellCenter(r, c) {
+      const sz = cfg().size;
+      const pad = 12;
+      const bw = Math.max(120, fx.w - pad * 2);
+      const bh = Math.max(120, fx.h - pad * 2);
+      return {
+        x: pad + ((c + 0.5) / sz) * bw,
+        y: pad + ((r + 0.5) / sz) * bh
+      };
+    }
+
+    function triggerShake(mag, durMs) {
+      fx.shakeMag = Math.max(fx.shakeMag, mag || 6);
+      fx.shakeUntil = Math.max(fx.shakeUntil, performance.now() + (durMs || 260));
+    }
+
+    function spawnCrystalBurst(r, c, color, count) {
+      const pt = cellCenter(r, c);
+      const n = count || 12;
+      for (let i = 0; i < n; i++) {
+        const ang = (Math.PI * 2 * i) / n + (Math.random() - 0.5) * 0.5;
+        const spd = 2.1 + Math.random() * 4.8;
+        fx.particles.push({
+          x: pt.x + (Math.random() - 0.5) * 14,
+          y: pt.y + (Math.random() - 0.5) * 14,
+          vx: Math.cos(ang) * spd,
+          vy: Math.sin(ang) * spd - 1.6,
+          sz: 4 + Math.random() * 6.5,
+          rot: Math.random() * Math.PI * 2,
+          vrot: (Math.random() - 0.5) * 0.34,
+          col: i % 3 === 0 ? "#FFFFFF" : (i % 4 === 1 ? "#FEF08A" : color),
+          shape: i % 2 === 0 ? "diamond" : "shard",
+          life: 1,
+          decay: 0.024 + Math.random() * 0.02
+        });
+      }
+    }
+
+    function spawnRing(r, c, color, maxR, width) {
+      const pt = cellCenter(r, c);
+      fx.rings.push({
+        x: pt.x, y: pt.y,
+        r: 8, maxR: maxR || 95,
+        col: color || "#FEF08A",
+        width: width || 5,
+        life: 1
+      });
+    }
+
+    function spawnBeam(x1, y1, x2, y2, color, rainbow) {
+      fx.beams.push({ x1, y1, x2, y2, col: color || "#38BDF8", rainbow: !!rainbow, life: 1 });
+    }
+
+    function spawnPopup(r, c, text, color, scale) {
+      const pt = cellCenter(r, c);
+      fx.popups.push({
+        x: Math.max(66, Math.min(fx.w - 66, pt.x)),
+        y: Math.max(36, pt.y),
+        text,
+        col: color || "#FEF08A",
+        scale: scale || 1,
+        life: 1
+      });
+    }
+
+    function syncFxCanvas() {
+      const wrap = container.querySelector(".m3-board-wrap");
+      const cv = container.querySelector("#m3-fx-canvas");
+      if (!wrap || !cv) return;
+      const rect = wrap.getBoundingClientRect();
+      if (rect.width < 10 || rect.height < 10) return;
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const nw = Math.round(rect.width);
+      const nh = Math.round(rect.height);
+      if (fx.canvas !== cv || fx.w !== nw || fx.h !== nh) {
+        fx.canvas = cv;
+        fx.ctx = cv.getContext("2d");
+        fx.w = nw;
+        fx.h = nh;
+        cv.width = Math.round(nw * dpr);
+        cv.height = Math.round(nh * dpr);
+        fx.ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+    }
+
+    function fxLoop() {
+      if (destroyed) return;
+      fx.raf = requestAnimationFrame(fxLoop);
+      syncFxCanvas();
+      const ctx = fx.ctx;
+      if (!ctx || fx.w < 10) return;
+      const now = performance.now();
+
+      // Fever timer live HUD sync
+      const stage = container.querySelector(".fg-stage-card.is-match3");
+      const feverActive = now < feverUntil;
+      if (stage) {
+        stage.classList.toggle("is-fever-mode", feverActive);
+        if (now < fx.shakeUntil) {
+          const sx = (Math.random() - 0.5) * fx.shakeMag;
+          const sy = (Math.random() - 0.5) * fx.shakeMag;
+          const bw = container.querySelector(".m3-board-wrap");
+          if (bw) bw.style.transform = `translate(${sx.toFixed(1)}px, ${sy.toFixed(1)}px)`;
+        } else {
+          fx.shakeMag = 0;
+          const bw = container.querySelector(".m3-board-wrap");
+          if (bw && bw.style.transform) bw.style.transform = "";
+        }
+      }
+      if (feverActive) {
+        const rem = Math.max(0, (feverUntil - now) / 10000);
+        const fFill = container.querySelector("#m3-fever-fill");
+        const fLbl = container.querySelector("#m3-fever-lbl");
+        if (fFill) fFill.style.width = Math.round(rem * 100) + "%";
+        if (fLbl) fLbl.textContent = `🔥 SIÊU BÃO x2! (${Math.ceil((feverUntil - now) / 1000)}s)`;
+      } else if (feverUntil > 0) {
+        feverUntil = 0;
+        fever = 0;
+        updateHud();
+      }
+
+      ctx.clearRect(0, 0, fx.w, fx.h);
+
+      // Ambient royal sparkles
+      if (fx.ambient.length < (feverActive ? 22 : 10) && Math.random() < (feverActive ? 0.35 : 0.14)) {
+        fx.ambient.push({
+          x: Math.random() * fx.w,
+          y: fx.h + 6,
+          vy: -(0.35 + Math.random() * 0.75),
+          sz: 1.8 + Math.random() * 2.8,
+          col: feverActive ? "#FDE047" : "#FFFFFF",
+          a: 0.75
+        });
+      }
+      for (let i = fx.ambient.length - 1; i >= 0; i--) {
+        const sp = fx.ambient[i];
+        sp.y += sp.vy;
+        sp.a -= 0.004;
+        if (sp.a <= 0 || sp.y < -10) { fx.ambient.splice(i, 1); continue; }
+        ctx.save();
+        ctx.globalAlpha = sp.a * 0.65;
+        ctx.fillStyle = sp.col;
+        ctx.beginPath();
+        ctx.arc(sp.x, sp.y, sp.sz, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+      }
+
+      // Beams (⚡ Lightning & 🌈 Rainbow Lasers)
+      for (let i = fx.beams.length - 1; i >= 0; i--) {
+        const b = fx.beams[i];
+        b.life -= 0.055;
+        if (b.life <= 0) { fx.beams.splice(i, 1); continue; }
+        ctx.save();
+        ctx.globalAlpha = Math.min(1, b.life * 1.4);
+        let strokeStyle = b.col;
+        if (b.rainbow) {
+          const grad = ctx.createLinearGradient(b.x1, b.y1, b.x2, b.y2);
+          grad.addColorStop(0, "#F43F5E");
+          grad.addColorStop(0.25, "#FACC15");
+          grad.addColorStop(0.5, "#22C55E");
+          grad.addColorStop(0.75, "#38BDF8");
+          grad.addColorStop(1, "#A855F7");
+          strokeStyle = grad;
+        }
+        ctx.lineCap = "round";
+        ctx.shadowColor = b.rainbow ? "#FEF08A" : b.col;
+        ctx.shadowBlur = 18;
+        ctx.strokeStyle = strokeStyle;
+        ctx.lineWidth = 10 * b.life;
+        ctx.beginPath();
+        ctx.moveTo(b.x1, b.y1);
+        const segs = 6;
+        for (let s = 1; s < segs; s++) {
+          const t = s / segs;
+          const jx = (Math.random() - 0.5) * 14 * b.life;
+          const jy = (Math.random() - 0.5) * 14 * b.life;
+          ctx.lineTo(b.x1 + (b.x2 - b.x1) * t + jx, b.y1 + (b.y2 - b.y1) * t + jy);
+        }
+        ctx.lineTo(b.x2, b.y2);
+        ctx.stroke();
+
+        ctx.strokeStyle = "#FFFFFF";
+        ctx.lineWidth = 3.5 * b.life;
+        ctx.stroke();
+        ctx.restore();
+      }
+
+      // Shockwave rings
+      for (let i = fx.rings.length - 1; i >= 0; i--) {
+        const rg = fx.rings[i];
+        rg.life -= 0.045;
+        rg.r += (rg.maxR - rg.r) * 0.22;
+        if (rg.life <= 0) { fx.rings.splice(i, 1); continue; }
+        ctx.save();
+        ctx.globalAlpha = rg.life;
+        ctx.strokeStyle = rg.col;
+        ctx.shadowColor = rg.col;
+        ctx.shadowBlur = 14;
+        ctx.lineWidth = Math.max(1.5, rg.width * rg.life);
+        ctx.beginPath();
+        ctx.arc(rg.x, rg.y, rg.r, 0, Math.PI * 2);
+        ctx.stroke();
+        ctx.restore();
+      }
+
+      // Crystal shatter shards
+      for (let i = fx.particles.length - 1; i >= 0; i--) {
+        const p = fx.particles[i];
+        p.x += p.vx;
+        p.y += p.vy;
+        p.vy += 0.16;
+        p.vx *= 0.98;
+        p.rot += p.vrot;
+        p.life -= p.decay;
+        if (p.life <= 0) { fx.particles.splice(i, 1); continue; }
+        ctx.save();
+        ctx.globalAlpha = Math.max(0, p.life);
+        ctx.translate(p.x, p.y);
+        ctx.rotate(p.rot);
+        ctx.fillStyle = p.col;
+        ctx.shadowColor = p.col;
+        ctx.shadowBlur = 6;
+        ctx.beginPath();
+        if (p.shape === "diamond") {
+          ctx.moveTo(0, -p.sz);
+          ctx.lineTo(p.sz * 0.65, 0);
+          ctx.lineTo(0, p.sz);
+          ctx.lineTo(-p.sz * 0.65, 0);
+        } else {
+          ctx.moveTo(0, -p.sz);
+          ctx.lineTo(p.sz * 0.85, p.sz * 0.7);
+          ctx.lineTo(-p.sz * 0.75, p.sz * 0.4);
+        }
+        ctx.closePath();
+        ctx.fill();
+        ctx.restore();
+      }
+
+      // Floating score & combo popups
+      for (let i = fx.popups.length - 1; i >= 0; i--) {
+        const pp = fx.popups[i];
+        pp.y -= 1.05;
+        pp.life -= 0.018;
+        if (pp.life <= 0) { fx.popups.splice(i, 1); continue; }
+        ctx.save();
+        ctx.globalAlpha = Math.min(1, pp.life * 1.6);
+        const fs = Math.round(20 * pp.scale * (1 + (1 - pp.life) * 0.15));
+        ctx.font = `900 ${fs}px system-ui, -apple-system, "Segoe UI", sans-serif`;
+        ctx.textAlign = "center";
+        ctx.textBaseline = "middle";
+        ctx.lineWidth = 5;
+        ctx.strokeStyle = "rgba(15, 23, 42, 0.88)";
+        ctx.strokeText(pp.text, pp.x, pp.y);
+        ctx.fillStyle = pp.col;
+        ctx.fillText(pp.text, pp.x, pp.y);
+        ctx.restore();
+      }
+    }
 
     function pickPalette() {
       if (themeId === "gems") {
-        paletteItems = ROYAL_GEMS.map((g, i) => ({ id: "gem_" + i, vi: g.name, en: g.name, gemSvg: g.svg }));
+        paletteItems = ROYAL_GEMS.map((g, i) => ({ id: "gem_" + i, vi: g.name, en: g.name, gemSvg: g.svg, col: g.color }));
         return;
       }
       const pool = S.shuffle(getThemedPool(themeId));
@@ -110,25 +496,27 @@
     }
 
     function createCell(type, power) {
-      return { type, power: power || "", popping: false, fresh: false };
+      return { type, power: power || "", popping: false, fresh: false, shaking: false };
     }
 
     function findMatchGroups(b, sz) {
       const matched = new Set();
       const specials = []; // { r, c, type, power }
+      const hMatched = new Set();
+      const vMatched = new Set();
       // Ngang
       for (let r = 0; r < sz; r++) {
         let c = 0;
         while (c < sz) {
           const cell = b[r][c];
-          if (!cell) { c++; continue; }
+          if (!cell || cell.power === "prism") { c++; continue; }
           let end = c + 1;
-          while (end < sz && b[r][end] && b[r][end].type === cell.type) end++;
+          while (end < sz && b[r][end] && b[r][end].power !== "prism" && b[r][end].type === cell.type) end++;
           const len = end - c;
           if (len >= 3) {
-            for (let k = c; k < end; k++) matched.add(`${r},${k}`);
+            for (let k = c; k < end; k++) { matched.add(`${r},${k}`); hMatched.add(`${r},${k}`); }
             if (len === 4) specials.push({ r, c: c + 1, type: cell.type, power: "bolt" });
-            else if (len >= 5) specials.push({ r, c: c + 2, type: cell.type, power: "bomb" });
+            else if (len >= 5) specials.push({ r, c: c + 2, type: cell.type, power: "prism" });
           }
           c = end;
         }
@@ -138,24 +526,43 @@
         let r = 0;
         while (r < sz) {
           const cell = b[r][c];
-          if (!cell) { r++; continue; }
+          if (!cell || cell.power === "prism") { r++; continue; }
           let end = r + 1;
-          while (end < sz && b[end][c] && b[end][c].type === cell.type) end++;
+          while (end < sz && b[end][c] && b[end][c].power !== "prism" && b[end][c].type === cell.type) end++;
           const len = end - r;
           if (len >= 3) {
-            for (let k = r; k < end; k++) matched.add(`${k},${c}`);
+            for (let k = r; k < end; k++) { matched.add(`${k},${c}`); vMatched.add(`${k},${c}`); }
             if (len === 4) specials.push({ r: r + 1, c, type: cell.type, power: "bolt" });
-            else if (len >= 5) specials.push({ r: r + 2, c, type: cell.type, power: "bomb" });
+            else if (len >= 5) specials.push({ r: r + 2, c, type: cell.type, power: "prism" });
           }
           r = end;
         }
       }
+      // Giao điểm hình chữ L / T -> Bom Pha Lê 3x3!
+      hMatched.forEach((k) => {
+        if (vMatched.has(k)) {
+          const [r, c] = k.split(",").map(Number);
+          if (b[r][c] && !specials.some((sp) => sp.r === r && sp.c === c)) {
+            specials.push({ r, c, type: b[r][c].type, power: "bomb" });
+          }
+        }
+      });
       return { matched, specials };
     }
 
     function findValidMove() {
       const sz = cfg().size;
       const dirs = [[0, 1], [1, 0]];
+      // Nếu có Kim Cương Cầu Vồng -> luôn đổi được với ô cạnh nó!
+      for (let r = 0; r < sz; r++) {
+        for (let c = 0; c < sz; c++) {
+          if (grid[r][c] && grid[r][c].power === "prism") {
+            if (c + 1 < sz) return [[r, c], [r, c + 1]];
+            if (r + 1 < sz) return [[r, c], [r + 1, c]];
+            if (c > 0) return [[r, c], [r, c - 1]];
+          }
+        }
+      }
       for (let r = 0; r < sz; r++) {
         for (let c = 0; c < sz; c++) {
           for (const [dr, dc] of dirs) {
@@ -171,6 +578,272 @@
       return null;
     }
 
+    function chargeFever(amount) {
+      if (isFever()) return;
+      fever = Math.min(100, fever + amount);
+      if (fever >= 100) {
+        feverUntil = performance.now() + 10000;
+        triggerShake(7, 360);
+        const mid = Math.floor(cfg().size / 2);
+        spawnRing(mid, mid, "#FACC15", fx.w * 0.65, 8);
+        spawnPopup(mid, mid, "🔥 SIÊU BÃO x2 ĐIỂM!", "#FEF08A", 1.25);
+        helpers.playUrl(S.SFX("hooray"), true);
+      }
+    }
+
+    function applyGravityAndContinue(expanded, specials) {
+      const sz = cfg().size;
+      expanded.forEach((k) => {
+        const [r, c] = k.split(",").map(Number);
+        grid[r][c] = null;
+      });
+      (specials || []).forEach((sp) => {
+        grid[sp.r][sp.c] = createCell(sp.type, sp.power);
+        spawnRing(sp.r, sp.c, sp.power === "prism" ? "#FDE047" : (sp.power === "bomb" ? "#F97316" : "#38BDF8"), 64, 5);
+      });
+      const typeCnt = cfg().types;
+      for (let c = 0; c < sz; c++) {
+        let writeR = sz - 1;
+        for (let r = sz - 1; r >= 0; r--) {
+          if (grid[r][c]) {
+            grid[writeR][c] = grid[r][c];
+            if (writeR !== r) {
+              grid[writeR][c].fresh = true;
+              grid[r][c] = null;
+            }
+            writeR -= 1;
+          }
+        }
+        for (let r = writeR; r >= 0; r--) {
+          const nc = createCell(Math.floor(Math.random() * typeCnt));
+          nc.fresh = true;
+          grid[r][c] = nc;
+        }
+      }
+
+      if (!won && score >= cfg().target) {
+        won = true;
+        locked = false;
+        hammerArmed = false;
+        S.markLevelDone(helpers.activeId, "kids34_match3_swap", cfg().level);
+        helpers.onPackProgress("kids34_match3_swap", S.doneLevelCount(helpers.activeId, "kids34_match3_swap"), M3_LEVELS.length);
+        helpers.playUrl(S.SFX("hooray"), true);
+        S.speakGuideNow(helpers, helpers.t(`Hoan hô! Hoàn thành xuất sắc cấp ${cfg().level} rồi!`, `Awesome! Level ${cfg().level} cleared!`), "");
+        const mid = Math.floor(sz / 2);
+        spawnRing(mid, mid, "#FDE047", fx.w * 0.7, 9);
+        for (let k = 0; k < 4; k++) spawnCrystalBurst(Math.floor(Math.random() * sz), Math.floor(Math.random() * sz), gemColor(k), 16);
+        updateBoardAndHud();
+        return;
+      }
+      updateBoardAndHud();
+      pushTimer(resolveCascades, 250);
+    }
+
+    function expandPowers(initialSet) {
+      const sz = cfg().size;
+      const expanded = new Set(initialSet);
+      const processed = new Set();
+      const queue = Array.from(initialSet);
+      let hitPower = "";
+
+      while (queue.length) {
+        const k = queue.shift();
+        if (processed.has(k)) continue;
+        processed.add(k);
+        const [r, c] = k.split(",").map(Number);
+        const cell = grid[r][c];
+        if (!cell) continue;
+        if (cell.power === "bolt") {
+          hitPower = hitPower || "bolt";
+          const pL = cellCenter(r, 0), pR = cellCenter(r, sz - 1);
+          const pT = cellCenter(0, c), pB = cellCenter(sz - 1, c);
+          spawnBeam(pL.x - 16, pL.y, pR.x + 16, pR.y, "#38BDF8", false);
+          spawnBeam(pT.x, pT.y - 16, pB.x, pB.y + 16, "#38BDF8", false);
+          spawnRing(r, c, "#38BDF8", 110, 6);
+          for (let i = 0; i < sz; i++) {
+            const k1 = `${r},${i}`, k2 = `${i},${c}`;
+            if (!expanded.has(k1)) { expanded.add(k1); queue.push(k1); }
+            if (!expanded.has(k2)) { expanded.add(k2); queue.push(k2); }
+          }
+        } else if (cell.power === "bomb") {
+          hitPower = "bomb";
+          spawnRing(r, c, "#F97316", 130, 8);
+          spawnRing(r, c, "#FEF08A", 86, 5);
+          for (let dr = -1; dr <= 1; dr++) for (let dc = -1; dc <= 1; dc++) {
+            const nr = r + dr, nc = c + dc;
+            if (nr >= 0 && nr < sz && nc >= 0 && nc < sz) {
+              const nk = `${nr},${nc}`;
+              if (!expanded.has(nk)) { expanded.add(nk); queue.push(nk); }
+            }
+          }
+        } else if (cell.power === "prism") {
+          hitPower = "prism";
+          const targetType = cell.type;
+          const src = cellCenter(r, c);
+          spawnRing(r, c, "#FEF08A", 145, 8);
+          for (let rr = 0; rr < sz; rr++) for (let cc = 0; cc < sz; cc++) {
+            if (grid[rr][cc] && grid[rr][cc].type === targetType) {
+              const dst = cellCenter(rr, cc);
+              spawnBeam(src.x, src.y, dst.x, dst.y, "#FDE047", true);
+              const nk = `${rr},${cc}`;
+              if (!expanded.has(nk)) { expanded.add(nk); queue.push(nk); }
+            }
+          }
+        }
+      }
+      return { expanded, hitPower };
+    }
+
+    function detonateSet(initialSet, specials, customBanner) {
+      const { expanded, hitPower } = expandPowers(initialSet);
+      combo += 1;
+      if (combo > maxCombo) maxCombo = combo;
+      const feverMult = isFever() ? 2 : 1;
+      const comboMult = combo >= 4 ? 4 : (combo === 3 ? 3 : (combo === 2 ? 2 : 1));
+      const pts = expanded.size * comboMult * feverMult;
+      score += pts;
+      chargeFever(expanded.size * 3.5 + (combo >= 2 ? 12 : 0));
+
+      let sumR = 0, sumC = 0;
+      expanded.forEach((k) => {
+        const [r, c] = k.split(",").map(Number);
+        sumR += r; sumC += c;
+        const cell = grid[r][c];
+        if (cell) {
+          cell.popping = true;
+          spawnCrystalBurst(r, c, gemColor(cell.type), hitPower ? 14 : 10);
+        }
+      });
+      const avgR = sumR / Math.max(1, expanded.size);
+      const avgC = sumC / Math.max(1, expanded.size);
+      if (hitPower === "prism") {
+        triggerShake(10, 380);
+        spawnPopup(avgR, avgC, `🌈 QUÉT SẠCH! +${pts}`, "#FEF08A", 1.28);
+      } else if (hitPower === "bomb") {
+        triggerShake(9, 320);
+        spawnPopup(avgR, avgC, `💣 BOM PHA LÊ! +${pts}`, "#FDBA74", 1.2);
+      } else if (hitPower === "bolt") {
+        triggerShake(7, 260);
+        spawnPopup(avgR, avgC, `⚡ SIÊU TIA SÉT! +${pts}`, "#7DD3FC", 1.18);
+      } else if (combo >= 2) {
+        triggerShake(4 + combo, 200);
+        spawnPopup(avgR, avgC, `🔥 COMBO x${combo}! +${pts}`, "#FDE047", 1.15);
+      } else {
+        spawnPopup(avgR, avgC, `+${pts}${feverMult > 1 ? " x2" : ""}`, "#FFFFFF", 1.0);
+      }
+
+      cheerMsg = customBanner || (hitPower === "prism"
+        ? helpers.t(`🌈 KIM CƯƠNG CẦU VỒNG QUÉT SẠCH! +${pts}`, `🌈 RAINBOW PRISM BLAST! +${pts}`)
+        : hitPower
+          ? helpers.t(`💥 SIÊU NỔ PHA LÊ! +${pts}`, `💥 SUPER CRYSTAL BLAST! +${pts}`)
+          : (combo >= 2
+              ? helpers.t(`🔥 COMBO x${combo}! +${pts}${feverMult > 1 ? " (SIÊU BÃO x2!)" : ""}`, `🔥 COMBO x${combo}! +${pts}`)
+              : helpers.t(`✨ Đẹp mắt! +${pts}${feverMult > 1 ? " (x2!)" : ""}`, `✨ Nice! +${pts}`)));
+
+      helpers.playUrl(S.SFX(hitPower ? "boom" : (combo >= 2 ? "star2" : "star1")), true);
+      updateBoardAndHud();
+      pushTimer(() => applyGravityAndContinue(expanded, specials), 270);
+    }
+
+    function resolveCascades() {
+      const sz = cfg().size;
+      const { matched, specials } = findMatchGroups(grid, sz);
+      if (!matched.size) {
+        locked = false;
+        combo = 0;
+        if (!won && !findValidMove()) {
+          cheerMsg = helpers.t("🔀 Tự đảo bàn kim cương cho bé!", "🔀 Auto Shuffling!");
+          updateBoardAndHud();
+          pushTimer(shuffleBoard, 550);
+          return;
+        }
+        updateBoardAndHud();
+        return;
+      }
+      detonateSet(matched, specials, "");
+    }
+
+    function trySwap(r1, c1, r2, c2) {
+      if (locked || won) return;
+      if (Math.abs(r1 - r2) + Math.abs(c1 - c2) !== 1) return;
+      selected = null;
+      hintPair = [];
+      hammerArmed = false;
+
+      const a = grid[r1][c1];
+      const b = grid[r2][c2];
+      if (!a || !b) return;
+
+      // 🌈 ĐẶC BIỆT: Đổi Kim Cương Cầu Vồng với BẤT KỲ viên nào -> Quét sạch toàn bộ màu đó!
+      if (a.power === "prism" || b.power === "prism") {
+        locked = true;
+        combo = 0;
+        const sz = cfg().size;
+        const blast = new Set([`${r1},${c1}`, `${r2},${c2}`]);
+        if (a.power === "prism" && b.power === "prism") {
+          // 2 Kim Cương Cầu Vồng gặp nhau -> QUÉT SẠCH CẢ BÀN!
+          for (let r = 0; r < sz; r++) for (let c = 0; c < sz; c++) blast.add(`${r},${c}`);
+          const src = cellCenter(r1, c1);
+          for (let r = 0; r < sz; r += 2) for (let c = 0; c < sz; c += 2) {
+            const dst = cellCenter(r, c);
+            spawnBeam(src.x, src.y, dst.x, dst.y, "#FEF08A", true);
+          }
+          detonateSet(blast, [], helpers.t("🌈💥 SONG CẦU VỒNG QUÉT SẠCH BÀN!", "🌈💥 DOUBLE PRISM BOARD CLEAR!"));
+        } else {
+          const prismPos = a.power === "prism" ? [r1, c1] : [r2, c2];
+          const other = a.power === "prism" ? b : a;
+          const src = cellCenter(prismPos[0], prismPos[1]);
+          for (let r = 0; r < sz; r++) for (let c = 0; c < sz; c++) {
+            if (grid[r][c] && grid[r][c].type === other.type) {
+              blast.add(`${r},${c}`);
+              const dst = cellCenter(r, c);
+              spawnBeam(src.x, src.y, dst.x, dst.y, gemColor(other.type), true);
+            }
+          }
+          detonateSet(blast, [], helpers.t("🌈 KIM CƯƠNG CẦU VỒNG QUÉT SẠCH MÀU!", "🌈 RAINBOW COLOR BLAST!"));
+        }
+        return;
+      }
+
+      grid[r1][c1] = b;
+      grid[r2][c2] = a;
+
+      const sz = cfg().size;
+      const hasMatch = findMatchGroups(grid, sz).matched.size > 0;
+      if (!hasMatch) {
+        helpers.playUrl(S.SFX("answer_wrong"), true);
+        if (grid[r1][c1]) grid[r1][c1].shaking = true;
+        if (grid[r2][c2]) grid[r2][c2].shaking = true;
+        locked = true;
+        updateBoardAndHud();
+        pushTimer(() => {
+          const back = grid[r1][c1];
+          grid[r1][c1] = grid[r2][c2];
+          grid[r2][c2] = back;
+          if (grid[r1][c1]) grid[r1][c1].shaking = false;
+          if (grid[r2][c2]) grid[r2][c2].shaking = false;
+          locked = false;
+          updateBoardAndHud();
+        }, 230);
+        return;
+      }
+      locked = true;
+      combo = 0;
+      helpers.playUrl(S.SFX("tap"), true);
+      resolveCascades();
+    }
+
+    function useHammerAt(r, c) {
+      if (locked || won || hammers <= 0 || !grid[r][c]) return;
+      hammers -= 1;
+      hammerArmed = false;
+      locked = true;
+      combo = 0;
+      spawnRing(r, c, "#FDE047", 95, 7);
+      triggerShake(8, 260);
+      detonateSet(new Set([`${r},${c}`]), [], helpers.t("🔨 BÚA PHA LÊ ĐẬP TAN!", "🔨 CRYSTAL HAMMER SMASH!"));
+    }
+
     function buildBoard(keepPalette) {
       clearAllTimers();
       if (!keepPalette || !paletteItems.length) pickPalette();
@@ -180,7 +853,6 @@
       for (let r = 0; r < sz; r++) {
         for (let cc = 0; cc < sz; cc++) {
           let t = Math.floor(Math.random() * c.types);
-          // Tránh tạo sẵn bộ 3 ngay lúc mới mở bàn
           for (let tries = 0; tries < 10; tries++) {
             const badH = cc >= 2 && grid[r][cc - 1].type === t && grid[r][cc - 2].type === t;
             const badV = r >= 2 && grid[r - 1][cc].type === t && grid[r - 2][cc].type === t;
@@ -191,156 +863,146 @@
         }
       }
       if (!findValidMove()) {
-        // Đảm bảo luôn có ít nhất 1 nước đi hợp lệ
         grid[0][0].type = 0; grid[0][1].type = 0; grid[1][2].type = 0;
       }
       selected = null;
       hintPair = [];
       score = 0;
       combo = 0;
+      maxCombo = 0;
+      fever = 0;
+      feverUntil = 0;
+      hammers = 3;
+      hammerArmed = false;
       locked = false;
       won = false;
       cheerMsg = "";
-      draw();
+      renderShell();
     }
 
     function shuffleBoard() {
+      if (locked || won) return;
       const sz = cfg().size;
       const flat = [];
       for (let r = 0; r < sz; r++) for (let c = 0; c < sz; c++) if (grid[r][c]) flat.push(grid[r][c]);
       const sh = S.shuffle(flat);
       let idx = 0;
-      for (let r = 0; r < sz; r++) for (let c = 0; c < sz; c++) grid[r][c] = sh[idx++];
+      for (let r = 0; r < sz; r++) for (let c = 0; c < sz; c++) {
+        grid[r][c] = sh[idx++];
+        if (grid[r][c]) grid[r][c].fresh = true;
+      }
       if (!findValidMove()) { grid[0][0].type = 0; grid[0][1].type = 0; grid[1][2].type = 0; }
       helpers.playUrl(S.SFX("cards"), true);
       hintPair = [];
-      draw();
+      const mid = Math.floor(sz / 2);
+      spawnRing(mid, mid, "#C084FC", 130, 6);
+      spawnPopup(mid, mid, "🔀 ĐẢO BÀN!", "#E9D5FF", 1.15);
+      updateBoardAndHud();
     }
 
-    function resolveCascades() {
+    function buildCellsHtml() {
+      const { assetUrl } = helpers;
       const sz = cfg().size;
-      const { matched, specials } = findMatchGroups(grid, sz);
-      if (!matched.size) {
-        locked = false;
-        combo = 0;
-        if (!won && !findValidMove()) {
-          cheerMsg = helpers.t("🔀 Tự đảo bàn cho bé!", "🔀 Auto Shuffling!");
-          draw();
-          pushTimer(shuffleBoard, 550);
-          return;
+      const hintSet = new Set(hintPair.map(([r, cc]) => `${r},${cc}`));
+      let cellsHtml = "";
+      for (let r = 0; r < sz; r++) {
+        for (let cc = 0; cc < sz; cc++) {
+          const cell = grid[r][cc];
+          const it = cell ? (paletteItems[cell.type] || paletteItems[0]) : null;
+          const col = cell ? gemColor(cell.type) : "#CBD5E1";
+          const isSel = selected && selected.r === r && selected.c === cc;
+          const isHint = hintSet.has(`${r},${cc}`);
+          const cls = [
+            "m3-tile",
+            themeId === "gems" ? "is-gem-tile" : "",
+            isSel ? "is-selected" : "",
+            isHint ? "is-hint" : "",
+            cell && cell.popping ? "is-pop" : "",
+            cell && cell.fresh ? "is-fresh" : "",
+            cell && cell.shaking ? "is-shake" : "",
+            cell && cell.power ? ("is-power-" + cell.power) : ""
+          ].filter(Boolean).join(" ");
+          const media = !cell
+            ? ""
+            : (cell.power === "prism"
+                ? RAINBOW_PRISM_SVG
+                : (it ? (it.gemSvg ? it.gemSvg : `<img src="${assetUrl(it.img)}" alt="">`) : ""));
+          cellsHtml += `<button class="${cls}" style="--tc:${col}" data-m3-r="${r}" data-m3-c="${cc}">
+            ${media}
+            ${cell && cell.power === "bolt" ? `<span class="m3-pwr-badge is-bolt">⚡</span>` : ""}
+            ${cell && cell.power === "bomb" ? `<span class="m3-pwr-badge is-bomb">💣</span>` : ""}
+            ${cell && cell.power === "prism" ? `<span class="m3-pwr-badge is-prism">🌈</span>` : ""}
+          </button>`;
         }
-        draw();
-        return;
+      }
+      return cellsHtml;
+    }
+
+    function updateHud() {
+      const { t, esc } = helpers;
+      const c = cfg();
+      const pct = Math.min(100, Math.round((score / Math.max(1, c.target)) * 100));
+      const scoreEl = container.querySelector("#m3-score-badge");
+      if (scoreEl) scoreEl.textContent = `⭐ ${score}/${c.target}`;
+      const goalTxt = container.querySelector("#m3-goal-txt");
+      if (goalTxt) goalTxt.textContent = `${t("Mục tiêu:", "Goal:")} ${pct}%`;
+      const goalFill = container.querySelector("#m3-goal-fill");
+      if (goalFill) goalFill.style.width = pct + "%";
+
+      const fFill = container.querySelector("#m3-fever-fill");
+      const fLbl = container.querySelector("#m3-fever-lbl");
+      if (!isFever()) {
+        if (fFill) fFill.style.width = Math.round(fever) + "%";
+        if (fLbl) fLbl.textContent = `🔥 ${t("Siêu bão x2:", "Fever x2:")} ${Math.round(fever)}%`;
       }
 
-      // Kích hoạt sức mạnh ⚡ Tia Sét & 💣 Bom 3x3 nếu nằm trong cụm nổ!
-      const expanded = new Set(matched);
-      let hitPower = false;
-      matched.forEach((k) => {
-        const [r, c] = k.split(",").map(Number);
-        const cell = grid[r][c];
-        if (!cell) return;
-        if (cell.power === "bolt") {
-          hitPower = true;
-          for (let i = 0; i < sz; i++) { expanded.add(`${r},${i}`); expanded.add(`${i},${c}`); }
-        } else if (cell.power === "bomb") {
-          hitPower = true;
-          for (let dr = -1; dr <= 1; dr++) for (let dc = -1; dc <= 1; dc++) {
-            const nr = r + dr, nc = c + dc;
-            if (nr >= 0 && nr < sz && nc >= 0 && nc < sz) expanded.add(`${nr},${nc}`);
-          }
-        }
-      });
-
-      combo += 1;
-      const pts = expanded.size * (combo >= 3 ? 3 : (combo === 2 ? 2 : 1));
-      score += pts;
-      expanded.forEach((k) => {
-        const [r, c] = k.split(",").map(Number);
-        if (grid[r][c]) grid[r][c].popping = true;
-      });
-      cheerMsg = hitPower
-        ? helpers.t(`💥 SIÊU NỔ SỨC MẠNH! +${pts}`, `💥 SUPER BLAST! +${pts}`)
-        : (combo >= 2 ? helpers.t(`🔥 COMBO x${combo}! +${pts}`, `🔥 COMBO x${combo}! +${pts}`) : helpers.t(`✨ Tuyệt vời! +${pts}`, `✨ Nice! +${pts}`));
-
-      helpers.playUrl(S.SFX(hitPower ? "boom" : (combo >= 2 ? "star2" : "star1")), true);
-      draw();
-
-      pushTimer(() => {
-        // Xóa ô nổ & đặt ô sức mạnh mới (nếu ghép 4 hoặc 5)
-        expanded.forEach((k) => {
-          const [r, c] = k.split(",").map(Number);
-          grid[r][c] = null;
-        });
-        specials.forEach((sp) => {
-          grid[sp.r][sp.c] = createCell(sp.type, sp.power);
-        });
-        // Rơi trọng lực từ trên xuống + sinh ô mới
-        const typeCnt = cfg().types;
-        for (let c = 0; c < sz; c++) {
-          let writeR = sz - 1;
-          for (let r = sz - 1; r >= 0; r--) {
-            if (grid[r][c]) {
-              grid[writeR][c] = grid[r][c];
-              if (writeR !== r) grid[r][c] = null;
-              writeR -= 1;
-            }
-          }
-          for (let r = writeR; r >= 0; r--) {
-            const nc = createCell(Math.floor(Math.random() * typeCnt));
-            nc.fresh = true;
-            grid[r][c] = nc;
-          }
-        }
-
-        if (!won && score >= cfg().target) {
-          won = true;
-          locked = false;
-          S.markLevelDone(helpers.activeId, "kids34_match3_swap", cfg().level);
-          helpers.onPackProgress("kids34_match3_swap", S.doneLevelCount(helpers.activeId, "kids34_match3_swap"), M3_LEVELS.length);
-          helpers.playUrl(S.SFX("hooray"), true);
-          S.speakGuideNow(helpers, helpers.t(`Hoan hô! Hoàn thành xuất sắc cấp ${cfg().level} rồi!`, `Awesome! Level ${cfg().level} cleared!`), "");
-          draw();
-          return;
-        }
-        draw();
-        pushTimer(resolveCascades, 260);
-      }, 280);
-    }
-
-    function trySwap(r1, c1, r2, c2) {
-      if (locked || won) return;
-      if (Math.abs(r1 - r2) + Math.abs(c1 - c2) !== 1) return;
-      selected = null;
-      hintPair = [];
-      const tmp = grid[r1][c1];
-      grid[r1][c1] = grid[r2][c2];
-      grid[r2][c2] = tmp;
-
-      const sz = cfg().size;
-      const hasMatch = findMatchGroups(grid, sz).matched.size > 0;
-      if (!hasMatch) {
-        // Đổi không tạo bộ 3 -> rung nhẹ rồi hoàn lại
-        helpers.playUrl(S.SFX("answer_wrong"), true);
-        locked = true;
-        draw();
-        pushTimer(() => {
-          const back = grid[r1][c1];
-          grid[r1][c1] = grid[r2][c2];
-          grid[r2][c2] = back;
-          locked = false;
-          draw();
-        }, 220);
-        return;
+      const hamBtn = container.querySelector('[data-m3-act="hammer"]');
+      if (hamBtn) {
+        hamBtn.classList.toggle("is-armed", hammerArmed);
+        hamBtn.disabled = hammers <= 0;
+        hamBtn.textContent = `🔨 ${t("Búa", "Hammer")} (${hammers})`;
       }
-      locked = true;
-      combo = 0;
-      helpers.playUrl(S.SFX("tap"), true);
-      resolveCascades();
+
+      const cheerEl = container.querySelector("#m3-cheer-slot");
+      if (cheerEl) {
+        cheerEl.innerHTML = cheerMsg ? `<div class="fg-cheer-pill">${esc(cheerMsg)}</div>` : "";
+      }
+
+      const boardWrap = container.querySelector(".m3-board-wrap");
+      if (boardWrap) boardWrap.classList.toggle("is-hammer-mode", hammerArmed);
+
+      const bar = document.querySelector(".ks-progress i");
+      if (bar) bar.style.width = pct + "%";
     }
 
-    function draw() {
-      const { t, esc, assetUrl, activeId } = helpers;
+    function updateBoardAndHud() {
+      const board = container.querySelector("#m3-board");
+      if (!board) { renderShell(); return; }
+      board.innerHTML = buildCellsHtml();
+      // Reset fresh flags after rendering so next interaction doesn't replay drop animation
+      const sz = cfg().size;
+      for (let r = 0; r < sz; r++) for (let c = 0; c < sz; c++) if (grid[r][c]) grid[r][c].fresh = false;
+
+      const ovSlot = container.querySelector("#m3-win-slot");
+      if (ovSlot) {
+        const { t, esc } = helpers;
+        const c = cfg();
+        const hasNext = lvlIdx < M3_LEVELS.length - 1;
+        ovSlot.innerHTML = won ? `<div class="k34-overlay">
+          <div class="k34-overlay-stars">★★★</div>
+          <h2>💎 ${esc(t("Tuyệt đỉnh! Vượt qua " + c.vi + "!", "Awesome! Level Cleared!"))}</h2>
+          <p>${esc(t("Điểm đạt được: ", "Score: "))}${score} ⭐ · ${esc(t("Combo đỉnh nhất: ", "Best Combo: "))}x${Math.max(1, maxCombo)} 🔥</p>
+          <div class="k34-top-group">
+            <button class="k34-btn" data-m3-act="restart">🔄 ${esc(t("Chơi lại", "Replay"))}</button>
+            ${hasNext ? `<button class="k34-btn is-primary" data-m3-act="next-lvl">${esc(t("Cấp độ tiếp theo ➡️", "Next Level ➡️"))}</button>` : ""}
+          </div>
+        </div>` : "";
+      }
+      updateHud();
+    }
+
+    function renderShell() {
+      const { t, esc, activeId } = helpers;
       const c = cfg();
       const sz = c.size;
       const pct = Math.min(100, Math.round((score / Math.max(1, c.target)) * 100));
@@ -356,51 +1018,15 @@
       ].map(([k, lbl]) => `<button class="fg-theme-pill${themeId === k ? " is-active" : ""}" data-m3-theme="${k}">${lbl}</button>`).join("");
       const scenes = M3_SCENES.map((sc) => `<button class="fg-theme-pill${sceneId === sc.id ? " is-active" : ""}" data-m3-scene="${sc.id}">${sc.label}</button>`).join("");
 
-      const hintSet = new Set(hintPair.map(([r, cc]) => `${r},${cc}`));
-      let cellsHtml = "";
-      for (let r = 0; r < sz; r++) {
-        for (let cc = 0; cc < sz; cc++) {
-          const cell = grid[r][cc];
-          const it = cell ? (paletteItems[cell.type] || paletteItems[0]) : null;
-          const col = cell ? TILE_COLORS[cell.type % TILE_COLORS.length] : "#CBD5E1";
-          const isSel = selected && selected.r === r && selected.c === cc;
-          const isHint = hintSet.has(`${r},${cc}`);
-          const cls = [
-            "m3-tile",
-            themeId === "gems" ? "is-gem-tile" : "",
-            isSel ? "is-selected" : "",
-            isHint ? "is-hint" : "",
-            cell && cell.popping ? "is-pop" : "",
-            cell && cell.fresh ? "is-fresh" : "",
-            cell && cell.power ? ("is-power-" + cell.power) : ""
-          ].filter(Boolean).join(" ");
-          cellsHtml += `<button class="${cls}" style="--tc:${col}" data-m3-r="${r}" data-m3-c="${cc}">
-            ${it ? (it.gemSvg ? it.gemSvg : `<img src="${assetUrl(it.img)}" alt="">`) : ""}
-            ${cell && cell.power === "bolt" ? `<span class="m3-pwr-badge">⚡</span>` : ""}
-            ${cell && cell.power === "bomb" ? `<span class="m3-pwr-badge">💣</span>` : ""}
-          </button>`;
-        }
-      }
-
-      const hasNext = lvlIdx < M3_LEVELS.length - 1;
-      const overlay = won ? `<div class="k34-overlay">
-        <div class="k34-overlay-stars">★★★</div>
-        <h2>💎 ${esc(t("Tuyệt đỉnh! Vượt qua " + c.vi + "!", "Awesome! Level Cleared!"))}</h2>
-        <p>${esc(t("Điểm đạt được: ", "Score: "))}${score} ⭐</p>
-        <div class="k34-top-group">
-          <button class="k34-btn" data-m3-act="restart">🔄 ${esc(t("Chơi lại", "Replay"))}</button>
-          ${hasNext ? `<button class="k34-btn is-primary" data-m3-act="next-lvl">${esc(t("Cấp độ tiếp theo ➡️", "Next Level ➡️"))}</button>` : ""}
-        </div>
-      </div>` : "";
-
       container.innerHTML = `<div class="k34-shell">
         <div class="k34-topbar">
           <div class="k34-top-group">
             <span class="k34-badge">💎 ${esc(t(c.vi, c.en))}</span>
-            <span class="k34-badge is-gold">⭐ ${score}/${c.target}</span>
+            <span class="k34-badge is-gold" id="m3-score-badge">⭐ ${score}/${c.target}</span>
             <div class="tm-levels">${lvlBtns}</div>
           </div>
           <div class="k34-top-group">
+            <button class="k34-btn m3-hammer-btn${hammerArmed ? " is-armed" : ""}" data-m3-act="hammer" ${hammers <= 0 ? "disabled" : ""} title="${esc(t("Đập vỡ ngay 1 viên kim cương bất kỳ!", "Smash any jewel!"))}">🔨 ${esc(t("Búa", "Hammer"))} (${hammers})</button>
             <button class="k34-btn" data-m3-act="hint">💡 ${esc(t("Gợi ý", "Hint"))}</button>
             <button class="k34-btn" data-m3-act="shuffle">🔀 ${esc(t("Đảo bàn", "Shuffle"))}</button>
             ${fgBgmHtml("data-m3-act", helpers)}
@@ -408,33 +1034,39 @@
           </div>
         </div>
 
-        <div class="fg-stage-card is-match3 is-v15-3d m3-scene-${sceneId}" style="--v15-bg:url('${helpers.assetUrl("/app/ui/scenes/bg_match3_palace_v15.jpg")}')">
+        <div class="fg-stage-card is-match3 is-v15-3d is-v16-royal m3-scene-${sceneId}" style="--v15-bg:url('${helpers.assetUrl("/app/ui/scenes/bg_match3_palace_v15.jpg")}')">
           <div class="fg-subbar">
             <div class="fg-theme-row">${themes}</div>
             <div class="fg-theme-row">${scenes}</div>
-            <div class="fg-goal-bar"><span>${esc(t("Mục tiêu:", "Goal:"))} ${pct}%</span><div><i style="width:${pct}%"></i></div></div>
+            <div class="m3-meters-row">
+              <div class="fg-goal-bar"><span id="m3-goal-txt">${esc(t("Mục tiêu:", "Goal:"))} ${pct}%</span><div><i id="m3-goal-fill" style="width:${pct}%"></i></div></div>
+              <div class="fg-goal-bar is-fever-bar"><span id="m3-fever-lbl">🔥 ${esc(t("Siêu bão x2:", "Fever x2:"))} ${Math.round(fever)}%</span><div><i id="m3-fever-fill" style="width:${Math.round(fever)}%"></i></div></div>
+            </div>
           </div>
-          ${cheerMsg ? `<div class="fg-cheer-pill">${esc(cheerMsg)}</div>` : ""}
-          <div class="m3-board" id="m3-board" style="--m3-sz:${sz}">${cellsHtml}</div>
-          <p class="fg-foot-tip">✨ ${esc(t("Chạm hoặc vuốt đổi chỗ 2 hình cạnh nhau tạo hàng 3, 4 (⚡ Tia Sét) hoặc 5 (💣 Bom)!", "Tap or swipe 2 adjacent tiles to match 3, 4 (⚡ Zap) or 5 (💣 Bomb)!"))}</p>
-          ${overlay}
+          <div id="m3-cheer-slot" class="m3-cheer-slot">${cheerMsg ? `<div class="fg-cheer-pill">${esc(cheerMsg)}</div>` : ""}</div>
+          <div class="m3-board-wrap${hammerArmed ? " is-hammer-mode" : ""}">
+            <div class="m3-board" id="m3-board" style="--m3-sz:${sz}">${buildCellsHtml()}</div>
+            <canvas class="m3-fx-canvas" id="m3-fx-canvas"></canvas>
+          </div>
+          <p class="fg-foot-tip">✨ ${esc(t("Ghép 4 tạo ⚡ Tia Sét · Ghép chữ L/T tạo 💣 Bom 3×3 · Ghép 5 tạo 🌈 Cầu Vồng quét sạch 1 màu · Dùng 🔨 Búa đập viên khó!", "Match 4 = ⚡ Bolt · L/T = 💣 Bomb · Match 5 = 🌈 Rainbow Prism · Use 🔨 Hammer to smash!"))}</p>
+          <div id="m3-win-slot"></div>
         </div>
       </div>`;
 
-      // Hỗ trợ vuốt (swipe) siêu mượt trên cả máy tính, iPad & điện thoại!
+      // Vuốt (swipe) siêu mượt trên PC, iPad & điện thoại
       const board = container.querySelector("#m3-board");
       if (board) {
         let dragStart = null;
         board.onpointerdown = (ev) => {
           const btn = ev.target.closest("[data-m3-r]");
-          if (!btn || locked || won) return;
+          if (!btn || locked || won || hammerArmed) return;
           dragStart = { r: Number(btn.dataset.m3R), c: Number(btn.dataset.m3C), x: ev.clientX, y: ev.clientY };
         };
         board.onpointermove = (ev) => {
           if (!dragStart || locked || won) return;
           const dx = ev.clientX - dragStart.x;
           const dy = ev.clientY - dragStart.y;
-          if (Math.hypot(dx, dy) < 26) return;
+          if (Math.hypot(dx, dy) < 24) return;
           const dr = Math.abs(dy) > Math.abs(dx) ? (dy > 0 ? 1 : -1) : 0;
           const dc = Math.abs(dx) >= Math.abs(dy) ? (dx > 0 ? 1 : -1) : 0;
           const nr = dragStart.r + dr, nc = dragStart.c + dc;
@@ -446,53 +1078,77 @@
         board.onpointercancel = () => { dragStart = null; };
       }
 
-      const bar = document.querySelector(".ks-progress i");
-      if (bar) bar.style.width = pct + "%";
+      fx.canvas = null;
+      syncFxCanvas();
+      updateBoardAndHud();
     }
 
     container.onclick = (ev) => {
       const tile = ev.target.closest("[data-m3-r]");
       if (tile && !locked && !won) {
         const r = Number(tile.dataset.m3R), c = Number(tile.dataset.m3C);
+        if (hammerArmed) {
+          useHammerAt(r, c);
+          return;
+        }
         if (!selected) {
           selected = { r, c };
           helpers.playUrl(S.SFX("tap"), true);
-          draw();
+          updateBoardAndHud();
         } else if (selected.r === r && selected.c === c) {
           selected = null;
-          draw();
+          updateBoardAndHud();
         } else if (Math.abs(selected.r - r) + Math.abs(selected.c - c) === 1) {
           trySwap(selected.r, selected.c, r, c);
         } else {
           selected = { r, c };
           helpers.playUrl(S.SFX("tap"), true);
-          draw();
+          updateBoardAndHud();
         }
         return;
       }
       const lv = ev.target.closest("[data-m3-lvl]");
       if (lv) { lvlIdx = Number(lv.dataset.m3Lvl) || 0; buildBoard(true); return; }
       const scBtn = ev.target.closest("[data-m3-scene]");
-      if (scBtn) { sceneId = scBtn.dataset.m3Scene; draw(); return; }
+      if (scBtn) { sceneId = scBtn.dataset.m3Scene; renderShell(); return; }
       const th = ev.target.closest("[data-m3-theme]");
       if (th) { themeId = th.dataset.m3Theme; buildBoard(false); return; }
       const act = ev.target.closest("[data-m3-act]");
       if (!act) return;
       const a = act.dataset.m3Act;
-      if (a === "bgm-next") { S.nextGameBgm(helpers); draw(); return; }
-      if (a === "bgm-toggle") { S.toggleGameBgm(helpers); draw(); return; }
+      if (a === "bgm-next") { S.nextGameBgm(helpers); renderShell(); return; }
+      if (a === "bgm-toggle") { S.toggleGameBgm(helpers); renderShell(); return; }
+      if (a === "hammer") {
+        if (hammers > 0 && !locked && !won) {
+          hammerArmed = !hammerArmed;
+          selected = null;
+          cheerMsg = hammerArmed
+            ? helpers.t("🔨 Chạm vào 1 viên kim cương bất kỳ để đập vỡ!", "🔨 Tap any jewel to smash it!")
+            : "";
+          helpers.playUrl(S.SFX("tap"), true);
+          updateHud();
+        }
+        return;
+      }
       if (a === "hint") {
         const mv = findValidMove();
-        if (mv) { hintPair = mv; helpers.playUrl(S.SFX("hint"), true); draw(); }
+        if (mv) { hintPair = mv; helpers.playUrl(S.SFX("hint"), true); updateBoardAndHud(); }
       } else if (a === "shuffle") shuffleBoard();
       else if (a === "restart") buildBoard(false);
       else if (a === "next-lvl") { lvlIdx = Math.min(M3_LEVELS.length - 1, lvlIdx + 1); buildBoard(false); }
     };
 
-    S.setCleanup(() => { clearAllTimers(); S.stopGameBgm(); container.onclick = null; });
+    S.setCleanup(() => {
+      destroyed = true;
+      clearAllTimers();
+      if (fx.raf) cancelAnimationFrame(fx.raf);
+      S.stopGameBgm();
+      container.onclick = null;
+    });
     S.startGameBgm(helpers, "arcade");
     buildBoard(false);
-    S.speakGuideNow(helpers, helpers.t("Chào mừng đến với Ghép 3 Kim Cương! Chạm hoặc vuốt đổi chỗ 2 hình cạnh nhau để tạo hàng 3 giống nhau nhé!", "Swap two neighboring pictures to match 3 in a row!"), "m3_start");
+    fxLoop();
+    S.speakGuideNow(helpers, helpers.t("Chào mừng đến với Kim Cương Hoàng Gia! Ghép 4 tạo tia sét, ghép 5 tạo kim cương cầu vồng quét sạch màu nhé!", "Swap neighboring jewels to match 3, 4 for lightning, or 5 for a Rainbow Prism!"), "m3_start");
   }
 
   // =====================================================================
