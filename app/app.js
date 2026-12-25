@@ -1438,7 +1438,7 @@ function viewPlay() {
   return `<section class="screen ks-play" style="--subj-bg:${stageBg}">
     <div class="ks-hud">
       <button class="ks-close" data-act="leave" title="${esc(t("Thoát", "Exit"))}"><img src="${uiAsset("btn_close.svg")}" alt=""></button>
-      <button class="ks-hear" data-act="hear" title="${esc(t("Nghe lại", "Listen"))}"><img src="${uiAsset("btn_sound_bg_blue.svg")}" alt=""></button>
+      <button class="ks-hear" data-act="hear" title="${esc(t("Nghe lại", "Listen"))}"><img src="${uiAsset("btn_sound_bg_blue.svg")}" alt=""><span class="ks-hear-lbl">${esc(t("Nghe lại", "Listen"))}</span></button>
       <div class="ks-progress"><i style="width:${progress}%"></i></div>
       <div class="ks-play-chip">${esc(titleOf(lesson))}</div>
     </div>

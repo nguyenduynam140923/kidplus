@@ -1417,6 +1417,7 @@
       canvas.onpointerdown = (e) => { e.preventDefault(); if (state === "over") { resetGame(); renderShell(); return; } slicing = true; const [x, y] = getPos(e); sliceAt(x, y); };
       canvas.onpointermove = (e) => { if (!slicing && e.buttons === 0 && e.pointerType === "mouse") return; const [x, y] = getPos(e); sliceAt(x, y); };
       canvas.onpointerup = () => { slicing = false; };
+      canvas.onpointercancel = () => { slicing = false; };
       canvas.onpointerleave = () => { slicing = false; };
       syncHud();
     }

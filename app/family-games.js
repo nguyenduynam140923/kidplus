@@ -443,6 +443,7 @@
           if (nr >= 0 && nr < sz && nc >= 0 && nc < sz) trySwap(from.r, from.c, nr, nc);
         };
         board.onpointerup = () => { dragStart = null; };
+        board.onpointercancel = () => { dragStart = null; };
       }
 
       const bar = document.querySelector(".ks-progress i");

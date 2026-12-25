@@ -3093,13 +3093,14 @@ button, a, select, label, [role="button"], .k34-btn, .sg-key, .pr-key, .tm-tile,
 /* GAME B: Classic Onet Pikachu Connect */
 .on-board-outer {
   position: relative;
-  width: min(100%, 740px);
-  padding: calc(100% / (var(--on-cols, 6) + 2) * 0.48);
+  width: min(100%, 720px, calc(var(--on-cols, 6) * 102px), calc((100vh - 245px) * (var(--on-cols, 6) / var(--on-rows, 4))));
+  padding: clamp(12px, 2.2vw, 24px);
   background: rgba(255, 255, 255, 0.6);
   border-radius: 26px;
   border: 4px solid #ffffff;
   box-shadow: inset 0 4px 14px rgba(22, 163, 74, 0.12);
   box-sizing: border-box;
+  margin: 0 auto;
 }
 .on-grid {
   display: grid;
@@ -6542,6 +6543,7 @@ button, a, select, label, [role="button"], .k34-btn, .sg-key, .pr-key, .tm-tile,
 
 /* 4. Đôi găng tay bếp ĐƯA BÁNH TRƯỢT TỪ NGOÀI VÀO TRONG CỬA LÒ NƯỚNG! */
 .ck-oven-real-box.is-door-open .ck-oven-window-slot {
+  overflow: visible !important;
   box-shadow: inset 0 0 28px rgba(251, 146, 60, 0.85), 0 0 22px rgba(251, 146, 60, 0.65);
 }
 .ck-oven-inner-dish.is-sliding-in {
@@ -7148,7 +7150,6 @@ button, a, select, label, [role="button"], .k34-btn, .sg-key, .pr-key, .tm-tile,
   background: rgba(255, 255, 255, 0.86) !important;
   border: 4px solid #fef08a !important;
   border-radius: 22px !important;
-  padding: 10px !important;
   backdrop-filter: blur(6px);
   box-shadow: 0 14px 32px rgba(6, 78, 59, 0.32);
 }
@@ -7290,30 +7291,78 @@ button, a, select, label, [role="button"], .k34-btn, .sg-key, .pr-key, .tm-tile,
     font-size: 11.5px !important;
     margin: 2px 0 0 !important;
   }
-  /* Bếp ăn 3D vừa khít Laptop 1366x768 & iPad ngang 1024x768 */
+  /* Bếp ăn 3D vừa khít Laptop 1366x768, Desktop 1280x800 & iPad ngang — KHÔNG BAO GIỜ CẮT NÚT HAY KỆ GIA VỊ! */
   .ck-real-strip {
     padding: 4px 8px !important;
+    scrollbar-width: thin;
   }
   .ck-real-strip .ck-recipe-tab {
     padding: 4px 9px !important;
     font-size: 12px !important;
   }
   .ck-real-room {
-    min-height: 0 !important;
-    height: calc(100vh - 186px) !important;
-    max-height: 545px !important;
+    min-height: 515px !important;
+    height: auto !important;
+    max-height: none !important;
+    padding: 9px 12px 12px !important;
+    gap: 5px !important;
+  }
+  .ck-real-dish {
+    width: 240px !important;
+    height: 198px !important;
+  }
+  .ck-platter-under {
+    width: 232px !important;
+    height: 178px !important;
+  }
+  .ck-stove-station {
+    min-height: 235px !important;
+  }
+  .ck-stove-cookware {
+    margin-bottom: -54px !important;
+  }
+  .ck-real-stove-under {
+    width: 245px !important;
+    height: 118px !important;
+  }
+  .ck-oven-real-box {
+    width: 278px !important;
+    height: 256px !important;
   }
   .ck-fridge-cabinet {
-    max-height: calc(100vh - 186px) !important;
+    max-height: 580px !important;
     overflow-y: auto !important;
-    padding: 8px !important;
+    padding: 8px 8px 10px 14px !important;
   }
-  .ck-fridge-item {
+  .ck-fridge-shelf .ck-ing-btn {
     padding: 5px 4px !important;
   }
-  .ck-fridge-item img {
+  .ck-fridge-shelf .ck-ing-btn img {
     width: 38px !important;
     height: 38px !important;
+  }
+  /* Mèo Nhại Tiếng (Talking Cat) & Nối Hình Pikachu Onet vừa gọn Laptop 1366x768 */
+  .tc-stage-card {
+    padding: 8px 12px !important;
+    gap: 6px !important;
+  }
+  .tc-canvas {
+    max-height: calc(100vh - 285px) !important;
+    width: auto !important;
+    max-width: 100% !important;
+  }
+  .tc-room-tab {
+    padding: 5px 8px !important;
+  }
+  .tc-room-tab b {
+    font-size: 19px !important;
+  }
+  .fg-stage-card {
+    padding: 10px 14px !important;
+    gap: 6px !important;
+  }
+  .fg-stage-card.is-onet .on-board-outer {
+    width: min(100%, 660px, calc(var(--on-cols, 6) * 96px), calc((100vh - 230px) * (var(--on-cols, 6) / var(--on-rows, 4)))) !important;
   }
 }
 
@@ -7376,13 +7425,105 @@ button, a, select, label, [role="button"], .k34-btn, .sg-key, .pr-key, .tm-tile,
 }
 @media (max-width: 440px) {
   .ks-hear {
-    width: 86px !important;
-    left: 62px !important;
+    width: 82px !important;
+    left: 56px !important;
+    overflow: hidden !important;
+  }
+  .ks-hear img {
+    max-width: 100% !important;
+    height: 24px !important;
   }
   .ks-play-chip {
-    left: 154px !important;
+    left: 146px !important;
     right: 8px !important;
     font-size: 11px !important;
     padding: 3px 8px !important;
+  }
+}
+
+/* =====================================================================
+   KIDPlus V15.1 — BẾP NẤU ĂN SIÊU MƯỢT (KHÔNG KẸT KÉO THẢ · KHÔNG CHE MÓN · KHÔNG CẮT NÚT)
+   ===================================================================== */
+.ck-bistro-shell img {
+  -webkit-user-drag: none;
+  user-select: none;
+}
+.ck-fridge-shelf .ck-ing-btn {
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: manipulation;
+}
+.ck-active-tool {
+  right: -68px !important;
+  top: 4px !important;
+  padding: 5px 8px !important;
+  border-radius: 18px !important;
+  font-size: 10.5px !important;
+  max-width: 118px;
+  text-align: center;
+}
+.ck-active-tool img {
+  width: 38px !important;
+  height: 38px !important;
+}
+.ck-ready-halo {
+  top: -30px !important;
+}
+@media (max-width: 560px) {
+  .ck-active-tool {
+    right: -6px !important;
+    top: -10px !important;
+    max-width: 104px;
+  }
+  .ck-real-room {
+    min-height: 0 !important;
+    height: auto !important;
+    overflow: visible !important;
+  }
+}
+
+/* =====================================================================
+   KIDPlus V15.2 — TOÀN BỘ GAME VUỐT CẢM ỨNG MƯỢT · KHÓA TRÀN KHUNG · NÚT NGHE LẠI RÕ CHỮ
+   ===================================================================== */
+.k34-topbar,
+.k34-top-group,
+.fg-stage-card {
+  max-width: 100%;
+  box-sizing: border-box;
+}
+.k34-top-group {
+  flex-wrap: wrap;
+}
+.v9-canvas,
+.sn-canvas,
+.bk-canvas,
+.sk-canvas,
+.fb-canvas,
+.b2048-board,
+.m3-board {
+  touch-action: none;
+}
+.ks-hear {
+  position: relative;
+}
+.ks-hear-lbl {
+  position: absolute;
+  left: 34px;
+  right: 10px;
+  top: 50%;
+  transform: translateY(-54%);
+  color: #ffffff;
+  font-size: 13px;
+  font-weight: 900;
+  text-align: center;
+  white-space: nowrap;
+  text-shadow: 0 1px 3px rgba(3, 105, 161, 0.72);
+  pointer-events: none;
+}
+@media (max-width: 440px) {
+  .ks-hear-lbl {
+    left: 24px;
+    right: 4px;
+    font-size: 10.5px;
   }
 }
