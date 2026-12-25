@@ -7078,3 +7078,216 @@ button, a, select, label, [role="button"], .k34-btn, .sg-key, .pr-key, .tm-tile,
   border: 5px solid #fef3c7 !important;
   box-shadow: 0 22px 44px rgba(20, 83, 45, 0.35) !important;
 }
+
+/* =====================================================================
+   KIDPlus V13.2 — TỐI ƯU CHUẨN 4 THIẾT BỊ: PC · LAPTOP · IPAD · ĐIỆN THOẠI
+   ===================================================================== */
+
+/* 1. LAPTOP (1366x768) & IPAD NGANG (1024x768): Vừa khít 100% chiều cao, KHÔNG mất nút dưới màn hình! */
+@media (max-height: 820px) and (min-width: 760px) {
+  .screen.ks-play {
+    padding-top: 56px !important;
+  }
+  .ks-hud {
+    height: 52px !important;
+  }
+  .ks-play .play-body {
+    padding-top: 2px !important;
+    padding-bottom: 6px !important;
+  }
+  .k34-shell,
+  .kw-shell.ap-arcade {
+    gap: 5px !important;
+  }
+  .k34-topbar,
+  .kw-topbar {
+    padding: 5px 10px !important;
+    gap: 5px !important;
+    border-radius: 16px !important;
+  }
+  .k34-top-group,
+  .kw-bar-group {
+    gap: 4px !important;
+  }
+  .k34-topbar .k34-btn,
+  .kw-topbar .kw-chip {
+    padding: 4px 9px !important;
+    font-size: 12px !important;
+    min-height: 28px !important;
+  }
+  .k34-topbar .k34-badge {
+    padding: 4px 8px !important;
+    font-size: 12px !important;
+  }
+  .v9-frame-mine,
+  .v9-frame-ocean,
+  .v9-frame-dojo,
+  .v9-frame-mario,
+  .v9-frame-space,
+  .pvz-garden-frame {
+    padding: 7px 10px 8px !important;
+    gap: 5px !important;
+    border-radius: 22px !important;
+    border-width: 4px !important;
+  }
+  .v9-hud-ribbon {
+    padding: 4px 10px !important;
+    gap: 6px !important;
+    border-radius: 14px !important;
+  }
+  .v9-pill {
+    padding: 3px 9px !important;
+    font-size: 12px !important;
+  }
+  .v9-prog-wrap {
+    font-size: 11.5px !important;
+  }
+  .v9-prog-track {
+    height: 10px !important;
+  }
+  .v9-canvas,
+  #pvz-cv {
+    width: auto !important;
+    max-width: 100% !important;
+    max-height: calc(100vh - 242px) !important;
+  }
+  .ap-arc-wrap.v9-frame-space .v9-canvas,
+  .ap-arc-wrap.v9-frame-mario .v9-canvas {
+    max-height: calc(100vh - 270px) !important;
+  }
+  .pvz-seed-bar {
+    padding: 5px 8px !important;
+    margin-bottom: 4px !important;
+    gap: 6px !important;
+  }
+  .pvz-seed-card {
+    padding: 3px 3px !important;
+  }
+  .pvz-seed-art,
+  .pvz-seed-art svg,
+  .pvz-seed-art img {
+    width: 34px !important;
+    height: 32px !important;
+  }
+  .v9-big-cta,
+  .v9-tnt-btn,
+  .v9-str-btn,
+  .v9-nav-btn {
+    padding: 6px 14px !important;
+    font-size: 13.5px !important;
+    border-radius: 14px !important;
+  }
+  .ap-arc-pads {
+    gap: 8px !important;
+  }
+  .ap-ctrl-btn {
+    padding: 8px 18px !important;
+    font-size: 14px !important;
+    border-radius: 16px !important;
+  }
+  .ap-ctrl-btn.is-jump {
+    padding: 9px 26px !important;
+    font-size: 16px !important;
+  }
+  .v9-tip,
+  .ap-arc-tip,
+  .pvz-garden-frame > p {
+    font-size: 11.5px !important;
+    margin: 2px 0 0 !important;
+  }
+  /* Bếp ăn 3D vừa khít Laptop 1366x768 & iPad ngang 1024x768 */
+  .ck-real-strip {
+    padding: 4px 8px !important;
+  }
+  .ck-real-strip .ck-recipe-tab {
+    padding: 4px 9px !important;
+    font-size: 12px !important;
+  }
+  .ck-real-room {
+    min-height: 0 !important;
+    height: calc(100vh - 186px) !important;
+    max-height: 545px !important;
+  }
+  .ck-fridge-cabinet {
+    max-height: calc(100vh - 186px) !important;
+    overflow-y: auto !important;
+    padding: 8px !important;
+  }
+  .ck-fridge-item {
+    padding: 5px 4px !important;
+  }
+  .ck-fridge-item img {
+    width: 38px !important;
+    height: 38px !important;
+  }
+}
+
+/* 2. IPAD DỌC (768x1024): Khay 6 thẻ PvZ nằm gọn 1 hàng cân đối (không rớt lẻ Xẻng Đào!) */
+@media (max-width: 900px) and (min-width: 641px) {
+  .pvz-seed-bar {
+    flex-wrap: nowrap !important;
+    gap: 6px !important;
+    padding: 6px 8px !important;
+  }
+  .pvz-sun-bank {
+    min-width: 52px !important;
+    padding: 5px 6px !important;
+  }
+  .pvz-sun-bank span { font-size: 19px !important; }
+  .pvz-sun-bank b { font-size: 14px !important; }
+  .pvz-seed-deck {
+    flex-wrap: nowrap !important;
+    gap: 4px !important;
+  }
+  .pvz-seed-card {
+    width: 68px !important;
+    padding: 4px 2px !important;
+  }
+  .pvz-seed-art,
+  .pvz-seed-art svg,
+  .pvz-seed-art img {
+    width: 34px !important;
+    height: 32px !important;
+  }
+  .pvz-seed-name { font-size: 9.2px !important; }
+  .pvz-seed-cost { font-size: 9.5px !important; padding: 1px 4px !important; }
+  .pvz-wave-meter {
+    min-width: 84px !important;
+    font-size: 10.5px !important;
+  }
+}
+
+/* 3. ĐIỆN THOẠI NHỎ (360x800 & 390x844): Thanh công cụ gọn hơn, tên game không bị cắt chữ! */
+@media (max-width: 640px) {
+  .k34-topbar,
+  .kw-topbar {
+    padding: 6px 7px !important;
+    gap: 4px !important;
+    border-radius: 16px !important;
+  }
+  .k34-top-group,
+  .kw-bar-group {
+    gap: 4px !important;
+  }
+  .k34-topbar .k34-btn,
+  .kw-topbar .kw-chip {
+    padding: 4px 8px !important;
+    font-size: 11px !important;
+    min-height: 28px !important;
+  }
+  .k34-shell:has(.pvz-seed-bar) .k34-topbar .k34-badge {
+    display: none !important;
+  }
+}
+@media (max-width: 440px) {
+  .ks-hear {
+    width: 86px !important;
+    left: 62px !important;
+  }
+  .ks-play-chip {
+    left: 154px !important;
+    right: 8px !important;
+    font-size: 11px !important;
+    padding: 3px 8px !important;
+  }
+}
