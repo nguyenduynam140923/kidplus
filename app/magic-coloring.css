@@ -1258,6 +1258,305 @@
 }
 @media (max-width: 820px) {
   .mc-brush-styles {
-    grid-template-columns: repeat(6, minmax(0, 1fr)) !important;
+    grid-template-columns: repeat(8, minmax(0, 1fr)) !important;
   }
+}
+
+/* =========================================================
+   XƯỞNG VẼ KỲ DIỆU 3D — V21.0 STUDIO OVERHAUL
+   - 8 Công cụ (thêm Bút Họa Tiết 🌸 + Dán Sticker 🎀)
+   - Nút Tô Thần Kỳ ✨ · 5 Nền tranh · Nhạc phòng vẽ 🎵
+   - Khớp trọn màn hình PC, Laptop 1366x660, iPad & Mobile 390x740
+   ========================================================= */
+.mc-studio-v21 {
+  gap: 8px;
+}
+.mc-studio-v21 .mc-toolbar {
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.97), rgba(240, 249, 255, 0.96));
+  border: 2.5px solid #ffffff;
+  border-radius: 20px;
+  padding: 6px 10px;
+  box-shadow: 0 10px 24px rgba(14, 116, 144, 0.14);
+}
+.mc-pill-btn.is-wand {
+  background: linear-gradient(135deg, #f59e0b, #ec4899);
+  border-color: #fde047;
+  color: #ffffff;
+  box-shadow: 0 4px 14px rgba(236, 72, 153, 0.34);
+  animation: mc-wand-glow 1.7s ease-in-out infinite;
+}
+.mc-pill-btn.is-wand:hover {
+  background: linear-gradient(135deg, #ea580c, #db2777);
+  color: #ffffff;
+  filter: brightness(1.06);
+}
+@keyframes mc-wand-glow {
+  0%, 100% { box-shadow: 0 4px 12px rgba(236, 72, 153, 0.32); transform: scale(1); }
+  50%      { box-shadow: 0 6px 18px rgba(245, 158, 11, 0.56); transform: scale(1.03); }
+}
+
+.mc-pill-btn.is-cry {
+  background: linear-gradient(135deg, #f59e0b, #ea580c);
+  border-color: #fef08a;
+  color: #ffffff;
+}
+.mc-pill-btn.is-stk-cta {
+  background: linear-gradient(135deg, #ec4899, #8b5cf6);
+  border-color: #fbcfe8;
+  color: #ffffff;
+}
+
+/* Hộp 8 công cụ 4x2 siêu gọn & Hộp 16 màu sắc nét */
+.mc-studio-v21 .mc-workspace {
+  grid-template-columns: minmax(0, 1fr) 168px !important;
+}
+.mc-studio-v21 .mc-workspace.has-ref {
+  grid-template-columns: 162px minmax(0, 1fr) 168px !important;
+}
+.mc-studio-v21 .mc-workspace.has-ref.is-ref-zoomed {
+  grid-template-columns: 244px minmax(0, 1fr) 168px !important;
+}
+.mc-studio-v21 .mc-palette-box {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.98), rgba(253, 242, 248, 0.96));
+  border: 2.5px solid #ffffff;
+  border-radius: 22px;
+  padding: 8px 7px;
+  gap: 5px;
+}
+.mc-studio-v21 .mc-brush-styles {
+  grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+  gap: 4px !important;
+}
+.mc-studio-v21 .mc-brush-btn {
+  height: 34px;
+  font-size: 17px;
+  border-radius: 10px;
+}
+.mc-studio-v21 .mc-swatches {
+  grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+  gap: 5px !important;
+}
+.mc-studio-v21 .mc-crayon {
+  width: 36px !important;
+  height: 36px !important;
+}
+
+/* Khung tranh phát sáng vàng lung linh khi hoàn thành & hiệu ứng nhảy múa */
+.mc-studio-v21 .mc-canvas-wrap {
+  border: 6px solid #ffffff;
+  box-shadow: 0 16px 38px rgba(15, 23, 42, 0.18), 0 0 0 2px rgba(56, 189, 248, 0.22);
+  transition: box-shadow 0.35s ease, border-color 0.35s ease;
+}
+.mc-studio-v21 .mc-canvas-wrap.is-complete {
+  border-color: #facc15;
+  box-shadow: 0 0 0 4px rgba(250, 204, 21, 0.45), 0 18px 42px rgba(245, 158, 11, 0.3);
+}
+.mc-studio-v21 .mc-canvas-wrap.is-bounce .mc-canvas-main {
+  animation: mc-happy-hop 0.55s ease;
+}
+@keyframes mc-happy-hop {
+  0%, 100% { transform: scale(1) translateY(0); }
+  35%      { transform: scale(1.04) translateY(-8px); }
+  70%      { transform: scale(0.99) translateY(2px); }
+}
+
+/* Con trỏ Sticker */
+.mc-cursor-sticker {
+  font-size: 40px;
+  line-height: 1;
+  filter: drop-shadow(0 5px 10px rgba(15, 23, 42, 0.3));
+}
+
+/* Thanh chọn 10 Sticker nổi phía trên khung tranh khi bật chế độ Sticker */
+.mc-sticker-bar {
+  position: absolute;
+  top: 10px;
+  left: 50%;
+  transform: translateX(-50%) translateY(-14px);
+  opacity: 0;
+  pointer-events: none;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  background: rgba(255, 255, 255, 0.96);
+  border: 3px solid #f472b6;
+  border-radius: 999px;
+  padding: 5px 12px;
+  box-shadow: 0 12px 28px rgba(236, 72, 153, 0.26);
+  max-width: 95%;
+  transition: opacity 0.2s ease, transform 0.22s ease;
+  cursor: default;
+}
+.mc-sticker-bar.is-show {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translateX(-50%) translateY(0);
+}
+.mc-stk-lbl {
+  font-size: 11.5px;
+  font-weight: 900;
+  color: #9d174d;
+  white-space: nowrap;
+}
+.mc-stk-list {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.mc-stk-list::-webkit-scrollbar { display: none; }
+.mc-stk-chip {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 2px solid #fbcfe8;
+  background: #fff1f7;
+  font-size: 19px;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  flex: 0 0 auto;
+  padding: 0;
+  transition: transform 0.12s ease, border-color 0.12s ease;
+}
+.mc-stk-chip:hover { transform: scale(1.14); }
+.mc-stk-chip.is-active {
+  border-color: #ec4899;
+  background: #fce7f3;
+  box-shadow: 0 0 0 3px rgba(236, 72, 153, 0.34);
+  transform: scale(1.16);
+}
+
+/* Khớp chuẩn Laptop 1366x660 / 1280x620 — toàn bộ thanh công cụ + tranh + dải chọn tranh vừa khít 1 màn hình */
+@media (max-height: 780px) and (min-width: 821px) {
+  .mc-studio-v21 { gap: 6px; }
+  .mc-studio-v21 .mc-toolbar { padding: 5px 9px; }
+  .mc-studio-v21 .mc-pill-btn { padding: 4px 8px; font-size: 12px; }
+  .mc-studio-v21 .mc-canvas-wrap { max-height: calc(100vh - 208px); }
+  .mc-studio-v21 .mc-palette-box { max-height: calc(100vh - 208px); padding: 6px; }
+  .mc-studio-v21 .mc-picker-wrap { padding: 5px 8px; }
+  .mc-studio-v21 .mc-thumb { width: 70px; height: 48px; }
+}
+
+.mc-studio-v21 .mc-win-bar {
+  bottom: 8px;
+  padding: 5px 12px;
+  gap: 7px;
+  flex-wrap: nowrap;
+  max-width: 97%;
+  background: rgba(255, 255, 255, 0.94);
+  backdrop-filter: blur(6px);
+}
+.mc-studio-v21 .mc-win-title {
+  font-size: 15px;
+  white-space: nowrap;
+}
+.mc-studio-v21 .mc-win-next {
+  font-size: 13px;
+  padding: 6px 13px;
+  white-space: nowrap;
+}
+.mc-studio-v21 .mc-ref-lbl {
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Khớp chuẩn Mobile 390x740 — 2 dòng công cụ siêu gọn hiện đủ Tô thần kỳ & Nền tranh, 0px tràn ngang! */
+@media (max-width: 820px) {
+  .mc-studio-v21 { gap: 5px; }
+  .mc-studio-v21 .mc-workspace,
+  .mc-studio-v21 .mc-workspace.has-ref,
+  .mc-studio-v21 .mc-workspace.has-ref.is-ref-zoomed {
+    grid-template-columns: 1fr !important;
+    gap: 5px;
+  }
+  .mc-studio-v21 .mc-toolbar {
+    flex-direction: column;
+    align-items: stretch;
+    flex-wrap: nowrap;
+    overflow: hidden;
+    padding: 5px 7px;
+    gap: 5px;
+    border-radius: 16px;
+  }
+  .mc-studio-v21 .mc-toolbar-left {
+    flex-wrap: nowrap;
+    justify-content: space-between;
+    gap: 5px;
+    width: 100%;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .mc-studio-v21 .mc-toolbar-right {
+    flex-wrap: nowrap;
+    gap: 5px;
+    width: 100%;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .mc-studio-v21 .mc-toolbar-left::-webkit-scrollbar,
+  .mc-studio-v21 .mc-toolbar-right::-webkit-scrollbar { display: none; }
+  .mc-studio-v21 .mc-item-badge { font-size: 13px; padding: 3px 9px; max-width: 145px; flex: 0 0 auto; }
+  .mc-studio-v21 .mc-pct-pill { padding: 3px 8px; font-size: 11.5px; flex: 0 0 auto; }
+  .mc-studio-v21 .mc-pct-bar { width: 34px; }
+  .mc-studio-v21 .mc-pill-btn { padding: 4px 8px; font-size: 11.5px; flex: 0 0 auto; }
+  .mc-studio-v21 .mc-ref-col {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    scrollbar-width: none;
+    gap: 6px;
+  }
+  .mc-studio-v21 .mc-ref-col .mc-ref-card {
+    width: 96px !important;
+    flex: 0 0 auto;
+    overflow: hidden;
+  }
+  .mc-studio-v21 .mc-ref-lbl { font-size: 8.5px !important; }
+  .mc-studio-v21 .mc-ref-col .mc-hint-chip {
+    flex: 1 1 auto;
+    font-size: 11.5px;
+    padding: 6px 9px;
+  }
+  .mc-studio-v21 .mc-canvas-wrap {
+    max-height: 36vh;
+    border-width: 4px;
+    border-radius: 18px;
+  }
+  .mc-studio-v21 .mc-palette-box {
+    flex-direction: column;
+    align-items: stretch;
+    max-height: none;
+    overflow: visible;
+    padding: 5px 7px;
+    border-radius: 16px;
+  }
+  .mc-studio-v21 .mc-palette-title { display: none; }
+  .mc-studio-v21 .mc-brush-styles {
+    display: grid !important;
+    grid-template-columns: repeat(8, minmax(0, 1fr)) !important;
+    width: 100%;
+    gap: 4px !important;
+  }
+  .mc-studio-v21 .mc-brush-btn { width: 100%; height: 32px; font-size: 15px; }
+  .mc-studio-v21 .mc-swatches {
+    display: flex !important;
+    flex-wrap: nowrap !important;
+    overflow-x: auto;
+    scrollbar-width: none;
+    gap: 6px !important;
+    padding: 2px;
+  }
+  .mc-studio-v21 .mc-swatches::-webkit-scrollbar { display: none; }
+  .mc-studio-v21 .mc-crayon { width: 32px !important; height: 32px !important; flex: 0 0 auto; }
+  .mc-stk-lbl { display: none; }
+  .mc-sticker-bar { padding: 4px 8px; top: 6px; }
+  .mc-stk-chip { width: 28px; height: 28px; font-size: 15px; }
+  .mc-studio-v21 .mc-win-bar { padding: 5px 8px; gap: 5px; bottom: 6px; flex-wrap: wrap; }
+  .mc-studio-v21 .mc-win-title { font-size: 12.5px; }
+  .mc-studio-v21 .mc-picker-wrap { padding: 4px 6px; border-radius: 16px; }
+  .mc-studio-v21 .mc-thumb { width: 56px; height: 40px; }
 }

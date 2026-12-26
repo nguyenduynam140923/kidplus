@@ -18,6 +18,59 @@
   const TOPIC_SND = (folder, file) => `/content/flashcards/tu-lieu/sounds/vi/topics/${folder}/${file}.mp3`;
   const BOOK_IMG = (file) => `/content/mythuat/tu-lieu/images/coloring/${file}.svg`;
   const SFX = (file) => `/content/chung/tu-lieu/sounds/effect/${file}.mp3`;
+  const REAL_ANIMAL_MP3 = (f) => `/content/amnhac/tu-lieu/sounds/effect/music/animals/${f}.mp3`;
+  const REAL_MANMADE_MP3 = (f) => `/content/amnhac/tu-lieu/sounds/effect/music/manmade/${f}.mp3`;
+
+  const REAL_CRY_RULES = [
+    { re: /cat|mèo/,            mp3: REAL_ANIMAL_MP3("cat"),             cry: "Meo meo! 🐱" },
+    { re: /dog|puppy|chó|cún/,  mp3: REAL_ANIMAL_MP3("dog"),             cry: "Gâu gâu! 🐶" },
+    { re: /duck|vịt/,           mp3: REAL_ANIMAL_MP3("duck"),            cry: "Quạc quạc! 🦆" },
+    { re: /cow|bò/,             mp3: REAL_ANIMAL_MP3("cow"),             cry: "Ụm bòoo! 🐮" },
+    { re: /pig|lợn|heo/,        mp3: REAL_ANIMAL_MP3("pig"),             cry: "Ủn ỉn! 🐷" },
+    { re: /lion|sư tử/,         mp3: REAL_ANIMAL_MP3("lion"),            cry: "Gầm gừ! 🦁" },
+    { re: /tiger|hổ/,           mp3: REAL_ANIMAL_MP3("tiger"),           cry: "Gầm oai! 🐯" },
+    { re: /elephant|voi/,       mp3: REAL_ANIMAL_MP3("elephant"),        cry: "Ò eeee! 🐘" },
+    { re: /frog|ếch/,           mp3: REAL_ANIMAL_MP3("frog"),            cry: "Ộp ộp! 🐸" },
+    { re: /rooster|chicken|gà/, mp3: REAL_ANIMAL_MP3("rooster"),         cry: "Ò ó o! 🐓" },
+    { re: /bear|panda|gấu/,     mp3: REAL_ANIMAL_MP3("bear"),            cry: "Gừ ư! 🐻" },
+    { re: /monkey|khỉ/,         mp3: REAL_ANIMAL_MP3("monkey"),          cry: "Khẹc khẹc! 🐵" },
+    { re: /horse|ngựa/,         mp3: REAL_ANIMAL_MP3("horse"),           cry: "Hí hí! 🐴" },
+    { re: /sheep|cừu/,          mp3: REAL_ANIMAL_MP3("sheep"),           cry: "Be be! 🐑" },
+    { re: /dolphin|cá heo/,     mp3: REAL_ANIMAL_MP3("dolphin"),         cry: "Chít chít! 🐬" },
+    { re: /whale|cá voi/,       mp3: REAL_ANIMAL_MP3("whale"),           cry: "Ù ù đại dương! 🐳" },
+    { re: /owl|cú/,             mp3: REAL_ANIMAL_MP3("owl"),             cry: "Hú hú! 🦉" },
+    { re: /parrot|vẹt/,         mp3: REAL_ANIMAL_MP3("parrot"),          cry: "Xin chào! 🦜" },
+    { re: /bee|ong/,            mp3: REAL_ANIMAL_MP3("bee"),             cry: "Vo ve! 🐝" },
+    { re: /bird|chim|rabbit|thỏ/, mp3: REAL_ANIMAL_MP3("bird"),          cry: "Chíp chíp! 🐦" },
+    { re: /fire|cứu hỏa/,       mp3: REAL_MANMADE_MP3("Fire truck siren"), cry: "Ò í e cứu hỏa! 🚒" },
+    { re: /police|cảnh sát/,    mp3: REAL_MANMADE_MP3("Police car"),     cry: "U í u cảnh sát! 🚓" },
+    { re: /ambulance|cấp cứu/,  mp3: REAL_MANMADE_MP3("Ambulance"),      cry: "Ò í e cấp cứu! 🚑" },
+    { re: /train|tàu hỏa/,      mp3: REAL_MANMADE_MP3("Train horn"),     cry: "Tu tu xình xịch! 🚂" },
+    { re: /helicopter|trực thăng|plane|máy bay|rocket|tên lửa/, mp3: REAL_MANMADE_MP3("Helicopter"), cry: "Vù vù bay cao! ✈️" },
+    { re: /boat|ship|thuyền|tàu thủy/, mp3: REAL_MANMADE_MP3("Boat horn"), cry: "Tu tu ra khơi! ⛵" },
+    { re: /bicycle|xe đạp/,     mp3: REAL_MANMADE_MP3("Bicycle bell"),   cry: "Kính coong! 🚲" },
+    { re: /car|bus|truck|xe|ô tô/, mp3: REAL_MANMADE_MP3("Car horn"),    cry: "Bíp bíp! 🚗" }
+  ];
+
+  function resolveRealCryForItem(item) {
+    const key = `${item && item.id || ""} ${item && item.vi || ""} ${item && item.en || ""}`.toLowerCase();
+    for (const r of REAL_CRY_RULES) {
+      if (r.re.test(key)) return r;
+    }
+    return { mp3: REAL_MANMADE_MP3("Fireworks"), cry: "✨ Đẹp tuyệt vời! 🎨" };
+  }
+
+  const PAPER_THEMES = [
+    { key: "paper",   icon: "📄", vi: "Giấy trắng",  en: "White" },
+    { key: "rainbow", icon: "🌈", vi: "Cầu vồng",    en: "Rainbow" },
+    { key: "night",   icon: "🌌", vi: "Đêm sao",     en: "Starry" },
+    { key: "meadow",  icon: "🌿", vi: "Đồng cỏ",     en: "Meadow" },
+    { key: "gold",    icon: "👑", vi: "Khung vàng",  en: "Gold Frame" }
+  ];
+
+  const STICKER_LIST = ["⭐", "💖", "👑", "🦋", "🌸", "🌈", "☀️", "🐾", "🎀", "🎵"];
+  const PRAISE_WORDS = ["✨ ĐẸP QUÁ!", "🌟 XUẤT SẮC!", "🎨 HỌA SĨ NHÍ!", "💖 TUYỆT VỜI!", "🌈 SIÊU XINH!"];
+  const TOOL_VOICE_KEYS = new Set(["spray", "fill", "watercolor", "marker", "crayon", "glitter"]);
 
   // Tạo tranh tô màu từ kho SVG nét đen chuyên nghiệp của KIDPlus (hỗ trợ chọn 12 màu + gợi ý 4 vùng tô)
   const svgBookItem = (file, vi, en, hintColor, soundRel) => ({
@@ -76,14 +129,16 @@
   // Icon SVG thùng đổ màu sắc nét (tương thích 100% Windows 10/11, iPad, iPhone, Android!)
   const FILL_ICON_SVG = `<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" style="vertical-align:-3px;flex:0 0 auto"><path d="M5 12c-1.8 2.4-1.8 4.8 0 5.6 1.8-.8 1.8-3.2 0-5.6z" fill="#38BDF8" stroke="#0F172A" stroke-width="1.4"/><g transform="rotate(-32 14 12)"><path d="M8.5 7h11l-1.4 11.2c-.2 1.2-1.6 2-4.1 2s-3.9-.8-4.1-2L8.5 7z" fill="#F8FAFC" stroke="#0F172A" stroke-width="1.6" stroke-linejoin="round"/><path d="M9.1 11.5h9.8l-.8 6.7c-.2 1.2-1.6 2-4.1 2s-3.9-.8-4.1-2l-.8-6.7z" fill="#EC4899"/><ellipse cx="14" cy="7" rx="5.5" ry="2" fill="#EC4899" stroke="#0F172A" stroke-width="1.5"/></g></svg>`;
 
-  // 6 kiểu tô màu — Mặc định Bình xịt kim tuyến + Chế độ Chạm tô luôn (1 chạm đổ đầy màu ngay!)
+  // 8 kiểu tô màu & sáng tạo V21.0 — thêm Bút Họa Tiết 🌸 & Dán Sticker 🎀!
   const BRUSH_STYLES = [
     { key: "spray",      icon: "💨",            vi: "Bình xịt kim tuyến", en: "Glitter Spray" },
     { key: "fill",       icon: FILL_ICON_SVG,   vi: "Chạm tô luôn",       en: "Tap to Fill" },
     { key: "watercolor", icon: "🖌️",            vi: "Cọ màu nước",        en: "Watercolor" },
     { key: "marker",     icon: "🖊️",            vi: "Bút dạ mịn",         en: "Marker" },
     { key: "crayon",     icon: "🖍️",            vi: "Bút sáp hạt",        en: "Crayon" },
-    { key: "glitter",    icon: "✨",            vi: "Đũa kim tuyến",      en: "Glitter Wand" }
+    { key: "glitter",    icon: "✨",            vi: "Đũa kim tuyến",      en: "Glitter Wand" },
+    { key: "pattern",    icon: "🌸",            vi: "Bút họa tiết sao",   en: "Pattern Magic" },
+    { key: "sticker",    icon: "🎀",            vi: "Dán Sticker vui",    en: "Sticker Stamp" }
   ];
   const BRUSH_BY_KEY = new Map(BRUSH_STYLES.map((b) => [b.key, b]));
 
@@ -140,6 +195,19 @@
           <rect x="24" y="26" width="9" height="12" rx="2" fill="#CBD5E1" stroke="#1E293B" stroke-width="2.5"/>
           <rect x="33" y="27" width="25" height="10" rx="5" fill="#F59E0B" stroke="#1E293B" stroke-width="2.5"/>
           <rect x="36" y="29.5" width="18" height="2.6" rx="1.3" fill="#FEF08A" opacity="0.75"/>
+        </g>
+      </svg>`;
+    }
+    if (styleKey === "sticker") {
+      const stk = (magicStore && magicStore.selectedSticker) ? magicStore.selectedSticker : "⭐";
+      return `<div class="mc-cursor-sticker">${stk}</div>`;
+    }
+    if (styleKey === "pattern") {
+      return `<svg viewBox="0 0 64 64" width="56" height="56">${defs}
+        <g transform="rotate(-38 32 32)">
+          <rect x="20" y="23" width="34" height="18" rx="6" fill="${fill}" stroke="#1E293B" stroke-width="2.6"/>
+          <circle cx="29" cy="32" r="3.4" fill="#FFFFFF"/><circle cx="38" cy="28" r="2.6" fill="#FEF08A"/><circle cx="44" cy="35" r="3" fill="#FBCFE8"/>
+          <path d="M12 22 L15 29 L22 32 L15 35 L12 42 L9 35 L2 32 L9 29 Z" fill="#FDE047" stroke="#1E293B" stroke-width="2"/>
         </g>
       </svg>`;
     }
@@ -1545,7 +1613,7 @@
   }
 
   let magicStore = Object.assign(
-    { done: {}, hoverPaint: false, hintMode: true, refMode: true, brushScale: 1, selectedColor: "red", brushStyle: "spray" },
+    { done: {}, hoverPaint: false, hintMode: true, refMode: true, brushScale: 1, selectedColor: "red", brushStyle: "spray", paperTheme: "paper", selectedSticker: "⭐", bgmOn: true },
     loadMagicStore()
   );
   // Nâng cấp mặc định: Bình xịt kim tuyến + Chạm kéo để tô (không bị lem/tô đè lung tung!)
@@ -1559,6 +1627,9 @@
   if (!magicStore.done || typeof magicStore.done !== "object") magicStore.done = {};
   if (!COLOR_BY_KEY.has(magicStore.selectedColor)) magicStore.selectedColor = "red";
   if (!BRUSH_BY_KEY.has(magicStore.brushStyle)) magicStore.brushStyle = "spray";
+  if (!PAPER_THEMES.some((p) => p.key === magicStore.paperTheme)) magicStore.paperTheme = "paper";
+  if (!STICKER_LIST.includes(magicStore.selectedSticker)) magicStore.selectedSticker = "⭐";
+  if (typeof magicStore.bgmOn !== "boolean") magicStore.bgmOn = true;
 
   function profileKey(activeId) { return activeId || "default"; }
   function isItemDone(activeId, packId, itemId) {
@@ -1586,23 +1657,24 @@
   let noteIdx = 0;
   let lastChimeAt = 0;
 
-  function playMarimba(enabled) {
+  function playMarimba(enabled, styleKey) {
     if (!enabled) return;
     const now = performance.now();
-    if (now - lastChimeAt < 145) return;
+    if (now - lastChimeAt < 135) return;
     lastChimeAt = now;
     const AudioCtx = window.AudioContext || window.webkitAudioContext;
     if (!AudioCtx) return;
     try {
       if (!audioCtx) audioCtx = new AudioCtx();
-      if (audioCtx.state === "suspended") audioCtx.resume().catch(() => {});
+      if (audioCtx.state === "suspended") { audioCtx.resume().catch(() => {}); return; }
       const ctx = audioCtx;
       const osc = ctx.createOscillator();
       const gain = ctx.createGain();
-      osc.type = "sine";
-      osc.frequency.value = PENTA[noteIdx % PENTA.length];
+      osc.type = (styleKey === "glitter" || styleKey === "pattern") ? "triangle" : "sine";
+      const baseFreq = PENTA[noteIdx % PENTA.length];
+      osc.frequency.value = (styleKey === "glitter" || styleKey === "pattern") ? baseFreq * 1.5 : baseFreq;
       noteIdx = (noteIdx + 1) % PENTA.length;
-      gain.gain.setValueAtTime(0.05, ctx.currentTime);
+      gain.gain.setValueAtTime(0.045, ctx.currentTime);
       gain.gain.exponentialRampToValueAtTime(0.0008, ctx.currentTime + 0.22);
       osc.connect(gain);
       gain.connect(ctx.destination);
@@ -1613,11 +1685,15 @@
 
   function playSparkleArpeggio(enabled) {
     if (!enabled) return;
+    if (window.KIDPLUS_ARCADE_AUDIO && window.KIDPLUS_ARCADE_AUDIO.sfxFanfare) {
+      window.KIDPLUS_ARCADE_AUDIO.sfxFanfare(true);
+      return;
+    }
     const AudioCtx = window.AudioContext || window.webkitAudioContext;
     if (!AudioCtx) return;
     try {
       if (!audioCtx) audioCtx = new AudioCtx();
-      if (audioCtx.state === "suspended") audioCtx.resume().catch(() => {});
+      if (audioCtx.state === "suspended") { audioCtx.resume().catch(() => {}); return; }
       const ctx = audioCtx;
       [523.25, 659.25, 783.99, 1046.5].forEach((freq, i) => {
         const start = ctx.currentTime + i * 0.085;
@@ -1645,13 +1721,16 @@
     return `<svg viewBox="80 20 800 520" xmlns="http://www.w3.org/2000/svg">${paths}</svg>`;
   }
 
-  // Cleanup vòng lặp animation khi rời trang
+  // Cleanup vòng lặp animation & nhạc nền khi rời trang
   let activeSession = null;
   function cleanupSession() {
     if (activeSession) {
       activeSession.alive = false;
       if (activeSession.rafId) cancelAnimationFrame(activeSession.rafId);
       activeSession = null;
+    }
+    if (window.KIDPLUS_ARCADE_AUDIO && window.KIDPLUS_ARCADE_AUDIO.stop) {
+      window.KIDPLUS_ARCADE_AUDIO.stop();
     }
   }
 
@@ -1753,9 +1832,11 @@
     }).join("");
 
     const brushStyleBtns = BRUSH_STYLES.map((b) => `<button class="mc-brush-btn${magicStore.brushStyle === b.key ? " is-active" : ""}" data-act="mc-brush-style" data-style="${esc(b.key)}" title="${esc(t(b.vi, b.en))}" aria-label="${esc(t(b.vi, b.en))}">${b.icon}</button>`).join("");
+    const paperCur = PAPER_THEMES.find((p) => p.key === magicStore.paperTheme) || PAPER_THEMES[0];
+    const stickerBtns = STICKER_LIST.map((s) => `<button type="button" class="mc-stk-chip${magicStore.selectedSticker === s ? " is-active" : ""}" data-mc-local="pick-sticker" data-stk="${s}">${s}</button>`).join("");
 
     const refColShow = refOn || hintOn;
-    return `<div class="mc-stage-shell" id="mc-stage-shell" data-pack="${esc(pack.id)}" data-idx="${idx}">
+    return `<div class="mc-stage-shell mc-studio-v21" id="mc-stage-shell" data-pack="${esc(pack.id)}" data-idx="${idx}">
       <div class="mc-toolbar">
         <div class="mc-toolbar-left">
           <button type="button" class="mc-item-badge" data-act="mc-speak" title="${esc(t("Bấm để nghe đọc tên hình!", "Tap to hear picture name!"))}">
@@ -1772,14 +1853,23 @@
           </div>
         </div>
         <div class="mc-toolbar-right">
-          <button class="mc-pill-btn${magicStore.brushStyle === "fill" ? " is-fill-on" : ""}" id="mc-btn-tapfill" data-mc-local="toggle-tapfill" title="${esc(t("Bấm để bật/tắt chế độ Chạm tô luôn không cần di chuyển!", "Toggle Tap-to-Fill instant coloring"))}">
-            ${FILL_ICON_SVG}<span>${magicStore.brushStyle === "fill" ? esc(t("Chạm tô: BẬT", "Tap Fill: ON")) : esc(t("Chạm tô luôn", "Tap Fill"))}</span>
+          <button class="mc-pill-btn is-wand" id="mc-btn-wand" data-mc-local="magic-wand" title="${esc(t("1 chạm tô thần kỳ vùng đang sáng!", "Magic 1-tap auto-paint!"))}">
+            ✨ ${esc(t("Tô thần kỳ", "Magic Wand"))}
+          </button>
+          <button class="mc-pill-btn${magicStore.brushStyle === "fill" ? " is-fill-on" : ""}" id="mc-btn-tapfill" data-mc-local="toggle-tapfill" title="${esc(t("Bấm để bật/tắt chế độ Chạm tô luôn!", "Toggle Tap-to-Fill"))}">
+            ${FILL_ICON_SVG}<span>${magicStore.brushStyle === "fill" ? esc(t("Chạm tô: BẬT", "Tap Fill: ON")) : esc(t("Chạm tô", "Tap Fill"))}</span>
+          </button>
+          <button class="mc-pill-btn" id="mc-btn-paper" data-mc-local="cycle-paper" title="${esc(t("Đổi nền giấy & khung tranh đẹp!", "Switch paper backdrop & frame!"))}">
+            ${paperCur.icon} ${esc(t(paperCur.vi, paperCur.en))}
           </button>
           <button class="mc-pill-btn${refOn ? " is-active" : ""}" id="mc-btn-ref" data-mc-local="toggle-ref">
             ${refOn ? esc(t("🖼️ Mẫu: BẬT", "🖼️ Sample: ON")) : esc(t("🖼️ Mẫu: TẮT", "🖼️ Sample: OFF"))}
           </button>
           <button class="mc-pill-btn${hintOn ? " is-hint-on" : ""}" id="mc-btn-hint" data-act="mc-toggle-hint">
             ${hintOn ? esc(t("🎯 Đúng vùng", "🎯 Guided")) : esc(t("🎨 Tự do", "🎨 Free"))}
+          </button>
+          <button class="mc-pill-btn${magicStore.bgmOn ? " is-active" : ""}" id="mc-btn-bgm" data-mc-local="toggle-bgm" title="${esc(t("Bật/Tắt nhạc nền phòng vẽ", "Toggle Studio Music"))}">
+            🎵 ${magicStore.bgmOn ? esc(t("Nhạc", "Music")) : esc(t("Tắt nhạc", "Muted"))}
           </button>
           <button class="mc-pill-btn" id="mc-btn-undo" data-mc-local="undo" disabled title="${esc(t("Quay lại", "Undo"))}">↩️</button>
           <button class="mc-pill-btn" data-act="mc-reset" title="${esc(t("Tô lại", "Reset"))}">🔄</button>
@@ -1804,13 +1894,19 @@
           <canvas class="mc-canvas-main" id="mc-canvas-main" width="960" height="560"></canvas>
           <canvas class="mc-canvas-fx" id="mc-canvas-fx" width="960" height="560"></canvas>
 
+          <div class="mc-sticker-bar${magicStore.brushStyle === "sticker" ? " is-show" : ""}" id="mc-sticker-bar">
+            <span class="mc-stk-lbl">🎀 ${esc(t("Chạm chọn rồi dán lên tranh:", "Pick & stamp:"))}</span>
+            <div class="mc-stk-list">${stickerBtns}</div>
+          </div>
+
           <div class="mc-guide-hand" id="mc-guide-hand" style="display:none"></div>
 
           <div class="mc-cursor" id="mc-cursor"><div class="mc-cursor-nib" id="mc-cursor-nib"></div></div>
 
           <div class="mc-win-bar" id="mc-win-bar">
             <span class="mc-win-title">🎉 ${esc(itemName)}! ★★★</span>
-            <button class="mc-pill-btn" data-act="mc-speak">🔊 ${esc(t("Nghe tên", "Hear name"))}</button>
+            <button class="mc-pill-btn is-cry" data-mc-local="play-cry">🔊 ${esc(t("Nghe tiếng kêu!", "Hear Sound!"))}</button>
+            <button class="mc-pill-btn is-stk-cta" data-mc-local="open-sticker">🎀 ${esc(t("Dán Sticker", "Stickers"))}</button>
             <button class="mc-pill-btn" data-mc-local="save">💾 ${esc(t("Lưu tranh", "Save"))}</button>
             <button class="mc-win-next" data-act="mc-next">${esc(t("Tranh tiếp theo ➡️", "Next Picture ➡️"))}</button>
           </div>
@@ -1825,7 +1921,7 @@
         </div>
 
         <aside class="mc-palette-box" id="mc-palette-box" aria-label="${esc(t("Hộp bút màu", "Color palette"))}">
-          <span class="mc-palette-title">🖌️ ${esc(t("Kiểu bút", "Brush"))}</span>
+          <span class="mc-palette-title">🖌️ ${esc(t("8 Kiểu Bút & Sticker", "8 Tools"))}</span>
           <div class="mc-brush-styles" id="mc-brush-styles">${brushStyleBtns}</div>
           <span class="mc-palette-title">🎨 ${esc(t("16 Màu & Tẩy", "Colors & Eraser"))}</span>
           <div class="mc-swatches" id="mc-swatches">${swatchesHtml}</div>
@@ -2279,13 +2375,15 @@
     const strokeCtx = strokeCanvas.getContext("2d");
 
     const undoStack = [];
+    const stickers = [];
     function pushUndoSnapshot() {
       const snap = document.createElement("canvas");
       snap.width = W; snap.height = H;
       snap.getContext("2d").drawImage(paintCanvas, 0, 0);
       const regStates = regions.map((r) => ({ done: r.done, hitCount: r.hitCount, hit: new Uint8Array(r.hit), lastColor: r.lastColor }));
-      undoStack.push({ snap, regStates, hintRegionIdx: session.hintRegionIdx, completed: session.completed });
-      if (undoStack.length > 12) undoStack.shift();
+      const stkSnap = stickers.map((s) => ({ ...s }));
+      undoStack.push({ snap, regStates, stkSnap, hintRegionIdx: session.hintRegionIdx, completed: session.completed });
+      if (undoStack.length > 14) undoStack.shift();
       if (btnUndo) btnUndo.disabled = false;
     }
     function doUndo() {
@@ -2293,6 +2391,8 @@
       const entry = undoStack.pop();
       paintCtx.clearRect(0, 0, W, H);
       paintCtx.drawImage(entry.snap, 0, 0);
+      stickers.length = 0;
+      if (entry.stkSnap) entry.stkSnap.forEach((s) => stickers.push(s));
       if (entry.regStates && entry.regStates.length === regions.length) {
         regions.forEach((r, i) => {
           r.done = entry.regStates[i].done;
@@ -2412,12 +2512,123 @@
       completed: false,
       hue: 0,
       particles: [],
+      rings: [],
+      popups: [],
+      sweep: 0,
+      lastFw: 0,
+      combo: 0,
       lastPoints: new Map(),
       hintRegionIdx: 0,
       hasStarted: false,
       helpers
     };
     activeSession = session;
+
+    const A = window.KIDPLUS_ARCADE_AUDIO || null;
+    if (A && magicStore.bgmOn) {
+      A.start("royal_jewel", helpers, () => !!(magicStore.bgmOn && session.alive));
+    }
+
+    function spawnRing(x, y, color, maxR) {
+      session.rings.push({ x, y, r: 10, maxR: maxR || 95, col: color || "#FACC15", life: 1 });
+    }
+    function spawnPopup(x, y, text, color) {
+      const cx = Math.max(120, Math.min(W - 120, x));
+      const cy = Math.max(54, Math.min(H - 54, y));
+      session.popups.push({ x: cx, y: cy, text, col: color || "#FEF08A", life: 1 });
+    }
+    function playRealItemCry() {
+      const rule = resolveRealCryForItem(item);
+      if (helpers.soundOn && helpers.soundOn()) {
+        helpers.playUrl(rule.mp3, true);
+      }
+      spawnRing(W * 0.5, H * 0.48, "#FACC15", 160);
+      spawnParticles(W * 0.5, H * 0.45, 22, true);
+      spawnPopup(W * 0.5, H * 0.25, rule.cry, "#FEF08A");
+      wrap.classList.remove("is-bounce");
+      void wrap.offsetWidth;
+      wrap.classList.add("is-bounce");
+    }
+
+    // Vẽ 5 nền giấy & khung tranh nghệ thuật 3D
+    function drawPaperBackdrop(ctx, themeKey, tSec, isExport) {
+      if (themeKey === "rainbow") {
+        const g = ctx.createLinearGradient(0, 0, W, H);
+        g.addColorStop(0, "#FEF3C7");
+        g.addColorStop(0.28, "#FCE7F3");
+        g.addColorStop(0.58, "#E0F2FE");
+        g.addColorStop(1, "#DCFCE7");
+        ctx.fillStyle = g;
+        ctx.fillRect(0, 0, W, H);
+        ctx.save();
+        ctx.fillStyle = "rgba(255, 255, 255, 0.72)";
+        const drift = isExport ? 0 : Math.sin(tSec * 0.5) * 14;
+        [[110 + drift, 84, 34], [148 + drift, 78, 42], [186 + drift, 86, 30], [800 - drift, 94, 34], [836 - drift, 88, 40]].forEach(([cx, cy, r]) => {
+          ctx.beginPath(); ctx.arc(cx, cy, r, 0, Math.PI * 2); ctx.fill();
+        });
+        ctx.restore();
+      } else if (themeKey === "night") {
+        const g = ctx.createLinearGradient(0, 0, 0, H);
+        g.addColorStop(0, "#1E1B4B");
+        g.addColorStop(0.65, "#312E81");
+        g.addColorStop(1, "#4338CA");
+        ctx.fillStyle = g;
+        ctx.fillRect(0, 0, W, H);
+        ctx.save();
+        for (let i = 0; i < 28; i++) {
+          const sx = ((i * 137) % (W - 40)) + 20;
+          const sy = ((i * 73) % (H - 40)) + 20;
+          const tw = isExport ? 0.85 : (0.35 + 0.65 * Math.abs(Math.sin(tSec * 2.2 + i)));
+          ctx.globalAlpha = tw;
+          ctx.fillStyle = i % 3 === 0 ? "#FEF08A" : "#FFFFFF";
+          ctx.beginPath(); ctx.arc(sx, sy, 2 + (i % 3), 0, Math.PI * 2); ctx.fill();
+        }
+        ctx.restore();
+      } else if (themeKey === "meadow") {
+        const sky = ctx.createLinearGradient(0, 0, 0, H * 0.68);
+        sky.addColorStop(0, "#BAE6FD");
+        sky.addColorStop(1, "#F0F9FF");
+        ctx.fillStyle = sky;
+        ctx.fillRect(0, 0, W, H);
+        ctx.fillStyle = "#FDE047";
+        ctx.beginPath(); ctx.arc(82, 74, 34, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = "#86EFAC";
+        ctx.beginPath();
+        ctx.moveTo(0, H * 0.72);
+        ctx.quadraticCurveTo(W * 0.3, H * 0.62, W * 0.62, H * 0.72);
+        ctx.quadraticCurveTo(W * 0.84, H * 0.78, W, H * 0.68);
+        ctx.lineTo(W, H); ctx.lineTo(0, H); ctx.closePath();
+        ctx.fill();
+      } else if (themeKey === "gold") {
+        ctx.fillStyle = "#FFFBEB";
+        ctx.fillRect(0, 0, W, H);
+        ctx.save();
+        ctx.strokeStyle = "#F59E0B";
+        ctx.lineWidth = 18;
+        ctx.strokeRect(9, 9, W - 18, H - 18);
+        ctx.strokeStyle = "#FDE047";
+        ctx.lineWidth = 4;
+        ctx.strokeRect(22, 22, W - 44, H - 44);
+        ctx.restore();
+      } else {
+        ctx.fillStyle = "#FFFFFF";
+        ctx.fillRect(0, 0, W, H);
+      }
+
+      // Khung sáng êm dịu cho tranh nét đen svgBook khi dùng nền màu đậm (để hiệu ứng multiply luôn rực rỡ 100%)
+      if (item.svgBook && themeKey !== "paper" && svgSeg && svgSeg.drawBox) {
+        const b = svgSeg.drawBox;
+        ctx.save();
+        ctx.fillStyle = "rgba(255, 255, 255, 0.94)";
+        ctx.beginPath();
+        const rx = Math.max(16, b.x - 16), ry = Math.max(12, b.y - 12);
+        const rw = Math.min(W - rx * 2, b.w + 32), rh = Math.min(H - ry * 2, b.h + 24);
+        if (ctx.roundRect) ctx.roundRect(rx, ry, rw, rh, 28);
+        else ctx.rect(rx, ry, rw, rh);
+        ctx.fill();
+        ctx.restore();
+      }
+    }
 
     // Vẽ Hình Mẫu Có Màu (tự động cho cả tranh vector lẫn tranh nét đen svgBook!)
     function renderReferencePreview() {
@@ -2532,7 +2743,24 @@
       if (btnTapFill) {
         const isFill = magicStore.brushStyle === "fill";
         btnTapFill.classList.toggle("is-fill-on", isFill);
-        btnTapFill.innerHTML = `${FILL_ICON_SVG}<span>${isFill ? helpers.t("Chạm tô: BẬT", "Tap Fill: ON") : helpers.t("Chạm tô luôn", "Tap Fill")}</span>`;
+        btnTapFill.innerHTML = `${FILL_ICON_SVG}<span>${isFill ? helpers.t("Chạm tô: BẬT", "Tap Fill: ON") : helpers.t("Chạm tô", "Tap Fill")}</span>`;
+      }
+      const btnPaper = document.getElementById("mc-btn-paper");
+      if (btnPaper) {
+        const pt = PAPER_THEMES.find((p) => p.key === magicStore.paperTheme) || PAPER_THEMES[0];
+        btnPaper.textContent = `${pt.icon} ${helpers.t(pt.vi, pt.en)}`;
+      }
+      const btnBgm = document.getElementById("mc-btn-bgm");
+      if (btnBgm) {
+        btnBgm.classList.toggle("is-active", !!magicStore.bgmOn);
+        btnBgm.textContent = `🎵 ${magicStore.bgmOn ? helpers.t("Nhạc", "Music") : helpers.t("Tắt nhạc", "Muted")}`;
+      }
+      const stkBar = document.getElementById("mc-sticker-bar");
+      if (stkBar) {
+        stkBar.classList.toggle("is-show", magicStore.brushStyle === "sticker");
+        stkBar.querySelectorAll(".mc-stk-chip").forEach((b) => {
+          b.classList.toggle("is-active", b.dataset.stk === magicStore.selectedSticker);
+        });
       }
 
       if (hintChip) {
@@ -2675,8 +2903,19 @@
       reg.hitCount = reg.pts.length;
 
       const anchors = (reg.anchors && reg.anchors.length) ? reg.anchors : [{ x: reg.cx, y: reg.cy }];
-      anchors.forEach((a) => spawnParticles(a.x, a.y, 16, true, col.key === "rainbow" ? null : col.hex));
-      if (burstX != null && burstY != null) spawnParticles(burstX, burstY, 12, true, col.key === "rainbow" ? null : col.hex);
+      const fxCol = col.key === "rainbow" ? "#FACC15" : col.hex;
+      anchors.forEach((a) => {
+        spawnParticles(a.x, a.y, 18, true, col.key === "rainbow" ? null : col.hex);
+        spawnRing(a.x, a.y, fxCol, 105);
+      });
+      if (burstX != null && burstY != null) {
+        spawnParticles(burstX, burstY, 14, true, col.key === "rainbow" ? null : col.hex);
+        spawnRing(burstX, burstY, fxCol, 86);
+      }
+      session.combo += 1;
+      const praise = PRAISE_WORDS[(session.combo - 1) % PRAISE_WORDS.length];
+      spawnPopup(anchors[0].x, anchors[0].y - 16, praise, "#FEF08A");
+      if (A && A.sfxJewelMatch && helpers.soundOn && helpers.soundOn()) A.sfxJewelMatch(true, Math.min(6, session.combo));
       helpers.playUrl(SFX("star1"), true);
 
       // Khóa phần đuôi nét kéo hiện tại để màu cũ KHÔNG BAO GIỜ lem sang bộ phận tiếp theo trước khi bé nhấc tay!
@@ -2845,6 +3084,27 @@
             strokeCtx.fillStyle = sp % 2 === 0 ? "#FFFFFF" : "#FEF08A";
             strokeCtx.beginPath(); strokeCtx.arc(px + (Math.random() - 0.5) * r * 1.4, py + (Math.random() - 0.5) * r * 1.4, 2 + Math.random() * 3.2, 0, Math.PI * 2); strokeCtx.fill();
           }
+        } else if (bStyle === "pattern") {
+          // Bút Họa Tiết Thần Kỳ: nền màu rực + chấm bi, ngôi sao & trái tim lung linh!
+          const pg = strokeCtx.createRadialGradient(px, py, r * 0.2, px, py, r);
+          pg.addColorStop(0, strokeHex); pg.addColorStop(0.84, strokeHex); pg.addColorStop(1, "rgba(255,255,255,0)");
+          strokeCtx.fillStyle = pg;
+          strokeCtx.beginPath(); strokeCtx.arc(px, py, r, 0, Math.PI * 2); strokeCtx.fill();
+          if (i % 2 === 0) {
+            const ox = px + (Math.random() - 0.5) * r * 1.15;
+            const oy = py + (Math.random() - 0.5) * r * 1.15;
+            const kind = Math.floor((ox + oy) % 3);
+            strokeCtx.fillStyle = kind === 0 ? "#FFFFFF" : (kind === 1 ? "#FEF08A" : "#FBCFE8");
+            if (kind === 0) {
+              strokeCtx.beginPath(); strokeCtx.arc(ox, oy, 4 + Math.random() * 3.5, 0, Math.PI * 2); strokeCtx.fill();
+            } else {
+              const gs = 5 + Math.random() * 3.5;
+              strokeCtx.beginPath();
+              strokeCtx.moveTo(ox, oy - gs); strokeCtx.quadraticCurveTo(ox, oy, ox + gs, oy);
+              strokeCtx.quadraticCurveTo(ox, oy, ox, oy + gs); strokeCtx.quadraticCurveTo(ox, oy, ox - gs, oy);
+              strokeCtx.quadraticCurveTo(ox, oy, ox, oy - gs); strokeCtx.fill();
+            }
+          }
         } else if (bStyle === "spray") {
           // Bình xịt màu mịn đậm đẹp pha kim tuyến sao lấp lánh!
           const sg = strokeCtx.createRadialGradient(px, py, r * 0.12, px, py, r * 1.18);
@@ -2909,7 +3169,7 @@
       reg.lastColor = strokeHex;
 
       if (Math.random() < 0.72) spawnParticles(x1, y1, 2, false, col.key === "rainbow" ? null : col.hex);
-      playMarimba(helpers.soundOn());
+      playMarimba(helpers.soundOn(), bStyle);
 
       const regThreshold = 0.52;
       if (!reg.done && reg.hitCount / Math.max(1, reg.pts.length) >= regThreshold) {
@@ -2981,14 +3241,25 @@
       spawnParticles(W * 0.25, H * 0.42, 34, true);
       spawnParticles(W * 0.5, H * 0.3, 44, true);
       spawnParticles(W * 0.75, H * 0.42, 34, true);
+      session.sweep = 1;
+      spawnRing(W * 0.5, H * 0.48, "#FACC15", 190);
+      spawnPopup(W * 0.5, H * 0.28, "🏆 HỌA SĨ NHÍ XUẤT SẮC!", "#FEF08A");
 
       playSparkleArpeggio(helpers.soundOn());
+      if (helpers.soundOn && helpers.soundOn()) {
+        helpers.playUrl(REAL_MANMADE_MP3("Fireworks"), true);
+      }
       if (pack.doneSfx) helpers.playUrl(pack.doneSfx, true);
       setTimeout(() => {
         if (!session.alive) return;
+        const rule = resolveRealCryForItem(item);
+        if (helpers.soundOn && helpers.soundOn() && rule.mp3 !== REAL_MANMADE_MP3("Fireworks")) {
+          helpers.playUrl(rule.mp3, true);
+          spawnPopup(W * 0.5, H * 0.22, rule.cry, "#FFFFFF");
+        }
         if (helpers.soundOn && helpers.soundOn() && helpers.lang !== "en") {
-          helpers.playUrl("/app/voices/vi/mc_win.mp3", false);
-          setTimeout(() => { if (session.alive) speakCurrentItem(); }, 3400);
+          setTimeout(() => { if (session.alive) helpers.playUrl("/app/voices/vi/mc_win.mp3", false); }, 750);
+          setTimeout(() => { if (session.alive) speakCurrentItem(); }, 3800);
         } else {
           speakCurrentItem();
         }
@@ -3130,7 +3401,10 @@
         const out = document.createElement("canvas");
         out.width = W; out.height = H;
         const octx = out.getContext("2d");
-        octx.fillStyle = "#FFFFFF"; octx.fillRect(0, 0, W, H);
+        drawPaperBackdrop(octx, magicStore.paperTheme || "paper", 0, true);
+        if (!item.svgBook) {
+          regions.forEach((rg) => { if (rg.path2d) { octx.fillStyle = "#FFFFFF"; octx.fill(rg.path2d); } });
+        }
         octx.drawImage(paintCanvas, 0, 0);
         if (item.svgBook && svgImg && svgImg.complete && svgSeg) {
           const b = svgSeg.drawBox;
@@ -3147,12 +3421,49 @@
           }
           if (typeof item.details === "function") item.details(octx);
         }
+        // Vẽ toàn bộ Sticker bé đã dán vào ảnh PNG xuất ra!
+        stickers.forEach((st) => {
+          octx.save();
+          octx.translate(st.x, st.y);
+          octx.rotate(st.rot || 0);
+          octx.font = `${Math.round(st.size || 58)}px "Segoe UI Emoji", "Apple Color Emoji", sans-serif`;
+          octx.textAlign = "center";
+          octx.textBaseline = "middle";
+          octx.fillText(st.ico, 0, 0);
+          octx.restore();
+        });
         const a = document.createElement("a");
         a.download = `KidPlus-${item.id}.png`;
         a.href = out.toDataURL("image/png");
         a.click();
         helpers.playUrl(SFX("star1"), true);
+        spawnPopup(W * 0.5, H * 0.35, "📸 ĐÃ LƯU TRANH ĐẸP!", "#4ADE80");
       } catch (e) {}
+    }
+
+    function runMagicWandAutoFill() {
+      if (A && A.unlock) A.unlock();
+      let targetIdx = (session.hintRegionIdx >= 0 && regions[session.hintRegionIdx] && !regions[session.hintRegionIdx].done)
+        ? session.hintRegionIdx
+        : findNextUndoneRegion(0);
+      if (targetIdx < 0) {
+        playRealItemCry();
+        return;
+      }
+      const reg = regions[targetIdx];
+      const prevColor = magicStore.selectedColor;
+      if (magicStore.hintMode && reg.hintColor && COLOR_BY_KEY.has(reg.hintColor)) {
+        magicStore.selectedColor = reg.hintColor;
+      } else if (magicStore.selectedColor === "eraser") {
+        magicStore.selectedColor = reg.hintColor || "rainbow";
+      }
+      pushUndoSnapshot();
+      instantFillRegion(targetIdx, reg.cx, reg.cy);
+      if (A && A.sfxJewelPrism && helpers.soundOn && helpers.soundOn()) A.sfxJewelPrism(true);
+      spawnRing(reg.cx, reg.cy, "#EC4899", 145);
+      spawnParticles(reg.cx, reg.cy, 26, true);
+      if (!magicStore.hintMode) magicStore.selectedColor = prevColor;
+      syncPaletteAndHintUI();
     }
 
     // Xử lý các nút riêng (Hình mẫu, Phóng to mẫu, Hoàn tác, Kho tranh, Lưu tranh)
@@ -3161,7 +3472,41 @@
         const btn = ev.target.closest("[data-mc-local]");
         if (!btn) return;
         const loc = btn.dataset.mcLocal;
-        if (loc === "toggle-tapfill") {
+        if (loc === "magic-wand") {
+          runMagicWandAutoFill();
+        } else if (loc === "cycle-paper") {
+          const curIdx = PAPER_THEMES.findIndex((p) => p.key === magicStore.paperTheme);
+          const next = PAPER_THEMES[(curIdx + 1) % PAPER_THEMES.length];
+          magicStore.paperTheme = next.key;
+          saveMagicStore(magicStore);
+          syncPaletteAndHintUI();
+          if (A && A.sfxJewelSelect && helpers.soundOn && helpers.soundOn()) A.sfxJewelSelect(true);
+          else helpers.playUrl(SFX("tap"), true);
+          spawnPopup(W * 0.5, 92, `${next.icon} Nền: ${next.vi}`, "#FEF08A");
+        } else if (loc === "toggle-bgm") {
+          magicStore.bgmOn = !magicStore.bgmOn;
+          saveMagicStore(magicStore);
+          if (A) {
+            if (magicStore.bgmOn) A.start("royal_jewel", helpers, () => !!(magicStore.bgmOn && session.alive));
+            else A.stop();
+          }
+          syncPaletteAndHintUI();
+        } else if (loc === "pick-sticker") {
+          const ico = btn.dataset.stk || "⭐";
+          magicStore.selectedSticker = ico;
+          magicStore.brushStyle = "sticker";
+          saveMagicStore(magicStore);
+          syncPaletteAndHintUI();
+          if (A && A.sfxJewelSelect && helpers.soundOn && helpers.soundOn()) A.sfxJewelSelect(true);
+          else helpers.playUrl(SFX("tap"), true);
+        } else if (loc === "open-sticker") {
+          magicStore.brushStyle = "sticker";
+          saveMagicStore(magicStore);
+          syncPaletteAndHintUI();
+          if (A && A.sfxJewelSelect && helpers.soundOn && helpers.soundOn()) A.sfxJewelSelect(true);
+        } else if (loc === "play-cry") {
+          playRealItemCry();
+        } else if (loc === "toggle-tapfill") {
           const turningOn = magicStore.brushStyle !== "fill";
           if (turningOn) {
             magicStore.prevBrushStyle = magicStore.brushStyle || "spray";
@@ -3245,8 +3590,29 @@
     }
 
     mainCanvas.onpointerdown = (ev) => {
+      if (A && A.unlock) A.unlock();
       try { mainCanvas.setPointerCapture(ev.pointerId); } catch (err) {}
       const pt = toCanvasPoint(ev);
+
+      // Chế độ Dán Sticker: bấm đâu dán ngay Sticker nảy cực xinh ở đó!
+      if (magicStore.brushStyle === "sticker") {
+        pushUndoSnapshot();
+        const ico = magicStore.selectedSticker || "⭐";
+        stickers.push({ x: pt.x, y: pt.y, ico, size: 58 + Math.random() * 12, rot: (Math.random() - 0.5) * 0.34, bornAt: performance.now() });
+        if (helpers.soundOn && helpers.soundOn()) helpers.playUrl(SFX("bubble_pop"), true);
+        if (A && A.sfxJewelSelect && helpers.soundOn && helpers.soundOn()) A.sfxJewelSelect(true);
+        spawnRing(pt.x, pt.y, "#F472B6", 74);
+        spawnParticles(pt.x, pt.y, 16, true);
+        moveCursor(pt.cssX, pt.cssY, true);
+        return;
+      }
+
+      // Khi bức tranh đã hoàn thành 100% (không ở chế độ tẩy): chạm vào tranh nghe tiếng kêu & nhảy múa!
+      if (session.completed && magicStore.selectedColor !== "eraser" && magicStore.brushStyle !== "fill") {
+        playRealItemCry();
+        return;
+      }
+
       const isEraser = magicStore.selectedColor === "eraser";
       const guidedLock = !!magicStore.hintMode && !session.completed && session.hintRegionIdx >= 0 && !isEraser;
       const hitIdx = hitTestRegion(pt.x, pt.y, guidedLock ? session.hintRegionIdx : -1);
@@ -3340,8 +3706,7 @@
       const tSec = (ts || 0) * 0.001;
 
       mainCtx.clearRect(0, 0, W, H);
-      mainCtx.fillStyle = "#FFFFFF";
-      mainCtx.fillRect(0, 0, W, H);
+      drawPaperBackdrop(mainCtx, magicStore.paperTheme || "paper", tSec, false);
 
       const hintOn = !!magicStore.hintMode && !session.completed && session.hintRegionIdx >= 0;
       const hintReg = hintOn ? regions[session.hintRegionIdx] : null;
@@ -3395,6 +3760,27 @@
         mainCtx.restore();
       }
 
+      // 3.5. Vẽ Sticker bé dán (có hiệu ứng nảy đàn hồi khi vừa dán!)
+      if (stickers.length) {
+        const nowMs = performance.now();
+        stickers.forEach((st) => {
+          const age = Math.min(1, (nowMs - (st.bornAt || 0)) / 260);
+          const sc = age < 1 ? (0.45 + 0.72 * Math.sin(age * Math.PI * 0.78)) : 1;
+          mainCtx.save();
+          mainCtx.translate(st.x, st.y);
+          mainCtx.rotate(st.rot || 0);
+          mainCtx.scale(sc, sc);
+          mainCtx.shadowColor = "rgba(15, 23, 42, 0.25)";
+          mainCtx.shadowBlur = 8;
+          mainCtx.shadowOffsetY = 4;
+          mainCtx.font = `${Math.round(st.size || 58)}px "Segoe UI Emoji", "Apple Color Emoji", sans-serif`;
+          mainCtx.textAlign = "center";
+          mainCtx.textBaseline = "middle";
+          mainCtx.fillText(st.ico, 0, 0);
+          mainCtx.restore();
+        });
+      }
+
       // 4. Hiệu ứng khoanh vùng SÁNG NỔI RÕ 100% theo đúng đường viền nhìn thấy + ngôi sao ĐÚNG TÂM MỖI MẢNH!
       if (hintReg && !hintReg.done) {
         const glowHex = glowAccentFor(hintReg.hintColor);
@@ -3429,8 +3815,45 @@
         mainCtx.restore();
       }
 
-      // 5. Vẽ hạt lấp lánh / pháo giấy
+      // 5. Vẽ hiệu ứng 60fps trên fxCanvas: Pháo hoa chiến thắng · Tia quét vàng · Vòng sóng · Hạt sao · Chữ khen!
       fxCtx.clearRect(0, 0, W, H);
+      const nowPerf = performance.now();
+      if (session.completed && nowPerf - session.lastFw > 860) {
+        session.lastFw = nowPerf;
+        const fxX = (Math.random() < 0.5 ? (90 + Math.random() * 190) : (W - 90 - Math.random() * 190));
+        const fxY = 64 + Math.random() * 170;
+        spawnParticles(fxX, fxY, 18, true);
+        spawnRing(fxX, fxY, ["#F43F5E", "#FACC15", "#22C55E", "#38BDF8", "#EC4899"][Math.floor(Math.random() * 5)], 84);
+      }
+
+      if (session.sweep > 0) {
+        session.sweep -= 0.022;
+        const sx = (1 - session.sweep) * (W + 240) - 120;
+        fxCtx.save();
+        const sg = fxCtx.createLinearGradient(sx - 90, 0, sx + 90, H);
+        sg.addColorStop(0, "rgba(255,255,255,0)");
+        sg.addColorStop(0.5, "rgba(254,240,138,0.62)");
+        sg.addColorStop(1, "rgba(255,255,255,0)");
+        fxCtx.fillStyle = sg;
+        fxCtx.fillRect(0, 0, W, H);
+        fxCtx.restore();
+      }
+
+      for (let i = session.rings.length - 1; i >= 0; i--) {
+        const rg = session.rings[i];
+        rg.life -= 0.04;
+        rg.r += (rg.maxR - rg.r) * 0.2;
+        if (rg.life <= 0) { session.rings.splice(i, 1); continue; }
+        fxCtx.save();
+        fxCtx.globalAlpha = rg.life;
+        fxCtx.strokeStyle = rg.col;
+        fxCtx.shadowColor = rg.col;
+        fxCtx.shadowBlur = 14;
+        fxCtx.lineWidth = Math.max(2, 7 * rg.life);
+        fxCtx.beginPath(); fxCtx.arc(rg.x, rg.y, rg.r, 0, Math.PI * 2); fxCtx.stroke();
+        fxCtx.restore();
+      }
+
       for (let i = session.particles.length - 1; i >= 0; i--) {
         const p = session.particles[i];
         p.x += p.vx; p.y += p.vy;
@@ -3449,6 +3872,24 @@
           fxCtx.quadraticCurveTo(0, 0, 0, s); fxCtx.quadraticCurveTo(0, 0, -s, 0);
           fxCtx.quadraticCurveTo(0, 0, 0, -s); fxCtx.fill();
         }
+        fxCtx.restore();
+      }
+
+      for (let i = session.popups.length - 1; i >= 0; i--) {
+        const pp = session.popups[i];
+        pp.y -= 1.25;
+        pp.life -= 0.016;
+        if (pp.life <= 0) { session.popups.splice(i, 1); continue; }
+        fxCtx.save();
+        fxCtx.globalAlpha = Math.min(1, pp.life * 1.5);
+        fxCtx.font = '900 30px system-ui, -apple-system, "Segoe UI", sans-serif';
+        fxCtx.textAlign = "center";
+        fxCtx.textBaseline = "middle";
+        fxCtx.lineWidth = 7;
+        fxCtx.strokeStyle = "rgba(15, 23, 42, 0.88)";
+        fxCtx.strokeText(pp.text, pp.x, pp.y);
+        fxCtx.fillStyle = pp.col;
+        fxCtx.fillText(pp.text, pp.x, pp.y);
         fxCtx.restore();
       }
 
@@ -3538,7 +3979,11 @@
         activeSession.syncUI();
         activeSession.helpers.playUrl(SFX("tap"), true);
         if (activeSession.helpers.lang !== "en") {
-          activeSession.helpers.playUrl(`/app/voices/vi/mc_tool_${b.key}.mp3`, false);
+          if (TOOL_VOICE_KEYS.has(b.key)) {
+            activeSession.helpers.playUrl(`/app/voices/vi/mc_tool_${b.key}.mp3`, false);
+          } else if (window.KIDPLUS_ARCADE_AUDIO && window.KIDPLUS_ARCADE_AUDIO.sfxJewelSelect && activeSession.helpers.soundOn()) {
+            window.KIDPLUS_ARCADE_AUDIO.sfxJewelSelect(true);
+          }
         } else {
           activeSession.helpers.speak(b.en);
         }
