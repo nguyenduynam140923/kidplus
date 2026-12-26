@@ -127,11 +127,14 @@ function assetUrl(rel) {
   if (!rel) return "";
   const text = String(rel);
   if (text.startsWith("data:")) return text;
-  if (text.startsWith("/content/")) return "../content/" + encodePath(text.slice(9).split("/"));
-  if (text.startsWith("/app/")) return "./" + encodePath(text.slice(5).split("/"));
-  if (text.startsWith("/_analysis/")) return "../_analysis/" + encodePath(text.slice(11).split("/"));
-  if (text.startsWith("/")) return "../" + encodePath(text.slice(1).split("/"));
-  return "../_analysis/dex/apk/assets/" + encodePath(text.split("/"));
+  const qIdx = text.indexOf("?");
+  const pathPart = qIdx >= 0 ? text.slice(0, qIdx) : text;
+  const queryPart = qIdx >= 0 ? text.slice(qIdx) : "";
+  if (pathPart.startsWith("/content/")) return "../content/" + encodePath(pathPart.slice(9).split("/")) + queryPart;
+  if (pathPart.startsWith("/app/")) return "./" + encodePath(pathPart.slice(5).split("/")) + queryPart;
+  if (pathPart.startsWith("/_analysis/")) return "../_analysis/" + encodePath(pathPart.slice(11).split("/")) + queryPart;
+  if (pathPart.startsWith("/")) return "../" + encodePath(pathPart.slice(1).split("/")) + queryPart;
+  return "../_analysis/dex/apk/assets/" + encodePath(pathPart.split("/")) + queryPart;
 }
 function uiAsset(name) { return "ui/" + encodePath(String(name).split("/")); }
 // Nội dung các SVG cần đổi màu được nhúng sẵn trong kidplus-data.js

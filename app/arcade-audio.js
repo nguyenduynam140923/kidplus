@@ -207,6 +207,20 @@
       chords: [
         [N.C4, N.E4, N.G4], [N.G3, N.B3, N.D4], [N.A3, N.C4, N.E4], [N.F4, N.A4, N.C5]
       ]
+    },
+    royal_jewel: {
+      bpmMs: 192, wave: "sine",
+      lead: [
+        N.E5, N.G5, N.B5, 0, N.A5, N.G5, N.E5, 0, N.F5, N.A5, N.C6, 0, N.B5, N.A5, N.G5, 0,
+        N.G5, N.B5, N.C6, N.A5, N.G5, N.E5, N.D5, N.E5, N.F5, N.A5, N.G5, N.E5, N.C5, 0, N.G5, 0
+      ],
+      bass: [
+        N.C3, 0, N.G3, 0, N.E3, 0, N.G3, 0, N.F3, 0, N.C4, 0, N.G3, 0, N.D3, 0,
+        N.A3, 0, N.E3, 0, N.G3, 0, N.D3, 0, N.F3, 0, N.G3, 0, N.C3, 0, N.G3, 0
+      ],
+      chords: [
+        [N.C4, N.E4, N.G4], [N.F4, N.A4, N.C5], [N.A3, N.C4, N.E4], [N.G3, N.B3, N.D4]
+      ]
     }
   };
 
@@ -277,9 +291,134 @@
     playPluck(460, 0.14, 0.1, "triangle", 6);
   }
 
+  // ---- BỘ ÂM THANH KIM CƯƠNG HOÀNG GIA STUDIO (V17.0 — 0% RÈ, 0ms TRỄ!) ----
+  const JEWEL_SCALE = [523.25, 587.33, 659.25, 783.99, 880.0, 1046.5, 1174.66, 1318.51, 1567.98];
+
+  function unlock() {
+    const ctx = getAudio();
+    if (ctx && ctx.state === "suspended") ctx.resume().catch(() => {});
+  }
+
+  function playBell(freq, dur, vol, delaySec) {
+    const ctx = getAudio(); if (!ctx || !freq) return;
+    const t0 = ctx.currentTime + (delaySec || 0);
+    const o1 = ctx.createOscillator();
+    const o2 = ctx.createOscillator();
+    const g = ctx.createGain();
+    const g2 = ctx.createGain();
+    o1.type = "sine";
+    o2.type = "triangle";
+    o1.frequency.setValueAtTime(freq, t0);
+    o2.frequency.setValueAtTime(freq * 2.004, t0);
+    g.gain.setValueAtTime(0.0008, t0);
+    g.gain.linearRampToValueAtTime(vol, t0 + 0.008);
+    g.gain.exponentialRampToValueAtTime(0.0006, t0 + dur);
+    g2.gain.value = 0.28;
+    o1.connect(g);
+    o2.connect(g2); g2.connect(g);
+    g.connect(master);
+    o1.start(t0); o2.start(t0);
+    o1.stop(t0 + dur + 0.03); o2.stop(t0 + dur + 0.03);
+  }
+
+  function sfxJewelSelect(on) {
+    if (!on) return;
+    unlock();
+    playBell(1046.5, 0.13, 0.11, 0);
+    playBell(1567.98, 0.11, 0.07, 0.025);
+  }
+
+  function sfxJewelSwap(on) {
+    if (!on) return;
+    unlock();
+    playBell(659.25, 0.09, 0.08, 0);
+    playBell(880.0, 0.1, 0.09, 0.035);
+  }
+
+  function sfxJewelBad(on) {
+    if (!on) return;
+    unlock();
+    playPluck(240, 0.12, 0.11, "triangle", 0);
+    setTimeout(() => playPluck(185, 0.15, 0.11, "triangle", 0), 75);
+  }
+
+  function sfxJewelMatch(on, combo) {
+    if (!on) return;
+    unlock();
+    const idx = Math.max(0, Math.min(JEWEL_SCALE.length - 3, (combo || 1) - 1));
+    playBell(JEWEL_SCALE[idx], 0.24, 0.13, 0);
+    playBell(JEWEL_SCALE[idx + 1], 0.26, 0.13, 0.045);
+    playBell(JEWEL_SCALE[idx + 2], 0.34, 0.15, 0.09);
+    if (combo >= 3) {
+      playBell(JEWEL_SCALE[Math.min(JEWEL_SCALE.length - 1, idx + 3)], 0.42, 0.15, 0.14);
+      playShaker(0.05);
+    }
+  }
+
+  function sfxJewelBolt(on) {
+    if (!on) return;
+    unlock();
+    const ctx = getAudio(); if (!ctx) return;
+    const now = ctx.currentTime;
+    const o = ctx.createOscillator(), g = ctx.createGain();
+    o.type = "sawtooth";
+    o.frequency.setValueAtTime(1480, now);
+    o.frequency.exponentialRampToValueAtTime(220, now + 0.22);
+    const flt = ctx.createBiquadFilter();
+    flt.type = "bandpass"; flt.frequency.value = 1800; flt.Q.value = 1.6;
+    g.gain.setValueAtTime(0.14, now);
+    g.gain.exponentialRampToValueAtTime(0.001, now + 0.24);
+    o.connect(flt); flt.connect(g); g.connect(master);
+    o.start(now); o.stop(now + 0.25);
+    playBell(1318.5, 0.28, 0.13, 0.03);
+    playBell(1760.0, 0.32, 0.12, 0.08);
+    playShaker(0.12);
+  }
+
+  function sfxJewelBomb(on) {
+    if (!on) return;
+    unlock();
+    playKick(0.28);
+    setTimeout(() => playKick(0.2), 55);
+    playShaker(0.16);
+    playBell(523.25, 0.28, 0.12, 0.04);
+    playBell(783.99, 0.34, 0.13, 0.1);
+  }
+
+  function sfxJewelPrism(on) {
+    if (!on) return;
+    unlock();
+    const notes = [523.25, 659.25, 783.99, 987.77, 1046.5, 1318.51, 1567.98, 2093.0];
+    notes.forEach((f, i) => playBell(f, 0.38, 0.13, i * 0.042));
+    playChordPad([N.C4, N.E4, N.G4, N.C5], 0.9, 0.09);
+  }
+
+  function sfxJewelHammer(on) {
+    if (!on) return;
+    unlock();
+    playKick(0.22);
+    playBell(987.77, 0.22, 0.15, 0.01);
+    playBell(1479.98, 0.28, 0.13, 0.05);
+    playShaker(0.13);
+  }
+
+  function sfxJewelFever(on) {
+    if (!on) return;
+    unlock();
+    [N.C5, N.E5, N.G5, N.C6, N.G5, N.C6].forEach((f, i) => playBell(f, 0.36, 0.15, i * 0.065));
+    playChordPad([N.C4, N.E4, N.G4], 1.0, 0.09);
+  }
+
+  function sfxJewelDrop(on) {
+    if (!on) return;
+    playBell(740, 0.06, 0.045, 0);
+  }
+
   window.KIDPLUS_ARCADE_AUDIO = {
-    start, stop, playPluck, playChordPad, playKick, playShaker,
+    start, stop, unlock, playPluck, playChordPad, playKick, playShaker,
     sfxFanfare, sfxSunCollect, sfxArmorPop, sfxCritSlice, sfxSplash, sfxDash,
+    sfxJewelSelect, sfxJewelSwap, sfxJewelBad, sfxJewelMatch,
+    sfxJewelBolt, sfxJewelBomb, sfxJewelPrism, sfxJewelHammer, sfxJewelFever, sfxJewelDrop,
     getTheme: () => currentTheme
   };
 })();

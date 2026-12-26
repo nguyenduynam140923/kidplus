@@ -511,13 +511,31 @@
     return s ? s.name : "Nhạc vui";
   }
 
+  let bgmMaster = null;
+  function getSafeBgmOut(ctx) {
+    if (!bgmMaster || bgmMaster.context !== ctx) {
+      const comp = ctx.createDynamicsCompressor();
+      comp.threshold.value = -16;
+      comp.knee.value = 18;
+      comp.ratio.value = 6;
+      const g = ctx.createGain();
+      g.gain.value = 0.85;
+      comp.connect(g);
+      g.connect(ctx.destination);
+      bgmMaster = comp;
+    }
+    return bgmMaster;
+  }
+
   function playAdultGrooveStep(track, stepIdx) {
     const AudioCtx = window.AudioContext || window.webkitAudioContext;
     if (!AudioCtx) return;
     try {
       if (!bgmCtx) bgmCtx = new AudioCtx();
-      if (bgmCtx.state === "suspended") bgmCtx.resume().catch(() => {});
+      if (bgmCtx.state === "suspended") { bgmCtx.resume().catch(() => {}); return; }
+      if (bgmCtx.state !== "running") return;
       const ctx = bgmCtx;
+      const out = getSafeBgmOut(ctx);
       const now = ctx.currentTime;
       const step = stepIdx % 16;
       const bar = Math.floor(step / 4) % track.chords.length;
@@ -535,7 +553,7 @@
           g.gain.linearRampToValueAtTime(0.022, now + 0.06);
           g.gain.exponentialRampToValueAtTime(0.0008, now + dur * 3.8);
           osc.connect(g);
-          g.connect(ctx.destination);
+          g.connect(out);
           osc.start(now);
           osc.stop(now + dur * 3.9);
         });
@@ -547,17 +565,17 @@
         const lead = ctx.createOscillator();
         const filt = ctx.createBiquadFilter();
         const g = ctx.createGain();
-        lead.type = track.leadWave || "triangle";
+        lead.type = track.leadWave === "square" ? "triangle" : (track.leadWave || "triangle");
         lead.frequency.setValueAtTime(melFreq, now);
         filt.type = "lowpass";
-        filt.frequency.setValueAtTime(track.leadWave === "square" ? 1600 : 2800, now);
-        const peak = track.leadWave === "square" ? 0.042 : 0.068;
+        filt.frequency.setValueAtTime(2400, now);
+        const peak = 0.062;
         g.gain.setValueAtTime(0.001, now);
         g.gain.linearRampToValueAtTime(peak, now + 0.015);
         g.gain.exponentialRampToValueAtTime(0.0008, now + dur * 1.45);
         lead.connect(filt);
         filt.connect(g);
-        g.connect(ctx.destination);
+        g.connect(out);
         lead.start(now);
         lead.stop(now + dur * 1.5);
       }
@@ -573,7 +591,7 @@
         bg.gain.linearRampToValueAtTime(0.075, now + 0.012);
         bg.gain.exponentialRampToValueAtTime(0.001, now + dur * 0.95);
         bass.connect(bg);
-        bg.connect(ctx.destination);
+        bg.connect(out);
         bass.start(now);
         bass.stop(now + dur);
       }
@@ -588,7 +606,7 @@
         kg.gain.setValueAtTime(0.09, now);
         kg.gain.exponentialRampToValueAtTime(0.001, now + 0.12);
         kick.connect(kg);
-        kg.connect(ctx.destination);
+        kg.connect(out);
         kick.start(now);
         kick.stop(now + 0.13);
       } else if (step % 2 === 1) {
@@ -606,7 +624,7 @@
         hg.gain.exponentialRampToValueAtTime(0.0005, now + 0.025);
         hat.connect(hp);
         hp.connect(hg);
-        hg.connect(ctx.destination);
+        hg.connect(out);
         hat.start(now);
       }
     } catch (err) {}
@@ -617,8 +635,10 @@
     if (!AudioCtx) return;
     try {
       if (!bgmCtx) bgmCtx = new AudioCtx();
-      if (bgmCtx.state === "suspended") bgmCtx.resume().catch(() => {});
+      if (bgmCtx.state === "suspended") { bgmCtx.resume().catch(() => {}); return; }
+      if (bgmCtx.state !== "running") return;
       const ctx = bgmCtx;
+      const out = getSafeBgmOut(ctx);
       const now = ctx.currentTime;
       const freq = PITCH_FREQ[pitch] || 392;
 
@@ -631,7 +651,7 @@
       leadGain.gain.linearRampToValueAtTime(0.095, now + 0.015);
       leadGain.gain.exponentialRampToValueAtTime(0.001, now + Math.max(0.18, durSec * 0.92));
       lead.connect(leadGain);
-      leadGain.connect(ctx.destination);
+      leadGain.connect(out);
       lead.start(now);
       lead.stop(now + Math.max(0.2, durSec));
 
@@ -643,7 +663,7 @@
       bellGain.gain.setValueAtTime(0.025, now);
       bellGain.gain.exponentialRampToValueAtTime(0.0006, now + 0.14);
       bell.connect(bellGain);
-      bellGain.connect(ctx.destination);
+      bellGain.connect(out);
       bell.start(now);
       bell.stop(now + 0.16);
 
@@ -657,7 +677,7 @@
         bassGain.gain.setValueAtTime(0.06, now);
         bassGain.gain.exponentialRampToValueAtTime(0.001, now + 0.22);
         bass.connect(bassGain);
-        bassGain.connect(ctx.destination);
+        bassGain.connect(out);
         bass.start(now);
         bass.stop(now + 0.24);
       }
@@ -677,7 +697,7 @@
       nGain.gain.exponentialRampToValueAtTime(0.001, now + 0.035);
       noise.connect(filter);
       filter.connect(nGain);
-      nGain.connect(ctx.destination);
+      nGain.connect(out);
       noise.start(now);
     } catch (err) {}
   }
