@@ -414,11 +414,37 @@
     playBell(740, 0.06, 0.045, 0);
   }
 
+  function sfxJewelIce(on) {
+    if (!on) return;
+    unlock();
+    playBell(2093.0, 0.14, 0.12, 0);
+    playBell(2637.0, 0.12, 0.1, 0.028);
+    playShaker(0.11);
+  }
+
+  function sfxJewelMeteor(on) {
+    if (!on) return;
+    unlock();
+    const ctx = getAudio(); if (!ctx) return;
+    const now = ctx.currentTime;
+    const o = ctx.createOscillator(), g = ctx.createGain();
+    o.type = "triangle";
+    o.frequency.setValueAtTime(920, now);
+    o.frequency.exponentialRampToValueAtTime(110, now + 0.34);
+    g.gain.setValueAtTime(0.16, now);
+    g.gain.exponentialRampToValueAtTime(0.001, now + 0.36);
+    o.connect(g); g.connect(master);
+    o.start(now); o.stop(now + 0.37);
+    setTimeout(() => { playKick(0.24); playShaker(0.14); }, 110);
+    setTimeout(() => { playKick(0.2); playBell(1174.66, 0.22, 0.11, 0); }, 230);
+  }
+
   window.KIDPLUS_ARCADE_AUDIO = {
     start, stop, unlock, playPluck, playChordPad, playKick, playShaker,
     sfxFanfare, sfxSunCollect, sfxArmorPop, sfxCritSlice, sfxSplash, sfxDash,
     sfxJewelSelect, sfxJewelSwap, sfxJewelBad, sfxJewelMatch,
     sfxJewelBolt, sfxJewelBomb, sfxJewelPrism, sfxJewelHammer, sfxJewelFever, sfxJewelDrop,
+    sfxJewelIce, sfxJewelMeteor,
     getTheme: () => currentTheme
   };
 })();

@@ -34,17 +34,44 @@
   }
 
   // =====================================================================
-  // GAME A: 💎 ĐỔI CHỖ GHÉP 3 KIM CƯƠNG (CANDY CRUSH / MATCH-3 · 8 CẤP)
+  // GAME A: 💎 ĐỔI CHỖ GHÉP 3 KIM CƯƠNG HOÀNG GIA V18.0 (24 MÀN · 4 CHƯƠNG · BĂNG · XÍCH · SAO BĂNG)
   // =====================================================================
+  const M3_CHAPTERS = [
+    { id: 0, label: "👑 Ch.1", name: "Cung Điện Hoàng Gia", scene: "palace" },
+    { id: 1, label: "❄️ Ch.2", name: "Đỉnh Băng Pha Lê",   scene: "ice" },
+    { id: 2, label: "🌋 Ch.3", name: "Núi Lửa Rồng Vàng",  scene: "volcano" },
+    { id: 3, label: "🌌 Ch.4", name: "Thần Kim Cương",     scene: "crystal" }
+  ];
+
   const M3_LEVELS = [
-    { level: 1, vi: "Cấp 1 · Khởi động (5×5)",   en: "Lv.1 · Warm Up",    size: 5, types: 4, target: 25 },
-    { level: 2, vi: "Cấp 2 · Vườn hoa (5×5)",    en: "Lv.2 · Garden",     size: 5, types: 5, target: 35 },
-    { level: 3, vi: "Cấp 3 · Nổ chuỗi (6×6)",    en: "Lv.3 · Cascade",    size: 6, types: 5, target: 48 },
-    { level: 4, vi: "Cấp 4 · Tia sét (6×6)",     en: "Lv.4 · Lightning",  size: 6, types: 5, target: 64 },
-    { level: 5, vi: "Cấp 5 · Siêu sắc màu (6×6)",en: "Lv.5 · Rainbow",    size: 6, types: 6, target: 80 },
-    { level: 6, vi: "Cấp 6 · Đấu trường (7×7)",  en: "Lv.6 · Arena",      size: 7, types: 5, target: 98 },
-    { level: 7, vi: "Cấp 7 · Bão combo (7×7)",   en: "Lv.7 · Combo Storm",size: 7, types: 6, target: 120 },
-    { level: 8, vi: "Cấp 8 · Cao thủ Match-3!",  en: "Lv.8 · Master!",    size: 7, types: 6, target: 150 }
+    // Chương 1: 👑 Cung Điện Hoàng Gia (Màn 1-6)
+    { level: 1,  ch: 0, vi: "Màn 1 · Khởi động (5×5)",        en: "Lv.1 · Warm Up",       size: 5, types: 4, target: 28,  ice: 0, chains: 0, prePowers: [] },
+    { level: 2,  ch: 0, vi: "Màn 2 · Vườn đá quý (5×5)",      en: "Lv.2 · Gem Garden",    size: 5, types: 5, target: 40,  ice: 0, chains: 0, prePowers: [] },
+    { level: 3,  ch: 0, vi: "Màn 3 · Nổ chuỗi vàng (6×6)",    en: "Lv.3 · Gold Cascade",  size: 6, types: 5, target: 55,  ice: 0, chains: 0, prePowers: ["bolt"] },
+    { level: 4,  ch: 0, vi: "Màn 4 · Siêu tia sét (6×6)",     en: "Lv.4 · Lightning",     size: 6, types: 5, target: 72,  ice: 0, chains: 0, prePowers: ["bolt", "bolt"] },
+    { level: 5,  ch: 0, vi: "Màn 5 · Bom pha lê (6×6)",       en: "Lv.5 · Crystal Bomb",  size: 6, types: 6, target: 90,  ice: 0, chains: 0, prePowers: ["bomb", "bolt"] },
+    { level: 6,  ch: 0, vi: "Màn 6 · Cầu vồng đại điện (6×6)",en: "Lv.6 · Rainbow Hall",  size: 6, types: 6, target: 115, ice: 0, chains: 0, prePowers: ["prism", "bolt"] },
+    // Chương 2: ❄️ Đỉnh Băng Pha Lê (Màn 7-12 — Cơ chế Phá Ô Băng!)
+    { level: 7,  ch: 1, vi: "Màn 7 · Băng giá nhẹ (6×6)",     en: "Lv.7 · Frost Gate",    size: 6, types: 5, target: 85,  ice: 5,  chains: 0, prePowers: ["bolt"] },
+    { level: 8,  ch: 1, vi: "Màn 8 · Hồ đóng băng (6×6)",     en: "Lv.8 · Frozen Lake",   size: 6, types: 5, target: 105, ice: 8,  chains: 0, prePowers: ["bomb"] },
+    { level: 9,  ch: 1, vi: "Màn 9 · Băng 2 lớp (6×6)",       en: "Lv.9 · Thick Ice",     size: 6, types: 6, target: 125, ice: 10, chains: 0, prePowers: ["bolt", "bomb"], ice2: true },
+    { level: 10, ch: 1, vi: "Màn 10 · Đỉnh tuyết 7×7",        en: "Lv.10 · Snow Peak",    size: 7, types: 5, target: 145, ice: 12, chains: 0, prePowers: ["prism"] },
+    { level: 11, ch: 1, vi: "Màn 11 · Bão tuyết pha lê (7×7)",en: "Lv.11 · Blizzard",     size: 7, types: 6, target: 170, ice: 14, chains: 0, prePowers: ["bolt", "prism"], ice2: true },
+    { level: 12, ch: 1, vi: "Màn 12 · Trùm Nữ Hoàng Băng",    en: "Lv.12 · Ice Queen",    size: 7, types: 6, target: 200, ice: 16, chains: 0, prePowers: ["prism", "bomb", "bolt"], ice2: true },
+    // Chương 3: 🌋 Núi Lửa Rồng Vàng (Màn 13-18 — Cơ chế Phá Xích Khóa!)
+    { level: 13, ch: 2, vi: "Màn 13 · Cổng núi lửa (6×6)",    en: "Lv.13 · Lava Gate",    size: 6, types: 5, target: 120, ice: 0, chains: 4,  prePowers: ["bomb"] },
+    { level: 14, ch: 2, vi: "Màn 14 · Phá xích vàng (7×7)",   en: "Lv.14 · Gold Chains",  size: 7, types: 5, target: 150, ice: 0, chains: 6,  prePowers: ["bolt", "bomb"] },
+    { level: 15, ch: 2, vi: "Màn 15 · Dung nham bùng nổ",     en: "Lv.15 · Magma Surge",  size: 7, types: 6, target: 180, ice: 4, chains: 6,  prePowers: ["bomb", "bomb"] },
+    { level: 16, ch: 2, vi: "Màn 16 · Kho báu rồng (7×7)",    en: "Lv.16 · Dragon Vault", size: 7, types: 6, target: 215, ice: 6, chains: 8,  prePowers: ["prism", "bomb"] },
+    { level: 17, ch: 2, vi: "Màn 17 · Đấu trường 8×8!",       en: "Lv.17 · Mega 8×8",     size: 8, types: 6, target: 250, ice: 6, chains: 8,  prePowers: ["bolt", "bomb", "prism"] },
+    { level: 18, ch: 2, vi: "Màn 18 · Trùm Rồng Lửa (8×8)",   en: "Lv.18 · Fire Dragon",  size: 8, types: 6, target: 290, ice: 8, chains: 10, prePowers: ["prism", "prism", "bomb"] },
+    // Chương 4: 🌌 Đấu Trường Thần Kim Cương (Màn 19-24 — Siêu Bão 8×8!)
+    { level: 19, ch: 3, vi: "Màn 19 · Ngân hà pha lê (7×7)",  en: "Lv.19 · Crystal Star", size: 7, types: 6, target: 240, ice: 10, chains: 6,  prePowers: ["bolt", "bolt", "bomb"], ice2: true },
+    { level: 20, ch: 3, vi: "Màn 20 · Song sét hủy diệt",     en: "Lv.20 · Twin Bolts",   size: 7, types: 6, target: 280, ice: 10, chains: 8,  prePowers: ["bolt", "bolt", "prism"], ice2: true },
+    { level: 21, ch: 3, vi: "Màn 21 · Siêu bom thiên thạch",  en: "Lv.21 · Supernova",    size: 8, types: 6, target: 320, ice: 12, chains: 8,  prePowers: ["bomb", "bomb", "prism"], ice2: true },
+    { level: 22, ch: 3, vi: "Màn 22 · Vòng xoáy cầu vồng",    en: "Lv.22 · Prism Vortex", size: 8, types: 6, target: 360, ice: 14, chains: 10, prePowers: ["prism", "bolt", "bomb"], ice2: true },
+    { level: 23, ch: 3, vi: "Màn 23 · Bão combo vô cực",      en: "Lv.23 · Combo Storm",  size: 8, types: 6, target: 410, ice: 16, chains: 10, prePowers: ["prism", "prism", "bolt", "bomb"], ice2: true },
+    { level: 24, ch: 3, vi: "Màn 24 · 👑 THẦN KIM CƯƠNG!",    en: "Lv.24 · Jewel God!",   size: 8, types: 6, target: 480, ice: 18, chains: 12, prePowers: ["prism", "prism", "bomb", "bomb"], ice2: true }
   ];
 
   // 6 Viên Kim Cương 3D Cắt Giác Hoàng Gia V16.4 (Đa giác cắt tinh xảo, ánh khúc xạ & tia lấp lánh!)
@@ -172,9 +199,11 @@
   <path d="M64 56 L66 60 L70 62 L66 64 L64 68 L62 64 L58 62 L62 60 Z" fill="#FEF08A"/></svg>`;
 
   const M3_SCENES = [
-    { id: "palace", label: "👑 Cung Điện Hoàng Gia" },
-    { id: "crystal", label: "🌌 Hang Pha Lê Đêm" },
-    { id: "candy", label: "🍭 Vương Quốc Kẹo" }
+    { id: "palace",  label: "👑 Cung Điện" },
+    { id: "ice",     label: "❄️ Đỉnh Băng" },
+    { id: "volcano", label: "🌋 Núi Lửa" },
+    { id: "crystal", label: "🌌 Hang Pha Lê" },
+    { id: "candy",   label: "🍭 Kẹo Ngọt" }
   ];
 
   function mountMatch3Swap(container, helpers) {
@@ -204,6 +233,9 @@
     let hammers = 3;      // 🔨 Búa Pha Lê đập vỡ viên bất kỳ
     let bolts = 2;        // ⚡ Thiên Lôi đánh sét nổ hàng + cột
     let prisms = 1;       // 🌈 Cầu Vồng quét sạch màu nhiều nhất trên bàn
+    let meteors = 1;      // ☄️ Mưa Sao Băng gọi 6 thiên thạch lửa giáng xuống!
+    let iceBroken = 0;
+    let chainsBroken = 0;
     let hammerArmed = false;
     let locked = false;
     let won = false;
@@ -212,13 +244,15 @@
     let destroyed = false;
     let lastActionAt = performance.now();
 
-    // 60fps Mega FX Engine: Shards, Soul-Orbs, Flashes, Rings, Lightning/Rainbow Beams, Combo Banners, Glints, Trail & Fireworks
+    // 60fps Mega FX Engine: Shards, Soul-Orbs, Flashes, Rings, Lightning/Rainbow Beams, Meteors, Confetti, Special Auras & God-Ray Banners
     const fx = {
       particles: [],
       orbs: [],
       flashes: [],
       rings: [],
       beams: [],
+      meteors: [],
+      confetti: [],
       popups: [],
       banners: [],
       ambient: [],
@@ -266,6 +300,8 @@
         if (kind === "hammer" && A.sfxJewelHammer) { A.sfxJewelHammer(true); return; }
         if (kind === "fever" && A.sfxJewelFever) { A.sfxJewelFever(true); return; }
         if (kind === "drop" && A.sfxJewelDrop) { A.sfxJewelDrop(true); return; }
+        if (kind === "ice" && A.sfxJewelIce) { A.sfxJewelIce(true); return; }
+        if (kind === "meteor" && A.sfxJewelMeteor) { A.sfxJewelMeteor(true); return; }
         if (kind === "win" && A.sfxFanfare) { A.sfxFanfare(true); return; }
       }
       if (kind === "bad") helpers.playUrl(S.SFX("answer_wrong"), true);
@@ -403,6 +439,82 @@
         col: color || "#FEF08A",
         scale: scale || 1,
         life: 1
+      });
+    }
+
+    function spawnConfetti(count) {
+      const cols = ["#F43F5E", "#FACC15", "#22C55E", "#38BDF8", "#A855F7", "#EC4899", "#FB923C"];
+      const n = count || 28;
+      for (let i = 0; i < n; i++) {
+        fx.confetti.push({
+          x: Math.random() * Math.max(200, fx.w),
+          y: -12 - Math.random() * 60,
+          vx: (Math.random() - 0.5) * 3.2,
+          vy: 2.2 + Math.random() * 3.4,
+          w: 6 + Math.random() * 6,
+          h: 4 + Math.random() * 4,
+          rot: Math.random() * Math.PI * 2,
+          vrot: (Math.random() - 0.5) * 0.25,
+          col: cols[i % cols.length],
+          life: 1
+        });
+      }
+    }
+
+    function spawnIceShatter(r, c) {
+      const pt = cellCenter(r, c);
+      spawnRing(r, c, "#BAE6FD", 58, 4);
+      for (let i = 0; i < 14; i++) {
+        const ang = (Math.PI * 2 * i) / 14 + (Math.random() - 0.5) * 0.4;
+        const spd = 2.0 + Math.random() * 4.2;
+        fx.particles.push({
+          x: pt.x + (Math.random() - 0.5) * 18,
+          y: pt.y + (Math.random() - 0.5) * 18,
+          vx: Math.cos(ang) * spd,
+          vy: Math.sin(ang) * spd - 1.8,
+          sz: 5 + Math.random() * 6,
+          rot: Math.random() * Math.PI * 2,
+          vrot: (Math.random() - 0.5) * 0.4,
+          col: i % 2 === 0 ? "#E0F2FE" : "#38BDF8",
+          shape: "shard",
+          life: 1,
+          decay: 0.022 + Math.random() * 0.015
+        });
+      }
+    }
+
+    function spawnChainSnap(r, c) {
+      const pt = cellCenter(r, c);
+      spawnRing(r, c, "#FACC15", 64, 5);
+      for (let i = 0; i < 12; i++) {
+        const ang = (Math.PI * 2 * i) / 12;
+        const spd = 2.6 + Math.random() * 4.5;
+        fx.particles.push({
+          x: pt.x, y: pt.y,
+          vx: Math.cos(ang) * spd,
+          vy: Math.sin(ang) * spd - 2.2,
+          sz: 5 + Math.random() * 5,
+          rot: Math.random() * 6,
+          vrot: 0.45,
+          col: i % 2 === 0 ? "#FDE047" : "#F59E0B",
+          shape: "diamond",
+          life: 1,
+          decay: 0.024
+        });
+      }
+    }
+
+    function spawnMeteor(r, c, delayMs) {
+      const dst = cellCenter(r, c);
+      fx.meteors.push({
+        sx: dst.x + 150 + Math.random() * 80,
+        sy: -50 - Math.random() * 60,
+        tx: dst.x,
+        ty: dst.y,
+        r, c,
+        t: -(delayMs || 0) / 360,
+        hist: [],
+        done: false
       });
     }
 
@@ -754,18 +866,143 @@
         ctx.restore();
       }
 
-      // 12. Epic Center Arcade Callout Banners (TUYỆT ĐỈNH! / SIÊU PHÀM! / HUYỀN THOẠI!)
+      // 11.5 Live Animated Special Gem Auras (⚡ Crackling Arcs, 💣 Fiery Pulse, 🌈 Orbiting Satellites)
+      const curSz = cfg().size;
+      if (grid.length === curSz) {
+        for (let rr = 0; rr < curSz; rr++) {
+          for (let cc = 0; cc < curSz; cc++) {
+            const cell = grid[rr] && grid[rr][cc];
+            if (!cell || !cell.power || cell.popping) continue;
+            const pt = cellCenter(rr, cc);
+            const cellR = Math.max(16, (fx.w / curSz) * 0.42);
+            if (cell.power === "bolt") {
+              if (Math.random() < 0.35) {
+                const a1 = Math.random() * Math.PI * 2;
+                const a2 = a1 + 0.8 + Math.random() * 0.9;
+                ctx.save();
+                ctx.strokeStyle = "#7DD3FC";
+                ctx.shadowColor = "#38BDF8";
+                ctx.shadowBlur = 10;
+                ctx.lineWidth = 2;
+                ctx.beginPath();
+                ctx.moveTo(pt.x + Math.cos(a1) * cellR, pt.y + Math.sin(a1) * cellR);
+                ctx.lineTo(pt.x + Math.cos((a1 + a2) / 2) * (cellR * 0.72), pt.y + Math.sin((a1 + a2) / 2) * (cellR * 0.72));
+                ctx.lineTo(pt.x + Math.cos(a2) * cellR, pt.y + Math.sin(a2) * cellR);
+                ctx.stroke();
+                ctx.restore();
+              }
+            } else if (cell.power === "bomb") {
+              const pulse = 0.72 + 0.28 * Math.sin(now * 0.012 + rr + cc);
+              ctx.save();
+              ctx.globalAlpha = 0.55 * pulse;
+              ctx.strokeStyle = "#FB923C";
+              ctx.shadowColor = "#EF4444";
+              ctx.shadowBlur = 12;
+              ctx.lineWidth = 2.5;
+              ctx.beginPath();
+              ctx.arc(pt.x, pt.y, cellR * (0.88 + 0.14 * pulse), 0, Math.PI * 2);
+              ctx.stroke();
+              ctx.restore();
+            } else if (cell.power === "prism") {
+              const satCols = ["#F43F5E", "#FACC15", "#22C55E", "#38BDF8"];
+              ctx.save();
+              for (let s = 0; s < 4; s++) {
+                const ang = now * 0.004 + (s * Math.PI) / 2;
+                const sx = pt.x + Math.cos(ang) * (cellR * 0.92);
+                const sy = pt.y + Math.sin(ang) * (cellR * 0.92);
+                ctx.fillStyle = satCols[s];
+                ctx.shadowColor = satCols[s];
+                ctx.shadowBlur = 8;
+                drawFourPointStar(ctx, sx, sy, 5.5);
+              }
+              ctx.restore();
+            }
+          }
+        }
+      }
+
+      // 11.7 Blazing Meteors streaking diagonally across the board!
+      for (let i = fx.meteors.length - 1; i >= 0; i--) {
+        const mt = fx.meteors[i];
+        mt.t += 0.075;
+        if (mt.t < 0) continue;
+        if (mt.t >= 1) {
+          spawnFlash(mt.r, mt.c, "#F97316", 62);
+          spawnRing(mt.r, mt.c, "#F97316", 92, 7);
+          spawnRing(mt.r, mt.c, "#FEF08A", 56, 4);
+          spawnCrystalBurst(mt.r, mt.c, "#FB923C", 18);
+          triggerShake(8, 220);
+          fx.meteors.splice(i, 1);
+          continue;
+        }
+        const x = mt.sx + (mt.tx - mt.sx) * mt.t;
+        const y = mt.sy + (mt.ty - mt.sy) * mt.t;
+        mt.hist.push({ x, y });
+        if (mt.hist.length > 9) mt.hist.shift();
+        ctx.save();
+        for (let k = 0; k < mt.hist.length; k++) {
+          const hp = mt.hist[k];
+          ctx.globalAlpha = (k / mt.hist.length) * 0.85;
+          ctx.fillStyle = k > mt.hist.length - 3 ? "#FEF08A" : "#F97316";
+          ctx.beginPath();
+          ctx.arc(hp.x, hp.y, 3 + k * 1.4, 0, Math.PI * 2);
+          ctx.fill();
+        }
+        ctx.globalAlpha = 1;
+        ctx.fillStyle = "#FFFFFF";
+        ctx.shadowColor = "#F97316";
+        ctx.shadowBlur = 20;
+        ctx.beginPath();
+        ctx.arc(x, y, 10, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+      }
+
+      // 11.8 Falling Celebration Confetti Ribbons
+      for (let i = fx.confetti.length - 1; i >= 0; i--) {
+        const cf = fx.confetti[i];
+        cf.x += cf.vx + Math.sin(cf.y * 0.05) * 0.6;
+        cf.y += cf.vy;
+        cf.rot += cf.vrot;
+        cf.life -= 0.008;
+        if (cf.life <= 0 || cf.y > fx.h + 24) { fx.confetti.splice(i, 1); continue; }
+        ctx.save();
+        ctx.globalAlpha = Math.min(1, cf.life * 1.5);
+        ctx.translate(cf.x, cf.y);
+        ctx.rotate(cf.rot);
+        ctx.fillStyle = cf.col;
+        ctx.fillRect(-cf.w / 2, -cf.h / 2, cf.w, cf.h);
+        ctx.restore();
+      }
+
+      // 12. Epic Center Arcade Callout Banners with Spinning Golden God-Rays!
       for (let i = fx.banners.length - 1; i >= 0; i--) {
         const bn = fx.banners[i];
-        bn.life -= 0.016;
+        bn.life -= 0.015;
         if (bn.life <= 0) { fx.banners.splice(i, 1); continue; }
         const ease = bn.life > 0.82 ? (1 - (bn.life - 0.82) / 0.18) * 1.15 : Math.min(1, bn.life * 2.2);
-        const sc = 0.7 + Math.min(0.45, ease * 0.42);
+        const sc = 0.7 + Math.min(0.42, ease * 0.4);
         const cx = fx.w / 2;
-        const cy = fx.h * 0.44 - (1 - bn.life) * 28;
+        const cy = fx.h * 0.44 - (1 - bn.life) * 26;
         ctx.save();
         ctx.globalAlpha = Math.min(1, bn.life * 2.2);
         ctx.translate(cx, cy);
+        // Spinning God-Rays burst behind banner!
+        ctx.save();
+        ctx.rotate(now * 0.0018);
+        ctx.globalAlpha = Math.min(0.34, bn.life * 0.42);
+        for (let ray = 0; ray < 10; ray++) {
+          ctx.rotate((Math.PI * 2) / 10);
+          ctx.fillStyle = ray % 2 === 0 ? bn.col1 : "#FFFFFF";
+          ctx.beginPath();
+          ctx.moveTo(0, 0);
+          ctx.lineTo(-10, -110);
+          ctx.lineTo(10, -110);
+          ctx.closePath();
+          ctx.fill();
+        }
+        ctx.restore();
+
         ctx.scale(sc, sc);
         const fs = Math.min(26, Math.max(17, Math.round(fx.w * 0.068)));
         const maxW = Math.max(160, (fx.w - 30) / sc);
@@ -803,8 +1040,8 @@
       paletteItems = pool.slice(0, 6);
     }
 
-    function createCell(type, power) {
-      return { type, power: power || "", popping: false, fresh: false, shaking: false };
+    function createCell(type, power, ice, chain) {
+      return { type, power: power || "", ice: ice || 0, chain: !!chain, popping: false, fresh: false, shaking: false };
     }
 
     function findMatchGroups(b, sz) {
@@ -1022,47 +1259,82 @@
 
       let sumR = 0, sumC = 0;
       let orbIdx = 0;
+      let hitIce = false;
+      let hitChain = false;
+      let bonusPts = 0;
       expanded.forEach((k) => {
         const [r, c] = k.split(",").map(Number);
         sumR += r; sumC += c;
         const cell = grid[r][c];
         if (cell) {
+          if (cell.chain) {
+            hitChain = true;
+            chainsBroken += 1;
+            bonusPts += 8;
+            cell.chain = false;
+            spawnChainSnap(r, c);
+            spawnPopup(r, c, "⛓️ PHÁ XÍCH! +8", "#FDE047", 0.95);
+          }
+          if (cell.ice > 0) {
+            hitIce = true;
+            cell.ice -= 1;
+            if (cell.ice === 0) { iceBroken += 1; bonusPts += 6; }
+            spawnIceShatter(r, c);
+          }
           cell.popping = true;
           const col = gemColor(cell.type);
-          spawnCrystalBurst(r, c, col, hitPower ? 20 : (feverMult > 1 ? 18 : 14));
+          spawnCrystalBurst(r, c, col, hitPower ? 22 : (feverMult > 1 ? 19 : 15));
           if (orbIdx < 8) spawnSoulOrb(r, c, col);
           orbIdx += 1;
         }
       });
+      if (bonusPts > 0) score += bonusPts;
+      if (hitIce) playJewelSfx("ice");
+      const totalPts = pts + bonusPts;
       const avgR = sumR / Math.max(1, expanded.size);
       const avgC = sumC / Math.max(1, expanded.size);
-      if (hitPower === "prism") {
+      if (hitPower === "meteor") {
+        triggerShake(11, 440);
+        triggerScreenFlash("#FB923C", 0.42);
+        spawnPopup(avgR, avgC, `☄️ SAO BĂNG! +${totalPts}`, "#FDBA74", 1.3);
+        spawnBanner("☄️ MƯA SAO BĂNG!", `+${totalPts} ĐIỂM THIÊN THẠCH`, "#FEF08A", "#EA580C");
+        spawnConfetti(26);
+        playJewelSfx("meteor");
+      } else if (hitPower === "fusion") {
+        triggerShake(13, 480);
+        triggerScreenFlash("#FEF08A", 0.52);
+        spawnPopup(avgR, avgC, `💥 HỢP THỂ! +${totalPts}`, "#FEF08A", 1.38);
+        spawnBanner(customBanner || "💥 SIÊU HỢP THỂ!", `+${totalPts} ĐIỂM HỦY DIỆT!`, "#FEF08A", "#EC4899");
+        spawnConfetti(36);
+        playJewelSfx("prism");
+      } else if (hitPower === "prism") {
         triggerShake(11, 420);
         triggerScreenFlash("#FEF08A", 0.44);
-        spawnPopup(avgR, avgC, `🌈 QUÉT SẠCH! +${pts}`, "#FEF08A", 1.32);
-        spawnBanner("🌈 CẦU VỒNG QUÉT SẠCH!", `+${pts} ĐIỂM SIÊU CẤP`, "#FEF08A", "#EC4899");
+        spawnPopup(avgR, avgC, `🌈 QUÉT SẠCH! +${totalPts}`, "#FEF08A", 1.32);
+        spawnBanner("🌈 CẦU VỒNG QUÉT SẠCH!", `+${totalPts} ĐIỂM SIÊU CẤP`, "#FEF08A", "#EC4899");
+        spawnConfetti(24);
         playJewelSfx("prism");
       } else if (hitPower === "bomb") {
         triggerShake(10, 350);
         triggerScreenFlash("#FB923C", 0.36);
-        spawnPopup(avgR, avgC, `💣 BOM PHA LÊ! +${pts}`, "#FDBA74", 1.24);
-        spawnBanner("💣 SIÊU BOM PHA LÊ!", `+${pts} ĐIỂM`, "#FEF08A", "#EF4444");
+        spawnPopup(avgR, avgC, `💣 BOM PHA LÊ! +${totalPts}`, "#FDBA74", 1.24);
+        spawnBanner("💣 SIÊU BOM PHA LÊ!", `+${totalPts} ĐIỂM`, "#FEF08A", "#EF4444");
         playJewelSfx("bomb");
       } else if (hitPower === "bolt") {
         triggerShake(8, 280);
         triggerScreenFlash("#7DD3FC", 0.34);
-        spawnPopup(avgR, avgC, `⚡ SIÊU TIA SÉT! +${pts}`, "#7DD3FC", 1.22);
-        spawnBanner("⚡ THIÊN LÔI GIÁNG THẾ!", `+${pts} ĐIỂM`, "#E0F2FE", "#0284C7");
+        spawnPopup(avgR, avgC, `⚡ SIÊU TIA SÉT! +${totalPts}`, "#7DD3FC", 1.22);
+        spawnBanner("⚡ THIÊN LÔI GIÁNG THẾ!", `+${totalPts} ĐIỂM`, "#E0F2FE", "#0284C7");
         playJewelSfx("bolt");
       } else if (hitPower === "hammer") {
         triggerShake(8, 260);
         triggerScreenFlash("#FEF08A", 0.28);
-        spawnPopup(avgR, avgC, `🔨 ĐẬP TAN! +${pts}`, "#FDE047", 1.18);
+        spawnPopup(avgR, avgC, `🔨 ĐẬP TAN! +${totalPts}`, "#FDE047", 1.18);
         playJewelSfx("hammer");
       } else if (combo >= 2) {
         triggerShake(5 + combo * 1.4, 230);
         triggerScreenFlash("#FEF08A", 0.18);
-        spawnPopup(avgR, avgC, `🔥 COMBO x${combo}! +${pts}`, "#FDE047", 1.2);
+        spawnPopup(avgR, avgC, `🔥 COMBO x${combo}! +${totalPts}`, "#FDE047", 1.2);
         const callouts = [
           ["🔥 TUYỆT ĐỈNH!", "#FEF08A", "#F97316"],
           ["⚡ SIÊU PHÀM!", "#BAE6FD", "#3B82F6"],
@@ -1070,23 +1342,41 @@
           ["👑 THẦN KIM CƯƠNG!", "#FEF08A", "#A855F7"]
         ];
         const pick = callouts[Math.min(callouts.length - 1, combo - 2)];
-        spawnBanner(pick[0], `COMBO x${combo} · +${pts}`, pick[1], pick[2]);
+        spawnBanner(pick[0], `COMBO x${combo} · +${totalPts}`, pick[1], pick[2]);
+        if (combo >= 3) spawnConfetti(22);
         playJewelSfx("match", combo);
       } else {
-        spawnPopup(avgR, avgC, `+${pts}${feverMult > 1 ? " x2!" : ""}`, feverMult > 1 ? "#FDE047" : "#FFFFFF", 1.05);
+        spawnPopup(avgR, avgC, `${hitIce ? "🧊 " : ""}+${totalPts}${feverMult > 1 ? " x2!" : ""}`, hitIce ? "#BAE6FD" : (feverMult > 1 ? "#FDE047" : "#FFFFFF"), 1.05);
         playJewelSfx("match", 1);
       }
 
       cheerMsg = customBanner || (hitPower === "prism"
-        ? helpers.t(`🌈 KIM CƯƠNG CẦU VỒNG QUÉT SẠCH! +${pts}`, `🌈 RAINBOW PRISM BLAST! +${pts}`)
+        ? helpers.t(`🌈 KIM CƯƠNG CẦU VỒNG QUÉT SẠCH! +${totalPts}`, `🌈 RAINBOW PRISM BLAST! +${totalPts}`)
         : hitPower
-          ? helpers.t(`💥 SIÊU NỔ PHA LÊ! +${pts}`, `💥 SUPER CRYSTAL BLAST! +${pts}`)
-          : (combo >= 2
-              ? helpers.t(`🔥 COMBO x${combo}! +${pts}${feverMult > 1 ? " (SIÊU BÃO x2!)" : ""}`, `🔥 COMBO x${combo}! +${pts}`)
-              : helpers.t(`✨ Đẹp mắt! +${pts}${feverMult > 1 ? " (x2!)" : ""}`, `✨ Nice! +${pts}`)));
+          ? helpers.t(`💥 SIÊU NỔ PHA LÊ! +${totalPts}`, `💥 SUPER CRYSTAL BLAST! +${totalPts}`)
+          : (hitChain
+              ? helpers.t(`⛓️ PHÁ TAN XÍCH VÀNG! +${totalPts}`, `⛓️ GOLD CHAIN BROKEN! +${totalPts}`)
+              : (hitIce
+                  ? helpers.t(`🧊 VỠ BĂNG PHA LÊ! +${totalPts}`, `🧊 ICE SHATTERED! +${totalPts}`)
+                  : (combo >= 2
+                      ? helpers.t(`🔥 COMBO x${combo}! +${totalPts}${feverMult > 1 ? " (SIÊU BÃO x2!)" : ""}`, `🔥 COMBO x${combo}! +${totalPts}`)
+                      : helpers.t(`✨ Đẹp mắt! +${totalPts}${feverMult > 1 ? " (x2!)" : ""}`, `✨ Nice! +${totalPts}`)))));
 
       updateBoardAndHud();
-      pushTimer(() => applyGravityAndContinue(expanded, specials), 270);
+      pushTimer(() => {
+        // Nếu còn lớp băng 2 (ice > 0 sau khi trừ 1), giữ lại ô băng đó cho lần phá tiếp, còn lại rơi trọng lực bình thường!
+        const toClear = new Set();
+        expanded.forEach((k) => {
+          const [r, c] = k.split(",").map(Number);
+          const cell = grid[r][c];
+          if (cell && cell.ice > 0) {
+            cell.popping = false;
+          } else {
+            toClear.add(k);
+          }
+        });
+        applyGravityAndContinue(toClear, specials);
+      }, 270);
     }
 
     function resolveCascades() {
@@ -1117,35 +1407,94 @@
       const a = grid[r1][c1];
       const b = grid[r2][c2];
       if (!a || !b) return;
+      // Viên bị khóa xích không thể kéo đi trực tiếp — rung xích cảnh báo!
+      if (a.chain || b.chain) {
+        playJewelSfx("bad");
+        a.shaking = true; b.shaking = true;
+        cheerMsg = helpers.t("⛓️ Viên bị khóa xích! Hãy ghép cùng màu hoặc dùng Sét/Bom/Búa để giải cứu!", "⛓️ Chained gem! Match its color or blast to free it!");
+        updateBoardAndHud();
+        pushTimer(() => { a.shaking = false; b.shaking = false; updateBoardAndHud(); }, 260);
+        return;
+      }
+
+      // 💥 SIÊU HỢP THỂ 6 LOẠI: Đổi BẤT KỲ 2 VIÊN ĐẶC BIỆT (⚡/💣/🌈) cạnh nhau -> HỦY DIỆT CỰC ĐẠI!
+      if (a.power && b.power) {
+        locked = true;
+        combo = 0;
+        lastActionAt = performance.now();
+        const sz = cfg().size;
+        const blast = new Set([`${r1},${c1}`, `${r2},${c2}`]);
+        const pSet = [a.power, b.power].sort().join("+");
+        const src = cellCenter(r2, c2);
+        if (pSet === "prism+prism") {
+          for (let r = 0; r < sz; r++) for (let c = 0; c < sz; c++) blast.add(`${r},${c}`);
+          for (let r = 0; r < sz; r += 2) for (let c = 0; c < sz; c += 2) {
+            const dst = cellCenter(r, c);
+            spawnBeam(src.x, src.y, dst.x, dst.y, "#FEF08A", true);
+          }
+          detonateSet(blast, [], "🌈💥 SONG CẦU VỒNG QUÉT SẠCH BÀN!", "fusion");
+        } else if (pSet === "bolt+prism" || pSet === "bomb+prism") {
+          const targetPower = pSet === "bolt+prism" ? "bolt" : "bomb";
+          const other = a.power === "prism" ? b : a;
+          for (let r = 0; r < sz; r++) for (let c = 0; c < sz; c++) {
+            if (grid[r][c] && grid[r][c].type === other.type) {
+              grid[r][c].power = targetPower;
+              blast.add(`${r},${c}`);
+              const dst = cellCenter(r, c);
+              spawnBeam(src.x, src.y, dst.x, dst.y, targetPower === "bolt" ? "#38BDF8" : "#F97316", true);
+            }
+          }
+          detonateSet(blast, [], targetPower === "bolt" ? "🌈⚡ BÃO SÉT CẦU VỒNG!" : "🌈💣 BÃO BOM CẦU VỒNG!", "fusion");
+        } else if (pSet === "bomb+bomb") {
+          // Siêu Bom 5x5!
+          spawnRing(r2, c2, "#EF4444", 190, 10);
+          spawnRing(r2, c2, "#F97316", 140, 8);
+          spawnRing(r2, c2, "#FEF08A", 95, 6);
+          for (let dr = -2; dr <= 2; dr++) for (let dc = -2; dc <= 2; dc++) {
+            const nr = r2 + dr, nc = c2 + dc;
+            if (nr >= 0 && nr < sz && nc >= 0 && nc < sz) blast.add(`${nr},${nc}`);
+          }
+          detonateSet(blast, [], "💣💥 SIÊU BOM 5×5 HỦY DIỆT!", "fusion");
+        } else {
+          // bolt+bolt hoặc bolt+bomb -> 3 HÀNG + 3 CỘT CHÉO KHỔNG LỒ!
+          const beamCol = pSet === "bolt+bomb" ? "#FB923C" : "#38BDF8";
+          for (let d = -1; d <= 1; d++) {
+            const rr = r2 + d, cc = c2 + d;
+            if (rr >= 0 && rr < sz) {
+              const pL = cellCenter(rr, 0), pR = cellCenter(rr, sz - 1);
+              spawnBeam(pL.x - 16, pL.y, pR.x + 16, pR.y, beamCol, false);
+              for (let i = 0; i < sz; i++) blast.add(`${rr},${i}`);
+            }
+            if (cc >= 0 && cc < sz) {
+              const pT = cellCenter(0, cc), pB = cellCenter(sz - 1, cc);
+              spawnBeam(pT.x, pT.y - 16, pB.x, pB.y + 16, beamCol, false);
+              for (let i = 0; i < sz; i++) blast.add(`${i},${cc}`);
+            }
+          }
+          spawnRing(r2, c2, beamCol, 165, 9);
+          detonateSet(blast, [], pSet === "bolt+bomb" ? "⚡💣 SÉT BOM 3×3 HỦY DIỆT!" : "⚡⚡ SONG SÉT 3 HÀNG 3 CỘT!", "fusion");
+        }
+        return;
+      }
 
       // 🌈 ĐẶC BIỆT: Đổi Kim Cương Cầu Vồng với BẤT KỲ viên nào -> Quét sạch toàn bộ màu đó!
       if (a.power === "prism" || b.power === "prism") {
         locked = true;
         combo = 0;
+        lastActionAt = performance.now();
         const sz = cfg().size;
         const blast = new Set([`${r1},${c1}`, `${r2},${c2}`]);
-        if (a.power === "prism" && b.power === "prism") {
-          // 2 Kim Cương Cầu Vồng gặp nhau -> QUÉT SẠCH CẢ BÀN!
-          for (let r = 0; r < sz; r++) for (let c = 0; c < sz; c++) blast.add(`${r},${c}`);
-          const src = cellCenter(r1, c1);
-          for (let r = 0; r < sz; r += 2) for (let c = 0; c < sz; c += 2) {
+        const prismPos = a.power === "prism" ? [r1, c1] : [r2, c2];
+        const other = a.power === "prism" ? b : a;
+        const src = cellCenter(prismPos[0], prismPos[1]);
+        for (let r = 0; r < sz; r++) for (let c = 0; c < sz; c++) {
+          if (grid[r][c] && grid[r][c].type === other.type) {
+            blast.add(`${r},${c}`);
             const dst = cellCenter(r, c);
-            spawnBeam(src.x, src.y, dst.x, dst.y, "#FEF08A", true);
+            spawnBeam(src.x, src.y, dst.x, dst.y, gemColor(other.type), true);
           }
-          detonateSet(blast, [], helpers.t("🌈💥 SONG CẦU VỒNG QUÉT SẠCH BÀN!", "🌈💥 DOUBLE PRISM BOARD CLEAR!"));
-        } else {
-          const prismPos = a.power === "prism" ? [r1, c1] : [r2, c2];
-          const other = a.power === "prism" ? b : a;
-          const src = cellCenter(prismPos[0], prismPos[1]);
-          for (let r = 0; r < sz; r++) for (let c = 0; c < sz; c++) {
-            if (grid[r][c] && grid[r][c].type === other.type) {
-              blast.add(`${r},${c}`);
-              const dst = cellCenter(r, c);
-              spawnBeam(src.x, src.y, dst.x, dst.y, gemColor(other.type), true);
-            }
-          }
-          detonateSet(blast, [], helpers.t("🌈 KIM CƯƠNG CẦU VỒNG QUÉT SẠCH MÀU!", "🌈 RAINBOW COLOR BLAST!"));
         }
+        detonateSet(blast, [], helpers.t("🌈 KIM CƯƠNG CẦU VỒNG QUÉT SẠCH MÀU!", "🌈 RAINBOW COLOR BLAST!"), "prism");
         return;
       }
 
@@ -1246,11 +1595,38 @@
       detonateSet(blast, [], helpers.t("🌈 SIÊU CẦU VỒNG QUÉT SẠCH MÀU!", "🌈 RAINBOW PRISM STORM!"), "prism");
     }
 
+    function castMeteorShower() {
+      if (locked || won || meteors <= 0) return;
+      meteors -= 1;
+      hammerArmed = false;
+      selected = null;
+      hintPair = [];
+      locked = true;
+      combo = 0;
+      lastActionAt = performance.now();
+      const sz = cfg().size;
+      const allCoords = [];
+      for (let r = 0; r < sz; r++) for (let c = 0; c < sz; c++) allCoords.push([r, c]);
+      const targets = S.shuffle(allCoords).slice(0, Math.min(7, sz + 1));
+      const blast = new Set();
+      targets.forEach(([r, c], idx) => {
+        spawnMeteor(r, c, idx * 45);
+        blast.add(`${r},${c}`);
+      });
+      playJewelSfx("meteor");
+      pushTimer(() => {
+        detonateSet(blast, [], helpers.t("☄️ MƯA SAO BĂNG THIÊN THẠCH!", "☄️ BLAZING METEOR SHOWER!"), "meteor");
+      }, 260);
+    }
+
     function buildBoard(keepPalette) {
       clearAllTimers();
       if (!keepPalette || !paletteItems.length) pickPalette();
       const c = cfg();
       const sz = c.size;
+      const chap = M3_CHAPTERS[c.ch || 0];
+      if (chap && chap.scene) sceneId = chap.scene;
+
       grid = Array.from({ length: sz }, () => new Array(sz).fill(null));
       for (let r = 0; r < sz; r++) {
         for (let cc = 0; cc < sz; cc++) {
@@ -1264,8 +1640,35 @@
           grid[r][cc] = createCell(t);
         }
       }
+
+      // Rải Ô Băng Pha Lê (Chương 2 & 4)
+      const coords = [];
+      for (let r = 0; r < sz; r++) for (let cc = 0; cc < sz; cc++) coords.push([r, cc]);
+      const shuffledCoords = S.shuffle(coords);
+      let cursor = 0;
+      const iceCount = c.ice || 0;
+      for (let i = 0; i < iceCount && cursor < shuffledCoords.length; i++, cursor++) {
+        const [r, cc] = shuffledCoords[cursor];
+        grid[r][cc].ice = (c.ice2 && i % 3 === 0) ? 2 : 1;
+      }
+      // Rải Viên Khóa Xích Vàng (Chương 3 & 4)
+      const chainCount = c.chains || 0;
+      for (let i = 0; i < chainCount && cursor < shuffledCoords.length; i++, cursor++) {
+        const [r, cc] = shuffledCoords[cursor];
+        grid[r][cc].chain = true;
+      }
+      // Đặt sẵn Đá Quý Sức Mạnh (Pre-placed ⚡ / 💣 / 🌈) cho nổ dây chuyền sướng tay!
+      const pre = c.prePowers || [];
+      for (let i = 0; i < pre.length && cursor < shuffledCoords.length; i++, cursor++) {
+        const [r, cc] = shuffledCoords[cursor];
+        grid[r][cc].power = pre[i];
+        grid[r][cc].chain = false;
+      }
+
       if (!findValidMove()) {
-        grid[0][0].type = 0; grid[0][1].type = 0; grid[1][2].type = 0;
+        grid[0][0].type = 0; grid[0][0].chain = false;
+        grid[0][1].type = 0; grid[0][1].chain = false;
+        grid[1][2].type = 0; grid[1][2].chain = false;
       }
       selected = null;
       hintPair = [];
@@ -1277,6 +1680,9 @@
       hammers = 3;
       bolts = 2;
       prisms = 1;
+      meteors = 1;
+      iceBroken = 0;
+      chainsBroken = 0;
       hammerArmed = false;
       locked = false;
       won = false;
@@ -1288,6 +1694,8 @@
       fx.particles.length = 0;
       fx.orbs.length = 0;
       fx.flashes.length = 0;
+      fx.meteors.length = 0;
+      fx.confetti.length = 0;
       lastActionAt = performance.now();
       renderShell();
     }
@@ -1332,6 +1740,9 @@
             cell && cell.popping ? "is-pop" : "",
             cell && cell.fresh ? "is-fresh" : "",
             cell && cell.shaking ? "is-shake" : "",
+            cell && cell.ice === 1 ? "is-ice-1" : "",
+            cell && cell.ice >= 2 ? "is-ice-2" : "",
+            cell && cell.chain ? "is-chained" : "",
             cell && cell.power ? ("is-power-" + cell.power) : ""
           ].filter(Boolean).join(" ");
           const media = !cell
@@ -1341,6 +1752,8 @@
                 : (it ? (it.gemSvg ? it.gemSvg : `<img src="${assetUrl(it.img)}" alt="">`) : ""));
           cellsHtml += `<button class="${cls}" style="--tc:${col}" data-m3-r="${r}" data-m3-c="${cc}">
             ${media}
+            ${cell && cell.ice > 0 ? `<span class="m3-ice-veil">${cell.ice >= 2 ? "❄️" : ""}</span>` : ""}
+            ${cell && cell.chain ? `<span class="m3-chain-veil">⛓️</span>` : ""}
             ${cell && cell.power === "bolt" ? `<span class="m3-pwr-badge is-bolt">⚡</span>` : ""}
             ${cell && cell.power === "bomb" ? `<span class="m3-pwr-badge is-bomb">💣</span>` : ""}
             ${cell && cell.power === "prism" ? `<span class="m3-pwr-badge is-prism">🌈</span>` : ""}
@@ -1383,6 +1796,11 @@
       if (prismBtn) {
         prismBtn.disabled = prisms <= 0;
         prismBtn.textContent = `🌈 ${t("Cầu Vồng", "Prism")} (${prisms})`;
+      }
+      const metBtn = container.querySelector('[data-m3-act="sky-meteor"]');
+      if (metBtn) {
+        metBtn.disabled = meteors <= 0;
+        metBtn.textContent = `☄️ ${t("Sao Băng", "Meteor")} (${meteors})`;
       }
 
       const cheerEl = container.querySelector("#m3-cheer-slot");
@@ -1429,7 +1847,11 @@
       const sz = c.size;
       const pct = Math.min(100, Math.round((score / Math.max(1, c.target)) * 100));
 
-      const lvlBtns = M3_LEVELS.map((lv, i) => {
+      const curCh = c.ch || 0;
+      const chapBtns = M3_CHAPTERS.map((ch) =>
+        `<button class="m3-chap-btn${ch.id === curCh ? " is-active" : ""}" data-m3-chap="${ch.id}" title="${esc(ch.name)}">${ch.label}</button>`
+      ).join("");
+      const lvlBtns = M3_LEVELS.map((lv, i) => ({ lv, i })).filter((x) => (x.lv.ch || 0) === curCh).map(({ lv, i }) => {
         const done = S.isLevelDone(activeId, "kids34_match3_swap", lv.level);
         return `<button class="tm-lvl-btn${i === lvlIdx ? " is-active" : ""}${done ? " is-done" : ""}" data-m3-lvl="${i}">${lv.level}</button>`;
       }).join("");
@@ -1445,12 +1867,14 @@
           <div class="k34-top-group">
             <span class="k34-badge">💎 ${esc(t(c.vi, c.en))}</span>
             <span class="k34-badge is-gold" id="m3-score-badge">⭐ ${score}/${c.target}</span>
+            <div class="m3-chap-row">${chapBtns}</div>
             <div class="tm-levels">${lvlBtns}</div>
           </div>
           <div class="k34-top-group">
             <button class="k34-btn m3-hammer-btn${hammerArmed ? " is-armed" : ""}" data-m3-act="hammer" ${hammers <= 0 ? "disabled" : ""} title="${esc(t("Đập vỡ ngay 1 viên kim cương bất kỳ!", "Smash any jewel!"))}">🔨 ${esc(t("Búa", "Hammer"))} (${hammers})</button>
             <button class="k34-btn m3-bolt-btn" data-m3-act="sky-bolt" ${bolts <= 0 ? "disabled" : ""} title="${esc(t("Gọi Thiên Lôi quét sạch 1 hàng & 1 cột!", "Call Sky Lightning!"))}">⚡ ${esc(t("Sét", "Zap"))} (${bolts})</button>
             <button class="k34-btn m3-prism-btn" data-m3-act="sky-prism" ${prisms <= 0 ? "disabled" : ""} title="${esc(t("Bắn Cầu Vồng quét sạch màu nhiều nhất!", "Cast Rainbow Prism!"))}">🌈 ${esc(t("Cầu Vồng", "Prism"))} (${prisms})</button>
+            <button class="k34-btn m3-meteor-btn" data-m3-act="sky-meteor" ${meteors <= 0 ? "disabled" : ""} title="${esc(t("Gọi Mưa Sao Băng 6 thiên thạch lửa phá băng & xích!", "Call Meteor Shower!"))}">☄️ ${esc(t("Sao Băng", "Meteor"))} (${meteors})</button>
             <button class="k34-btn" data-m3-act="hint">💡 ${esc(t("Gợi ý", "Hint"))}</button>
             <button class="k34-btn" data-m3-act="shuffle">🔀 ${esc(t("Đảo bàn", "Shuffle"))}</button>
             <button class="k34-btn aa-bgm-btn${bgmOn ? " is-on" : ""}" data-m3-act="bgm-toggle" title="${esc(t("Bật / tắt nhạc nền", "Toggle BGM"))}">${bgmOn ? "🔊" : "🔇"}</button>
@@ -1473,7 +1897,7 @@
             <div class="m3-board" id="m3-board" style="--m3-sz:${sz}">${buildCellsHtml()}</div>
             <canvas class="m3-fx-canvas" id="m3-fx-canvas"></canvas>
           </div>
-          <p class="fg-foot-tip">✨ ${esc(t("Ghép 4 ⚡ Tia Sét · Chữ L/T 💣 Bom 3×3 · Ghép 5 🌈 Cầu Vồng · Hoặc bấm 🔨 Búa / ⚡ Sét / 🌈 Cầu Vồng nổ ngay!", "Match 4 ⚡ Bolt · L/T 💣 Bomb · Match 5 🌈 Rainbow · Or tap 🔨/⚡/🌈 boosters!"))}</p>
+          <p class="fg-foot-tip">✨ ${esc(t("24 Màn · 4 Chương (❄️ Băng · ⛓️ Xích) · Ghép 2 viên đặc biệt (⚡/💣/🌈) để SIÊU HỢP THỂ · Dùng ☄️ Sao Băng!", "24 Levels · 4 Chapters (❄️ Ice · ⛓️ Chains) · Swap 2 special gems to FUSE · Call ☄️ Meteor Shower!"))}</p>
           <div id="m3-win-slot"></div>
         </div>
       </div>`;
@@ -1547,6 +1971,15 @@
         }
         return;
       }
+      const chapBtn = ev.target.closest("[data-m3-chap]");
+      if (chapBtn) {
+        const cid = Number(chapBtn.dataset.m3Chap) || 0;
+        const firstIdx = M3_LEVELS.findIndex((lv) => (lv.ch || 0) === cid);
+        lvlIdx = firstIdx >= 0 ? firstIdx : 0;
+        playJewelSfx("select");
+        buildBoard(true);
+        return;
+      }
       const lv = ev.target.closest("[data-m3-lvl]");
       if (lv) { lvlIdx = Number(lv.dataset.m3Lvl) || 0; playJewelSfx("select"); buildBoard(true); return; }
       const scBtn = ev.target.closest("[data-m3-scene]");
@@ -1584,6 +2017,7 @@
       }
       if (a === "sky-bolt") { castSkyLightning(); return; }
       if (a === "sky-prism") { castRainbowStorm(); return; }
+      if (a === "sky-meteor") { castMeteorShower(); return; }
       if (a === "hint") {
         const mv = findValidMove();
         if (mv) { hintPair = mv; playJewelSfx("select"); updateBoardAndHud(); }

@@ -114,22 +114,91 @@
   }
 
   // =====================================================================
-  // 1. 🧩 XẾP HÌNH TRANH GHÉP (JIGSAW PUZZLE — 4 / 6 / 9 MẢNH)
+  // 1. 🧩 ĐẠI TU GHÉP TRANH KỲ DIỆU V18.1 (4/6/9/12 MẢNH RĂNG CƯA THẬT · KÉO THẢ CẢM ỨNG · XEM KẾT QUẢ SỐNG ĐỘNG · TIẾNG KÊU THẬT!)
   // =====================================================================
   const JIGSAW_DIFFS = [
-    { key: "easy",   cols: 2, rows: 2, label: "🐢 Dễ · 4 mảnh" },
-    { key: "medium", cols: 3, rows: 2, label: "🌟 Vừa · 6 mảnh" },
-    { key: "hard",   cols: 3, rows: 3, label: "🚀 Khó · 9 mảnh" }
+    { key: "easy",   cols: 2, rows: 2, label: "🐢 4 mảnh" },
+    { key: "medium", cols: 3, rows: 2, label: "🌟 6 mảnh" },
+    { key: "hard",   cols: 3, rows: 3, label: "🚀 9 mảnh" },
+    { key: "pro",    cols: 4, rows: 3, label: "👑 12 mảnh" }
   ];
   const JIGSAW_THEMES = [
-    { key: "animals",  label: "🐾 Con vật",  bg1: "#FEF9C3", bg2: "#BBF7D0" },
-    { key: "vehicles", label: "🚗 Xe cộ",    bg1: "#DBEAFE", bg2: "#BAE6FD" },
-    { key: "fruits",   label: "🍓 Trái cây", bg1: "#FFEDD5", bg2: "#FECDD3" },
-    { key: "ocean",    label: "🐳 Biển & Khủng long", bg1: "#CFFAFE", bg2: "#C7D2FE" }
+    { key: "animals",  label: "🐾 Con vật",  bg1: "#7DD3FC", bg2: "#FEF9C3", hill: "#4ADE80", hill2: "#22C55E", deco: "meadow" },
+    { key: "vehicles", label: "🚗 Xe cộ",    bg1: "#38BDF8", bg2: "#E0F2FE", hill: "#94A3B8", hill2: "#475569", deco: "road" },
+    { key: "fruits",   label: "🍓 Trái cây", bg1: "#FDE68A", bg2: "#FECDD3", hill: "#86EFAC", hill2: "#34D399", deco: "orchard" },
+    { key: "ocean",    label: "🐳 Biển & Khủng long", bg1: "#0284C7", bg2: "#67E8F9", hill: "#0EA5E9", hill2: "#0369A1", deco: "ocean" },
+    { key: "flowers",  label: "🌸 Hoa & Quà", bg1: "#FBCFE8", bg2: "#FEF9C3", hill: "#A7F3D0", hill2: "#34D399", deco: "garden" }
   ];
+
+  // Ánh xạ 40+ tiếng kêu THẬT (MP3 thu âm chuẩn) + câu thoại sinh động cho từng con vật, xe cộ, trái cây!
+  const REAL_ANIMAL_MP3 = (f) => `/content/amnhac/tu-lieu/sounds/effect/music/animals/${f}.mp3`;
+  const REAL_MANMADE_MP3 = (f) => `/content/amnhac/tu-lieu/sounds/effect/music/manmade/${f}.mp3`;
+  const REAL_NATURE_MP3 = (f) => `/content/amnhac/tu-lieu/sounds/effect/music/nature/${f}.mp3`;
+
+  const JIGSAW_SOUND_RULES = [
+    { re: /mèo|cat|kitten/i,            mp3: REAL_ANIMAL_MP3("cat"),      synth: "cat",      cry: "🐱 Meo meo! Đáng yêu quá!" },
+    { re: /chó|cún|dog|puppy/i,         mp3: REAL_ANIMAL_MP3("dog"),      synth: "dog",      cry: "🐶 Gâu gâu! Chào bé yêu!" },
+    { re: /bò|cow|bê/i,                 mp3: REAL_ANIMAL_MP3("cow"),      synth: "cow",      cry: "🐮 Ùm bòooo! Sữa thơm quá!" },
+    { re: /trâu|buffalo/i,              mp3: REAL_ANIMAL_MP3("buffalo"),  synth: "cow",      cry: "🐃 Òooo! Chú trâu chăm chỉ!" },
+    { re: /sư tử|lion/i,                mp3: REAL_ANIMAL_MP3("lion"),     synth: "lion",     cry: "🦁 Gầm gừ! Chúa tể rừng xanh!" },
+    { re: /hổ|cọp|tiger/i,              mp3: REAL_ANIMAL_MP3("tiger"),    synth: "lion",     cry: "🐯 Gào gừ! Chú hổ dũng mãnh!" },
+    { re: /báo|panther|leopard/i,       mp3: REAL_ANIMAL_MP3("panther"),  synth: "lion",     cry: "🐆 Grừ! Báo đốm siêu nhanh!" },
+    { re: /voi|elephant/i,              mp3: REAL_ANIMAL_MP3("elephant"), synth: "elephant", cry: "🐘 Ò eeee! Voi con vòi dài!" },
+    { re: /vịt|duck/i,                  mp3: REAL_ANIMAL_MP3("duck"),     synth: "duck",     cry: "🦆 Quạc quạc! Bơi thật vui!" },
+    { re: /ngỗng|goose/i,               mp3: REAL_ANIMAL_MP3("goose"),    synth: "duck",     cry: "🦢 Cạc cạc! Chú ngỗng trắng!" },
+    { re: /gà trống|rooster/i,          mp3: REAL_ANIMAL_MP3("rooster"),  synth: "rooster",  cry: "🐓 Ò ó ooo! Chào buổi sáng!" },
+    { re: /gà|hen|chicken|chick/i,      mp3: REAL_ANIMAL_MP3("hen"),      synth: "rooster",  cry: "🐔 Cục tác cục tác!" },
+    { re: /lợn|heo|pig/i,               mp3: REAL_ANIMAL_MP3("pig"),      synth: "pig",      cry: "🐷 Ủn ỉn ủn ỉn! Mũm mĩm quá!" },
+    { re: /ếch|nhái|frog/i,             mp3: REAL_ANIMAL_MP3("frog"),     synth: "frog",     cry: "🐸 Ộp ộp! Nhảy cao quá!" },
+    { re: /khỉ|vượn|monkey/i,           mp3: REAL_ANIMAL_MP3("monkey"),   synth: "monkey",   cry: "🐵 Khẹc khẹc! Leo cây giỏi quá!" },
+    { re: /ngựa|horse|pony/i,           mp3: REAL_ANIMAL_MP3("horse"),    synth: "cow",      cry: "🐴 Hí í í! Phi nước đại!" },
+    { re: /lừa|donkey/i,                mp3: REAL_ANIMAL_MP3("donkey"),   synth: "cow",      cry: "🫏 Hi-hô! Chú lừa dễ thương!" },
+    { re: /cừu|sheep/i,                 mp3: REAL_ANIMAL_MP3("sheep"),    synth: "panda",    cry: "🐑 Be beee! Bộ lông mềm mịn!" },
+    { re: /dê|goat/i,                   mp3: REAL_ANIMAL_MP3("goat"),     synth: "panda",    cry: "🐐 Be heee! Chú dê tinh nghịch!" },
+    { re: /gấu|bear|panda/i,            mp3: REAL_ANIMAL_MP3("bear"),     synth: "panda",    cry: "🐻 Gừ ư! Gấu con mập mạp!" },
+    { re: /sói|wolf|cáo|fox/i,          mp3: REAL_ANIMAL_MP3("wolf"),     synth: "dog",      cry: "🐺 A húuuu! Đêm trăng sáng!" },
+    { re: /cá heo|dolphin/i,            mp3: REAL_ANIMAL_MP3("dolphin"),  synth: "dolphin",  cry: "🐬 Chít chít! Cá heo nhảy sóng!" },
+    { re: /cá voi|whale/i,              mp3: REAL_ANIMAL_MP3("whale"),    synth: "whale",    cry: "🐳 Ù uuu! Cá voi khổng lồ!" },
+    { re: /hải cẩu|seal/i,              mp3: REAL_ANIMAL_MP3("seal"),     synth: "dolphin",  cry: "🦭 Ọt ọt! Hải cẩu vỗ tay!" },
+    { re: /đại bàng|eagle|diều hâu/i,   mp3: REAL_ANIMAL_MP3("eagle"),    synth: "bird",     cry: "🦅 Kéc kéc! Bay cao trên trời!" },
+    { re: /vẹt|parrot/i,                mp3: REAL_ANIMAL_MP3("parrot"),   synth: "bird",     cry: "🦜 Xin chào! Bé giỏi quá!" },
+    { re: /cú|owl/i,                    mp3: REAL_ANIMAL_MP3("owl"),      synth: "bird",     cry: "🦉 Hú huuu! Cú mèo tinh mắt!" },
+    { re: /bồ câu|pigeon/i,             mp3: REAL_ANIMAL_MP3("pigeon"),   synth: "bird",     cry: "🕊️ Gù gù! Bồ câu hòa bình!" },
+    { re: /chim|bird|sẻ|vàng anh|hạc/i, mp3: REAL_ANIMAL_MP3("bird"),     synth: "bird",     cry: "🐦 Chíp chíp! Hót líu lo!" },
+    { re: /ong|bee/i,                   mp3: REAL_ANIMAL_MP3("bee"),      synth: "bird",     cry: "🐝 Vo ve vo ve! Tìm mật hoa!" },
+    { re: /chuột|mouse|hamster|sóc/i,   mp3: REAL_ANIMAL_MP3("mouse"),    synth: "monkey",   cry: "🐭 Chít chít! Nhanh thoăn thoắt!" },
+    { re: /dơi|bat/i,                   mp3: REAL_ANIMAL_MP3("bat"),      synth: "bird",     cry: "🦇 Chít chít! Bay lượn trong đêm!" },
+    { re: /khủng long|dino|t-rex/i,     mp3: REAL_ANIMAL_MP3("lion"),     synth: "lion",     cry: "🦖 GÀO ỒỒỒ! Khủng long siêu ngầu!" },
+    { re: /cứu hỏa|fire/i,              mp3: REAL_MANMADE_MP3("Fire truck siren"), synth: "firetruck", cry: "🚒 Í ò í ò! Xe cứu hỏa đến đây!" },
+    { re: /cảnh sát|police/i,           mp3: REAL_MANMADE_MP3("Police car"),       synth: "police",    cry: "🚓 Tuýt tuýt! Xe cảnh sát tuần tra!" },
+    { re: /cứu thương|ambulance/i,      mp3: REAL_MANMADE_MP3("Ambulance"),        synth: "firetruck", cry: "🚑 Í e í e! Xe cứu thương tới rồi!" },
+    { re: /tàu hỏa|xe lửa|train/i,      mp3: REAL_MANMADE_MP3("Train horn"),       synth: "train",     cry: "🚂 Tu tu xình xịch! Tàu hỏa chạy nào!" },
+    { re: /trực thăng|helicopter/i,     mp3: REAL_MANMADE_MP3("Helicopter"),       synth: "airplane",  cry: "🚁 Phành phạch! Trực thăng cất cánh!" },
+    { re: /máy bay|plane|jet|tên lửa/i, mp3: REAL_MANMADE_MP3("Race car engine"),  synth: "airplane",  cry: "✈️ Vùuuu! Máy bay bay vút lên mây!" },
+    { re: /xe đạp|bike|bicycle/i,       mp3: REAL_MANMADE_MP3("Bicycle bell"),     synth: "car",       cry: "🚲 Kính koong! Đạp xe dạo phố!" },
+    { re: /xe máy|mô tô|motor/i,        mp3: REAL_MANMADE_MP3("Motorcycle engine"),synth: "car",       cry: "🏍️ Brừm brừm! Phóng siêu nhanh!" },
+    { re: /tàu ngầm|submarine/i,        mp3: REAL_MANMADE_MP3("Submarine"),        synth: "whale",     cry: "🚤 Bíp bíp! Lặn xuống đáy biển!" },
+    { re: /tàu|thuyền|boat|ship|ca nô/i,mp3: REAL_MANMADE_MP3("Boat horn"),        synth: "whale",     cry: "⛵ Tuuuu! Nhổ neo ra khơi!" },
+    { re: /xe đua|race/i,               mp3: REAL_MANMADE_MP3("Race car engine"),  synth: "car",       cry: "🏎️ Vrooooom! Về đích số 1!" },
+    { re: /xe|ô tô|bus|buýt|tải|taxi/i, mp3: REAL_MANMADE_MP3("Car horn"),         synth: "car",       cry: "🚗 Bíp bíp! Lên xe đi chơi nào!" },
+    { re: /cá|tôm|cua|mực|rùa|sao biển|bạch tuộc|sứa/i, mp3: REAL_NATURE_MP3("Ocean waves"), synth: "goldfish", cry: "🌊 Rì rào! Bạn nhỏ đại dương!" }
+  ];
+
+  function resolvePicSound(pic, themeKey) {
+    const label = `${pic && pic.vi ? pic.vi : ""} ${pic && pic.en ? pic.en : ""} ${pic && pic.id ? pic.id : ""}`;
+    for (const rule of JIGSAW_SOUND_RULES) {
+      if (rule.re.test(label)) return rule;
+    }
+    if (themeKey === "ocean") return { mp3: REAL_NATURE_MP3("Ocean waves"), synth: "dolphin", cry: "🌊 Rì rào đại dương xanh!" };
+    if (themeKey === "vehicles") return { mp3: REAL_MANMADE_MP3("Car horn"), synth: "car", cry: "🚗 Bíp bíp! Lên đường thôi!" };
+    if (themeKey === "fruits") return { mp3: SFX("eat1"), synth: "goldfish", cry: "🍓 Ngon tuyệt cú mèo! Giòn ngọt quá!" };
+    if (themeKey === "flowers") return { mp3: SFX("star2"), synth: "bird", cry: "🌸 Thơm ngát & rực rỡ quá bé ơi!" };
+    return { mp3: REAL_ANIMAL_MP3("bird"), synth: "bird", cry: "✨ Tuyệt vời! Bé ghép giỏi quá!" };
+  }
 
   function mountJigsaw(container, helpers) {
     const rich = SH.getRichBank();
+    const A = window.KIDPLUS_ARCADE_AUDIO || null;
     let diffIdx = 0;
     let themeIdx = 0;
     let picIdx = 0;
@@ -138,15 +207,48 @@
     let selectedPiece = -1;
     let hintSlot = -1;
     let wrongStreak = 0;
+    let totalMistakes = 0;
+    let snapStreak = 0;
+    let bestStreak = 0;
+    let startAt = performance.now();
+    let finishSec = 0;
     let pieces = [];
+    let edges = null; // { h: [rows+1][cols], v: [rows][cols+1] } cho hình răng cưa thật!
     let won = false;
     let activeImg = null;
+    let masterCanvas = null;
     let alive = true;
+    let bgmOn = true;
+    let bubbleText = "";
+    let bounceTimer = 0;
+    let timers = [];
+
+    // 60fps Canvas FX Engine cho Ghép Tranh (Pháo hoa, Hoa giấy, Sóng xung kích, Chữ nổi, Tia sáng hoàn thành)
+    const fx = {
+      particles: [],
+      rings: [],
+      confetti: [],
+      popups: [],
+      sweep: 0,
+      raf: 0,
+      canvas: null,
+      ctx: null,
+      w: 0,
+      h: 0,
+      lastFw: 0
+    };
+
+    const pushTimer = (fn, ms) => { const id = setTimeout(() => { if (alive) fn(); }, ms); timers.push(id); return id; };
+    const clearTimers = () => { timers.forEach(clearTimeout); timers = []; };
 
     function getPool() {
       const tk = JIGSAW_THEMES[themeIdx].key;
-      const list = rich[tk] && rich[tk].length ? rich[tk] : SH.BANK.animals;
-      return list.slice(0, 16);
+      let list = rich[tk];
+      if (!list || !list.length) {
+        if (tk === "flowers") list = [...(rich.flowers || []), ...(rich.foods || [])];
+        else list = SH.BANK.animals;
+      }
+      return (list && list.length ? list : SH.BANK.animals).slice(0, 18);
     }
 
     function currentPic() {
@@ -154,86 +256,439 @@
       return pool[picIdx % pool.length];
     }
 
-    // Dựng tranh nền + hình nhân vật sắc nét lên canvas 600×420 để cắt thành từng mảnh ghép thật!
+    function buildEdges(rows, cols) {
+      const h = Array.from({ length: rows + 1 }, (_, r) =>
+        Array.from({ length: cols }, (_, c) => (r === 0 || r === rows ? 0 : (((r + c) % 2 === 0) ? 1 : -1)))
+      );
+      const v = Array.from({ length: rows }, (_, r) =>
+        Array.from({ length: cols + 1 }, (_, c) => (c === 0 || c === cols ? 0 : (((r + c) % 2 === 0) ? -1 : 1)))
+      );
+      return { h, v };
+    }
+
+    // Vẽ đường viền mảnh ghép răng cưa Jigsaw thực thụ!
+    function traceJigsawPath(ctx, x, y, w, h, top, right, bottom, left) {
+      const tw = w * 0.22;
+      const th = h * 0.22;
+      ctx.beginPath();
+      ctx.moveTo(x, y);
+      // Cạnh trên
+      if (top === 0) ctx.lineTo(x + w, y);
+      else {
+        const s = top;
+        ctx.lineTo(x + w * 0.35, y);
+        ctx.bezierCurveTo(x + w * 0.32, y - th * s, x + w * 0.68, y - th * s, x + w * 0.65, y);
+        ctx.lineTo(x + w, y);
+      }
+      // Cạnh phải
+      if (right === 0) ctx.lineTo(x + w, y + h);
+      else {
+        const s = right;
+        ctx.lineTo(x + w, y + h * 0.35);
+        ctx.bezierCurveTo(x + w + tw * s, y + h * 0.32, x + w + tw * s, y + h * 0.68, x + w, y + h * 0.65);
+        ctx.lineTo(x + w, y + h);
+      }
+      // Cạnh dưới
+      if (bottom === 0) ctx.lineTo(x, y + h);
+      else {
+        const s = bottom;
+        ctx.lineTo(x + w * 0.65, y + h);
+        ctx.bezierCurveTo(x + w * 0.68, y + h + th * s, x + w * 0.32, y + h + th * s, x + w * 0.35, y + h);
+        ctx.lineTo(x, y + h);
+      }
+      // Cạnh trái
+      if (left === 0) ctx.lineTo(x, y);
+      else {
+        const s = left;
+        ctx.lineTo(x, y + h * 0.65);
+        ctx.bezierCurveTo(x - tw * s, y + h * 0.68, x - tw * s, y + h * 0.32, x, y + h * 0.35);
+        ctx.lineTo(x, y);
+      }
+      ctx.closePath();
+    }
+
+    // Dựng tranh phong cảnh rực rỡ 600×420 theo từng chủ đề (Mặt trời, Mây, Đồi cỏ/Đường phố/Đại dương + Nhân vật sắc nét!)
     function buildMasterCanvas(img, theme) {
       const cw = 600, ch = 420;
       const cv = document.createElement("canvas");
       cv.width = cw; cv.height = ch;
       const ctx = cv.getContext("2d");
-      const g = ctx.createLinearGradient(0, 0, cw, ch);
+      const g = ctx.createLinearGradient(0, 0, 0, ch);
       g.addColorStop(0, theme.bg1);
       g.addColorStop(1, theme.bg2);
       ctx.fillStyle = g;
       ctx.fillRect(0, 0, cw, ch);
-      // Trang trí nền dịu mắt giúp bé dễ phân biệt mảnh trên/dưới/trái/phải
-      ctx.fillStyle = "rgba(255,255,255,0.45)";
-      ctx.beginPath(); ctx.arc(92, 76, 48, 0, Math.PI * 2); ctx.fill();
-      ctx.fillStyle = "rgba(253,224,71,0.55)";
-      ctx.beginPath(); ctx.arc(520, 74, 42, 0, Math.PI * 2); ctx.fill();
-      ctx.fillStyle = "rgba(255,255,255,0.38)";
-      ctx.beginPath(); ctx.ellipse(300, 390, 290, 62, 0, 0, Math.PI * 2); ctx.fill();
+
+      // Tia nắng & Mặt trời rạng rỡ
+      const sunGrad = ctx.createRadialGradient(515, 72, 10, 515, 72, 95);
+      sunGrad.addColorStop(0, "#FEF08A");
+      sunGrad.addColorStop(0.42, "rgba(253, 224, 71, 0.72)");
+      sunGrad.addColorStop(1, "rgba(253, 224, 71, 0)");
+      ctx.fillStyle = sunGrad;
+      ctx.beginPath(); ctx.arc(515, 72, 95, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = "#FACC15";
+      ctx.beginPath(); ctx.arc(515, 72, 34, 0, Math.PI * 2); ctx.fill();
+
+      // Mây bồng bềnh
+      const drawCloud = (cx, cy, s) => {
+        ctx.fillStyle = "rgba(255,255,255,0.78)";
+        ctx.beginPath();
+        ctx.arc(cx, cy, 24 * s, 0, Math.PI * 2);
+        ctx.arc(cx + 22 * s, cy - 8 * s, 28 * s, 0, Math.PI * 2);
+        ctx.arc(cx + 48 * s, cy, 22 * s, 0, Math.PI * 2);
+        ctx.fill();
+      };
+      drawCloud(70, 74, 1.05);
+      drawCloud(310, 56, 0.78);
+
+      // Địa hình đồi cỏ / đại dương / đường phố giúp phân biệt mảnh trên-dưới-trái-phải cực dễ!
+      ctx.fillStyle = theme.hill;
+      ctx.beginPath();
+      ctx.moveTo(0, 330);
+      ctx.quadraticCurveTo(160, 275, 340, 326);
+      ctx.quadraticCurveTo(490, 368, 600, 312);
+      ctx.lineTo(600, 420); ctx.lineTo(0, 420); ctx.closePath(); ctx.fill();
+
+      ctx.fillStyle = theme.hill2;
+      ctx.beginPath();
+      ctx.moveTo(0, 370);
+      ctx.quadraticCurveTo(280, 332, 600, 372);
+      ctx.lineTo(600, 420); ctx.lineTo(0, 420); ctx.closePath(); ctx.fill();
+
+      if (theme.deco === "road") {
+        ctx.fillStyle = "#334155";
+        ctx.fillRect(0, 358, 600, 62);
+        ctx.strokeStyle = "#FDE047";
+        ctx.lineWidth = 6;
+        ctx.setLineDash([28, 22]);
+        ctx.beginPath(); ctx.moveTo(0, 389); ctx.lineTo(600, 389); ctx.stroke();
+        ctx.setLineDash([]);
+      } else if (theme.deco === "ocean") {
+        for (let b = 0; b < 14; b++) {
+          ctx.strokeStyle = "rgba(255,255,255,0.55)";
+          ctx.lineWidth = 2;
+          ctx.beginPath();
+          ctx.arc(42 + b * 42, 60 + ((b * 53) % 280), 6 + (b % 3) * 4, 0, Math.PI * 2);
+          ctx.stroke();
+        }
+      } else {
+        // Hoa nhỏ ven cỏ
+        const fCols = ["#F43F5E", "#FACC15", "#EC4899", "#A855F7", "#FFFFFF"];
+        for (let f = 0; f < 10; f++) {
+          const fx0 = 36 + f * 58;
+          const fy0 = 368 + (f % 2) * 20;
+          ctx.fillStyle = fCols[f % fCols.length];
+          ctx.beginPath(); ctx.arc(fx0, fy0, 7, 0, Math.PI * 2); ctx.fill();
+          ctx.fillStyle = "#FEF08A";
+          ctx.beginPath(); ctx.arc(fx0, fy0, 3, 0, Math.PI * 2); ctx.fill();
+        }
+      }
+
+      // Đổ bóng mềm dưới chân nhân vật
+      ctx.fillStyle = "rgba(15, 23, 42, 0.16)";
+      ctx.beginPath(); ctx.ellipse(300, 374, 150, 22, 0, 0, Math.PI * 2); ctx.fill();
 
       if (img && img.complete && img.naturalWidth > 0) {
-        const pad = 28;
+        const pad = 26;
         const sc = Math.min((cw - pad * 2) / img.naturalWidth, (ch - pad * 2) / img.naturalHeight);
         const dw = img.naturalWidth * sc, dh = img.naturalHeight * sc;
-        ctx.drawImage(img, (cw - dw) / 2, (ch - dh) / 2, dw, dh);
+        ctx.save();
+        ctx.shadowColor = "rgba(15, 23, 42, 0.24)";
+        ctx.shadowBlur = 16;
+        ctx.shadowOffsetY = 8;
+        ctx.drawImage(img, (cw - dw) / 2, (ch - dh) / 2 - 4, dw, dh);
+        ctx.restore();
       }
       return cv;
     }
 
+    function playRealPicCry(withName) {
+      if (!helpers.soundOn || !helpers.soundOn()) return;
+      const pic = currentPic();
+      const tk = JIGSAW_THEMES[themeIdx].key;
+      const rule = resolvePicSound(pic, tk);
+      bubbleText = `${rule.cry}`;
+      // Phát tiếng kêu THẬT (MP3) — kết hợp synth nhẹ nếu không có mp3
+      if (rule.mp3) {
+        helpers.playUrl(rule.mp3, true);
+      } else {
+        playAnimalSynth(true, rule.synth);
+      }
+      if (withName && pic && pic.sound) {
+        pushTimer(() => {
+          if (alive && helpers.soundOn()) helpers.playUrl(pic.sound, false);
+        }, 1200);
+      }
+      // Làm tranh hoàn chỉnh bật nhảy vui nhộn!
+      const stageEl = container.querySelector(".kw-jig-board-wrap");
+      if (stageEl) {
+        stageEl.classList.remove("is-alive-jump");
+        void stageEl.offsetWidth;
+        stageEl.classList.add("is-alive-jump");
+        clearTimeout(bounceTimer);
+        bounceTimer = setTimeout(() => stageEl.classList.remove("is-alive-jump"), 650);
+      }
+      const bub = container.querySelector("#kw-jig-bubble");
+      if (bub) { bub.textContent = bubbleText; bub.classList.add("is-show"); }
+      if (fx.w > 20) spawnJigBurst(fx.w / 2, fx.h * 0.45, 22);
+    }
+
+    function spawnJigBurst(x, y, count) {
+      const cols = ["#F43F5E", "#FACC15", "#22C55E", "#38BDF8", "#A855F7", "#EC4899"];
+      fx.rings.push({ x, y, r: 10, maxR: 92, col: "#FEF08A", life: 1 });
+      for (let i = 0; i < (count || 20); i++) {
+        const ang = (Math.PI * 2 * i) / (count || 20) + (Math.random() - 0.5) * 0.4;
+        const spd = 2.4 + Math.random() * 5.2;
+        fx.particles.push({
+          x, y,
+          vx: Math.cos(ang) * spd,
+          vy: Math.sin(ang) * spd - 2.0,
+          sz: 5 + Math.random() * 6,
+          rot: Math.random() * 6,
+          vrot: (Math.random() - 0.5) * 0.34,
+          col: i % 3 === 0 ? "#FFFFFF" : cols[i % cols.length],
+          life: 1,
+          decay: 0.02 + Math.random() * 0.015
+        });
+      }
+    }
+
+    function spawnJigConfetti(count) {
+      const cols = ["#F43F5E", "#FACC15", "#22C55E", "#38BDF8", "#A855F7", "#EC4899", "#FB923C"];
+      for (let i = 0; i < (count || 42); i++) {
+        fx.confetti.push({
+          x: Math.random() * Math.max(300, fx.w),
+          y: -12 - Math.random() * 80,
+          vx: (Math.random() - 0.5) * 2.8,
+          vy: 2.0 + Math.random() * 3.2,
+          w: 7 + Math.random() * 6,
+          h: 4 + Math.random() * 4,
+          rot: Math.random() * 6,
+          vrot: (Math.random() - 0.5) * 0.25,
+          col: cols[i % cols.length],
+          life: 1
+        });
+      }
+    }
+
+    function spawnJigPopup(x, y, text, col) {
+      const clampedX = Math.max(86, Math.min((fx.w || 500) - 86, x));
+      const clampedY = Math.max(36, Math.min((fx.h || 350) - 36, y));
+      fx.popups.push({ x: clampedX, y: clampedY, text, col: col || "#FEF08A", life: 1 });
+    }
+
+    function syncFxCanvas() {
+      const wrap = container.querySelector(".kw-jig-board-wrap");
+      const cv = container.querySelector("#kw-jig-fx");
+      if (!wrap || !cv) return;
+      const rect = wrap.getBoundingClientRect();
+      if (rect.width < 10 || rect.height < 10) return;
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const nw = Math.round(rect.width), nh = Math.round(rect.height);
+      if (fx.canvas !== cv || fx.w !== nw || fx.h !== nh) {
+        fx.canvas = cv; fx.ctx = cv.getContext("2d");
+        fx.w = nw; fx.h = nh;
+        cv.width = Math.round(nw * dpr); cv.height = Math.round(nh * dpr);
+        fx.ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+    }
+
+    function fxLoop() {
+      if (!alive) return;
+      fx.raf = requestAnimationFrame(fxLoop);
+      syncFxCanvas();
+      const ctx = fx.ctx;
+      if (!ctx || fx.w < 10) return;
+      const now = performance.now();
+      ctx.clearRect(0, 0, fx.w, fx.h);
+
+      if (won && now - fx.lastFw > 780) {
+        fx.lastFw = now;
+        spawnJigBurst(fx.w * (0.16 + Math.random() * 0.68), fx.h * (0.15 + Math.random() * 0.45), 18);
+      }
+
+      // Tia ánh sáng vàng quét qua bức tranh khi vừa ghép xong!
+      if (fx.sweep > 0) {
+        fx.sweep -= 0.025;
+        const px = (1 - fx.sweep) * (fx.w + 180) - 90;
+        ctx.save();
+        const grad = ctx.createLinearGradient(px - 70, 0, px + 70, fx.h);
+        grad.addColorStop(0, "rgba(255,255,255,0)");
+        grad.addColorStop(0.5, "rgba(254,240,138,0.68)");
+        grad.addColorStop(1, "rgba(255,255,255,0)");
+        ctx.fillStyle = grad;
+        ctx.fillRect(0, 0, fx.w, fx.h);
+        ctx.restore();
+      }
+
+      // Rings
+      for (let i = fx.rings.length - 1; i >= 0; i--) {
+        const rg = fx.rings[i];
+        rg.life -= 0.042;
+        rg.r += (rg.maxR - rg.r) * 0.22;
+        if (rg.life <= 0) { fx.rings.splice(i, 1); continue; }
+        ctx.save();
+        ctx.globalAlpha = rg.life;
+        ctx.strokeStyle = rg.col;
+        ctx.shadowColor = rg.col;
+        ctx.shadowBlur = 14;
+        ctx.lineWidth = Math.max(1.5, 6 * rg.life);
+        ctx.beginPath(); ctx.arc(rg.x, rg.y, rg.r, 0, Math.PI * 2); ctx.stroke();
+        ctx.restore();
+      }
+
+      // Starburst particles
+      for (let i = fx.particles.length - 1; i >= 0; i--) {
+        const p = fx.particles[i];
+        p.x += p.vx; p.y += p.vy; p.vy += 0.16; p.vx *= 0.98; p.rot += p.vrot; p.life -= p.decay;
+        if (p.life <= 0) { fx.particles.splice(i, 1); continue; }
+        ctx.save();
+        ctx.globalAlpha = Math.max(0, p.life);
+        ctx.translate(p.x, p.y);
+        ctx.rotate(p.rot);
+        ctx.fillStyle = p.col;
+        ctx.shadowColor = p.col; ctx.shadowBlur = 6;
+        const s = p.sz;
+        ctx.beginPath();
+        ctx.moveTo(0, -s); ctx.lineTo(s * 0.28, -s * 0.28); ctx.lineTo(s, 0); ctx.lineTo(s * 0.28, s * 0.28);
+        ctx.lineTo(0, s); ctx.lineTo(-s * 0.28, s * 0.28); ctx.lineTo(-s, 0); ctx.lineTo(-s * 0.28, -s * 0.28);
+        ctx.closePath(); ctx.fill();
+        ctx.restore();
+      }
+
+      // Confetti
+      for (let i = fx.confetti.length - 1; i >= 0; i--) {
+        const cf = fx.confetti[i];
+        cf.x += cf.vx + Math.sin(cf.y * 0.05) * 0.6;
+        cf.y += cf.vy; cf.rot += cf.vrot; cf.life -= 0.007;
+        if (cf.life <= 0 || cf.y > fx.h + 24) { fx.confetti.splice(i, 1); continue; }
+        ctx.save();
+        ctx.globalAlpha = Math.min(1, cf.life * 1.5);
+        ctx.translate(cf.x, cf.y); ctx.rotate(cf.rot);
+        ctx.fillStyle = cf.col;
+        ctx.fillRect(-cf.w / 2, -cf.h / 2, cf.w, cf.h);
+        ctx.restore();
+      }
+
+      // Popups
+      for (let i = fx.popups.length - 1; i >= 0; i--) {
+        const pp = fx.popups[i];
+        pp.y -= 1.1; pp.life -= 0.018;
+        if (pp.life <= 0) { fx.popups.splice(i, 1); continue; }
+        ctx.save();
+        ctx.globalAlpha = Math.min(1, pp.life * 1.6);
+        ctx.font = '900 22px system-ui, -apple-system, "Segoe UI", sans-serif';
+        ctx.textAlign = "center"; ctx.textBaseline = "middle";
+        ctx.lineWidth = 5; ctx.strokeStyle = "rgba(15,23,42,0.88)";
+        ctx.strokeText(pp.text, pp.x, pp.y);
+        ctx.fillStyle = pp.col; ctx.fillText(pp.text, pp.x, pp.y);
+        ctx.restore();
+      }
+    }
+
     function startPuzzle() {
+      clearTimers();
       const d = JIGSAW_DIFFS[diffIdx];
       const total = d.cols * d.rows;
       placed = new Set();
       selectedPiece = -1;
       hintSlot = -1;
       wrongStreak = 0;
+      totalMistakes = 0;
+      snapStreak = 0;
+      bestStreak = 0;
+      startAt = performance.now();
+      finishSec = 0;
       won = false;
+      bubbleText = "";
+      edges = buildEdges(d.rows, d.cols);
       pieces = SH.shuffle(Array.from({ length: total }, (_, i) => i));
+      fx.particles.length = 0; fx.rings.length = 0; fx.confetti.length = 0; fx.popups.length = 0; fx.sweep = 0;
+
       const pic = currentPic();
       activeImg = new Image();
-      activeImg.onload = () => { if (alive) draw(); };
-      activeImg.onerror = () => { if (alive) draw(); };
+      activeImg.onload = () => { if (alive) { masterCanvas = buildMasterCanvas(activeImg, JIGSAW_THEMES[themeIdx]); paintPieceCanvases(); } };
+      activeImg.onerror = () => { if (alive) { masterCanvas = buildMasterCanvas(null, JIGSAW_THEMES[themeIdx]); paintPieceCanvases(); } };
       activeImg.src = helpers.assetUrl(pic.img);
+      masterCanvas = buildMasterCanvas(null, JIGSAW_THEMES[themeIdx]);
       draw();
     }
 
-    function paintPieceCanvases() {
+    function renderSingleJigsawPiece(cv, idx, withTabPadding) {
       const d = JIGSAW_DIFFS[diffIdx];
-      const theme = JIGSAW_THEMES[themeIdx];
-      const master = buildMasterCanvas(activeImg, theme);
+      const master = masterCanvas || buildMasterCanvas(activeImg, JIGSAW_THEMES[themeIdx]);
+      const r = Math.floor(idx / d.cols);
+      const c = idx % d.cols;
       const pw = master.width / d.cols;
       const ph = master.height / d.rows;
+      const ctx = cv.getContext("2d");
+      ctx.clearRect(0, 0, cv.width, cv.height);
 
-      // Vẽ hình mờ nền gợi ý
+      const top = edges.h[r][c];
+      const right = edges.v[r][c + 1];
+      const bottom = -edges.h[r + 1][c];
+      const left = -edges.v[r][c];
+
+      if (!withTabPadding) {
+        // Vẽ phẳng khít vào ô trên bàn ghép (hoặc tranh hoàn chỉnh liền mạch!)
+        ctx.drawImage(master, c * pw, r * ph, pw, ph, 0, 0, cv.width, cv.height);
+        return;
+      }
+
+      // Vẽ hình mảnh ghép răng cưa 3D thật có viền nổi trên khay!
+      const padX = cv.width * 0.16;
+      const padY = cv.height * 0.16;
+      const innerW = cv.width - padX * 2;
+      const innerH = cv.height - padY * 2;
+      const scaleX = innerW / pw;
+      const scaleY = innerH / ph;
+
+      ctx.save();
+      traceJigsawPath(ctx, padX, padY, innerW, innerH, top, right, bottom, left);
+      ctx.save();
+      ctx.clip();
+      ctx.drawImage(master, 0, 0, master.width, master.height, padX - c * pw * scaleX, padY - r * ph * scaleY, master.width * scaleX, master.height * scaleY);
+      ctx.restore();
+
+      // Viền sáng 3D bevel cho mảnh ghép gỗ
+      ctx.lineWidth = 3;
+      ctx.strokeStyle = "rgba(255, 255, 255, 0.92)";
+      ctx.stroke();
+      ctx.lineWidth = 1.4;
+      ctx.strokeStyle = "rgba(15, 23, 42, 0.35)";
+      ctx.stroke();
+      ctx.restore();
+    }
+
+    function paintPieceCanvases() {
+      const master = masterCanvas || buildMasterCanvas(activeImg, JIGSAW_THEMES[themeIdx]);
+
+      // Vẽ hình mờ nền gợi ý (hoặc bức tranh hoàn chỉnh SÁNG RÕ 100% khi thắng!)
       const ghostCv = container.querySelector("#kw-jig-ghost");
       if (ghostCv) {
         const gctx = ghostCv.getContext("2d");
         gctx.clearRect(0, 0, ghostCv.width, ghostCv.height);
-        if (showGhost) {
+        if (won) {
+          gctx.drawImage(master, 0, 0, ghostCv.width, ghostCv.height);
+        } else if (showGhost) {
           gctx.save();
-          gctx.globalAlpha = 0.28;
+          gctx.globalAlpha = 0.32;
           gctx.drawImage(master, 0, 0, ghostCv.width, ghostCv.height);
           gctx.restore();
         }
       }
 
-      // Vẽ từng mảnh vào đúng canvas (trên khay + ô đã ghép)
+      // Vẽ các mảnh trong khay (răng cưa 3D thật) và các mảnh đã ghép lên bảng
       container.querySelectorAll("canvas[data-jig-piece]").forEach((cv) => {
         const idx = Number(cv.dataset.jigPiece);
-        const r = Math.floor(idx / d.cols);
-        const c = idx % d.cols;
-        const ctx = cv.getContext("2d");
-        ctx.clearRect(0, 0, cv.width, cv.height);
-        ctx.drawImage(master, c * pw, r * ph, pw, ph, 0, 0, cv.width, cv.height);
+        const isTray = cv.dataset.jigTray === "1";
+        renderSingleJigsawPiece(cv, idx, isTray);
       });
     }
 
     function placeInSlot(slotIdx) {
       if (won || placed.has(slotIdx)) return;
       if (selectedPiece < 0) {
-        // Nếu bé chưa chọn mảnh nào -> chọn tự động mảnh đầu tiên chưa ghép & gợi ý!
         const firstAvail = pieces.find((p) => !placed.has(p));
         if (firstAvail === undefined) return;
         selectedPiece = firstAvail;
@@ -242,34 +697,46 @@
         draw();
         return;
       }
+      const d = JIGSAW_DIFFS[diffIdx];
+      const total = d.cols * d.rows;
       if (selectedPiece === slotIdx) {
         placed.add(slotIdx);
         selectedPiece = -1;
         hintSlot = -1;
         wrongStreak = 0;
-        playSnapSfx(helpers.soundOn());
-        const slotEl = container.querySelector(`.kw-jig-slot[data-slot="${slotIdx}"]`);
-        if (slotEl) {
-          const rect = slotEl.getBoundingClientRect();
-          const cRect = container.getBoundingClientRect();
-          burstStars(container, rect.left - cRect.left + rect.width / 2, rect.top - cRect.top + rect.height / 2, 14);
-        }
-        const total = JIGSAW_DIFFS[diffIdx].cols * JIGSAW_DIFFS[diffIdx].rows;
+        snapStreak += 1;
+        if (snapStreak > bestStreak) bestStreak = snapStreak;
+        if (A && A.sfxJewelMatch && helpers.soundOn()) A.sfxJewelMatch(true, Math.min(6, snapStreak));
+        else playSnapSfx(helpers.soundOn());
+
+        // Tọa độ tâm ô trên canvas FX
+        const r = Math.floor(slotIdx / d.cols), c = slotIdx % d.cols;
+        const cx = ((c + 0.5) / d.cols) * (fx.w || 500);
+        const cy = ((r + 0.5) / d.rows) * (fx.h || 350);
+        spawnJigBurst(cx, cy, snapStreak >= 3 ? 26 : 18);
+        spawnJigPopup(cx, cy, snapStreak >= 3 ? `🔥 CHUỖI x${snapStreak}!` : "✨ CHUẨN QUÁ!", snapStreak >= 3 ? "#FDE047" : "#FFFFFF");
+
         if (placed.size >= total) {
           won = true;
+          finishSec = Math.max(1, Math.round((performance.now() - startAt) / 1000));
           SH.markLevelDone(helpers.activeId, "kids34_jigsaw", `${diffIdx}_${themeIdx}_${picIdx}`);
-          playWinFanfare(helpers.soundOn());
-          const pic = currentPic();
-          setTimeout(() => {
-            if (!alive) return;
-            playViVoice(helpers, "jigsaw_win", false);
-            setTimeout(() => { if (alive && pic.sound) helpers.playUrl(pic.sound, false); }, 2300);
-          }, 260);
+          fx.sweep = 1;
+          spawnJigConfetti(60);
+          spawnJigBurst((fx.w || 500) * 0.5, (fx.h || 350) * 0.45, 36);
+          if (A && A.sfxFanfare && helpers.soundOn()) A.sfxFanfare(true);
+          else playWinFanfare(helpers.soundOn());
+          if (helpers.soundOn()) helpers.playUrl(REAL_MANMADE_MP3("Fireworks"), true);
+
+          // Phát tiếng kêu con vật/xe cộ THẬT + tên tiếng Việt sau 0.45s!
+          pushTimer(() => playRealPicCry(true), 450);
         }
         draw();
       } else {
-        wrongStreak++;
-        playOopsSfx(helpers.soundOn());
+        wrongStreak += 1;
+        totalMistakes += 1;
+        snapStreak = 0;
+        if (A && A.sfxJewelBad && helpers.soundOn()) A.sfxJewelBad(true);
+        else playOopsSfx(helpers.soundOn());
         const slotEl = container.querySelector(`.kw-jig-slot[data-slot="${slotIdx}"]`);
         if (slotEl) { slotEl.classList.add("is-shake"); setTimeout(() => slotEl.classList.remove("is-shake"), 380); }
         if (wrongStreak >= 2) {
@@ -280,10 +747,80 @@
       }
     }
 
+    // Kéo thả Pointer Events siêu mượt (chạy ngon trên cả Chuột, Cảm ứng Điện thoại & iPad!)
+    function bindPointerDrag() {
+      let ghostEl = null;
+      let draggingPiece = -1;
+      let startX = 0, startY = 0;
+      let moved = false;
+
+      function cleanGhost() {
+        if (ghostEl) { ghostEl.remove(); ghostEl = null; }
+        container.querySelectorAll(".kw-jig-slot.is-dragover").forEach((s) => s.classList.remove("is-dragover"));
+        draggingPiece = -1;
+      }
+
+      container.querySelectorAll(".kw-jig-piece").forEach((el) => {
+        el.onpointerdown = (ev) => {
+          if (won) return;
+          if (A && A.unlock) A.unlock();
+          draggingPiece = Number(el.dataset.piece);
+          startX = ev.clientX; startY = ev.clientY;
+          moved = false;
+          el.setPointerCapture && el.setPointerCapture(ev.pointerId);
+        };
+        el.onpointermove = (ev) => {
+          if (draggingPiece < 0) return;
+          if (!moved && Math.hypot(ev.clientX - startX, ev.clientY - startY) < 10) return;
+          if (!moved) {
+            moved = true;
+            selectedPiece = draggingPiece;
+            ghostEl = document.createElement("canvas");
+            ghostEl.width = 160; ghostEl.height = 112;
+            ghostEl.className = "kw-jig-drag-ghost";
+            renderSingleJigsawPiece(ghostEl, draggingPiece, true);
+            document.body.appendChild(ghostEl);
+          }
+          if (ghostEl) {
+            ghostEl.style.left = ev.clientX + "px";
+            ghostEl.style.top = ev.clientY + "px";
+          }
+          container.querySelectorAll(".kw-jig-slot").forEach((slot) => {
+            const r = slot.getBoundingClientRect();
+            const over = ev.clientX >= r.left && ev.clientX <= r.right && ev.clientY >= r.top && ev.clientY <= r.bottom;
+            slot.classList.toggle("is-dragover", over && !slot.classList.contains("is-done"));
+          });
+        };
+        el.onpointerup = (ev) => {
+          if (draggingPiece < 0) return;
+          const p = draggingPiece;
+          const wasMoved = moved;
+          cleanGhost();
+          if (wasMoved) {
+            selectedPiece = p;
+            let hitSlot = -1;
+            container.querySelectorAll(".kw-jig-slot:not(.is-done)").forEach((slot) => {
+              const r = slot.getBoundingClientRect();
+              if (ev.clientX >= r.left - 14 && ev.clientX <= r.right + 14 && ev.clientY >= r.top - 14 && ev.clientY <= r.bottom + 14) {
+                hitSlot = Number(slot.dataset.slot);
+              }
+            });
+            if (hitSlot >= 0) placeInSlot(hitSlot);
+            else draw();
+          }
+        };
+        el.onpointercancel = () => cleanGhost();
+      });
+    }
+
     function draw() {
       const d = JIGSAW_DIFFS[diffIdx];
       const pic = currentPic();
+      const pool = getPool();
       const total = d.cols * d.rows;
+      const rule = resolvePicSound(pic, JIGSAW_THEMES[themeIdx].key);
+      const starsCount = totalMistakes <= 1 ? 3 : (totalMistakes <= 3 ? 2 : 1);
+
       const diffBtns = JIGSAW_DIFFS.map((df, i) =>
         `<button class="kw-chip${i === diffIdx ? " is-active" : ""}" data-act="diff" data-i="${i}">${df.label}</button>`
       ).join("");
@@ -291,20 +828,42 @@
         `<button class="kw-chip${i === themeIdx ? " is-active" : ""}" data-act="theme" data-i="${i}">${th.label}</button>`
       ).join("");
 
-      const slotsHtml = Array.from({ length: total }, (_, idx) => {
+      const slotsHtml = won ? "" : Array.from({ length: total }, (_, idx) => {
         const isDone = placed.has(idx);
         const isHint = hintSlot === idx && !isDone;
         return `<button class="kw-jig-slot${isDone ? " is-done" : ""}${isHint ? " is-hint" : ""}" data-act="slot" data-slot="${idx}">
-          ${isDone ? `<canvas width="200" height="140" data-jig-piece="${idx}"></canvas>` : `<span class="kw-jig-num">${isHint ? "⭐" : (idx + 1)}</span>`}
+          ${isDone ? `<canvas width="200" height="140" data-jig-piece="${idx}" data-jig-tray="0"></canvas>` : `<span class="kw-jig-num">${isHint ? "⭐" : (idx + 1)}</span>`}
         </button>`;
       }).join("");
 
       const trayHtml = pieces.filter((p) => !placed.has(p)).map((p) => {
         const isSel = selectedPiece === p;
-        return `<button class="kw-jig-piece${isSel ? " is-selected" : ""}" data-act="pick-piece" data-piece="${p}" draggable="true">
-          <canvas width="180" height="126" data-jig-piece="${p}"></canvas>
+        return `<button class="kw-jig-piece${isSel ? " is-selected" : ""}" data-act="pick-piece" data-piece="${p}">
+          <canvas width="180" height="126" data-jig-piece="${p}" data-jig-tray="1"></canvas>
         </button>`;
       }).join("");
+
+      // Khi hoàn thành: Khay bên phải biến thành Bảng Kết Quả rực rỡ — KHÔNG BAO GIỜ CHE BỨC TRANH!
+      const rightPanel = won ? `<div class="kw-jig-result-card">
+        <div class="kw-jig-stars">${"★".repeat(starsCount)}${"☆".repeat(3 - starsCount)}</div>
+        <h3 class="kw-jig-res-title">🎉 ${helpers.esc(pic.vi)}!</h3>
+        <div class="kw-jig-res-stats">
+          <span>⏱️ <b>${finishSec}s</b></span>
+          <span>🔥 Chuỗi <b>x${Math.max(1, bestStreak)}</b></span>
+          <span>🧩 <b>${total}/${total}</b></span>
+        </div>
+        <div class="kw-jig-cry-box">${helpers.esc(bubbleText || rule.cry)}</div>
+        <div class="kw-jig-res-btns">
+          <button class="kw-btn-lg is-amber" data-act="play-cry">🔊 Nghe tiếng kêu!</button>
+          <button class="kw-btn-lg is-pink" data-act="play-name">🗣️ Đọc tên tranh</button>
+          <button class="kw-btn-lg is-green" data-act="next-pic">➡️ Tranh tiếp theo</button>
+          <button class="kw-btn-lg is-blue" data-act="replay">🔄 Ghép lại</button>
+        </div>
+        <p class="kw-jig-tap-tip">👆 Chạm trực tiếp vào bức tranh để nghe tiếng kêu & xem nhân vật nhảy múa!</p>
+      </div>` : `<div class="kw-jig-tray">
+        <div class="kw-tray-title">👆 Kéo mảnh thả vào ô (hoặc chạm chọn mảnh rồi chạm ô!)</div>
+        <div class="kw-jig-tray-grid${total >= 9 ? " is-dense" : ""}">${trayHtml}</div>
+      </div>`;
 
       container.innerHTML = `<div class="kw-shell kw-jigsaw">
         <div class="kw-topbar">
@@ -312,69 +871,55 @@
           <div class="kw-bar-group">
             <button class="kw-chip${showGhost ? " is-active" : ""}" data-act="toggle-ghost">🖼️ ${showGhost ? "Hình mờ: BẬT" : "Hình mờ: TẮT"}</button>
             <button class="kw-chip is-accent" data-act="hint">💡 Gợi ý</button>
-            <button class="kw-chip" data-act="bgm">🎵 ${SH.isGameBgmOn() ? "Nhạc: BẬT" : "Nhạc: TẮT"}</button>
-            <button class="kw-chip is-pink" data-act="next-pic">🖼️ Tranh khác ➡️</button>
+            <button class="kw-chip" data-act="bgm">🎵 ${bgmOn ? "Nhạc: BẬT" : "Nhạc: TẮT"}</button>
+            <button class="kw-chip" data-act="prev-pic">⬅️</button>
+            <button class="kw-chip is-pink" data-act="next-pic">🖼️ ${((picIdx % pool.length) + 1)}/${pool.length} ➡️</button>
           </div>
         </div>
         <div class="kw-subbar">
           <div class="kw-bar-group">${themeBtns}</div>
           <div class="kw-progress-pill">🧩 ${helpers.esc(pic.vi)} · <b>${placed.size}/${total}</b></div>
         </div>
-        <div class="kw-jig-layout">
-          <div class="kw-jig-board-wrap">
+        <div class="kw-jig-layout${won ? " is-won" : ""}">
+          <div class="kw-jig-board-wrap${won ? " is-complete-frame" : ""}" ${won ? 'data-act="play-cry"' : ""}>
             <canvas id="kw-jig-ghost" class="kw-jig-ghost" width="600" height="420"></canvas>
-            <div class="kw-jig-grid" style="grid-template-columns:repeat(${d.cols},1fr);grid-template-rows:repeat(${d.rows},1fr)">
-              ${slotsHtml}
-            </div>
-            ${won ? `<div class="kw-win-overlay">
-              <div class="kw-win-card">
-                <div class="kw-win-big">🎉 ${helpers.esc(pic.vi)}! ★★★</div>
-                <div class="kw-win-actions">
-                  <button class="kw-btn-lg is-green" data-act="next-pic">➡️ Ghép tranh tiếp theo</button>
-                  <button class="kw-btn-lg is-blue" data-act="replay">🔄 Chơi lại</button>
-                </div>
-              </div>
-            </div>` : ""}
+            ${won ? `<div id="kw-jig-bubble" class="kw-jig-bubble${bubbleText ? " is-show" : ""}">${helpers.esc(bubbleText || rule.cry)}</div>
+              <div class="kw-jig-done-ribbon">👑 ${helpers.esc(pic.vi)} · Chạm vào tranh để nghe tiếng kêu! 🔊</div>` : `<div class="kw-jig-grid" style="grid-template-columns:repeat(${d.cols},1fr);grid-template-rows:repeat(${d.rows},1fr)">${slotsHtml}</div>`}
+            <canvas id="kw-jig-fx" class="kw-jig-fx"></canvas>
           </div>
-          <div class="kw-jig-tray">
-            <div class="kw-tray-title">👆 Chọn mảnh rồi bấm ô sáng (hoặc kéo thả vào ô!)</div>
-            <div class="kw-jig-tray-grid">${trayHtml || `<div class="kw-tray-done">✨ Xong hết rồi!</div>`}</div>
-          </div>
+          ${rightPanel}
         </div>
       </div>`;
 
       paintPieceCanvases();
-
-      // Hỗ trợ kéo thả HTML5 mượt song song với bấm 1 chạm cho iPad/chuột!
-      container.querySelectorAll(".kw-jig-piece").forEach((el) => {
-        el.ondragstart = (ev) => {
-          selectedPiece = Number(el.dataset.piece);
-          ev.dataTransfer.setData("text/plain", String(selectedPiece));
-        };
-      });
-      container.querySelectorAll(".kw-jig-slot").forEach((el) => {
-        el.ondragover = (ev) => { ev.preventDefault(); el.classList.add("is-dragover"); };
-        el.ondragleave = () => el.classList.remove("is-dragover");
-        el.ondrop = (ev) => {
-          ev.preventDefault();
-          el.classList.remove("is-dragover");
-          const p = Number(ev.dataTransfer.getData("text/plain"));
-          if (!Number.isNaN(p)) selectedPiece = p;
-          placeInSlot(Number(el.dataset.slot));
-        };
-      });
+      fx.canvas = null;
+      syncFxCanvas();
+      if (!won) bindPointerDrag();
     }
 
     container.onclick = (ev) => {
+      if (A && A.unlock) A.unlock();
       const btn = ev.target.closest("[data-act]");
       if (!btn) return;
       const act = btn.dataset.act;
       if (act === "diff") { diffIdx = Number(btn.dataset.i) || 0; startPuzzle(); }
       else if (act === "theme") { themeIdx = Number(btn.dataset.i) || 0; picIdx = 0; startPuzzle(); }
       else if (act === "toggle-ghost") { showGhost = !showGhost; draw(); }
-      else if (act === "bgm") { SH.toggleGameBgm(helpers); draw(); }
+      else if (act === "bgm") {
+        bgmOn = !bgmOn;
+        if (bgmOn && A) A.start("ocean_tropical", helpers, () => bgmOn && alive);
+        else if (A) A.stop();
+        draw();
+      }
+      else if (act === "prev-pic") { const len = getPool().length; picIdx = (picIdx - 1 + len) % len; startPuzzle(); }
       else if (act === "next-pic") { picIdx = (picIdx + 1) % getPool().length; startPuzzle(); }
       else if (act === "replay") { startPuzzle(); }
+      else if (act === "play-cry") { playRealPicCry(false); }
+      else if (act === "play-name") {
+        const pic = currentPic();
+        if (pic && pic.sound && helpers.soundOn()) helpers.playUrl(pic.sound, false);
+        else playRealPicCry(true);
+      }
       else if (act === "hint") {
         const target = selectedPiece >= 0 && !placed.has(selectedPiece) ? selectedPiece : pieces.find((p) => !placed.has(p));
         if (target !== undefined) {
@@ -385,16 +930,27 @@
         }
       } else if (act === "pick-piece") {
         selectedPiece = Number(btn.dataset.piece);
-        helpers.playUrl(SFX("tap"), true);
+        if (A && A.sfxJewelSelect && helpers.soundOn()) A.sfxJewelSelect(true);
+        else helpers.playUrl(SFX("tap"), true);
         draw();
       } else if (act === "slot") {
         placeInSlot(Number(btn.dataset.slot));
       }
     };
 
-    SH.setCleanup(() => { alive = false; SH.stopGameBgm(); container.onclick = null; });
-    SH.startGameBgm(helpers, "kids");
+    SH.setCleanup(() => {
+      alive = false;
+      clearTimers();
+      clearTimeout(bounceTimer);
+      if (fx.raf) cancelAnimationFrame(fx.raf);
+      if (A) A.stop();
+      SH.stopGameBgm();
+      container.onclick = null;
+    });
+    SH.stopGameBgm();
+    if (A) A.start("ocean_tropical", helpers, () => bgmOn && alive);
     startPuzzle();
+    fxLoop();
   }
 
   // =====================================================================
