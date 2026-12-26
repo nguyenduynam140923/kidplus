@@ -333,10 +333,10 @@
       subject: "xahoi",
       kind: "cooking",
       title: { vi: "Bé Tập Nấu Ăn", en: "Little Chef Kitchen" },
-      tag: { vi: "Bếp thật 8 món · 5 bước nấu vui", en: "8 Dishes · 5-Step Real Kitchen" },
+      tag: { vi: "Bếp 5 sao 26 món · 3 không gian", en: "26 Dishes · 5-Step 3D Kitchen" },
       desc: {
-        vi: "Căn bếp thật sinh động với tủ lạnh, lò nướng, chảo chiên, nồi súp & 8 món ngon (Pizza, Bánh kem, Burger, Súp, Sinh tố, Kem, Chảo trứng, Bánh kếp) hướng dẫn từng bước!",
-        en: "Full illustrated kids kitchen with fridge, oven, stove, frying pan & 8 guided 5-step recipes!"
+        vi: "Căn bếp nhà hàng 5 sao thật sinh động với tủ lạnh, lò nướng, bếp ga & 26 món ngon (Bò Bít Tết, Dim Sum, Trà Sữa, Bánh Flan, Sừng Bò, Pizza, Sushi, Burger, Lẩu...) hướng dẫn chuẩn từng bước!",
+        en: "5-star kids bistro kitchen with fridge, oven, gas stove & 26 guided gourmet recipes!"
       },
       bg: "#FFEDD5",
       cardBg: "#FFF7ED",
@@ -853,7 +853,7 @@
   // =====================================================================
   function renderHubCards(helpers, compactWithColoringCard) {
     const { t, esc, assetUrl, activeId } = helpers;
-    const totals = { kids34_stack_match: 6, kids34_triple_match: 8, kids34_sort_arrange: 6, kids34_pop_catch: 4, kids34_songs: 10, kids34_piano_rhythm: 10, kids34_cooking: 3 };
+    const totals = { kids34_stack_match: 6, kids34_triple_match: 8, kids34_sort_arrange: 6, kids34_pop_catch: 4, kids34_songs: 10, kids34_piano_rhythm: 10, kids34_cooking: 26 };
     const coloringCardHtml = compactWithColoringCard ? (() => {
       const mc = window.KIDPLUS_MAGIC_COLORING;
       const totalPics = mc ? mc.PACKS.reduce((s, p) => s + p.items.length, 0) : 32;
@@ -937,7 +937,7 @@
         <div class="mc-hub-banner-text">
           <span class="mc-hub-banner-badge">🌟 ${esc(t("Siêu Kho Học Mà Chơi Toàn Diện Cho Bé · 100% Tiếng Việt", "All-in-One Kids Learning & Play Wonderland"))}</span>
           <h2>${esc(t("Bộ Trò Chơi, Học Vui & Truyện Kể Hay Nhất Cho Bé", "Best Games, Learning & Stories for Kids"))}</h2>
-          <p>${esc(t("Tô màu 250+ tranh (Chạm tô & Bình xịt), Xếp hình tranh ghép, Đếm số & Toán vui, 29 Chữ cái Việt, Bác sĩ nhí, Thế giới âm thanh, Truyện cổ tích, Bảng vẽ Sticker, Hộp bé ngoan & Hẹn giờ mắt, Nuôi mèo, Bếp 18 món, Piano 3D & 100 Bài hát!", "Magic Coloring (250+ pages), Jigsaw Puzzle, Counting & Math, 29 Vietnamese ABCs, Little Doctor, Sound World, Fairy Tales, Sticker Draw, Habits & Eye-Rest Timer, Talking Cat, 18-Dish Kitchen, 3D Piano & 100 Songs!"))}</p>
+          <p>${esc(t("Tô màu 250+ tranh (Chạm tô & Sticker), Xếp hình tranh ghép, Đếm số & Toán vui, 29 Chữ cái Việt, Bác sĩ nhí 3D, Thế giới âm thanh, Truyện cổ tích, Bảng vẽ Sticker, Hộp bé ngoan & Hẹn giờ mắt, Nuôi mèo, Bếp 26 món 5 sao, Piano 3D & 100 Bài hát!", "Magic Coloring (250+ pages), Jigsaw Puzzle, Counting & Math, 29 Vietnamese ABCs, 3D Little Doctor, Sound World, Fairy Tales, Sticker Draw, Habits & Eye-Rest Timer, Talking Cat, 26-Dish 5-Star Kitchen, 3D Piano & 100 Songs!"))}</p>
         </div>
       </div>
       <div class="mc-pack-grid">${cardsHtml}</div>
@@ -5081,7 +5081,97 @@
     { key: "sky",   hex: "#38BDF8", vi: "Việt Quất", filt: "hue-rotate(218deg) saturate(1.22) brightness(1.02)" }
   ];
 
+  const NEW_DISH_IDS = new Set(["steak", "dimsum", "flan", "boba", "croissant", "cookie", "popcorn", "friedchicken"]);
+
   const COOK_RECIPES = [
+    {
+      id: "steak", vi: "Bò Bít Tết", en: "Grilled Steak", thumb: FIMG("steak"), sauceType: "savory",
+      toolImg: KIMG("spatula"), toolName: { vi: "Áp chảo & Phết bơ tỏi", en: "Sear & Herb Butter" },
+      step1Hint: { vi: "Bước 1: Chạm xẻng bếp 3 lần để áp chảo & phết bơ tỏi thơm lừng lên miếng Bò Bít Tết!", en: "Step 1: Tap the spatula 3 times to sear the steak with herb butter!" },
+      step2Hint: { vi: "Bước 2: Chọn 3 món ăn kèm có ⭐ ở Tủ Lạnh bên phải xếp quanh chảo Bít Tết!", en: "Step 2: Pick 3 gourmet sides with ⭐ from the fridge!" },
+      step3Hint: { vi: "Bước 3: Chạm 1 chai gia vị / sốt bên dưới rưới lên miếng Bít Tết 5 sao nhé!", en: "Step 3: Season with cracked pepper or sauce!" },
+      step4Btn:  { vi: "🔥 Áp Chảo Xèo Xèo 5 Sao!", en: "🔥 Sizzle 5-Star Steak!" },
+      step4Hint: { vi: "Bước 4: Bấm \"Áp Chảo Xèo Xèo\" cho miếng bít tết chín mềm mọng nước nào!", en: "Step 4: Tap \"Sizzle 5-Star Steak\"!" },
+      cookingTxt:{ vi: "🥩 Xèo xèo… bơ tỏi tan chảy trên miếng bò bít tết thơm phức!", en: "🥩 Sizzling juicy steak with melted herb butter…" },
+      applianceImg: KIMG("spatula"), sfx: "flame", list: FRYPAN_ITEMS
+    },
+    {
+      id: "dimsum", vi: "Dim Sum & Bánh Bao", en: "Dim Sum Basket", thumb: FIMG("dim sum"), sauceType: "savory",
+      toolImg: KIMG("pitcher"), toolName: { vi: "Đun nước & Xếp xửng tre", en: "Steam Bamboo Basket" },
+      step1Hint: { vi: "Bước 1: Chạm bình nước 3 lần để đun sôi nồi hấp xửng tre Dim Sum & Bánh Bao nhé!", en: "Step 1: Tap the pitcher 3 times to heat the bamboo steamer!" },
+      step2Hint: { vi: "Bước 2: Chọn 3 loại nhân ngon có ⭐ trong Tủ Lạnh xếp vào xửng hấp!", en: "Step 2: Pick 3 fresh dim sum fillings from the fridge!" },
+      step3Hint: { vi: "Bước 3: Chạm 1 chai sốt / gia vị bên dưới rưới lên xửng Dim Sum nào!", en: "Step 3: Drizzle tasty dipping sauce!" },
+      step4Btn:  { vi: "♨️ Hấp Xửng Tre Nóng Hổi!", en: "♨️ Steam Fluffy Dim Sum!" },
+      step4Hint: { vi: "Bước 4: Bấm \"Hấp Xửng Tre\" cho bánh bao nở phồng trắng mịn thơm lừng!", en: "Step 4: Tap \"Steam Fluffy Dim Sum\"!" },
+      cookingTxt:{ vi: "🥟 Khói nghi ngút… bánh bao cười & há cảo tôm chín thơm mềm!", en: "🥟 Steaming fluffy baozi & shrimp dumplings…" },
+      applianceImg: KIMG("ladle"), sfx: "rotnuoc", list: HOTPOT_ITEMS
+    },
+    {
+      id: "boba", vi: "Trà Sữa Trân Châu", en: "Bubble Milk Tea", thumb: FIMG("milk"), sauceType: "sweet",
+      toolImg: FIMG("milk"), toolName: { vi: "Rót trà sữa & Trân châu", en: "Pour Tea & Boba Pearls" },
+      step1Hint: { vi: "Bước 1: Chạm hộp Sữa Tươi 3 lần để rót trà sữa kem dâu & trân châu đen óng vào ly!", en: "Step 1: Tap the milk 3 times to pour creamy boba tea!" },
+      step2Hint: { vi: "Bước 2: Chọn 3 loại trái cây & topping có ⭐ trong Tủ Lạnh thả lên kem tươi!", en: "Step 2: Top with 3 juicy fruits & treats from the fridge!" },
+      step3Hint: { vi: "Bước 3: Rưới mật ong caramen hoặc rắc cốm cầu vồng lên đỉnh ly trà sữa nhé!", en: "Step 3: Drizzle sweet syrup or rainbow sprinkles!" },
+      step4Btn:  { vi: "🧋 Lắc Đều & Cắm Ống Hút!", en: "🧋 Shake & Add Straw!" },
+      step4Hint: { vi: "Bước 4: Bấm \"Lắc Đều & Cắm Ống Hút\" cho ly trà sữa trân châu mát rượi nào!", en: "Step 4: Tap \"Shake & Add Straw\"!" },
+      cookingTxt:{ vi: "🧋 Lắc lắc mát lạnh… trân châu dai giòn, trà sữa thơm béo tuyệt đỉnh!", en: "🧋 Shaking icy sweet bubble milk tea…" },
+      applianceImg: KIMG("cup"), sfx: "rotnuoc", list: SMOOTHIE_FRUITS
+    },
+    {
+      id: "flan", vi: "Bánh Flan Caramen", en: "Caramel Flan", thumb: FIMG("caramel flan"), sauceType: "sweet",
+      toolImg: KIMG("whisk"), toolName: { vi: "Đánh trứng sữa mịn tan", en: "Whisk Custard Cream" },
+      step1Hint: { vi: "Bước 1: Chạm Phới Đánh Kem 3 lần để đánh mịn trứng sữa & đổ lên lớp caramen vàng óng!", en: "Step 1: Tap the whisk 3 times to whip silky custard!" },
+      step2Hint: { vi: "Bước 2: Chọn 3 trái cây & kẹo ngọt có ⭐ trong Tủ Lạnh trang trí quanh bánh Flan!", en: "Step 2: Decorate your flan with 3 berries & treats!" },
+      step3Hint: { vi: "Bước 3: Rưới mật ong, mứt dâu hoặc sốt sô-cô-la bóng mượt lên đỉnh bánh Flan!", en: "Step 3: Pour golden caramel or berry jam!" },
+      step4Btn:  { vi: "🍮 Ướp Lạnh Mát Tan!", en: "🍮 Chill Silky Flan!" },
+      step4Hint: { vi: "Bước 4: Bấm \"Ướp Lạnh Mát Tan\" để hoàn thiện đĩa bánh Flan núng nính siêu ngon!", en: "Step 4: Tap \"Chill Silky Flan\"!" },
+      cookingTxt:{ vi: "🍮 Mát lạnh núng nính… bánh Flan caramen ngọt tan trong miệng!", en: "🍮 Chilling glossy golden caramel flan…" },
+      applianceImg: KIMG("electric mixer"), sfx: "star2", list: CAKE_TOPPINGS
+    },
+    {
+      id: "croissant", vi: "Bánh Sừng Bò", en: "Butter Croissant", thumb: FIMG("croissant"), sauceType: "sweet",
+      toolImg: KIMG("rolling pin"), toolName: { vi: "Cán bột bơ & Cuộn sừng bò", en: "Roll Flaky Butter Dough" },
+      step1Hint: { vi: "Bước 1: Chạm cây cán bột 3 lần để cán bột bơ Pháp ngàn lớp & cuộn thành bánh sừng bò!", en: "Step 1: Tap the rolling pin 3 times to roll flaky croissants!" },
+      step2Hint: { vi: "Bước 2: Chọn 3 món ngọt có ⭐ trong Tủ Lạnh bày kèm bánh sừng bò nhé!", en: "Step 2: Add 3 sweet bakery treats!" },
+      step3Hint: { vi: "Bước 3: Phết mứt dâu đỏ, mật ong hoặc sốt sô-cô-la lên bánh cho thật thơm béo!", en: "Step 3: Brush honey, berry jam or chocolate!" },
+      step4Btn:  { vi: "🔥 Nướng Lò 180°C Vàng Giòn!", en: "🔥 Bake Golden Croissants!" },
+      step4Hint: { vi: "Bước 4: Bấm \"Nướng Lò 180°C\" cho bánh sừng bò nở phồng giòn rụm thơm bơ!", en: "Step 4: Tap \"Bake Golden Croissants\"!" },
+      cookingTxt:{ vi: "🥐 Nở phồng vàng ruộm… mùi bơ Pháp nướng lò thơm khắp gian bếp!", en: "🥐 Baking flaky golden butter croissants…" },
+      applianceImg: KIMG("oven"), sfx: "flame", list: CAKE_TOPPINGS
+    },
+    {
+      id: "cookie", vi: "Bánh Quy Sô-cô-la", en: "Choco Cookies", thumb: FIMG("cookie"), sauceType: "sweet",
+      toolImg: KIMG("whisk"), toolName: { vi: "Trộn bột bơ & Nặn bánh quy", en: "Mix Cookie Dough" },
+      step1Hint: { vi: "Bước 1: Chạm Phới Trộn Bột 3 lần để nhào bột bơ thơm & nặn bánh quy tròn xoe!", en: "Step 1: Tap the whisk 3 times to shape chocolate chip cookies!" },
+      step2Hint: { vi: "Bước 2: Chọn 3 loại sô-cô-la, trái cây có ⭐ trong Tủ Lạnh gắn lên bánh quy!", en: "Step 2: Press 3 chocolate chips & sweets onto cookies!" },
+      step3Hint: { vi: "Bước 3: Rưới thêm sốt sô-cô-la tan chảy hoặc cốm cầu vồng lấp lánh!", en: "Step 3: Drizzle chocolate syrup or rainbow sprinkles!" },
+      step4Btn:  { vi: "🔥 Nướng Lò Thơm Giòn!", en: "🔥 Bake Warm Cookies!" },
+      step4Hint: { vi: "Bước 4: Bấm \"Nướng Lò Thơm Giòn\" để bánh quy chín vàng sô-cô-la tan chảy nhé!", en: "Step 4: Tap \"Bake Warm Cookies\"!" },
+      cookingTxt:{ vi: "🍪 Giòn rụm ấm nóng… sô-cô-la tan chảy thơm lừng cả nhà!", en: "🍪 Baking warm gooey chocolate chip cookies…" },
+      applianceImg: KIMG("oven"), sfx: "flame", list: CAKE_TOPPINGS
+    },
+    {
+      id: "popcorn", vi: "Bắp Rang Bơ", en: "Butter Popcorn", thumb: FIMG("popcorn"), sauceType: "sweet",
+      toolImg: KIMG("cooking oil"), toolName: { vi: "Đun bơ vàng & Đổ hạt bắp", en: "Melt Butter & Add Corn" },
+      step1Hint: { vi: "Bước 1: Chạm chai dầu bơ 3 lần để đun bơ vàng thơm & đổ hạt bắp vào nồi nổ!", en: "Step 1: Tap 3 times to melt golden butter & add popcorn!" },
+      step2Hint: { vi: "Bước 2: Chọn 3 hương vị ngọt ngon có ⭐ trong Tủ Lạnh trộn cùng bắp rang!", en: "Step 2: Pick 3 fun popcorn mix-ins!" },
+      step3Hint: { vi: "Bước 3: Rưới mật ong caramen hoặc cốm cầu vồng cho hộp bắp rang siêu rực rỡ!", en: "Step 3: Drizzle caramel honey or sprinkles!" },
+      step4Btn:  { vi: "🍿 Nổ Bắp Lách Tách Bùng Nổ!", en: "🍿 Pop Fluffy Popcorn!" },
+      step4Hint: { vi: "Bước 4: Bấm \"Nổ Bắp Lách Tách\" xem hạt bắp nổ bung trắng mịn thơm bơ nhé!", en: "Step 4: Tap \"Pop Fluffy Popcorn\"!" },
+      cookingTxt:{ vi: "🍿 Bốp bốp lách tách… bắp rang bơ nở đầy ắp hộp rạp chiếu phim!", en: "🍿 Pop-pop-pop! Fluffy golden butter popcorn!" },
+      applianceImg: KIMG("pan"), sfx: "flame", list: CAKE_TOPPINGS
+    },
+    {
+      id: "friedchicken", vi: "Gà Rán Giòn Rụm", en: "Crispy Chicken", thumb: FIMG("crispy fried chicken"), sauceType: "savory",
+      toolImg: KIMG("cooking oil"), toolName: { vi: "Tẩm bột giòn & Đun chảo dầu", en: "Coat & Heat Fryer" },
+      step1Hint: { vi: "Bước 1: Chạm chai dầu ăn 3 lần để tẩm bột chiên giòn cho đùi gà & làm nóng chảo!", en: "Step 1: Tap oil 3 times to coat crispy chicken & heat pan!" },
+      step2Hint: { vi: "Bước 2: Chọn 3 món ăn kèm có ⭐ trong Tủ Lạnh xếp cùng đĩa gà rán!", en: "Step 2: Add 3 crispy sides from the fridge!" },
+      step3Hint: { vi: "Bước 3: Rưới tương cà đỏ rực hoặc rắc phô mai lắc thơm béo lên đĩa gà rán!", en: "Step 3: Add ketchup or cheesy seasoning!" },
+      step4Btn:  { vi: "🍗 Chiên Giòn Vàng Ruộm!", en: "🍗 Fry Crispy Golden!" },
+      step4Hint: { vi: "Bước 4: Bấm \"Chiên Giòn Vàng Ruộm\" cho lớp vỏ gà rán giòn tan hấp dẫn nhé!", en: "Step 4: Tap \"Fry Crispy Golden\"!" },
+      cookingTxt:{ vi: "🍗 Xèo xèo giòn rụm… đùi gà rán vàng ươm thơm nức mũi!", en: "🍗 Frying crispy golden chicken drumsticks…" },
+      applianceImg: KIMG("spatula"), sfx: "flame", list: BURGER_FILLINGS
+    },
     {
       id: "pizza", vi: "Pizza", en: "Pizza", thumb: FIMG("pizza"), sauceType: "savory",
       toolImg: KIMG("rolling pin"), toolName: { vi: "Cán bột & Phết sốt", en: "Roll Dough & Sauce" },
@@ -5284,6 +5374,30 @@
 
   const GUESTS = [BANK.animals[0], BANK.animals[1], BANK.animals[7], BANK.animals[8], BANK.animals[9]];
 
+  const COOK_THEMES = [
+    { key: "bistro", label: "🏡 Bếp Nắng", cls: "is-theme-bistro" },
+    { key: "bakery", label: "🌸 Tiệm Bánh", cls: "is-theme-bakery" },
+    { key: "beach",  label: "🏖️ Bếp Biển",  cls: "is-theme-beach" }
+  ];
+
+  const COOK_GUEST_CRY = [
+    { re: /cat|mèo/,            mp3: "/content/amnhac/tu-lieu/sounds/effect/music/animals/cat.mp3" },
+    { re: /dog|puppy|chó|cún/,  mp3: "/content/amnhac/tu-lieu/sounds/effect/music/animals/dog.mp3" },
+    { re: /duck|vịt/,           mp3: "/content/amnhac/tu-lieu/sounds/effect/music/animals/duck.mp3" },
+    { re: /cow|bò/,             mp3: "/content/amnhac/tu-lieu/sounds/effect/music/animals/cow.mp3" },
+    { re: /pig|lợn|heo/,        mp3: "/content/amnhac/tu-lieu/sounds/effect/music/animals/pig.mp3" },
+    { re: /lion|sư tử/,         mp3: "/content/amnhac/tu-lieu/sounds/effect/music/animals/lion.mp3" },
+    { re: /tiger|hổ/,           mp3: "/content/amnhac/tu-lieu/sounds/effect/music/animals/tiger.mp3" },
+    { re: /elephant|voi/,       mp3: "/content/amnhac/tu-lieu/sounds/effect/music/animals/elephant.mp3" },
+    { re: /frog|ếch/,           mp3: "/content/amnhac/tu-lieu/sounds/effect/music/animals/frog.mp3" },
+    { re: /rooster|chicken|gà/, mp3: "/content/amnhac/tu-lieu/sounds/effect/music/animals/rooster.mp3" },
+    { re: /bear|panda|gấu/,     mp3: "/content/amnhac/tu-lieu/sounds/effect/music/animals/bear.mp3" },
+    { re: /monkey|khỉ/,         mp3: "/content/amnhac/tu-lieu/sounds/effect/music/animals/monkey.mp3" },
+    { re: /horse|ngựa/,         mp3: "/content/amnhac/tu-lieu/sounds/effect/music/animals/horse.mp3" },
+    { re: /sheep|cừu/,          mp3: "/content/amnhac/tu-lieu/sounds/effect/music/animals/sheep.mp3" },
+    { re: /bird|chim|rabbit|thỏ/, mp3: "/content/amnhac/tu-lieu/sounds/effect/music/animals/bird.mp3" }
+  ];
+
   const KIT_ART = {
     bg: "/app/ui/kitchen/bistro_bg.jpg",
     oven: "/app/ui/kitchen/oven_real.png",
@@ -5297,34 +5411,55 @@
     skillet: "/app/ui/kitchen/skillet_real.png?v=15.2",
     ramen: "/app/ui/kitchen/ramen_real.png?v=15.2",
     blender: "/app/ui/kitchen/blender_real.png?v=15.2",
-    icecream: "/app/ui/kitchen/icecream_real.png?v=15.2"
+    icecream: "/app/ui/kitchen/icecream_real.png?v=15.2",
+    steak: "/app/ui/kitchen/steak_real.png?v=22.0",
+    dimsum: "/app/ui/kitchen/dimsum_real.png?v=22.0",
+    flan: "/app/ui/kitchen/flan_real.png?v=22.0",
+    sushi: "/app/ui/kitchen/sushi_real.png?v=22.0",
+    boba: "/app/ui/kitchen/boba_real.png?v=22.0",
+    croissant: "/app/ui/kitchen/croissant_real.png?v=22.0",
+    cookie: "/app/ui/kitchen/cookie_real.png?v=22.0",
+    popcorn: "/app/ui/kitchen/popcorn_real.png?v=22.0",
+    pasta: "/app/ui/kitchen/pasta_real.png?v=22.0"
   };
 
   const DISH_META = {
-    pizza:    { station: "oven",    badge: "🔥 Lò Nướng",  tag: "Phô mai kéo sợi giòn rụm!",   art: KIT_ART.pizza },
-    cake:     { station: "platter", badge: "🎂 Bàn Bánh",  tag: "Bánh kem 2 tầng lung linh!",  art: KIT_ART.cake },
-    cupcake:  { station: "platter", badge: "🧁 Bàn Bánh",  tag: "Bông kem xoắn ốc ngọt lịm!",  art: FIMG("cupcake") },
-    donut:    { station: "platter", badge: "🍩 Bàn Bánh",  tag: "Vòng kem bóng rắc cốm màu!",  art: FIMG("donut") },
-    hotdog:   { station: "oven",    badge: "🔥 Lò Nướng",  tag: "Xúc xích nướng nóng giòn!",   art: FIMG("hotdog") },
-    frypan:   { station: "stove",   badge: "🍳 Bếp Ga",    tag: "Chảo gang chiên xèo xèo!",    art: KIT_ART.skillet },
-    soup:     { station: "stove",   badge: "🍲 Bếp Ga",    tag: "Nồi súp đỏ thơm bốc khói!",   art: KIT_ART.pot },
-    hotpot:   { station: "stove",   badge: "🍲 Bếp Ga",    tag: "Lẩu 2 ngăn sôi sùng sục!",    art: KIT_ART.hotpot },
-    noodle:   { station: "stove",   badge: "🍜 Bếp Ga",    tag: "Mì Ramen nước dùng đậm đà!",  art: KIT_ART.ramen },
-    pancake:  { station: "stove",   badge: "🥞 Bếp Ga",    tag: "Bánh kếp vàng óng mật ong!",  art: FIMG("pancake") },
-    pasta:    { station: "stove",   badge: "🍝 Bếp Ga",    tag: "Mì Ý sốt đỏ chuẩn nhà hàng!", art: FIMG("pasta") },
-    skewer:   { station: "stove",   badge: "🔥 Bếp Nướng", tag: "Xiên BBQ than hồng thơm phức!", art: FIMG("skewer") },
-    burger:   { station: "platter", badge: "🍔 Đĩa Gốm",   tag: "Burger nhiều tầng siêu to!",  art: KIT_ART.burger },
-    sandwich: { station: "platter", badge: "🥪 Đĩa Gốm",   tag: "Bánh mì kẹp giòn rụm!",       art: FIMG("sandwich") },
-    sushi:    { station: "platter", badge: "🍣 Đĩa Gỗ",    tag: "Sushi cuộn tròn kiểu Nhật!",  art: FIMG("sushi") },
-    salad:    { station: "platter", badge: "🥗 Đĩa Gốm",   tag: "Salad tươi giòn giàu vitamin!", art: FIMG("salad") },
-    smoothie: { station: "cold",    badge: "🥤 Máy Xay",   tag: "Sinh tố trái cây mát rượi!",  art: KIT_ART.blender },
-    icecream: { station: "cold",    badge: "🍨 Quầy Kem",  tag: "Ly kem cầu vồng mát lạnh!",   art: KIT_ART.icecream }
+    pizza:        { station: "oven",    badge: "🔥 Lò Nướng",  tag: "Phô mai kéo sợi giòn rụm!",   art: KIT_ART.pizza },
+    croissant:    { station: "oven",    badge: "🥐 Lò Nướng",  tag: "Bánh sừng bò bơ Pháp giòn!",  art: KIT_ART.croissant },
+    cookie:       { station: "oven",    badge: "🍪 Lò Nướng",  tag: "Bánh quy sô-cô-la tan chảy!", art: KIT_ART.cookie },
+    hotdog:       { station: "oven",    badge: "🔥 Lò Nướng",  tag: "Xúc xích nướng nóng giòn!",   art: FIMG("hotdog") },
+    steak:        { station: "stove",   badge: "🥩 Chảo Gang", tag: "Bò bít tết bơ tỏi 5 sao!",    art: KIT_ART.steak },
+    friedchicken: { station: "stove",   badge: "🍗 Chảo Chiên",tag: "Đùi gà rán giòn rụm khoai!",  art: FIMG("crispy fried chicken") },
+    dimsum:       { station: "stove",   badge: "🥟 Xửng Hấp",  tag: "Bánh bao cười & há cảo tôm!", art: KIT_ART.dimsum },
+    popcorn:      { station: "stove",   badge: "🍿 Nồi Nổ",    tag: "Bắp rang bơ nổ lách tách!",   art: KIT_ART.popcorn },
+    frypan:       { station: "stove",   badge: "🍳 Bếp Ga",    tag: "Chảo gang chiên xèo xèo!",    art: KIT_ART.skillet },
+    soup:         { station: "stove",   badge: "🍲 Bếp Ga",    tag: "Nồi súp đỏ thơm bốc khói!",   art: KIT_ART.pot },
+    hotpot:       { station: "stove",   badge: "🍲 Bếp Ga",    tag: "Lẩu 2 ngăn sôi sùng sục!",    art: KIT_ART.hotpot },
+    noodle:       { station: "stove",   badge: "🍜 Bếp Ga",    tag: "Mì Ramen nước dùng đậm đà!",  art: KIT_ART.ramen },
+    pasta:        { station: "stove",   badge: "🍝 Bếp Ga",    tag: "Mì Ý thịt viên chuẩn Ý 3D!",  art: KIT_ART.pasta },
+    pancake:      { station: "stove",   badge: "🥞 Bếp Ga",    tag: "Bánh kếp vàng óng mật ong!",  art: FIMG("pancake") },
+    skewer:       { station: "stove",   badge: "🔥 Bếp Nướng", tag: "Xiên BBQ than hồng thơm phức!", art: FIMG("skewer") },
+    cake:         { station: "platter", badge: "🎂 Bàn Bánh",  tag: "Bánh kem 2 tầng lung linh!",  art: KIT_ART.cake },
+    cupcake:      { station: "platter", badge: "🧁 Bàn Bánh",  tag: "Bông kem xoắn ốc ngọt lịm!",  art: FIMG("cupcake") },
+    donut:        { station: "platter", badge: "🍩 Bàn Bánh",  tag: "Vòng kem bóng rắc cốm màu!",  art: FIMG("donut") },
+    burger:       { station: "platter", badge: "🍔 Đĩa Gốm",   tag: "Burger nhiều tầng siêu to!",  art: KIT_ART.burger },
+    sushi:        { station: "platter", badge: "🍣 Đĩa Gỗ",    tag: "Khay Sushi Nhật 3D siêu đẹp!",art: KIT_ART.sushi },
+    sandwich:     { station: "platter", badge: "🥪 Đĩa Gốm",   tag: "Bánh mì kẹp giòn rụm!",       art: FIMG("sandwich") },
+    salad:        { station: "platter", badge: "🥗 Đĩa Gốm",   tag: "Salad tươi giòn giàu vitamin!", art: FIMG("salad") },
+    boba:         { station: "cold",    badge: "🧋 Quầy Trà",  tag: "Trà sữa trân châu kem dâu!",  art: KIT_ART.boba },
+    flan:         { station: "cold",    badge: "🍮 Quầy Mát",  tag: "Bánh Flan caramen mềm tan!",  art: KIT_ART.flan },
+    smoothie:     { station: "cold",    badge: "🥤 Máy Xay",   tag: "Sinh tố trái cây mát rượi!",  art: KIT_ART.blender },
+    icecream:     { station: "cold",    badge: "🍨 Quầy Kem",  tag: "Ly kem cầu vồng mát lạnh!",   art: KIT_ART.icecream }
   };
 
   function mountCooking(container, helpers) {
     cleanup();
-    let recipe = "pizza";
+    const A = window.KIDPLUS_ARCADE_AUDIO || null;
+    let recipe = "steak";
     let guestIdx = 0;
+    let themeIdx = 0;
+    let cookBgmOn = true;
+    let alive = true;
     let prepHits = 0;         // Bước 1: 0 -> 3 lần thao tác dụng cụ
     let placed = [];          // Bước 2: nguyên liệu đã cho vào (ít nhất 3)
     let sauces = [];          // Bước 3: gia vị/sốt đã rưới
@@ -5333,7 +5468,7 @@
     let cookPct = 0;          // thanh tiến trình nấu 0..100%
     let bitesLeft = 3;        // Bước 5: đút 3 miếng cho bạn thú ăn!
     let dishesServed = 0;
-    let showMenu = false;     // Bảng Thực Đơn 18 món sinh động
+    let showMenu = false;     // Bảng Thực Đơn 26 món sinh động
     let cakeCream = CAKE_CREAMS[0].hex;
     let scoopColors = ["#F472B6", "#FDE047", "#38BDF8"];
     let candlesLit = true;
@@ -5345,6 +5480,174 @@
     let lastDroppedAt = 0;
     let ovenPhase = "idle"; // idle | sliding | baking
     let activeDrag = null;  // { item, startX, startY, moved, ghostEl }
+
+    // 60fps Kitchen FX Canvas (hơi khói, tia lửa xèo xèo, tim bay, pháo hoa 5 sao!)
+    const kfx = {
+      particles: [],
+      rings: [],
+      popups: [],
+      confetti: [],
+      canvas: null,
+      ctx: null,
+      w: 0,
+      h: 0,
+      raf: 0,
+      lastFw: 0,
+      lastHeat: 0
+    };
+    function spawnCookBurst(xPct, yPct, col, kind, count) {
+      const w = kfx.w || 640, h = kfx.h || 420;
+      const cx = (xPct / 100) * w, cy = (yPct / 100) * h;
+      const n = count || 14;
+      for (let i = 0; i < n; i++) {
+        const ang = (Math.PI * 2 * i) / n + (Math.random() - 0.5) * 0.45;
+        const spd = 1.6 + Math.random() * 4.2;
+        kfx.particles.push({
+          x: cx, y: cy,
+          vx: Math.cos(ang) * spd,
+          vy: Math.sin(ang) * spd - (kind === "heart" || kind === "spark" ? 2.4 : 1.4),
+          sz: 5.5 + Math.random() * 5.5,
+          col: i % 3 === 0 ? "#FFFFFF" : (col || "#FACC15"),
+          kind: kind || "star",
+          life: 1,
+          decay: 0.02 + Math.random() * 0.015
+        });
+      }
+      if (kfx.particles.length > 180) kfx.particles.splice(0, kfx.particles.length - 180);
+    }
+    function spawnCookRing(xPct, yPct, col, maxR) {
+      const w = kfx.w || 640, h = kfx.h || 420;
+      kfx.rings.push({ x: (xPct / 100) * w, y: (yPct / 100) * h, r: 10, maxR: maxR || 90, col: col || "#FACC15", life: 1 });
+    }
+    function spawnCookPopup(xPct, yPct, text, col) {
+      const w = kfx.w || 640, h = kfx.h || 420;
+      const x = Math.max(96, Math.min(w - 96, (xPct / 100) * w));
+      const y = Math.max(46, Math.min(h - 46, (yPct / 100) * h));
+      kfx.popups.push({ x, y, text, col: col || "#FEF08A", life: 1 });
+    }
+    function spawnCookConfetti(count) {
+      const cols = ["#F43F5E", "#FACC15", "#22C55E", "#38BDF8", "#A855F7", "#EC4899"];
+      const w = Math.max(300, kfx.w || 640);
+      for (let i = 0; i < (count || 52); i++) {
+        kfx.confetti.push({
+          x: Math.random() * w,
+          y: -10 - Math.random() * 60,
+          vx: (Math.random() - 0.5) * 2.6,
+          vy: 2.0 + Math.random() * 3.0,
+          w: 7 + Math.random() * 5,
+          h: 4 + Math.random() * 4,
+          rot: Math.random() * 6,
+          vrot: (Math.random() - 0.5) * 0.22,
+          col: cols[i % cols.length],
+          life: 1
+        });
+      }
+    }
+    function syncCookFxCanvas() {
+      const room = container.querySelector(".ck-real-room");
+      const cv = container.querySelector("#ck-fx-canvas");
+      if (!room || !cv) return;
+      const r = room.getBoundingClientRect();
+      if (r.width < 20 || r.height < 20) return;
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const nw = Math.round(r.width), nh = Math.round(r.height);
+      if (kfx.canvas !== cv || kfx.w !== nw || kfx.h !== nh) {
+        kfx.canvas = cv; kfx.ctx = cv.getContext("2d");
+        kfx.w = nw; kfx.h = nh;
+        cv.width = Math.round(nw * dpr); cv.height = Math.round(nh * dpr);
+        kfx.ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+    }
+    function cookFxLoop() {
+      if (!alive) return;
+      kfx.raf = requestAnimationFrame(cookFxLoop);
+      syncCookFxCanvas();
+      const ctx = kfx.ctx;
+      if (!ctx || kfx.w < 20) return;
+      const now = performance.now();
+      ctx.clearRect(0, 0, kfx.w, kfx.h);
+
+      if (stage === "cooking" && now - kfx.lastHeat > 150) {
+        kfx.lastHeat = now;
+        const st = getMeta(recipe).station;
+        const col = st === "cold" ? "#7DD3FC" : (st === "oven" ? "#FB923C" : "#FDE047");
+        spawnCookBurst(44 + Math.random() * 12, 56 + Math.random() * 8, col, st === "cold" ? "star" : "spark", 3);
+      }
+      if (stage === "eaten" && now - kfx.lastFw > 880) {
+        kfx.lastFw = now;
+        const fxX = 18 + Math.random() * 64;
+        const fxY = 16 + Math.random() * 26;
+        spawnCookBurst(fxX, fxY, ["#F43F5E", "#FACC15", "#22C55E", "#38BDF8", "#EC4899"][Math.floor(Math.random() * 5)], "star", 14);
+      }
+
+      for (let i = kfx.rings.length - 1; i >= 0; i--) {
+        const rg = kfx.rings[i];
+        rg.life -= 0.045; rg.r += (rg.maxR - rg.r) * 0.22;
+        if (rg.life <= 0) { kfx.rings.splice(i, 1); continue; }
+        ctx.save();
+        ctx.globalAlpha = rg.life;
+        ctx.strokeStyle = rg.col; ctx.shadowColor = rg.col; ctx.shadowBlur = 12;
+        ctx.lineWidth = Math.max(1.5, 5.5 * rg.life);
+        ctx.beginPath(); ctx.arc(rg.x, rg.y, rg.r, 0, Math.PI * 2); ctx.stroke();
+        ctx.restore();
+      }
+      for (let i = kfx.particles.length - 1; i >= 0; i--) {
+        const p = kfx.particles[i];
+        p.x += p.vx; p.y += p.vy;
+        p.vy += (p.kind === "heart" || p.kind === "spark") ? 0.02 : 0.14;
+        p.vx *= 0.98; p.life -= p.decay;
+        if (p.life <= 0) { kfx.particles.splice(i, 1); continue; }
+        ctx.save();
+        ctx.globalAlpha = Math.max(0, p.life);
+        ctx.translate(p.x, p.y);
+        if (p.kind === "heart") {
+          ctx.font = `${Math.round(p.sz * 2.2)}px sans-serif`;
+          ctx.textAlign = "center"; ctx.textBaseline = "middle";
+          ctx.fillText("💖", 0, 0);
+        } else {
+          ctx.fillStyle = p.col; ctx.shadowColor = p.col; ctx.shadowBlur = 6;
+          const s = p.sz;
+          ctx.beginPath();
+          ctx.moveTo(0, -s); ctx.lineTo(s * 0.28, -s * 0.28); ctx.lineTo(s, 0); ctx.lineTo(s * 0.28, s * 0.28);
+          ctx.lineTo(0, s); ctx.lineTo(-s * 0.28, s * 0.28); ctx.lineTo(-s, 0); ctx.lineTo(-s * 0.28, -s * 0.28);
+          ctx.closePath(); ctx.fill();
+        }
+        ctx.restore();
+      }
+      for (let i = kfx.confetti.length - 1; i >= 0; i--) {
+        const cf = kfx.confetti[i];
+        cf.x += cf.vx + Math.sin(cf.y * 0.05) * 0.6;
+        cf.y += cf.vy; cf.rot += cf.vrot; cf.life -= 0.007;
+        if (cf.life <= 0 || cf.y > kfx.h + 24) { kfx.confetti.splice(i, 1); continue; }
+        ctx.save();
+        ctx.globalAlpha = Math.min(1, cf.life * 1.5);
+        ctx.translate(cf.x, cf.y); ctx.rotate(cf.rot);
+        ctx.fillStyle = cf.col;
+        ctx.fillRect(-cf.w / 2, -cf.h / 2, cf.w, cf.h);
+        ctx.restore();
+      }
+      for (let i = kfx.popups.length - 1; i >= 0; i--) {
+        const pp = kfx.popups[i];
+        pp.y -= 1.1; pp.life -= 0.017;
+        if (pp.life <= 0) { kfx.popups.splice(i, 1); continue; }
+        ctx.save();
+        ctx.globalAlpha = Math.min(1, pp.life * 1.6);
+        ctx.font = '900 20px system-ui, -apple-system, "Segoe UI", sans-serif';
+        ctx.textAlign = "center"; ctx.textBaseline = "middle";
+        ctx.lineWidth = 5; ctx.strokeStyle = "rgba(15,23,42,0.88)";
+        ctx.strokeText(pp.text, pp.x, pp.y);
+        ctx.fillStyle = pp.col; ctx.fillText(pp.text, pp.x, pp.y);
+        ctx.restore();
+      }
+    }
+    function playGuestHappyCry(guest) {
+      if (!helpers.soundOn || !helpers.soundOn()) return;
+      const key = `${guest && guest.id || ""} ${guest && guest.vi || ""} ${guest && guest.en || ""}`.toLowerCase();
+      for (const r of COOK_GUEST_CRY) {
+        if (r.re.test(key)) { helpers.playUrl(r.mp3, true); return; }
+      }
+      helpers.playUrl("/content/amnhac/tu-lieu/sounds/effect/music/manmade/Fireworks.mp3", true);
+    }
 
     const getRec = () => COOK_RECIPES.find((r) => r.id === recipe) || COOK_RECIPES[0];
     const getMeta = (id) => DISH_META[id] || { station: "platter", badge: "🍽️ Bếp Bé", tag: "Món ngon tuyệt vời!", art: FIMG("pizza") };
@@ -5516,10 +5819,11 @@
       if (key && key === lastSpokenKey) return;
       if (key) lastSpokenKey = key;
 
-      // Phát đúng file giọng cô giáo tiếng Việt vui vẻ, ấm áp cho TỪNG MÓN & TỪNG BƯỚC NẤU!
+      // Phát đúng file giọng cô giáo tiếng Việt vui vẻ, ấm áp cho TỪNG MÓN & TỪNG BƯỚC NẤU (0 lỗi 404 cho 8 món mới!)
       if (helpers.lang !== "en") {
         const meta = getMeta(recipe);
-        let clipName = `cook_s1_${recipe}`;
+        const s1Clip = rec.voiceClip || `cook_s1_${recipe}`;
+        let clipName = s1Clip;
         let reminderClip = clipName;
 
         if (stage === "eaten") {
@@ -5532,7 +5836,7 @@
           clipName = meta.station === "oven" ? "cook_doing_oven" : (meta.station === "stove" ? "cook_doing_stove" : (meta.station === "cold" ? "cook_doing_cold" : "cook_doing_heat"));
           reminderClip = "";
         } else if (stepNum === 1) {
-          clipName = `cook_s1_${recipe}`;
+          clipName = s1Clip;
           reminderClip = clipName;
         } else if (stepNum === 2) {
           clipName = "cook_s2";
@@ -5661,34 +5965,54 @@
 
     function doPrepHit(optColor) {
       if (stage !== "prep" || prepHits >= 3) return;
+      if (A && A.unlock) A.unlock();
       if (recipe === "icecream" && optColor) {
         scoopColors[prepHits] = optColor;
       }
       prepHits += 1;
       toolAnim = true;
       setTimeout(() => { toolAnim = false; }, 280);
-      playChefFx(recipe === "frypan" ? "sizzle" : "chop");
-      const sfxName = (recipe === "smoothie" || recipe === "soup" || recipe === "hotpot" || recipe === "noodle") ? "rotnuoc" : (recipe === "frypan" ? "flame" : "tap");
+      playChefFx(recipe === "frypan" || recipe === "steak" || recipe === "friedchicken" ? "sizzle" : "chop");
+      const sfxName = (recipe === "smoothie" || recipe === "boba" || recipe === "soup" || recipe === "hotpot" || recipe === "noodle" || recipe === "dimsum")
+        ? "rotnuoc"
+        : (recipe === "frypan" || recipe === "steak" || recipe === "friedchicken" ? "flame"
+        : (recipe === "popcorn" || recipe === "cookie" || recipe === "flan" ? "daptrung1" : "tap"));
       helpers.playUrl(SFX(sfxName), true);
-      if (prepHits === 3) helpers.playUrl(SFX("star1"), true);
+      if (A && A.sfxJewelSelect && helpers.soundOn && helpers.soundOn()) A.sfxJewelSelect(true);
+      spawnCookBurst(50, 56, "#FACC15", "star", 12);
+      spawnCookRing(50, 56, "#F59E0B", 72);
+      if (prepHits === 3) {
+        helpers.playUrl(SFX("star1"), true);
+        spawnCookPopup(50, 44, "✨ SƠ CHẾ XONG!", "#4ADE80");
+      }
       draw();
       spawnHandFx("prep", { img: getRec().toolImg });
     }
 
     function addIngredient(it, customX, customY) {
       if (stage !== "prep") return;
-      if (prepHits < 3) prepHits = 3;
+      if (A && A.unlock) A.unlock();
+      if (prepHits < 3) {
+        helpers.playUrl(SFX("hint"), true);
+        spawnCookPopup(50, 42, "👆 Làm Bước 1 (chạm 3 lần) trước nha!", "#FEF08A");
+        const tb = container.querySelector(".ck-active-tool");
+        if (tb) { tb.classList.add("is-swing"); setTimeout(() => tb.classList.remove("is-swing"), 320); }
+        return;
+      }
       if (placed.length >= 10) return;
       const angle = placed.length * 1.42 + Math.random() * 0.25;
       const dist = placed.length === 0 ? 8 : Math.min(70, 26 + placed.length * 6.5);
-      const x = typeof customX === "number" ? Math.max(18, Math.min(82, customX)) : ((recipe === "smoothie") ? (34 + (placed.length % 3) * 16) : (50 + Math.cos(angle) * (dist * 0.34)));
-      const y = typeof customY === "number" ? Math.max(22, Math.min(78, customY)) : ((recipe === "smoothie") ? (48 - Math.floor(placed.length / 3) * 10) : (50 + Math.sin(angle) * (dist * 0.28)));
+      const x = typeof customX === "number" ? Math.max(18, Math.min(82, customX)) : ((recipe === "smoothie" || recipe === "boba") ? (34 + (placed.length % 3) * 16) : (50 + Math.cos(angle) * (dist * 0.34)));
+      const y = typeof customY === "number" ? Math.max(22, Math.min(78, customY)) : ((recipe === "smoothie" || recipe === "boba") ? (48 - Math.floor(placed.length / 3) * 10) : (50 + Math.sin(angle) * (dist * 0.28)));
       placed.push({ item: it, x, y, rot: Math.round((Math.random() - 0.5) * 22), isNew: true });
       lastDroppedAt = Date.now();
       lastAddedNote = `✓ Đã thêm ${it.vi} (${placed.length}/3+)`;
       if (it.color) liquidColor = it.color;
       playChefFx("plop");
-      helpers.playUrl(SFX("tap"), true);
+      helpers.playUrl(SFX("bubble_pop"), true);
+      if (A && A.sfxJewelMatch && helpers.soundOn && helpers.soundOn()) A.sfxJewelMatch(true, Math.min(5, placed.length));
+      spawnCookBurst(50, 58, "#38BDF8", "star", 12);
+      spawnCookRing(50, 58, "#FACC15", 76);
       speakItem(helpers, it);
       draw();
       // Bàn tay đầu bếp cầm chính nguyên liệu đưa từ trên xuống thả vào đúng tọa độ trên món ăn!
@@ -5697,10 +6021,14 @@
 
     function addSauce(sc) {
       if (stage !== "prep") return;
+      if (A && A.unlock) A.unlock();
       if (prepHits < 3) prepHits = 3;
       if (!sauces.some((s) => s.id === sc.id)) sauces.push(sc);
       playChefFx("sprinkle");
       helpers.playUrl(SFX("star1"), true);
+      if (A && A.sfxJewelMatch && helpers.soundOn && helpers.soundOn()) A.sfxJewelMatch(true, 4);
+      spawnCookBurst(50, 54, sc.color || "#EC4899", "star", 16);
+      spawnCookPopup(50, 40, `✨ ${sc.vi.toUpperCase()}!`, "#FEF08A");
       draw();
       // Bàn tay đầu bếp cầm lọ gia vị / chai sốt nghiêng từ trên rắc lả tả xuống món ăn!
       spawnHandFx("sprinkle", { img: sc.img, color: sc.color, rainbow: sc.id === "sprinkles" });
@@ -5708,8 +6036,20 @@
 
     function runCookAction() {
       if (stage !== "prep") return;
-      if (prepHits < 3 || placed.length < 3) {
+      if (A && A.unlock) A.unlock();
+      if (prepHits < 3) {
         helpers.playUrl(SFX("hint"), true);
+        spawnCookPopup(50, 42, "👆 Làm Bước 1 sơ chế trước nha!", "#FEF08A");
+        return;
+      }
+      if (placed.length < 3) {
+        helpers.playUrl(SFX("hint"), true);
+        spawnCookPopup(50, 42, `❄️ Chọn thêm ${3 - placed.length} món ở Tủ Lạnh!`, "#BAE6FD");
+        return;
+      }
+      if (sauces.length < 1) {
+        helpers.playUrl(SFX("hint"), true);
+        spawnCookPopup(50, 42, "🧂 Chọn 1 chai Gia vị / Sốt (Bước 3) trước nhé!", "#FEF08A");
         return;
       }
       const rec = getRec();
@@ -5720,10 +6060,12 @@
       if (meta.station === "oven") {
         // Pha 1: Đôi tay đeo găng bếp ĐƯA BÁNH TRƯỢT THẬT TỪ NGOÀI VÀO TRONG CỬA LÒ MỞ HÉ!
         ovenPhase = "sliding";
+        helpers.playUrl(SFX("door_open"), true);
         draw();
         timerId = setTimeout(() => {
           ovenPhase = "baking";
           playChefFx("oven_door"); // Tiếng đóng cửa lò cạch!
+          helpers.playUrl(SFX("door_close"), true);
           helpers.playUrl(SFX(rec.sfx || "flame"), true);
           draw();
           cookInterval = setInterval(() => {
@@ -5738,7 +6080,12 @@
               stage = "serve";
               if (recipe === "cake") candlesLit = false;
               playChefFx("oven_ding");
+              helpers.playUrl(SFX("thangmay_ting"), true);
               helpers.playUrl(SFX("bell1"), true);
+              if (A && A.sfxJewelMatch && helpers.soundOn && helpers.soundOn()) A.sfxJewelMatch(true, 6);
+              spawnCookBurst(50, 54, "#FACC15", "star", 26);
+              spawnCookRing(50, 54, "#FACC15", 130);
+              spawnCookPopup(50, 38, "🔥 THƠM NỨC MŨI!", "#FEF08A");
               draw();
             }
           }, 185);
@@ -5750,7 +6097,10 @@
       draw();
       if (meta.station === "stove") {
         playChefFx("gas_ignite"); // Tiếng đánh lửa bếp ga tạch tạch — phù!
+        helpers.playUrl(SFX("quetdiem"), true);
         spawnHandFx("stove_knob", {});
+      } else if (meta.station === "cold" && A && A.sfxJewelIce && helpers.soundOn && helpers.soundOn()) {
+        A.sfxJewelIce(true);
       }
       helpers.playUrl(SFX(rec.sfx || "flame"), true);
 
@@ -5760,7 +6110,11 @@
         if (fill) fill.style.width = cookPct + "%";
         const pctLbl = container.querySelector("#ck-cook-pct");
         if (pctLbl) pctLbl.textContent = cookPct + "%";
-        if (meta.station === "stove" && cookPct === 46) playChefFx("sizzle");
+        if (meta.station === "stove" && cookPct === 46) {
+          if (recipe === "soup" || recipe === "hotpot" || recipe === "noodle" || recipe === "dimsum") helpers.playUrl(SFX("bubble"), true);
+          else if (recipe === "popcorn") helpers.playUrl(SFX("daptrung1"), true);
+          else playChefFx("sizzle");
+        }
         if (cookPct >= 100) {
           clearInterval(cookInterval);
           ovenPhase = "idle";
@@ -5768,6 +6122,10 @@
           if (recipe === "cake") candlesLit = false;
           playChefFx("oven_ding");
           helpers.playUrl(SFX("bell1"), true);
+          if (A && A.sfxJewelMatch && helpers.soundOn && helpers.soundOn()) A.sfxJewelMatch(true, 6);
+          spawnCookBurst(50, 54, "#4ADE80", "star", 26);
+          spawnCookRing(50, 54, "#FACC15", 130);
+          spawnCookPopup(50, 38, "✨ CHÍN THƠM 5 SAO!", "#FEF08A");
           draw();
         }
       }, 190);
@@ -5775,14 +6133,25 @@
 
     function feedBite() {
       if (stage !== "serve") return;
+      if (A && A.unlock) A.unlock();
       const rec = getRec();
+      const guest = getGuest();
       bitesLeft = Math.max(0, bitesLeft - 1);
       heartBurst = true;
-      helpers.playUrl(SFX("eating"), true);
+      helpers.playUrl(SFX(bitesLeft === 2 ? "Chewing" : (bitesLeft === 1 ? "eating" : "eat1")), true);
+      spawnCookBurst(26, 30, "#EC4899", "heart", 12);
+      spawnCookPopup(50, 40, bitesLeft === 0 ? "⭐ NGON TUYỆT ĐỈNH!" : "😋 NGON QUÁ ĐI!", "#FBCFE8");
       if (bitesLeft <= 0) {
         stage = "eaten";
         dishesServed += 1;
-        setTimeout(() => helpers.playUrl(SFX("hooray"), true), 420);
+        if (A && A.sfxFanfare && helpers.soundOn && helpers.soundOn()) A.sfxFanfare(true);
+        spawnCookConfetti(58);
+        spawnCookRing(50, 44, "#FACC15", 160);
+        setTimeout(() => {
+          if (!alive) return;
+          helpers.playUrl(SFX("hooray"), true);
+          playGuestHappyCry(guest);
+        }, 420);
         markLevelDone(helpers.activeId, "kids34_cooking", recipe);
         helpers.onPackProgress("kids34_cooking", doneLevelCount(helpers.activeId, "kids34_cooking"), COOK_RECIPES.length);
       }
@@ -5902,11 +6271,21 @@
         </div>`;
       }
 
-      // Các món tinh tế khác (Pancake, Sushi, Sandwich, Salad, Skewer, Pasta, Hotdog, Cupcake, Donut) đặt trên ĐĨA GỐM / CHẢO THẬT!
+      // 9 Món 3D Gourmet V22.5 có ảnh PNG tách nền + biến đổi hình ảnh thật theo từng bước (sơ chế -> đang nấu -> chín vàng 5 sao!)
+      if (KIT_ART[recipe]) {
+        const sc = (0.82 + prepHits * 0.06).toFixed(2);
+        const rawCls = (stage === "prep" && prepHits < 3) ? " is-raw-stage" : "";
+        return `<div class="ck-real-dish ck-rd-gourmet${rawCls}${stage === "serve" ? " is-golden-done" : ""}${recipe === "boba" && stage === "cooking" ? " is-blending" : ""}">
+          <img class="ck-real-photo ck-gourmet-hero" src="${assetUrl(KIT_ART[recipe])}" alt="" style="transform:scale(${sc})">
+          <div class="ck-tops-layer">${topsScatter}${sauceSvg}</div>
+        </div>`;
+      }
+
+      // Các món tinh tế khác (Pancake, Sandwich, Salad, Skewer, Hotdog, Cupcake, Donut, Gà Rán) đặt trên ĐĨA GỐM / CHẢO THẬT!
       const isSweetBaked = recipe === "cupcake" || recipe === "donut";
       const crSweet = isSweetBaked ? getCreamObj() : null;
       const onPlatterHero = `<div class="ck-real-dish ck-rd-platter">
-        <img class="ck-platter-under" src="${assetUrl(recipe === "skewer" ? KIT_ART.skillet : KIT_ART.platter)}" alt="">
+        <img class="ck-platter-under" src="${assetUrl(recipe === "skewer" || recipe === "friedchicken" ? KIT_ART.skillet : KIT_ART.platter)}" alt="">
         <img class="ck-real-photo ck-svg-dish-hero" src="${assetUrl(rec.thumb)}" alt="" style="transform:scale(${(0.78 + prepHits * 0.07).toFixed(2)})${crSweet && crSweet.filt !== "none" ? `;filter:${crSweet.filt}` : ""}">
         <div class="ck-tops-layer">${topsScatter}${sauceSvg}</div>
       </div>`;
@@ -5943,7 +6322,7 @@
             }).join("")}
           </div>
           <div class="ck-next-foot">
-            <button class="k34-btn is-primary" data-ck-act="open-menu">📖 ${esc(t("Xem tất cả 18 món ngon", "View All 18 Dishes"))}</button>
+            <button class="k34-btn is-primary" data-ck-act="open-menu">📖 ${esc(t("Xem tất cả 26 món ngon", "View All 26 Dishes"))}</button>
             <button class="k34-btn" data-ck-act="replay-same">🔁 ${esc(t("Nấu lại " + rec.vi, "Cook " + rec.en + " Again"))}</button>
           </div>
         </div>`;
@@ -6038,7 +6417,7 @@
         <div class="ck-menu-modal">
           <div class="ck-menu-head">
             <div>
-              <h2>🍽️ ${esc(t("Thực Đơn 18 Món Ngon Bếp Bé!", "18 Gourmet Kids Bistro Menu!"))}</h2>
+              <h2>🍽️ ${esc(t("Thực Đơn 26 Món Ngon 5 Sao!", "26 Gourmet 5-Star Dishes Menu!"))}</h2>
               <p>${esc(t("Bé chạm vào món ăn bé thích nhất để trổ tài đầu bếp ngay nào!", "Tap any delicious dish below to start cooking!"))}</p>
             </div>
             <button class="k34-btn is-primary" data-ck-act="close-menu">✕ ${esc(t("Đóng", "Close"))}</button>
@@ -6054,7 +6433,7 @@
                     const isCur = r.id === recipe;
                     const isDone = doneSet.has(r.id);
                     return `<button class="ck-menu-item${isCur ? " is-now" : ""}${isDone ? " is-done" : ""}" data-ck-switch="${r.id}">
-                      ${isDone ? `<span class="ck-done-tag">✓ Đã nấu</span>` : ""}
+                      ${isDone ? `<span class="ck-done-tag">✓ Đã nấu</span>` : (NEW_DISH_IDS.has(r.id) ? `<span class="ck-new-tag">MỚI ✨</span>` : "")}
                       <img src="${assetUrl(dm.art || r.thumb)}" alt="">
                       <b>${esc(t(r.vi, r.en))}</b>
                       <small>${esc(dm.tag)}</small>
@@ -6084,7 +6463,7 @@
         const dm = getMeta(r.id);
         return `<button class="ck-recipe-tab${recipe === r.id ? " is-active" : ""}" data-ck-recipe="${r.id}">
           <img src="${assetUrl(dm.art || r.thumb)}" alt="">
-          <span>${esc(t(r.vi, r.en))}</span>
+          <span>${esc(t(r.vi, r.en))}</span>${NEW_DISH_IDS.has(r.id) ? `<em class="ck-tab-new">MỚI</em>` : ""}
         </button>`;
       }).join("");
 
@@ -6132,9 +6511,13 @@
         : "";
 
       const mainAction = stage === "prep"
-        ? (prepHits < 3
-          ? `<button class="k34-btn is-primary ck-guide-pulse" data-ck-act="prep-hit">👆 ${esc(t(rec.toolName.vi, rec.toolName.en))} (${prepHits}/3)</button>`
-          : `<button class="k34-btn is-primary${stepNum === 4 ? " ck-guide-pulse" : ""}" data-ck-act="cook"${placed.length < 3 ? " style=\"opacity:0.62\"" : ""}>${esc(t(rec.step4Btn.vi, rec.step4Btn.en))} (${placed.length}/3+)</button>`)
+        ? (stepNum === 1
+          ? `<button class="k34-btn is-primary ck-guide-pulse" data-ck-act="prep-hit">👆 Bước 1: ${esc(t(rec.toolName.vi, rec.toolName.en))} (${prepHits}/3)</button>`
+          : stepNum === 2
+            ? `<div class="ck-step-pill-prompt is-fridge-go">❄️ ${esc(t(`Bước 2: Chọn ${3 - placed.length} nguyên liệu có ⭐ ở Tủ Lạnh bên phải! (${placed.length}/3)`, `Step 2: Pick ${3 - placed.length} ⭐ items from the Fridge! (${placed.length}/3)`))} 👉</div>`
+            : stepNum === 3
+              ? `<div class="ck-step-pill-prompt is-sauce-go">🧂 ${esc(t("Bước 3: Chạm chọn 1 chai Gia vị / Sốt đang sáng phía trên!", "Step 3: Tap a glowing Sauce bottle above!"))} 👆</div>`
+              : `<button class="k34-btn is-primary ck-guide-pulse ck-cook-go-btn" data-ck-act="cook">${esc(t(rec.step4Btn.vi, rec.step4Btn.en))}</button>`)
         : stage === "serve"
           ? `<button class="k34-btn is-primary ck-guide-pulse" data-ck-act="feed">😋 ${esc(t("Đút cho " + guest.vi + " ăn! (Miếng " + (4 - bitesLeft) + "/3)", "Feed " + guest.en + "! (" + (4 - bitesLeft) + "/3)"))}</button>`
           : stage === "eaten"
@@ -6161,23 +6544,28 @@
         ? `<div class="ck-cream-box"><h3>🎨 ${esc(recipe === "icecream" ? t("Chọn 3 vị kem yêu thích!", "Tap 3 Ice Cream Flavors!") : t("Chọn màu kem phủ bánh", "Frosting Color"))}</h3><div class="ck-cream-row">${CAKE_CREAMS.map((cr) => `<button class="ck-cream-dot${cakeCream === cr.hex ? " is-active" : ""}${prepHits < 3 && recipe === "icecream" ? " ck-guide-pulse" : ""}" style="background:${cr.hex}" data-ck-cream="${cr.hex}" title="${esc(cr.vi)}"></button>`).join("")}</div></div>`
         : "";
 
-      container.innerHTML = `<div class="k34-shell ck-bistro-shell">
+      const thObj = COOK_THEMES[themeIdx % COOK_THEMES.length];
+      container.innerHTML = `<div class="k34-shell ck-bistro-shell ck-v22">
         <div class="k34-topbar ck-recipe-topbar">
           <div class="ck-top-brand">
-            <button class="k34-btn is-primary ck-menu-trigger${dishesServed > 0 && stage !== "cooking" ? " is-nudge" : ""}" data-ck-act="open-menu">🍽️ ${esc(t("Đổi Món Mới (18 món)", "Change Dish (18)"))} ✨</button>
+            <button class="k34-btn is-primary ck-menu-trigger${dishesServed > 0 && stage !== "cooking" ? " is-nudge" : ""}" data-ck-act="open-menu">🍽️ ${esc(t("Thực Đơn 26 Món", "Menu (26)"))} ✨</button>
             <span class="ck-station-chip">${esc(meta.badge)}</span>
+            <button class="k34-btn ck-theme-btn" data-ck-act="cycle-theme" title="${esc(t("Đổi không gian phòng bếp!", "Switch Kitchen Theme"))}">${esc(thObj.label)}</button>
           </div>
           <div class="k34-top-group">
             <span class="k34-badge is-gold">👨‍🍳 ${dishesServed} ${esc(t("món", "served"))}</span>
-            <button class="k34-btn is-primary" data-ck-act="say-guide">🔊 ${esc(t("Nghe cô hướng dẫn", "Voice Guide"))}</button>
-            <button class="k34-btn aa-bgm-btn${isGameBgmOn() ? " is-on" : ""}" data-ck-act="bgm-toggle">${isGameBgmOn() ? "🔊" : "🔇"}</button>
+            <button class="k34-btn is-primary" data-ck-act="say-guide">🔊 ${esc(t("Hướng dẫn", "Guide"))}</button>
+            <button class="k34-btn aa-bgm-btn${cookBgmOn ? " is-on" : ""}" data-ck-act="bgm-toggle" title="${esc(t("Bật/Tắt nhạc bếp", "Toggle Music"))}">${cookBgmOn ? "🎵" : "🔇"}</button>
             <button class="k34-btn" data-ck-act="reset">🔄 ${esc(t("Làm lại", "Reset"))}</button>
           </div>
         </div>
         <div class="ck-recipe-strip ck-real-strip">${tabs}</div>
 
         <div class="ck-workspace ck-bistro-workspace">
-          <div class="ck-kitchen-room ck-real-room" style="--bistro-bg:url('${assetUrl(KIT_ART.bg)}')">
+          <div class="ck-kitchen-room ck-real-room ${thObj.cls}" style="--bistro-bg:url('${assetUrl(KIT_ART.bg)}')">
+            <div class="ck-awning-bar" aria-hidden="true"></div>
+            <div class="ck-fairy-lights" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+            <canvas id="ck-fx-canvas" class="ck-fx-canvas"></canvas>
             ${stepperHtml}
 
             ${stage !== "eaten" ? `<div class="ck-order-bar ck-real-order">
@@ -6205,7 +6593,7 @@
           </div>
 
           <!-- TỦ LẠNH THẬT (Màu xanh pastel đồng bộ với Lò Nướng, tay nắm inox & 5 kệ kính mát lạnh!) -->
-          <aside class="ck-pantry ck-fridge-cabinet">
+          <aside class="ck-pantry ck-fridge-cabinet${stepNum === 2 ? " is-fridge-focus" : ""}">
             <div class="ck-fridge-handle" aria-hidden="true"></div>
             <div class="ck-fridge-topcap">
               <span class="ck-fridge-led">❄️ 4°C</span>
@@ -6268,7 +6656,7 @@
         showMenu = true;
         helpers.playUrl(SFX("tap"), true);
         draw();
-        if (helpers.lang !== "en") playChefClip("cook_menu_open", "");
+        if (helpers.lang !== "en") playChefClip("cook_menu_open_26", "");
       }
       else if (act === "close-menu") { showMenu = false; draw(); }
       else if (act === "close-menu-bg") { if (ev.target.classList.contains("ck-menu-backdrop")) { showMenu = false; draw(); } }
@@ -6278,7 +6666,23 @@
       else if (act === "cook") runCookAction();
       else if (act === "feed") feedBite();
       else if (act === "clear-top") { placed = []; sauces = []; draw(); }
-      else if (act === "bgm-toggle") { toggleGameBgm(helpers); draw(); }
+      else if (act === "cycle-theme") {
+        themeIdx = (themeIdx + 1) % COOK_THEMES.length;
+        if (A && A.sfxJewelSelect && helpers.soundOn && helpers.soundOn()) A.sfxJewelSelect(true);
+        else helpers.playUrl(SFX("tap"), true);
+        draw();
+        spawnCookPopup(50, 26, COOK_THEMES[themeIdx].label, "#FEF08A");
+      }
+      else if (act === "bgm-toggle") {
+        cookBgmOn = !cookBgmOn;
+        if (A) {
+          if (cookBgmOn) A.start("royal_jewel", helpers, () => !!(cookBgmOn && alive));
+          else A.stop();
+        } else {
+          toggleGameBgm(helpers);
+        }
+        draw();
+      }
       else if (act === "reset" || act === "replay-same") { pickOrder(); draw(); }
       else if (act === "new-dish") {
         const next = getSuggestedNextDishes()[0];
@@ -6351,7 +6755,11 @@
     };
     window.addEventListener("keydown", onCookKey);
     activeCleanup = () => {
-      clearCookTimers(); stopGameBgm();
+      alive = false;
+      if (kfx.raf) cancelAnimationFrame(kfx.raf);
+      clearCookTimers();
+      if (A) A.stop();
+      stopGameBgm();
       clearDragVisuals();
       window.removeEventListener("keydown", onCookKey);
       container.removeEventListener("dragstart", onDragStartBlock);
@@ -6362,9 +6770,12 @@
       window.removeEventListener("blur", clearDragVisuals);
       container.onclick = null;
     };
-    startGameBgm(helpers, "cooking");
+    stopGameBgm();
+    if (A) A.start("royal_jewel", helpers, () => !!(cookBgmOn && alive));
+    else startGameBgm(helpers, "cooking");
     pickOrder();
     draw();
+    cookFxLoop();
   }
 
   // =====================================================================

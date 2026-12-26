@@ -28,8 +28,8 @@
       label: { vi: "3–4 tuổi", en: "Ages 3–4" },
       title: { vi: "Bộ Trò Chơi & Bài Hát Bé 3–4 Tuổi", en: "Ages 3–4 Games & Songs Pack" },
       desc: {
-        vi: "Tô màu di chuyển & Chạm tô 250+ tranh, Xếp hình tranh ghép, Đếm số & Toán vui, 29 Chữ cái Việt, Bác sĩ nhí, Thế giới âm thanh, Truyện cổ tích, Nuôi mèo cưng, Bếp nấu ăn 18 món, Piano & 100 Bài hát!",
-        en: "Move/Tap Coloring (250+ pics), Jigsaw Puzzle, Counting & Math, 29 Vietnamese ABCs, Little Doctor, Sound World, Fairy Tales, Talking Cat, 18-Dish Kitchen, Rainbow Piano & 100 Songs!"
+        vi: "Tô màu 250+ tranh & dán Sticker, Xếp hình tranh ghép, Đếm số & Toán vui, 29 Chữ cái Việt, Bác sĩ nhí 3D, Thế giới âm thanh, Truyện cổ tích, Nuôi mèo cưng, Bếp nấu ăn 26 món 5 sao, Piano & 100 Bài hát!",
+        en: "Magic Coloring (250+ pics), Jigsaw Puzzle, Counting & Math, 29 Vietnamese ABCs, 3D Little Doctor, Sound World, Fairy Tales, Talking Cat, 26-Dish 5-Star Kitchen, Rainbow Piano & 100 Songs!"
       },
       bg: "#FFF0F6",
       accent: "#FF4081",

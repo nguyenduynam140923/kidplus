@@ -8351,3 +8351,200 @@ body,
 .kw-jig-board-wrap {
   touch-action: none !important;
 }
+
+/* =====================================================================
+   GOURMET BISTRO KITCHEN V22.5 (26 MÓN 5 SAO · MÁI HIÊN & ĐÈN DÂY · 3 PHÒNG BẾP KHÁC BIỆT · CHỈ DẪN CHUẨN 5 BƯỚC)
+   ===================================================================== */
+.ck-v22 .ck-real-room {
+  position: relative;
+  overflow: hidden;
+  padding-top: 22px !important;
+}
+/* Mái hiên sọc nhà hàng 5 sao phía trên căn bếp */
+.ck-awning-bar {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 18px;
+  z-index: 2;
+  pointer-events: none;
+  background: repeating-linear-gradient(90deg, #dc2626 0 26px, #fff7ed 26px 52px);
+  box-shadow: 0 5px 12px rgba(120, 53, 15, 0.34);
+  border-bottom: 2px solid rgba(255, 255, 255, 0.72);
+}
+.ck-v22 .ck-real-room.is-theme-bakery .ck-awning-bar {
+  background: repeating-linear-gradient(90deg, #ec4899 0 26px, #fff1f2 26px 52px);
+}
+.ck-v22 .ck-real-room.is-theme-beach .ck-awning-bar {
+  background: repeating-linear-gradient(90deg, #0ea5e9 0 26px, #fef08a 26px 52px);
+}
+
+/* Dây đèn vàng ấm áp lấp lánh trang trí nhà hàng */
+.ck-fairy-lights {
+  position: absolute;
+  top: 15px;
+  left: 16px;
+  right: 16px;
+  height: 16px;
+  display: flex;
+  justify-content: space-around;
+  align-items: flex-start;
+  z-index: 2;
+  pointer-events: none;
+}
+.ck-fairy-lights span {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #fef08a;
+  box-shadow: 0 0 10px 3px rgba(250, 204, 21, 0.85);
+  animation: ck-bulb-twinkle 1.8s ease-in-out infinite;
+}
+.ck-fairy-lights span:nth-child(even) {
+  margin-top: 4px;
+  background: #fde047;
+  animation-delay: 0.7s;
+}
+@keyframes ck-bulb-twinkle {
+  0%, 100% { opacity: 0.68; transform: scale(0.92); }
+  50%      { opacity: 1; transform: scale(1.16); }
+}
+
+.ck-fx-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 35;
+}
+/* 3 Không gian phòng bếp thật sự khác biệt */
+.ck-v22 .ck-real-room.is-theme-bakery {
+  background-image:
+    radial-gradient(circle at 20% 22%, rgba(255, 228, 230, 0.72), transparent 55%),
+    linear-gradient(180deg, rgba(252, 231, 243, 0.78) 0%, rgba(255, 241, 242, 0.56) 58%, rgba(244, 114, 182, 0.34) 100%),
+    var(--bistro-bg) !important;
+  border-color: #f472b6 !important;
+}
+.ck-v22 .ck-real-room.is-theme-beach {
+  background-image:
+    radial-gradient(circle at 82% 20%, rgba(254, 240, 138, 0.65), transparent 45%),
+    linear-gradient(180deg, rgba(14, 165, 233, 0.58) 0%, rgba(186, 230, 253, 0.54) 55%, rgba(253, 230, 138, 0.62) 100%),
+    var(--bistro-bg) !important;
+  border-color: #38bdf8 !important;
+}
+.ck-theme-btn {
+  background: linear-gradient(135deg, #fffbeb, #fef3c7) !important;
+  border: 2px solid #f59e0b !important;
+  color: #92400e !important;
+  font-weight: 900;
+}
+
+/* Nhãn MỚI ✨ nổi bật cho 8 món mới */
+.ck-tab-new {
+  font-style: normal;
+  background: linear-gradient(135deg, #ef4444, #f97316);
+  color: #ffffff;
+  font-size: 9px;
+  font-weight: 900;
+  padding: 1px 5px;
+  border-radius: 999px;
+  margin-left: 3px;
+}
+.ck-new-tag {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  background: linear-gradient(135deg, #ec4899, #f97316);
+  color: #ffffff;
+  font-size: 10px;
+  font-weight: 900;
+  padding: 2px 7px;
+  border-radius: 999px;
+  box-shadow: 0 3px 8px rgba(236, 72, 153, 0.35);
+}
+
+/* Thanh nhắc bước chuẩn xác (Bước 2 chọn tủ lạnh · Bước 3 chọn gia vị · Bước 4 mới bật nút Nấu!) */
+.ck-step-pill-prompt {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 16px;
+  border-radius: 999px;
+  font-size: 13.5px;
+  font-weight: 900;
+  border: 3px solid #ffffff;
+  box-shadow: 0 8px 20px rgba(15, 23, 42, 0.22);
+  animation: ck-btn-pulse 1.3s ease-in-out infinite;
+}
+.ck-step-pill-prompt.is-fridge-go {
+  background: linear-gradient(135deg, #0284c7, #0ea5e9);
+  color: #ffffff;
+}
+.ck-step-pill-prompt.is-sauce-go {
+  background: linear-gradient(135deg, #d97706, #f59e0b);
+  color: #ffffff;
+}
+.ck-cook-go-btn {
+  background: linear-gradient(135deg, #ef4444, #f97316) !important;
+  border: 3px solid #fef08a !important;
+  box-shadow: 0 8px 22px rgba(239, 68, 68, 0.42) !important;
+}
+
+/* Tủ lạnh phát sáng viền vàng mời bé chọn đồ ở Bước 2 */
+.ck-fridge-cabinet.is-fridge-focus {
+  border-color: #facc15 !important;
+  box-shadow: 0 0 0 4px rgba(250, 204, 21, 0.55), 0 14px 32px rgba(245, 158, 11, 0.34) !important;
+}
+
+/* Biến đổi hình ảnh thật theo tiến độ (chưa sơ chế -> đang nấu -> chín vàng 5 sao lung linh!) */
+@media (min-width: 760px) {
+  .ck-v22 .ck-real-dish {
+    width: clamp(210px, 34vh, 276px) !important;
+    height: clamp(180px, 29vh, 236px) !important;
+  }
+  .ck-v22 .ck-platter-under {
+    width: clamp(204px, 33vh, 266px) !important;
+    height: clamp(156px, 25vh, 206px) !important;
+  }
+}
+.ck-rd-gourmet .ck-gourmet-hero {
+  width: 256px;
+  height: 224px;
+  max-width: 98%;
+  max-height: 98%;
+  object-fit: contain;
+  filter: drop-shadow(0 14px 22px rgba(69, 26, 3, 0.36));
+}
+.ck-rd-gourmet.is-raw-stage .ck-gourmet-hero {
+  filter: saturate(0.76) brightness(0.95) drop-shadow(0 10px 14px rgba(15, 23, 42, 0.24));
+}
+.ck-rd-gourmet.is-golden-done .ck-gourmet-hero {
+  filter: saturate(1.16) brightness(1.06) drop-shadow(0 0 24px rgba(250, 204, 21, 0.85)) drop-shadow(0 14px 20px rgba(69, 26, 3, 0.34));
+}
+.ck-rd-gourmet.is-blending .ck-gourmet-hero {
+  animation: ck-wiggle 0.14s linear infinite;
+}
+@media (max-width: 560px) {
+  .ck-v22 .ck-recipe-topbar {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    scrollbar-width: none;
+    gap: 6px;
+  }
+  .ck-v22 .ck-recipe-topbar::-webkit-scrollbar { display: none; }
+  .ck-v22 .ck-top-brand,
+  .ck-v22 .k34-top-group {
+    flex-wrap: nowrap;
+    flex: 0 0 auto;
+  }
+  .ck-rd-gourmet .ck-gourmet-hero {
+    width: 215px;
+    height: 192px;
+  }
+  .ck-step-pill-prompt {
+    font-size: 12px;
+    padding: 6px 12px;
+  }
+}
