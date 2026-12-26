@@ -263,7 +263,7 @@ function syncMusic() {
 }
 
 function loadState() {
-  const empty = { profiles: [], activeId: "", unlocked: true, pin: "1234", progress: {}, lang: "vi", sound: true, music: false, byAge: true };
+  const empty = { profiles: [], activeId: "", unlocked: true, pin: "1234", progress: {}, lang: "vi", sound: true, music: false, lockZoom: false, byAge: true };
   try {
     const raw = JSON.parse(localStorage.getItem("kidplus-v1") || "{}");
     const parsed = raw && typeof raw === "object" && !Array.isArray(raw) ? raw : {};
@@ -734,6 +734,7 @@ function viewParent() {
       <div class="k-setting is-on"><span>${esc(t("Tất cả bài học", "All lessons"))}</span><i>${esc(t(`Đã mở khóa ${lessons.length} bài`, `Unlocked ${lessons.length} lessons`))}</i></div>
       ${setting("toggle-sound", t("Âm thanh", "Sound"), state.sound)}
       ${setting("music", t("Nhạc nền", "Background music"), state.music)}
+      ${setting("toggle-zoom-lock", t("Khóa phóng to 2 ngón (khi bé nghịch)", "Lock pinch-zoom (kids lock)"), !!state.lockZoom)}
       <button class="k-setting" data-act="lang"><span>${esc(t("Ngôn ngữ giao diện", "Interface language"))}</span><i>${state.lang === "vi" ? "Tiếng Việt" : "English"}</i></button>
       <div class="k-actions"><button class="k-btn" data-act="survey">${esc(t("Khảo sát đầu vào", "Placement survey"))}</button><button class="k-btn" data-act="profiles">${esc(t("Đổi bạn học", "Switch profile"))}</button><button class="k-btn k-btn-danger" data-act="reset-progress">${esc(resetLabel)}</button></div>
       ${route.resetDoneMsg ? `<p class="k-hint">${esc(route.resetDoneMsg)}</p>` : ""}
@@ -2299,6 +2300,7 @@ function onAct(act, data) {
   if (act === "lang") { state.lang = state.lang === "vi" ? "en" : "vi"; save(); render(); return; }
   if (act === "music") { state.music = !state.music; save(); syncMusic(); render(); return; }
   if (act === "toggle-sound") { state.sound = !state.sound; if (!state.sound) stopAudio(); save(); syncMusic(); render(); return; }
+  if (act === "toggle-zoom-lock") { state.lockZoom = !state.lockZoom; save(); syncZoomLock(); render(); return; }
   if (act === "use-profile") { stopAudio(); state.activeId = data.id; save(); route = { name: "home", dailyDone: isDailyDone(profile()) }; render(); return; }
   if (act === "del-profile") {
     if (state.profiles.length <= 1) return;
@@ -2640,5 +2642,56 @@ function onMic() {
   route.feedback = t("Chế độ offline: hãy chọn câu đúng ở bên cạnh.", "Offline mode: pick the right answer on the side.");
   render();
 }
+
+function syncZoomLock() {
+  const meta = document.querySelector('meta[name="viewport"]');
+  if (!meta) return;
+  if (state && state.lockZoom) {
+    meta.setAttribute("content", "width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover");
+  } else {
+    meta.setAttribute("content", "width=device-width, initial-scale=1.0, maximum-scale=4.0, user-scalable=yes, viewport-fit=cover");
+  }
+}
+
+// Chống trẻ em chạm liên tiếp gây tự phóng to (luôn chặn chạm đúp qua CSS touch-action: manipulation;
+// vẫn cho chụm 2 ngón khi cần xem kỹ, và có công tắc Khóa phóng to 2 ngón trong Cài đặt ⚙️!)
+(function installKidAntiZoomGuard() {
+  if (window.__KIDPLUS_ANTIZOOM__) return;
+  window.__KIDPLUS_ANTIZOOM__ = true;
+  syncZoomLock();
+
+  // 1. Chặn chụm/mở 2 ngón phóng to khi bố mẹ bật "Khóa phóng to 2 ngón" trong Cài đặt ⚙️
+  ["gesturestart", "gesturechange", "gestureend"].forEach((evt) => {
+    document.addEventListener(evt, (e) => { if (state && state.lockZoom) e.preventDefault(); }, { passive: false });
+  });
+  document.addEventListener("touchstart", (e) => {
+    if (state && state.lockZoom && e.touches && e.touches.length > 1) e.preventDefault();
+  }, { passive: false });
+  document.addEventListener("touchmove", (e) => {
+    if (state && state.lockZoom && e.touches && e.touches.length > 1) e.preventDefault();
+  }, { passive: false });
+
+  // 2. Chặn phóng to bằng Trackpad / Ctrl + Cuộn chuột / Ctrl + "+"-" khi bật khóa cứng
+  document.addEventListener("wheel", (e) => {
+    if (state && state.lockZoom && e.ctrlKey) e.preventDefault();
+  }, { passive: false });
+  document.addEventListener("keydown", (e) => {
+    if (state && state.lockZoom && (e.ctrlKey || e.metaKey) && (e.key === "+" || e.key === "-" || e.key === "=" || e.key === "_")) {
+      e.preventDefault();
+    }
+  });
+
+  // 3. Luôn chặn bấm đúp bôi đen chữ & giữ ngón tay bật menu "Lưu ảnh" khi bé chơi game
+  document.addEventListener("dblclick", (e) => {
+    const tag = e.target && e.target.tagName;
+    if (tag !== "INPUT" && tag !== "TEXTAREA") e.preventDefault();
+  }, { passive: false });
+  document.addEventListener("contextmenu", (e) => {
+    const el = e.target;
+    if (el && (el.tagName === "IMG" || el.tagName === "CANVAS" || el.closest && el.closest(".ks-play"))) {
+      e.preventDefault();
+    }
+  });
+})();
 
 boot();

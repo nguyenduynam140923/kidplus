@@ -8310,3 +8310,44 @@ button, a, select, label, [role="button"], .k34-btn, .sg-key, .pr-key, .tm-tile,
     font-size: 10.5px;
   }
 }
+
+/* =====================================================================
+   KIDPlus V18.3 — CHỐNG PHÓNG TO (ANTI-ZOOM) KHI BÉ CHẠM LIÊN TỤC TRÊN ĐIỆN THOẠI, IPAD & LAPTOP
+   ===================================================================== */
+html,
+body,
+#app,
+.screen,
+button,
+a,
+img,
+svg,
+canvas,
+[role="button"] {
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  -webkit-touch-callout: none;
+}
+body,
+#app {
+  overscroll-behavior: none;
+}
+.screen *:not(input):not(textarea) {
+  user-select: none;
+  -webkit-user-select: none;
+}
+/* Giữ khóa hoàn toàn thao tác vuốt/kéo trên canvas & bàn cờ game */
+.v9-canvas,
+.sn-canvas,
+.bk-canvas,
+.sk-canvas,
+.fb-canvas,
+.tc-canvas,
+.bs-canvas,
+#pvz-cv,
+.b2048-board,
+.m3-board,
+.kw-jig-piece,
+.kw-jig-board-wrap {
+  touch-action: none !important;
+}
