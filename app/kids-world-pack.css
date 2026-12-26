@@ -677,115 +677,389 @@
 .kw-ql-big { font-size: 74px; font-weight: 900; color: #4f46e5; line-height: 1; }
 .kw-ql-sub { font-size: 15px; font-weight: 800; color: #64748b; }
 
-/* ---------- 4. BÉ LÀM BÁC SĨ NHÍ ---------- */
+/* ---------- 4. BÉ LÀM BÁC SĨ NHÍ 3D V19.0 (PHÒNG KHÁM · ECG · X-QUANG · 10 BẠN THÚ) ---------- */
+.kw-doc-pat-strip {
+  width: 100%;
+  flex-wrap: nowrap !important;
+  overflow-x: auto;
+  scrollbar-width: none;
+  padding-bottom: 2px;
+}
+.kw-doc-pat-strip::-webkit-scrollbar { display: none; }
+.kw-pat-chip { flex: 0 0 auto; }
+.kw-pat-chip.is-cured-pill:not(.is-active) {
+  background: #dcfce7;
+  border-color: #4ade80;
+  color: #166534;
+}
 .kw-doc-layout {
   display: grid;
-  grid-template-columns: 200px minmax(0, 1fr);
-  gap: 14px;
+  grid-template-columns: 192px minmax(0, 1fr);
+  gap: 12px;
+  align-items: stretch;
 }
 .kw-doc-tools {
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: 7px;
 }
 .kw-doc-tool {
   border-radius: 18px;
   border: 3px solid #e2e8f0;
   background: #ffffff;
-  padding: 10px 12px;
+  padding: 8px 10px;
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 9px;
   cursor: pointer;
   text-align: left;
   font-weight: 800;
   color: #334155;
+  transition: transform 0.14s ease, border-color 0.14s ease;
 }
+.kw-doc-tool:hover { transform: translateX(3px); border-color: #38bdf8; }
 .kw-doc-tool.is-cur { border-color: #f59e0b; background: #fef9c3; animation: kw-glow 1.1s infinite; }
 .kw-doc-tool.is-done { border-color: #86efac; background: #f0fdf4; color: #166534; }
-.kw-dt-ico { font-size: 24px; }
-.kw-dt-lbl { font-size: 13.5px; }
+.kw-dt-ico { font-size: 24px; flex: 0 0 auto; }
+.kw-dt-txt { display: flex; flex-direction: column; line-height: 1.15; }
+.kw-dt-txt b { font-size: 13px; }
+.kw-dt-txt small { font-size: 10.5px; opacity: 0.78; font-weight: 700; }
+
 .kw-doc-room {
   position: relative;
   border-radius: 28px;
   border: 5px solid #ffffff;
-  padding: 16px;
+  padding: 12px 14px;
   min-height: 410px;
+  overflow: hidden;
+  box-shadow: 0 18px 38px rgba(15, 23, 42, 0.18);
+}
+.kw-doc-room.is-room-clinic {
+  background:
+    repeating-linear-gradient(90deg, rgba(255,255,255,0.28) 0 1px, transparent 1px 44px),
+    repeating-linear-gradient(0deg, rgba(255,255,255,0.28) 0 1px, transparent 1px 44px),
+    linear-gradient(180deg, #cffafe 0%, #ecfeff 56%, #a7f3d0 56%, #5eead4 100%);
+  border-color: #67e8f9;
+}
+.kw-doc-room.is-room-spring {
+  background:
+    repeating-linear-gradient(90deg, rgba(255,255,255,0.26) 0 1px, transparent 1px 44px),
+    linear-gradient(180deg, #fce7f3 0%, #fffbeb 56%, #fde68a 56%, #fbcfe8 100%);
+  border-color: #f9a8d4;
+}
+.kw-doc-room.is-room-ambulance {
+  background:
+    linear-gradient(90deg, rgba(239, 68, 68, 0.18) 0%, rgba(15, 23, 42, 0) 22%, rgba(15, 23, 42, 0) 78%, rgba(59, 130, 246, 0.2) 100%),
+    linear-gradient(180deg, #e0f2fe 0%, #f8fafc 56%, #cbd5e1 56%, #94a3b8 100%);
+  border-color: #ef4444;
+}
+.kw-doc-room-inner {
+  position: relative;
+  z-index: 4;
+  height: 100%;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: space-between;
-  gap: 12px;
-  box-shadow: 0 14px 32px rgba(15, 23, 42, 0.14);
+  gap: 8px;
 }
-.kw-doc-banner {
-  background: rgba(255, 255, 255, 0.94);
-  border: 2px solid #99f6e4;
+.kw-doc-fx {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 20;
+}
+.kw-doc-wall-bar {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.kw-doc-sign {
+  background: linear-gradient(135deg, #ef4444, #dc2626);
+  color: #ffffff;
+  border: 2.5px solid #ffffff;
   border-radius: 999px;
-  padding: 8px 18px;
-  font-size: 15px;
+  padding: 5px 12px;
+  font-size: 12px;
+  font-weight: 900;
+  box-shadow: 0 5px 12px rgba(220, 38, 38, 0.3);
+}
+.kw-doc-health-wrap {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  background: rgba(255, 255, 255, 0.94);
+  border: 2px solid #86efac;
+  border-radius: 999px;
+  padding: 4px 12px;
+  font-size: 12px;
+  font-weight: 900;
+  color: #166534;
+}
+.kw-doc-health-track {
+  width: 88px;
+  height: 10px;
+  border-radius: 999px;
+  background: #e2e8f0;
+  overflow: hidden;
+}
+.kw-doc-health-track i {
+  display: block;
+  height: 100%;
+  background: linear-gradient(90deg, #f97316, #facc15, #22c55e);
+  transition: width 0.3s ease;
+}
+.kw-doc-monitor {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  background: #06201a;
+  border: 3px solid #334155;
+  border-radius: 14px;
+  padding: 3px 8px 3px 4px;
+  box-shadow: 0 6px 14px rgba(15, 23, 42, 0.28);
+}
+.kw-doc-monitor canvas { display: block; border-radius: 8px; }
+.kw-doc-mon-nums {
+  display: flex;
+  flex-direction: column;
+  font-size: 11px;
+  font-weight: 900;
+  line-height: 1.2;
+  color: #4ade80;
+  white-space: nowrap;
+}
+.kw-doc-mon-nums .is-hot { color: #fb7185; }
+.kw-doc-mon-nums .is-ok { color: #4ade80; }
+
+.kw-doc-banner {
+  background: rgba(255, 255, 255, 0.95);
+  border: 2.5px solid #2dd4bf;
+  border-radius: 999px;
+  padding: 6px 16px;
+  font-size: 14px;
   font-weight: 900;
   color: #134e4a;
+  text-align: center;
+  box-shadow: 0 5px 14px rgba(15, 23, 42, 0.08);
+}
+.kw-doc-bed-area {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  flex: 1 1 auto;
+}
+.kw-doc-bubble {
+  background: #ffffff;
+  border: 2.5px solid #facc15;
+  border-radius: 20px;
+  padding: 5px 14px;
+  font-size: 13.5px;
+  font-weight: 900;
+  color: #1e293b;
+  box-shadow: 0 6px 14px rgba(15, 23, 42, 0.14);
+  margin-bottom: 4px;
+  max-width: 92%;
   text-align: center;
 }
 .kw-doc-patient {
   position: relative;
-  width: 280px;
-  height: 280px;
+  width: clamp(180px, 28vh, 245px);
+  height: clamp(180px, 28vh, 245px);
   display: grid;
   place-items: center;
   cursor: pointer;
+  z-index: 3;
 }
-.kw-doc-patient img { width: 92%; height: 92%; object-fit: contain; transition: transform 0.25s ease; }
-.kw-doc-patient.is-pulse img { transform: scale(1.08); }
-.kw-doc-patient.is-cured img { transform: scale(1.1); filter: drop-shadow(0 0 18px rgba(34, 197, 94, 0.45)); }
-.kw-temp-badge,
-.kw-heart-badge {
+.kw-doc-patient img {
+  width: 92%;
+  height: 92%;
+  object-fit: contain;
+  filter: drop-shadow(0 10px 14px rgba(15, 23, 42, 0.22));
+  transition: transform 0.25s ease, filter 0.3s ease;
+}
+.kw-doc-patient.is-fever-shiver img {
+  animation: kw-doc-shiver 0.9s ease-in-out infinite;
+  filter: drop-shadow(0 0 12px rgba(239, 68, 68, 0.45)) drop-shadow(0 10px 14px rgba(15, 23, 42, 0.22));
+}
+.kw-doc-patient.is-xray-scan {
+  background: radial-gradient(circle, rgba(14, 165, 233, 0.32), rgba(2, 6, 23, 0.65));
+  border-radius: 50%;
+  border: 4px solid #38bdf8;
+  box-shadow: 0 0 26px rgba(56, 189, 248, 0.72), inset 0 0 22px rgba(56, 189, 248, 0.55);
+}
+.kw-doc-patient.is-xray-scan img {
+  filter: brightness(1.15) contrast(1.25) hue-rotate(155deg) saturate(1.4);
+}
+.kw-doc-patient.is-cured img {
+  transform: scale(1.08);
+  filter: drop-shadow(0 0 20px rgba(34, 197, 94, 0.55)) drop-shadow(0 10px 16px rgba(15, 23, 42, 0.22));
+}
+.kw-doc-patient.is-happy-hop img {
+  animation: kw-jig-happy-jump 0.6s ease;
+}
+@keyframes kw-doc-shiver {
+  0%, 100% { transform: translateX(0) rotate(0deg); }
+  25% { transform: translateX(-2.5px) rotate(-1deg); }
+  75% { transform: translateX(2.5px) rotate(1deg); }
+}
+.kw-doc-sym {
   position: absolute;
-  top: 6px;
-  right: -10px;
+  font-size: 24px;
+  pointer-events: none;
+  animation: kw-doc-float 1.2s ease-in-out infinite;
+}
+.kw-doc-sym.is-sweat { top: 8%; left: 10%; }
+.kw-doc-sym.is-hotface { top: 4%; right: 4%; animation-delay: 0.4s; }
+.kw-doc-crown {
+  position: absolute;
+  top: -12px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 30px;
+  pointer-events: none;
+  filter: drop-shadow(0 4px 8px rgba(245, 158, 11, 0.6));
+}
+@keyframes kw-doc-float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-7px); }
+}
+.kw-doc-prop {
+  position: absolute;
+  top: 12%;
+  right: -18px;
+  z-index: 8;
   background: #ffffff;
-  border: 3px solid #ef4444;
-  color: #b91c1c;
-  font-weight: 900;
-  font-size: 15px;
-  padding: 6px 14px;
+  border: 3px solid #f59e0b;
   border-radius: 999px;
-  box-shadow: 0 6px 16px rgba(239, 68, 68, 0.28);
+  padding: 5px 12px;
+  font-size: 14px;
+  font-weight: 900;
+  color: #0f172a;
+  box-shadow: 0 8px 18px rgba(15, 23, 42, 0.25);
+  animation: kw-jig-happy-jump 0.45s ease;
+  pointer-events: none;
+}
+.kw-doc-prop.is-prop-ice { border-color: #38bdf8; background: #e0f2fe; color: #0369a1; }
+.kw-doc-prop.is-prop-heart { border-color: #f43f5e; background: #fff1f2; color: #be123c; }
+.kw-doc-prop.is-prop-syrup { border-color: #ec4899; background: #fdf2f8; color: #9d174d; }
+
+.kw-doc-bed-cushion {
+  width: min(340px, 84%);
+  height: 26px;
+  margin-top: -12px;
+  border-radius: 999px;
+  background: linear-gradient(180deg, #ffffff 0%, #e0f2fe 55%, #94a3b8 100%);
+  border: 3px solid #ffffff;
+  box-shadow: 0 10px 22px rgba(15, 23, 42, 0.22);
+  z-index: 1;
 }
 .kw-germ {
   position: absolute;
   transform: translate(-50%, -50%);
-  width: 56px; height: 56px;
+  width: 52px; height: 52px;
   border-radius: 50%;
   border: 3px solid #ffffff;
-  font-size: 28px;
+  font-size: 25px;
   cursor: pointer;
-  box-shadow: 0 6px 16px rgba(15, 23, 42, 0.25);
-  animation: kw-glow 1.1s infinite;
+  z-index: 9;
+  box-shadow: 0 0 16px rgba(56, 189, 248, 0.7), 0 6px 14px rgba(15, 23, 42, 0.35);
+  animation: kw-glow 0.9s infinite;
 }
 .kw-ouch {
   position: absolute;
   transform: translate(-50%, -50%);
-  min-width: 58px; height: 46px;
+  min-width: 54px; height: 42px;
   border-radius: 999px;
   border: 3px solid #ffffff;
   background: #fee2e2;
-  font-size: 24px;
+  font-size: 22px;
   cursor: pointer;
-  box-shadow: 0 5px 12px rgba(239, 68, 68, 0.25);
+  z-index: 9;
+  box-shadow: 0 5px 12px rgba(239, 68, 68, 0.3);
+  animation: kw-glow 1.1s infinite;
 }
 .kw-ouch.is-healed { background: #fef9c3; border-color: #f59e0b; animation: none; }
-.kw-syrup-btn {
-  border: 0;
+
+.kw-doc-foot {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+}
+.kw-doc-cta {
+  border: 3px solid #ffffff;
   border-radius: 999px;
-  padding: 13px 26px;
-  font-size: 18px;
+  padding: 10px 24px;
+  font-size: 16px;
   font-weight: 900;
   color: #ffffff;
-  background: linear-gradient(135deg, #f43f5e, #ec4899);
   cursor: pointer;
-  animation: kw-glow 1s infinite;
+  box-shadow: 0 8px 20px rgba(15, 23, 42, 0.24);
+  animation: kw-glow 1.1s infinite;
+}
+.kw-doc-cta.is-red   { background: linear-gradient(135deg, #ef4444, #f97316); }
+.kw-doc-cta.is-cyan  { background: linear-gradient(135deg, #0ea5e9, #06b6d4); }
+.kw-doc-cta.is-pink  { background: linear-gradient(135deg, #ec4899, #f43f5e); }
+.kw-doc-cta.is-berry { background: linear-gradient(135deg, #db2777, #9333ea); }
+.kw-doc-cta-info {
+  background: rgba(15, 23, 42, 0.78);
+  color: #fef08a;
+  border: 2px solid #7dd3fc;
+  border-radius: 999px;
+  padding: 7px 16px;
+  font-size: 13px;
+  font-weight: 900;
+  text-align: center;
+}
+.kw-doc-cert {
+  width: 100%;
+  background: rgba(255, 255, 255, 0.96);
+  border: 3px solid #facc15;
+  border-radius: 20px;
+  padding: 8px 12px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 7px;
+  box-shadow: 0 10px 24px rgba(245, 158, 11, 0.28);
+}
+.kw-doc-cert-head {
+  font-size: 13.5px;
+  color: #166534;
+  font-weight: 900;
+}
+.kw-doc-cert-head span { color: #f59e0b; font-size: 16px; margin-right: 4px; }
+.kw-doc-cert-btns {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+}
+.kw-doc-cert-btns .kw-btn-lg { padding: 8px 14px; font-size: 13px; }
+
+@media (max-height: 820px) and (min-width: 760px) {
+  .kw-doctor .kw-doc-room {
+    min-height: 0;
+    height: calc(100vh - 180px);
+    max-height: 520px;
+    padding: 8px 12px;
+  }
+  .kw-doctor .kw-doc-tool {
+    padding: 6px 9px;
+  }
+}
+@media (max-width: 760px) {
+  .kw-doc-room { min-height: 360px; padding: 10px; }
+  .kw-doc-monitor { display: none; }
+  .kw-doc-cta { font-size: 14px; padding: 9px 16px; }
 }
 
 /* ---------- 5. THẾ GIỚI ÂM THANH KỲ DIỆU ---------- */

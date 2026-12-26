@@ -1426,180 +1426,690 @@
   }
 
   // =====================================================================
-  // 4. 🩺 BÉ LÀM BÁC SĨ NHÍ (6 BẠN THÚ × 5 BƯỚC KHÁM CHỮA BỆNH TƯƠNG TÁC)
+  // 4. 🩺 ĐẠI TU PHÒNG KHÁM BÁC SĨ NHÍ 3D V19.0 (10 BẠN THÚ · 3 PHÒNG KHÁM · 6 BƯỚC THAO TÁC THẬT · MÁY ĐIỆN TIM ECG · QUÉT TIA X-QUANG!)
   // =====================================================================
-  const PATIENTS = [
-    { id: "bear",     vi: "Gấu Bông",  img: "/content/flashcards/tu-lieu/images/topics/Wild Animals/bear.svg",     bg: "#FEF3C7" },
-    { id: "rabbit",   vi: "Thỏ Trắng", img: "/content/flashcards/tu-lieu/images/topics/Wild Animals/rabbit.svg",   bg: "#FCE7F3" },
-    { id: "cat",      vi: "Mèo Mướp",  img: "/content/flashcards/tu-lieu/images/topics/Farm Animals/cat.svg",      bg: "#FFEDD5" },
-    { id: "dog",      vi: "Cún Vàng",  img: "/content/flashcards/tu-lieu/images/topics/Farm Animals/dog.svg",      bg: "#DBEAFE" },
-    { id: "elephant", vi: "Voi Con",   img: "/content/flashcards/tu-lieu/images/topics/Wild Animals/elephant.svg", bg: "#E0E7FF" },
-    { id: "monkey",   vi: "Khỉ Con",   img: "/content/flashcards/tu-lieu/images/topics/Wild Animals/monkey.svg",   bg: "#DCFCE7" }
+  const DOC_ROOMS = [
+    { id: "clinic",    label: "🏥 Phòng Khám Nhi",   cls: "is-room-clinic" },
+    { id: "spring",    label: "🌸 Trạm Mùa Xuân",    cls: "is-room-spring" },
+    { id: "ambulance", label: "🚑 Xe Cấp Cứu 3D",    cls: "is-room-ambulance" }
   ];
+
+  const PATIENTS = [
+    { id: "bear",     vi: "Gấu Bông",  ico: "🐻", fever: 38.8, problem: "bị sốt cao & cảm cúm",      thanks: "Gừ ư! Cảm ơn Bác Sĩ Nhí, Gấu hết sốt rồi!",      mp3: REAL_ANIMAL_MP3("bear"),     img: "/content/flashcards/tu-lieu/images/topics/Wild Animals/bear.svg" },
+    { id: "cat",      vi: "Mèo Mướp",  ico: "🐱", fever: 38.4, problem: "leo cây bị trầy xước nhẹ",   thanks: "Meo meo! Cảm ơn bác sĩ dán băng ngôi sao nhé!",  mp3: REAL_ANIMAL_MP3("cat"),      img: "/content/flashcards/tu-lieu/images/topics/Farm Animals/cat.svg" },
+    { id: "dog",      vi: "Cún Vàng",  ico: "🐶", fever: 38.5, problem: "đau bụng & cần soi X-Quang", thanks: "Gâu gâu! Bụng Cún hết đau, chạy nhảy được rồi!", mp3: REAL_ANIMAL_MP3("dog"),      img: "/content/flashcards/tu-lieu/images/topics/Farm Animals/dog.svg" },
+    { id: "rabbit",   vi: "Thỏ Trắng", ico: "🐰", fever: 38.2, problem: "ăn kẹo bị vi khuẩn tấn công",thanks: "Chíp chíp! Thỏ Trắng khỏe re, cảm ơn bác sĩ!",   mp3: REAL_ANIMAL_MP3("bird"),     img: "/content/flashcards/tu-lieu/images/topics/Wild Animals/rabbit.svg" },
+    { id: "elephant", vi: "Voi Con",   ico: "🐘", fever: 39.0, problem: "nghẹt vòi & nóng trán",      thanks: "Ò eeee! Voi Con mát trán, vui quá đi thôi!",     mp3: REAL_ANIMAL_MP3("elephant"), img: "/content/flashcards/tu-lieu/images/topics/Wild Animals/elephant.svg" },
+    { id: "monkey",   vi: "Khỉ Con",   ico: "🐵", fever: 38.3, problem: "nhảy cành bị đau đầu gối",   thanks: "Khẹc khẹc! Khỉ Con khỏe 100%, cảm ơn bác sĩ!",   mp3: REAL_ANIMAL_MP3("monkey"),   img: "/content/flashcards/tu-lieu/images/topics/Wild Animals/monkey.svg" },
+    { id: "lion",     vi: "Sư Tử Nhỏ", ico: "🦁", fever: 38.9, problem: "đau họng mất tiếng gầm",     thanks: "Gầm gừ! Sư Tử lấy lại giọng gầm oai phong rồi!", mp3: REAL_ANIMAL_MP3("lion"),     img: "/content/flashcards/tu-lieu/images/topics/Wild Animals/lion.svg" },
+    { id: "panda",    vi: "Gấu Trúc",  ico: "🐼", fever: 38.1, problem: "ăn nhiều tre hơi mệt",       thanks: "Gừ ư! Gấu Trúc khỏe mạnh, muốn ăn bánh quá!",    mp3: REAL_ANIMAL_MP3("bear"),     img: "/content/flashcards/tu-lieu/images/topics/Wild Animals/panda.svg" },
+    { id: "duck",     vi: "Vịt Vàng",  ico: "🦆", fever: 38.6, problem: "dầm mưa bị cảm lạnh",        thanks: "Quạc quạc! Vịt Vàng ấm áp & hết cảm rồi!",       mp3: REAL_ANIMAL_MP3("duck"),     img: "/content/flashcards/tu-lieu/images/topics/Farm Animals/duck.svg" },
+    { id: "pig",      vi: "Heo Hồng",  ico: "🐷", fever: 38.7, problem: "sốt nhẹ & có vi khuẩn",      thanks: "Ủn ỉn! Heo Hồng hồng hào khỏe khoắn rồi nè!",    mp3: REAL_ANIMAL_MP3("pig"),      img: "/content/flashcards/tu-lieu/images/topics/Farm Animals/pig.svg" }
+  ];
+
   const DOC_STEPS = [
-    { key: "temp",    icon: "🌡️", vi: "Đo nhiệt độ",   clip: "doc_temp",    hint: "Chạm vào bạn thú để đo nhiệt độ nhé!" },
-    { key: "heart",   icon: "💓", vi: "Nghe nhịp tim", clip: "doc_heart",   hint: "Chạm lên ngực bạn để nghe nhịp tim thình thịch!" },
-    { key: "germs",   icon: "🦠", vi: "Diệt vi khuẩn", clip: "doc_germs",   hint: "Chạm nhanh vào 5 bạn vi khuẩn để diệt sạch nhé!" },
-    { key: "bandaid", icon: "🩹", vi: "Dán băng ngôi sao", clip: "doc_bandaid", hint: "Chạm vào 3 vết đau để dán băng cá nhân dễ thương!" },
-    { key: "syrup",   icon: "🍓", vi: "Uống si-rô dâu", clip: "doc_syrup",  hint: "Chạm vào thìa si-rô dâu ngọt lành cho bạn uống nhé!" }
+    { key: "temp",    icon: "🌡️", vi: "Đo nhiệt độ",   clip: "doc_temp",    hint: "Chạm lên trán bạn thú để đặt Nhiệt Kế đo sốt nhé!" },
+    { key: "ice",     icon: "❄️", vi: "Chườm hạ sốt",  clip: "doc_temp",    hint: "Chạm 3 lần lên trán để chườm Túi Đá Mát hạ sốt!" },
+    { key: "heart",   icon: "💓", vi: "Nghe nhịp tim", clip: "doc_heart",   hint: "Chạm 3 nhịp lên ngực bạn để đo máy điện tim ECG!" },
+    { key: "xray",    icon: "🔬", vi: "Soi X-Quang",   clip: "doc_germs",   hint: "Máy X-Quang đã phát hiện vi khuẩn! Chạm diệt sạch 5 con nhé!" },
+    { key: "bandaid", icon: "⭐", vi: "Dán băng sao",  clip: "doc_bandaid", hint: "Chạm vào 3 vết đau để xịt sát khuẩn & dán băng ngôi sao!" },
+    { key: "syrup",   icon: "🍓", vi: "Uống Vitamin",  clip: "doc_syrup",   hint: "Cho bạn uống 3 thìa si-rô Vitamin dâu ngọt lành nhé!" }
   ];
 
   function mountDoctor(container, helpers) {
+    const A = window.KIDPLUS_ARCADE_AUDIO || null;
     let patIdx = 0;
+    let roomIdx = 0;
     let stepIdx = 0;
     let cured = false;
-    let tempVal = "";
-    let heartBeat = false;
+    let curedSet = new Set();
+    let bgmOn = true;
+
+    let tempMeasured = false;
+    let curTemp = 38.6;
+    let iceCount = 0;       // 0..3
+    let heartCount = 0;     // 0..3
+    let bpmVal = 112;
     let germs = [];
     let ouchies = [];
+    let syrupCount = 0;     // 0..3
+    let toolAnim = "";      // "temp" | "ice" | "heart" | "syrup" | ""
+    let activeBubble = "";
     let alive = true;
+    let timers = [];
+
+    // 60fps Clinic Canvas FX + Live Wall ECG Oscilloscope
+    const fx = {
+      particles: [],
+      rings: [],
+      lasers: [],
+      popups: [],
+      confetti: [],
+      ecg: [],
+      ecgPhase: 0,
+      ecgSpike: 0,
+      xrayY: 0,
+      raf: 0,
+      canvas: null,
+      ctx: null,
+      ecgCv: null,
+      ecgCtx: null,
+      w: 0,
+      h: 0,
+      lastFw: 0
+    };
+
+    const pushTimer = (fn, ms) => { const id = setTimeout(() => { if (alive) fn(); }, ms); timers.push(id); return id; };
+    const clearTimers = () => { timers.forEach(clearTimeout); timers = []; };
+
+    function healthPct() {
+      if (cured) return 100;
+      let pts = 18;
+      if (stepIdx > 0 || tempMeasured) pts += 12;
+      if (stepIdx > 1) pts += 15; else if (stepIdx === 1) pts += iceCount * 5;
+      if (stepIdx > 2) pts += 15; else if (stepIdx === 2) pts += heartCount * 5;
+      if (stepIdx > 3) pts += 16; else if (stepIdx === 3) pts += germs.filter((g) => !g.alive).length * 3;
+      if (stepIdx > 4) pts += 12; else if (stepIdx === 4) pts += ouchies.filter((o) => o.healed).length * 4;
+      if (stepIdx === 5) pts += syrupCount * 4;
+      return Math.min(99, pts);
+    }
+
+    function spawnDocParticles(x, y, col, kind, count) {
+      const n = count || 16;
+      for (let i = 0; i < n; i++) {
+        const ang = (Math.PI * 2 * i) / n + (Math.random() - 0.5) * 0.4;
+        const spd = 1.6 + Math.random() * 4.4;
+        fx.particles.push({
+          x, y,
+          vx: Math.cos(ang) * spd,
+          vy: Math.sin(ang) * spd - (kind === "heart" ? 2.6 : 1.5),
+          sz: 6 + Math.random() * 6,
+          col: i % 3 === 0 ? "#FFFFFF" : col,
+          kind: kind || "star",
+          life: 1,
+          decay: 0.018 + Math.random() * 0.014
+        });
+      }
+    }
+
+    function spawnDocRing(x, y, col, maxR) {
+      fx.rings.push({ x, y, r: 8, maxR: maxR || 82, col: col || "#38BDF8", life: 1 });
+    }
+
+    function spawnDocPopup(x, y, text, col) {
+      const cx = Math.max(84, Math.min((fx.w || 500) - 84, x));
+      const cy = Math.max(38, Math.min((fx.h || 350) - 38, y));
+      fx.popups.push({ x: cx, y: cy, text, col: col || "#FEF08A", life: 1 });
+    }
+
+    function spawnDocConfetti(count) {
+      const cols = ["#F43F5E", "#FACC15", "#22C55E", "#38BDF8", "#A855F7", "#EC4899"];
+      for (let i = 0; i < (count || 48); i++) {
+        fx.confetti.push({
+          x: Math.random() * Math.max(260, fx.w),
+          y: -10 - Math.random() * 70,
+          vx: (Math.random() - 0.5) * 2.8,
+          vy: 2.0 + Math.random() * 3.0,
+          w: 7 + Math.random() * 5,
+          h: 4 + Math.random() * 4,
+          rot: Math.random() * 6,
+          vrot: (Math.random() - 0.5) * 0.24,
+          col: cols[i % cols.length],
+          life: 1
+        });
+      }
+    }
+
+    function playPatientCry() {
+      const p = PATIENTS[patIdx];
+      if (!helpers.soundOn || !helpers.soundOn()) return;
+      if (p.mp3) helpers.playUrl(p.mp3, true);
+      else playAnimalSynth(true, p.id);
+      activeBubble = `${p.ico} ${p.thanks}`;
+      const patEl = container.querySelector(".kw-doc-patient");
+      if (patEl) {
+        patEl.classList.remove("is-happy-hop");
+        void patEl.offsetWidth;
+        patEl.classList.add("is-happy-hop");
+      }
+      const bub = container.querySelector("#kw-doc-bubble");
+      if (bub) bub.textContent = activeBubble;
+      if (fx.w > 20) spawnDocParticles(fx.w * 0.5, fx.h * 0.48, "#EC4899", "heart", 14);
+    }
+
+    function triggerToolAnim(name, ms) {
+      toolAnim = name;
+      updateClinicBody();
+      pushTimer(() => { if (toolAnim === name) { toolAnim = ""; updateClinicBody(); } }, ms || 620);
+    }
+
+    function syncCanvases() {
+      const room = container.querySelector(".kw-doc-room");
+      const cv = container.querySelector("#kw-doc-fx");
+      if (room && cv) {
+        const rect = room.getBoundingClientRect();
+        if (rect.width > 10 && rect.height > 10) {
+          const dpr = Math.min(window.devicePixelRatio || 1, 2);
+          const nw = Math.round(rect.width), nh = Math.round(rect.height);
+          if (fx.canvas !== cv || fx.w !== nw || fx.h !== nh) {
+            fx.canvas = cv; fx.ctx = cv.getContext("2d");
+            fx.w = nw; fx.h = nh;
+            cv.width = Math.round(nw * dpr); cv.height = Math.round(nh * dpr);
+            fx.ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+          }
+        }
+      }
+      const ecg = container.querySelector("#kw-doc-ecg");
+      if (ecg && fx.ecgCv !== ecg) {
+        fx.ecgCv = ecg;
+        fx.ecgCtx = ecg.getContext("2d");
+      }
+    }
+
+    function fxLoop() {
+      if (!alive) return;
+      fx.raf = requestAnimationFrame(fxLoop);
+      syncCanvases();
+      const now = performance.now();
+
+      // 1. Live Wall ECG Oscilloscope Monitor (60fps green glowing heartbeat wave!)
+      if (fx.ecgCtx && fx.ecgCv) {
+        const ec = fx.ecgCtx, ew = fx.ecgCv.width, eh = fx.ecgCv.height;
+        fx.ecgPhase = (fx.ecgPhase + (stepIdx === 2 ? 0.16 : 0.085)) % (Math.PI * 2);
+        let amp = 0;
+        const p = fx.ecgPhase;
+        if (p > 2.4 && p < 2.65) amp = -0.35;
+        else if (p >= 2.65 && p < 2.95) amp = 0.95 + fx.ecgSpike * 0.45;
+        else if (p >= 2.95 && p < 3.25) amp = -0.55;
+        else if (p >= 3.55 && p < 4.1) amp = 0.25 * Math.sin((p - 3.55) * 5.6);
+        fx.ecgSpike *= 0.92;
+        fx.ecg.push(eh * 0.56 - amp * (eh * 0.42));
+        if (fx.ecg.length > 72) fx.ecg.shift();
+
+        ec.fillStyle = "#06201a";
+        ec.fillRect(0, 0, ew, eh);
+        // Grid lines
+        ec.strokeStyle = "rgba(52, 211, 153, 0.14)";
+        ec.lineWidth = 1;
+        for (let gx = 0; gx < ew; gx += 16) { ec.beginPath(); ec.moveTo(gx, 0); ec.lineTo(gx, eh); ec.stroke(); }
+        for (let gy = 0; gy < eh; gy += 12) { ec.beginPath(); ec.moveTo(0, gy); ec.lineTo(ew, gy); ec.stroke(); }
+        // Glowing waveform
+        ec.save();
+        ec.strokeStyle = cured ? "#4ADE80" : (stepIdx === 2 ? "#F43F5E" : "#34D399");
+        ec.shadowColor = ec.strokeStyle;
+        ec.shadowBlur = 8;
+        ec.lineWidth = 2.2;
+        ec.beginPath();
+        for (let i = 0; i < fx.ecg.length; i++) {
+          const x = (i / 71) * ew;
+          if (i === 0) ec.moveTo(x, fx.ecg[i]);
+          else ec.lineTo(x, fx.ecg[i]);
+        }
+        ec.stroke();
+        ec.restore();
+      }
+
+      // 2. Main Clinic FX Overlay Canvas
+      const ctx = fx.ctx;
+      if (!ctx || fx.w < 10) return;
+      ctx.clearRect(0, 0, fx.w, fx.h);
+
+      if (cured && now - fx.lastFw > 820) {
+        fx.lastFw = now;
+        spawnDocParticles(fx.w * (0.2 + Math.random() * 0.6), fx.h * (0.18 + Math.random() * 0.4), ["#F43F5E", "#FACC15", "#22C55E", "#38BDF8", "#EC4899"][Math.floor(Math.random() * 5)], "star", 16);
+      }
+
+      // X-Ray horizontal laser scan sweep when on Step 4 (xray)
+      if (!cured && DOC_STEPS[stepIdx] && DOC_STEPS[stepIdx].key === "xray") {
+        fx.xrayY = (fx.xrayY + 2.2) % Math.max(120, fx.h);
+        const grad = ctx.createLinearGradient(0, fx.xrayY - 26, 0, fx.xrayY + 26);
+        grad.addColorStop(0, "rgba(56, 189, 248, 0)");
+        grad.addColorStop(0.5, "rgba(56, 189, 248, 0.34)");
+        grad.addColorStop(1, "rgba(56, 189, 248, 0)");
+        ctx.fillStyle = grad;
+        ctx.fillRect(0, fx.xrayY - 26, fx.w, 52);
+        ctx.strokeStyle = "rgba(186, 230, 253, 0.8)";
+        ctx.lineWidth = 2;
+        ctx.beginPath(); ctx.moveTo(20, fx.xrayY); ctx.lineTo(fx.w - 20, fx.xrayY); ctx.stroke();
+      }
+
+      // Laser zap beams
+      for (let i = fx.lasers.length - 1; i >= 0; i--) {
+        const l = fx.lasers[i];
+        l.life -= 0.08;
+        if (l.life <= 0) { fx.lasers.splice(i, 1); continue; }
+        ctx.save();
+        ctx.globalAlpha = l.life;
+        ctx.strokeStyle = "#38BDF8";
+        ctx.shadowColor = "#38BDF8"; ctx.shadowBlur = 16;
+        ctx.lineWidth = 9 * l.life;
+        ctx.beginPath(); ctx.moveTo(l.x1, l.y1); ctx.lineTo(l.x2, l.y2); ctx.stroke();
+        ctx.strokeStyle = "#FFFFFF";
+        ctx.lineWidth = 3 * l.life;
+        ctx.stroke();
+        ctx.restore();
+      }
+
+      // Rings
+      for (let i = fx.rings.length - 1; i >= 0; i--) {
+        const rg = fx.rings[i];
+        rg.life -= 0.042;
+        rg.r += (rg.maxR - rg.r) * 0.22;
+        if (rg.life <= 0) { fx.rings.splice(i, 1); continue; }
+        ctx.save();
+        ctx.globalAlpha = rg.life;
+        ctx.strokeStyle = rg.col;
+        ctx.shadowColor = rg.col; ctx.shadowBlur = 12;
+        ctx.lineWidth = Math.max(1.5, 5.5 * rg.life);
+        ctx.beginPath(); ctx.arc(rg.x, rg.y, rg.r, 0, Math.PI * 2); ctx.stroke();
+        ctx.restore();
+      }
+
+      // Particles (stars, snowflakes, hearts!)
+      for (let i = fx.particles.length - 1; i >= 0; i--) {
+        const p = fx.particles[i];
+        p.x += p.vx; p.y += p.vy;
+        p.vy += (p.kind === "heart" || p.kind === "snow") ? 0.03 : 0.14;
+        p.vx *= 0.98; p.life -= p.decay;
+        if (p.life <= 0) { fx.particles.splice(i, 1); continue; }
+        ctx.save();
+        ctx.globalAlpha = Math.max(0, p.life);
+        ctx.translate(p.x, p.y);
+        ctx.fillStyle = p.col;
+        ctx.shadowColor = p.col; ctx.shadowBlur = 6;
+        if (p.kind === "heart") {
+          ctx.font = `${Math.round(p.sz * 2.1)}px sans-serif`;
+          ctx.textAlign = "center"; ctx.textBaseline = "middle";
+          ctx.fillText("💖", 0, 0);
+        } else if (p.kind === "snow") {
+          ctx.font = `${Math.round(p.sz * 2)}px sans-serif`;
+          ctx.textAlign = "center"; ctx.textBaseline = "middle";
+          ctx.fillText("❄️", 0, 0);
+        } else {
+          const s = p.sz;
+          ctx.beginPath();
+          ctx.moveTo(0, -s); ctx.lineTo(s * 0.28, -s * 0.28); ctx.lineTo(s, 0); ctx.lineTo(s * 0.28, s * 0.28);
+          ctx.lineTo(0, s); ctx.lineTo(-s * 0.28, s * 0.28); ctx.lineTo(-s, 0); ctx.lineTo(-s * 0.28, -s * 0.28);
+          ctx.closePath(); ctx.fill();
+        }
+        ctx.restore();
+      }
+
+      // Confetti
+      for (let i = fx.confetti.length - 1; i >= 0; i--) {
+        const cf = fx.confetti[i];
+        cf.x += cf.vx + Math.sin(cf.y * 0.05) * 0.6;
+        cf.y += cf.vy; cf.rot += cf.vrot; cf.life -= 0.007;
+        if (cf.life <= 0 || cf.y > fx.h + 24) { fx.confetti.splice(i, 1); continue; }
+        ctx.save();
+        ctx.globalAlpha = Math.min(1, cf.life * 1.5);
+        ctx.translate(cf.x, cf.y); ctx.rotate(cf.rot);
+        ctx.fillStyle = cf.col;
+        ctx.fillRect(-cf.w / 2, -cf.h / 2, cf.w, cf.h);
+        ctx.restore();
+      }
+
+      // Popups
+      for (let i = fx.popups.length - 1; i >= 0; i--) {
+        const pp = fx.popups[i];
+        pp.y -= 1.05; pp.life -= 0.017;
+        if (pp.life <= 0) { fx.popups.splice(i, 1); continue; }
+        ctx.save();
+        ctx.globalAlpha = Math.min(1, pp.life * 1.6);
+        ctx.font = '900 20px system-ui, -apple-system, "Segoe UI", sans-serif';
+        ctx.textAlign = "center"; ctx.textBaseline = "middle";
+        ctx.lineWidth = 5; ctx.strokeStyle = "rgba(15,23,42,0.88)";
+        ctx.strokeText(pp.text, pp.x, pp.y);
+        ctx.fillStyle = pp.col; ctx.fillText(pp.text, pp.x, pp.y);
+        ctx.restore();
+      }
+    }
 
     function startPatient(idx) {
+      clearTimers();
       patIdx = idx % PATIENTS.length;
+      const p = PATIENTS[patIdx];
       stepIdx = 0;
       cured = false;
-      tempVal = "";
-      heartBeat = false;
+      tempMeasured = false;
+      curTemp = p.fever;
+      iceCount = 0;
+      heartCount = 0;
+      bpmVal = 114;
+      syrupCount = 0;
+      toolAnim = "";
+      activeBubble = `${p.ico} Bác sĩ ơi, ${p.vi} ${p.problem}!`;
       germs = [
-        { x: 28, y: 28, alive: true, c: "#22C55E" },
-        { x: 68, y: 24, alive: true, c: "#A855F7" },
-        { x: 24, y: 64, alive: true, c: "#F59E0B" },
-        { x: 74, y: 60, alive: true, c: "#EF4444" },
+        { x: 26, y: 28, alive: true, c: "#22C55E" },
+        { x: 72, y: 26, alive: true, c: "#A855F7" },
+        { x: 24, y: 62, alive: true, c: "#F59E0B" },
+        { x: 74, y: 58, alive: true, c: "#EF4444" },
         { x: 50, y: 42, alive: true, c: "#10B981" }
       ];
       ouchies = [
-        { x: 38, y: 56, healed: false },
-        { x: 62, y: 48, healed: false },
+        { x: 35, y: 56, healed: false },
+        { x: 64, y: 48, healed: false },
         { x: 50, y: 72, healed: false }
       ];
-      draw();
+      fx.particles.length = 0; fx.rings.length = 0; fx.lasers.length = 0; fx.popups.length = 0; fx.confetti.length = 0;
+      renderShell();
       playViVoice(helpers, DOC_STEPS[0].clip, true);
     }
 
     function advanceStep() {
-      stepIdx++;
+      stepIdx += 1;
       if (stepIdx >= DOC_STEPS.length) {
         cured = true;
-        SH.markLevelDone(helpers.activeId, "kids34_doctor", PATIENTS[patIdx].id);
-        playWinFanfare(helpers.soundOn());
-        burstStars(container, container.clientWidth / 2, 240, 26);
-        playViVoice(helpers, "doc_cured", false);
+        const p = PATIENTS[patIdx];
+        curedSet.add(p.id);
+        bpmVal = 84;
+        curTemp = 36.6;
+        activeBubble = `${p.ico} ${p.thanks}`;
+        SH.markLevelDone(helpers.activeId, "kids34_doctor", p.id);
+        if (A && A.sfxFanfare && helpers.soundOn()) A.sfxFanfare(true);
+        else playWinFanfare(helpers.soundOn());
+        if (helpers.soundOn()) helpers.playUrl(REAL_MANMADE_MP3("Fireworks"), true);
+        spawnDocConfetti(64);
+        spawnDocRing(fx.w * 0.5, fx.h * 0.5, "#4ADE80", 150);
+        updateClinicBody();
+        pushTimer(() => playPatientCry(), 520);
+        pushTimer(() => { if (alive) playViVoice(helpers, "doc_cured", false); }, 1650);
       } else {
-        playSnapSfx(helpers.soundOn());
+        if (A && A.sfxJewelMatch && helpers.soundOn()) A.sfxJewelMatch(true, stepIdx + 1);
+        else playSnapSfx(helpers.soundOn());
         playViVoice(helpers, DOC_STEPS[stepIdx].clip, true);
+        updateClinicBody();
       }
-      draw();
     }
 
-    function draw() {
-      const p = PATIENTS[patIdx];
-      const st = DOC_STEPS[Math.min(stepIdx, DOC_STEPS.length - 1)];
-      const patStrip = PATIENTS.map((pt, i) =>
-        `<button class="kw-chip${i === patIdx ? " is-active" : ""}" data-act="pick-pat" data-i="${i}">${helpers.esc(pt.vi)}</button>`
-      ).join("");
-
-      const toolsHtml = DOC_STEPS.map((s, i) => {
+    function buildToolsHtml() {
+      return DOC_STEPS.map((s, i) => {
         const isDone = i < stepIdx || cured;
         const isCur = i === stepIdx && !cured;
-        return `<button class="kw-doc-tool${isCur ? " is-cur" : ""}${isDone ? " is-done" : ""}" data-act="tool-hint" data-i="${i}">
+        return `<button class="kw-doc-tool${isCur ? " is-cur" : ""}${isDone ? " is-done" : ""}" data-act="use-tool" data-i="${i}">
           <span class="kw-dt-ico">${isDone ? "✅" : s.icon}</span>
-          <span class="kw-dt-lbl">${s.vi}</span>
+          <span class="kw-dt-txt"><b>${s.vi}</b><small>${isDone ? "Hoàn tất" : (isCur ? "Chạm dùng!" : `Bước ${i + 1}`)}</small></span>
         </button>`;
       }).join("");
+    }
 
-      const germsHtml = (!cured && st.key === "germs") ? germs.map((g, i) => g.alive
+    function buildPatientStageHtml() {
+      const p = PATIENTS[patIdx];
+      const st = DOC_STEPS[Math.min(stepIdx, DOC_STEPS.length - 1)];
+      const hp = healthPct();
+      const isSick = !cured && stepIdx < 2;
+      const isXray = !cured && st.key === "xray";
+
+      const germsHtml = isXray ? germs.map((g, i) => g.alive
         ? `<button class="kw-germ" style="left:${g.x}%;top:${g.y}%;background:${g.c}" data-act="zap-germ" data-i="${i}">🦠</button>`
         : ""
       ).join("") : "";
 
       const ouchHtml = (!cured && st.key === "bandaid") ? ouchies.map((o, i) =>
         `<button class="kw-ouch${o.healed ? " is-healed" : ""}" style="left:${o.x}%;top:${o.y}%" data-act="heal-ouch" data-i="${i}">
-          ${o.healed ? "🩹⭐" : "💢"}
+          ${o.healed ? "➕⭐" : "💢"}
         </button>`
       ).join("") : "";
 
-      const syrupBtn = (!cured && st.key === "syrup")
-        ? `<button class="kw-syrup-btn" data-act="give-syrup">🥄🍓 Cho uống si-rô dâu!</button>` : "";
+      let ctaHtml = "";
+      if (cured) {
+        ctaHtml = `<div class="kw-doc-cert">
+          <div class="kw-doc-cert-head"><span>★★★</span> <b>✚ PHIẾU KHÁM HOÀN HẢO · 100% KHỎE MẠNH!</b></div>
+          <div class="kw-doc-cert-btns">
+            <button class="kw-btn-lg is-amber" data-act="pat-cry">🔊 Nghe ${helpers.esc(p.vi)} cảm ơn!</button>
+            <button class="kw-btn-lg is-green" data-act="next-pat">✚ Khám bạn tiếp theo ➡️</button>
+            <button class="kw-btn-lg is-blue" data-act="replay-pat">🔄 Khám lại</button>
+          </div>
+        </div>`;
+      } else if (st.key === "temp") {
+        ctaHtml = `<button class="kw-doc-cta is-red" data-act="action-step">🌡️ Đặt Nhiệt Kế lên trán ${helpers.esc(p.vi)}!</button>`;
+      } else if (st.key === "ice") {
+        ctaHtml = `<button class="kw-doc-cta is-cyan" data-act="action-step">❄️ Chườm Túi Đá Mát hạ sốt (${iceCount}/3)</button>`;
+      } else if (st.key === "heart") {
+        ctaHtml = `<button class="kw-doc-cta is-pink" data-act="action-step">💓 Đặt Ống Nghe đo nhịp tim (${heartCount}/3)</button>`;
+      } else if (st.key === "xray") {
+        const left = germs.filter((g) => g.alive).length;
+        ctaHtml = `<div class="kw-doc-cta-info">🔬 Đang bật Máy Quét X-Quang · Còn <b>${left}</b> vi khuẩn phát sáng — chạm để bắn laser!</div>`;
+      } else if (st.key === "bandaid") {
+        const left = ouchies.filter((o) => !o.healed).length;
+        ctaHtml = `<div class="kw-doc-cta-info">⭐ Chạm vào <b>${left}</b> vết đau (💢) để sát khuẩn & dán băng ngôi sao!</div>`;
+      } else if (st.key === "syrup") {
+        ctaHtml = `<button class="kw-doc-cta is-berry" data-act="action-step">🥄🍓 Cho uống Si-rô Vitamin Dâu (${syrupCount}/3)</button>`;
+      }
+
+      const toolPropHtml = toolAnim === "temp" ? `<div class="kw-doc-prop is-prop-temp">🌡️ <b>${curTemp.toFixed(1)}°C</b></div>`
+        : toolAnim === "ice" ? `<div class="kw-doc-prop is-prop-ice">❄️ Mát quá!</div>`
+        : toolAnim === "heart" ? `<div class="kw-doc-prop is-prop-heart">💓 ${bpmVal} BPM</div>`
+        : toolAnim === "syrup" ? `<div class="kw-doc-prop is-prop-syrup">🥄🍓 Ngon quá!</div>` : "";
+
+      return `
+        <div class="kw-doc-wall-bar">
+          <div class="kw-doc-sign">✚ PHÒNG KHÁM NHÍ · <b>${curedSet.size}/${PATIENTS.length}</b> bạn khỏe</div>
+          <div class="kw-doc-health-wrap">
+            <span>❤️ Sức khỏe: <b>${hp}%</b></span>
+            <div class="kw-doc-health-track"><i style="width:${hp}%"></i></div>
+          </div>
+          <div class="kw-doc-monitor">
+            <canvas id="kw-doc-ecg" width="130" height="36"></canvas>
+            <div class="kw-doc-mon-nums">
+              <span class="${curTemp > 37.5 ? "is-hot" : "is-ok"}">🌡️ ${curTemp.toFixed(1)}°C</span>
+              <span>💓 ${bpmVal}</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="kw-doc-banner">${cured ? `🎉 Bác sĩ xuất sắc! Bạn ${helpers.esc(p.vi)} đã khỏe mạnh 100%!` : `${st.icon} Bước ${stepIdx + 1}/6: ${st.hint}`}</div>
+
+        <div class="kw-doc-bed-area">
+          <div id="kw-doc-bubble" class="kw-doc-bubble">${helpers.esc(activeBubble)}</div>
+          <div class="kw-doc-patient${isSick ? " is-fever-shiver" : ""}${isXray ? " is-xray-scan" : ""}${cured ? " is-cured" : ""}" data-act="${cured ? "pat-cry" : "action-step"}">
+            <img src="${helpers.assetUrl(p.img)}" alt="">
+            ${isSick ? `<span class="kw-doc-sym is-sweat">💧</span><span class="kw-doc-sym is-hotface">🌡️🔥</span>` : ""}
+            ${cured ? `<span class="kw-doc-crown">👑✨</span>` : ""}
+            ${toolPropHtml}
+            ${germsHtml}
+            ${ouchHtml}
+          </div>
+          <div class="kw-doc-bed-cushion"></div>
+        </div>
+
+        <div class="kw-doc-foot">${ctaHtml}</div>
+      `;
+    }
+
+    function updateClinicBody() {
+      const toolsEl = container.querySelector("#kw-doc-tools");
+      if (toolsEl) toolsEl.innerHTML = buildToolsHtml();
+      const innerEl = container.querySelector("#kw-doc-room-inner");
+      if (innerEl) {
+        innerEl.innerHTML = buildPatientStageHtml();
+        fx.ecgCv = null;
+      }
+      const patBtns = container.querySelectorAll("[data-act='pick-pat']");
+      patBtns.forEach((b) => {
+        const i = Number(b.dataset.i);
+        b.classList.toggle("is-active", i === patIdx);
+        b.classList.toggle("is-cured-pill", curedSet.has(PATIENTS[i].id));
+      });
+    }
+
+    function renderShell() {
+      const rm = DOC_ROOMS[roomIdx];
+      const patStrip = PATIENTS.map((pt, i) =>
+        `<button class="kw-chip kw-pat-chip${i === patIdx ? " is-active" : ""}${curedSet.has(pt.id) ? " is-cured-pill" : ""}" data-act="pick-pat" data-i="${i}">${pt.ico} ${helpers.esc(pt.vi)}${curedSet.has(pt.id) ? " ✅" : ""}</button>`
+      ).join("");
+      const roomStrip = DOC_ROOMS.map((r, i) =>
+        `<button class="kw-chip${i === roomIdx ? " is-active" : ""}" data-act="pick-room" data-i="${i}">${r.label}</button>`
+      ).join("");
 
       container.innerHTML = `<div class="kw-shell kw-doctor">
         <div class="kw-topbar">
-          <div class="kw-bar-group">${patStrip}</div>
+          <div class="kw-bar-group kw-doc-pat-strip">${patStrip}</div>
+        </div>
+        <div class="kw-subbar">
+          <div class="kw-bar-group">${roomStrip}</div>
           <div class="kw-bar-group">
-            <button class="kw-chip is-accent" data-act="say-step">🔊 Hướng dẫn</button>
-            <button class="kw-chip" data-act="bgm">🎵 ${SH.isGameBgmOn() ? "Nhạc: BẬT" : "Nhạc: TẮT"}</button>
+            <button class="kw-chip is-accent" data-act="say-step">🔊 Cô hướng dẫn</button>
+            <button class="kw-chip" data-act="bgm">🎵 ${bgmOn ? "Nhạc: BẬT" : "Nhạc: TẮT"}</button>
           </div>
         </div>
         <div class="kw-doc-layout">
-          <div class="kw-doc-tools">${toolsHtml}</div>
-          <div class="kw-doc-room" style="background:radial-gradient(circle at 50% 35%, #FFFFFF, ${p.bg})">
-            <div class="kw-doc-banner">${cured ? `🎉 Bạn ${helpers.esc(p.vi)} đã khỏe mạnh 100%!` : `${st.icon} Bước ${stepIdx + 1}/5: ${st.hint}`}</div>
-            <div class="kw-doc-patient${heartBeat ? " is-pulse" : ""}${cured ? " is-cured" : ""}" data-act="tap-patient">
-              <img src="${helpers.assetUrl(p.img)}" alt="">
-              ${tempVal ? `<div class="kw-temp-badge">🌡️ ${tempVal}</div>` : ""}
-              ${heartBeat ? `<div class="kw-heart-badge">💓 Thình thịch!</div>` : ""}
-              ${germsHtml}
-              ${ouchHtml}
-            </div>
-            ${syrupBtn}
-            ${cured ? `<div class="kw-doc-win">
-              <button class="kw-btn-lg is-green" data-act="next-pat">🩺 Khám cho bạn tiếp theo ➡️</button>
-            </div>` : ""}
+          <div class="kw-doc-tools" id="kw-doc-tools">${buildToolsHtml()}</div>
+          <div class="kw-doc-room ${rm.cls}">
+            <div class="kw-doc-room-inner" id="kw-doc-room-inner">${buildPatientStageHtml()}</div>
+            <canvas id="kw-doc-fx" class="kw-doc-fx"></canvas>
           </div>
         </div>
       </div>`;
+      fx.canvas = null;
+      fx.ecgCv = null;
+      syncCanvases();
+    }
+
+    function performCurrentStepAction() {
+      if (cured) return;
+      const st = DOC_STEPS[Math.min(stepIdx, DOC_STEPS.length - 1)];
+      const cx = (fx.w || 520) * 0.5;
+      const cy = (fx.h || 380) * 0.46;
+
+      if (st.key === "temp" && !tempMeasured) {
+        tempMeasured = true;
+        activeBubble = `🌡️ Trán nóng ${curTemp.toFixed(1)}°C rồi! Chườm mát ngay nhé!`;
+        if (A && A.sfxJewelSelect && helpers.soundOn()) A.sfxJewelSelect(true);
+        else playSnapSfx(helpers.soundOn());
+        spawnDocRing(cx, cy - 35, "#EF4444", 75);
+        spawnDocPopup(cx, cy + 16, `🌡️ ${curTemp.toFixed(1)}°C SỐT!`, "#FCA5A5");
+        triggerToolAnim("temp", 950);
+        pushTimer(() => { if (alive && stepIdx === 0) advanceStep(); }, 950);
+      } else if (st.key === "ice" && iceCount < 3) {
+        iceCount += 1;
+        curTemp = Math.max(36.6, +(curTemp - (PATIENTS[patIdx].fever - 36.6) / 3).toFixed(1));
+        activeBubble = iceCount >= 3 ? "❄️ Mát lạnh quá! Trán đã hết sốt (36.6°C)!" : `❄️ Dễ chịu quá! Nhiệt độ giảm còn ${curTemp.toFixed(1)}°C!`;
+        if (A && A.sfxJewelIce && helpers.soundOn()) A.sfxJewelIce(true);
+        else playSnapSfx(helpers.soundOn());
+        spawnDocParticles(cx, cy - 30, "#BAE6FD", "snow", 16);
+        spawnDocRing(cx, cy - 30, "#38BDF8", 85);
+        spawnDocPopup(cx, cy + 12, iceCount >= 3 ? "❄️ HẾT SỐT 36.6°C!" : `❄️ ${curTemp.toFixed(1)}°C`, "#BAE6FD");
+        triggerToolAnim("ice", 520);
+        if (iceCount >= 3) pushTimer(() => { if (alive && stepIdx === 1) advanceStep(); }, 650);
+      } else if (st.key === "heart" && heartCount < 3) {
+        heartCount += 1;
+        bpmVal = Math.max(84, bpmVal - 10);
+        fx.ecgSpike = 1;
+        activeBubble = heartCount >= 3 ? "💓 Tim đập đều 84 nhịp/phút — rất khỏe mạnh!" : `💓 Thình thịch! Đang nghe nhịp tim (${heartCount}/3)...`;
+        playHeartbeatSfx(helpers.soundOn());
+        spawnDocParticles(cx, cy, "#FB7185", "heart", 10);
+        spawnDocRing(cx, cy, "#F43F5E", 90);
+        spawnDocPopup(cx, cy - 30, `💓 ${bpmVal} BPM`, "#FDA4AF");
+        triggerToolAnim("heart", 520);
+        if (heartCount >= 3) pushTimer(() => { if (alive && stepIdx === 2) advanceStep(); }, 700);
+      } else if (st.key === "syrup" && syrupCount < 3) {
+        syrupCount += 1;
+        activeBubble = syrupCount >= 3 ? "🍓 Ngon tuyệt vời! Tràn đầy năng lượng Vitamin!" : `🥄🍓 Chẹp chẹp! Si-rô dâu ngọt quá (${syrupCount}/3)!`;
+        if (helpers.soundOn()) helpers.playUrl(SFX("eat1"), true);
+        if (A && A.sfxJewelMatch && helpers.soundOn()) A.sfxJewelMatch(true, syrupCount + 1);
+        spawnDocParticles(cx, cy, "#EC4899", "heart", 12);
+        spawnDocRing(cx, cy, "#F472B6", 86);
+        spawnDocPopup(cx, cy - 30, syrupCount >= 3 ? "🍓 ĐẦY VITAMIN!" : `🍓 +${syrupCount}/3`, "#FBCFE8");
+        triggerToolAnim("syrup", 520);
+        if (syrupCount >= 3) pushTimer(() => { if (alive && stepIdx === 5) advanceStep(); }, 650);
+      }
     }
 
     container.onclick = (ev) => {
+      if (A && A.unlock) A.unlock();
       const btn = ev.target.closest("[data-act]");
       if (!btn) return;
       const act = btn.dataset.act;
       const st = DOC_STEPS[Math.min(stepIdx, DOC_STEPS.length - 1)];
 
-      if (act === "pick-pat") { startPatient(Number(btn.dataset.i) || 0); }
-      else if (act === "next-pat") { startPatient((patIdx + 1) % PATIENTS.length); }
-      else if (act === "bgm") { SH.toggleGameBgm(helpers); draw(); }
-      else if (act === "say-step") { playViVoice(helpers, cured ? "doc_cured" : st.clip, false); }
-      else if (act === "tool-hint") { playViVoice(helpers, DOC_STEPS[Number(btn.dataset.i) || 0].clip, false); }
-      else if (act === "tap-patient" && !cured) {
-        if (st.key === "temp" && !tempVal) {
-          tempVal = "37.2°C · Hơi ấm!";
-          playSnapSfx(helpers.soundOn());
-          draw();
-          setTimeout(() => { if (alive && stepIdx === 0) advanceStep(); }, 1050);
-        } else if (st.key === "heart" && !heartBeat) {
-          heartBeat = true;
-          playHeartbeatSfx(helpers.soundOn());
-          draw();
-          setTimeout(() => { if (alive && stepIdx === 1) { heartBeat = false; advanceStep(); } }, 1200);
+      if (act === "pick-pat") { startPatient(Number(btn.dataset.i) || 0); return; }
+      if (act === "pick-room") { roomIdx = Number(btn.dataset.i) || 0; renderShell(); return; }
+      if (act === "next-pat") { startPatient((patIdx + 1) % PATIENTS.length); return; }
+      if (act === "replay-pat") { startPatient(patIdx); return; }
+      if (act === "pat-cry") { playPatientCry(); return; }
+      if (act === "bgm") {
+        bgmOn = !bgmOn;
+        if (bgmOn && A) A.start("garden_pvz", helpers, () => bgmOn && alive);
+        else if (A) A.stop();
+        renderShell();
+        return;
+      }
+      if (act === "say-step") { playViVoice(helpers, cured ? "doc_cured" : st.clip, false); return; }
+      if (act === "use-tool") {
+        const ti = Number(btn.dataset.i) || 0;
+        if (ti === stepIdx && !cured) {
+          performCurrentStepAction();
+        } else {
+          playViVoice(helpers, DOC_STEPS[ti].clip, false);
         }
-      } else if (act === "zap-germ" && !cured && st.key === "germs") {
+        return;
+      }
+      if (act === "action-step") {
+        performCurrentStepAction();
+        return;
+      }
+      if (act === "zap-germ" && !cured && st.key === "xray") {
         const gi = Number(btn.dataset.i);
         if (germs[gi] && germs[gi].alive) {
           germs[gi].alive = false;
-          playZapSfx(helpers.soundOn());
-          const rect = btn.getBoundingClientRect();
-          const cRect = container.getBoundingClientRect();
-          burstStars(container, rect.left - cRect.left + 20, rect.top - cRect.top + 20, 8);
-          if (germs.every((g) => !g.alive)) setTimeout(() => { if (alive) advanceStep(); }, 450);
-          else draw();
+          if (A && A.sfxJewelBolt && helpers.soundOn()) A.sfxJewelBolt(true);
+          else playZapSfx(helpers.soundOn());
+          if (helpers.soundOn()) helpers.playUrl(SFX("bubble_pop"), true);
+          const roomEl = container.querySelector(".kw-doc-room");
+          if (roomEl) {
+            const rr = roomEl.getBoundingClientRect();
+            const br = btn.getBoundingClientRect();
+            const gx = br.left - rr.left + br.width / 2;
+            const gy = br.top - rr.top + br.height / 2;
+            fx.lasers.push({ x1: fx.w * 0.5, y1: 18, x2: gx, y2: gy, life: 1 });
+            spawnDocParticles(gx, gy, germs[gi].c, "star", 18);
+            spawnDocRing(gx, gy, "#38BDF8", 68);
+            spawnDocPopup(gx, gy - 14, "⚡ DIỆT SẠCH!", "#7DD3FC");
+          }
+          const left = germs.filter((g) => g.alive).length;
+          activeBubble = left === 0 ? "✨ Tuyệt vời! Không còn 1 con vi khuẩn nào!" : `⚡ Bắn trúng rồi! Còn ${left} bạn vi khuẩn nữa!`;
+          updateClinicBody();
+          if (left === 0) pushTimer(() => { if (alive && stepIdx === 3) advanceStep(); }, 520);
         }
-      } else if (act === "heal-ouch" && !cured && st.key === "bandaid") {
+        return;
+      }
+      if (act === "heal-ouch" && !cured && st.key === "bandaid") {
         const oi = Number(btn.dataset.i);
         if (ouchies[oi] && !ouchies[oi].healed) {
           ouchies[oi].healed = true;
-          playSnapSfx(helpers.soundOn());
-          if (ouchies.every((o) => o.healed)) setTimeout(() => { if (alive) advanceStep(); }, 500);
-          else draw();
+          if (helpers.soundOn()) helpers.playUrl(SFX("bocbanggac"), true);
+          if (A && A.sfxJewelMatch && helpers.soundOn()) A.sfxJewelMatch(true, ouchies.filter((o) => o.healed).length);
+          const roomEl = container.querySelector(".kw-doc-room");
+          if (roomEl) {
+            const rr = roomEl.getBoundingClientRect();
+            const br = btn.getBoundingClientRect();
+            const ox = br.left - rr.left + br.width / 2;
+            const oy = br.top - rr.top + br.height / 2;
+            spawnDocParticles(ox, oy, "#FACC15", "star", 16);
+            spawnDocRing(ox, oy, "#FEF08A", 65);
+            spawnDocPopup(ox, oy - 16, "➕⭐ ÊM QUÁ!", "#FEF08A");
+          }
+          const left = ouchies.filter((o) => !o.healed).length;
+          activeBubble = left === 0 ? "➕⭐ Đã dán đủ 3 băng ngôi sao dễ thương!" : `⭐ Êm rồi! Còn ${left} vết đau nữa thôi!`;
+          updateClinicBody();
+          if (left === 0) pushTimer(() => { if (alive && stepIdx === 4) advanceStep(); }, 560);
         }
-      } else if (act === "give-syrup" && !cured && st.key === "syrup") {
-        playSnapSfx(helpers.soundOn());
-        advanceStep();
       }
     };
 
-    SH.setCleanup(() => { alive = false; SH.stopGameBgm(); container.onclick = null; });
-    SH.startGameBgm(helpers, "kids");
+    SH.setCleanup(() => {
+      alive = false;
+      clearTimers();
+      if (fx.raf) cancelAnimationFrame(fx.raf);
+      if (A) A.stop();
+      SH.stopGameBgm();
+      container.onclick = null;
+    });
+    SH.stopGameBgm();
+    if (A) A.start("garden_pvz", helpers, () => bgmOn && alive);
     startPatient(0);
+    fxLoop();
   }
 
   // =====================================================================
