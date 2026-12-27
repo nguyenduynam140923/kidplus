@@ -1595,6 +1595,30 @@ button, a, select, label, [role="button"], .k34-btn, .sg-key, .pr-key, .tm-tile,
 @media (max-width: 768px) {
   .ah-home-pill { font-size: 13px; padding: 0 10px; }
 }
+@media (max-width: 560px) {
+  .k-home .k-top {
+    top: 10px;
+    height: 36px;
+    gap: 4px;
+  }
+  .k-home .k-top-left { left: 8px; }
+  .k-home .k-top-right { right: 8px; }
+  .k-home .ah-home-pill {
+    position: fixed;
+    top: 10px;
+    left: 50%;
+    transform: translateX(-50%);
+    height: 36px;
+    padding: 0 10px;
+    font-size: 11.5px;
+    gap: 4px;
+    border-width: 2px;
+    z-index: 8;
+  }
+  .k-home .ah-home-pill:hover {
+    transform: translateX(-50%) scale(1.04);
+  }
+}
 
 /* =====================================================================
    GAME 6: XẾP ĐÈ HÌNH GIỐNG NHAU (DRAG-TO-STACK MATCHING PAIRS)
@@ -8533,16 +8557,18 @@ body,
 }
 @media (max-width: 560px) {
   .ck-v22 .ck-recipe-topbar {
-    flex-wrap: nowrap;
-    overflow-x: auto;
-    scrollbar-width: none;
+    flex-wrap: wrap;
+    justify-content: center;
+    overflow-x: visible;
     gap: 6px;
+    padding: 6px 8px;
   }
-  .ck-v22 .ck-recipe-topbar::-webkit-scrollbar { display: none; }
   .ck-v22 .ck-top-brand,
   .ck-v22 .k34-top-group {
-    flex-wrap: nowrap;
-    flex: 0 0 auto;
+    flex-wrap: wrap;
+    justify-content: center;
+    flex: 0 1 auto;
+    gap: 5px;
   }
   .ck-rd-gourmet .ck-gourmet-hero {
     width: 215px;

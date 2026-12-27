@@ -957,11 +957,11 @@
       // 2. Trái cây ngon mọng TO RÕ với hiệu ứng nảy êm khi mới xuất hiện
       if (food) {
         const fx = food.x * CELL + CELL / 2, fy = food.y * CELL + CELL / 2;
-        const popScale = Math.min(1, (now - (food.born || 0)) / 180);
+        const popScale = Math.max(0.05, Math.min(1, (now - (food.born || 0)) / 180));
         const bob = Math.sin(frameT * 5.2) * 3.2;
         ctx.save();
         ctx.fillStyle = "rgba(20, 83, 45, 0.22)";
-        ctx.beginPath(); ctx.ellipse(fx, fy + CELL * 0.36, CELL * 0.36 * popScale, CELL * 0.13 * popScale, 0, 0, Math.PI * 2); ctx.fill();
+        ctx.beginPath(); ctx.ellipse(fx, fy + CELL * 0.36, Math.max(1, CELL * 0.36 * popScale), Math.max(1, CELL * 0.13 * popScale), 0, 0, Math.PI * 2); ctx.fill();
 
         ctx.translate(fx, fy + bob);
         ctx.scale(popScale, popScale);

@@ -354,18 +354,57 @@ function lessonsOf(key) {
 }
 function doneCount(key) { return lessonsOf(key).filter((l) => prog(l.id)?.stars).length; }
 
-function choicesFor(answer, subject) {
+function viToneOf(str) {
+  const nfd = String(str || "").normalize("NFD");
+  if (nfd.includes("\u0300")) return "huyen";
+  if (nfd.includes("\u0301")) return "sac";
+  if (nfd.includes("\u0309")) return "hoi";
+  if (nfd.includes("\u0303")) return "nga";
+  if (nfd.includes("\u0323")) return "nang";
+  return "ngang";
+}
+
+function choicesFor(answer, subject, itemObj) {
   const correct = String(answer).trim();
+  const promptText = String((itemObj && itemObj.prompt_vi) || "").toLowerCase();
+  const isSameToneQ = /cùng\s+dấu/.test(promptText);
+  const correctTone = viToneOf(correct);
+  const isSingleWord = correct.length >= 2 && !/\s/.test(correct);
+  const isMultiChar = correct.length >= 2;
   const bag = lessons.filter((l) => l.subject === subject).flatMap((l) => l.practice.map((p) => p.answer));
   const out = [correct];
   if (/^\d+$/.test(correct)) {
     const n = Number(correct);
     [n - 1, n + 1, n + 2, n - 2, n + 3].forEach((d) => { if (d >= 0) out.push(String(d)); });
   }
+  const canUse = (cand) => {
+    const s = String(cand || "").trim();
+    if (!s || out.some((x) => same(x, s))) return false;
+    if (isMultiChar && s.length < 2) return false;
+    if (isSingleWord && /\s/.test(s)) return false;
+    if (isSameToneQ && viToneOf(s) === correctTone) return false;
+    return true;
+  };
   shuffle(bag).forEach((item) => {
     if (out.length >= 4) return;
-    if (!out.some((x) => same(x, item))) out.push(String(item));
+    if (canUse(item)) out.push(String(item).trim());
   });
+  if (isSameToneQ && out.length < 4) {
+    shuffle(["cá", "mũ", "bàn", "mẹ", "chó", "hoa", "nón", "cỏ", "xe", "bút", "cây", "vịt"]).forEach((w) => {
+      if (out.length >= 4) return;
+      if (canUse(w)) out.push(w);
+    });
+  }
+  if (out.length < 4) {
+    shuffle(bag).forEach((item) => {
+      if (out.length >= 4) return;
+      const s = String(item || "").trim();
+      if (!s || out.some((x) => same(x, s))) return;
+      if (isMultiChar && s.length < 2) return;
+      if (isSameToneQ && viToneOf(s) === correctTone) return;
+      out.push(s);
+    });
+  }
   while (out.length < 3) out.push(out.length === 1 ? "Chưa phải" : "Để sau");
   return shuffle(out.slice(0, 4));
 }
@@ -1195,7 +1234,7 @@ function startSample(lesson) {
     const item = practice[route.qi] || { prompt_vi: lesson.objective_vi, answer: lesson.title.vi };
     route.item = item;
     route.mode = "choice";
-    route.choices = choicesFor(item.answer, lesson.subject);
+    route.choices = choicesFor(item.answer, lesson.subject, item);
     route.say = scene.voice || "";
     if (!route.roundTotal) route.roundTotal = Math.max(1, practice.length || 1);
     return true;
@@ -1283,7 +1322,7 @@ function setupPlay(lesson) {
     const item = practice[route.qi] || { prompt_vi: lesson.objective_vi, answer: lesson.title.vi };
     route.item = item;
     route.mode = "race";
-    route.choices = choicesFor(item.answer, lesson.subject);
+    route.choices = choicesFor(item.answer, lesson.subject, item);
     route.side = { a: null, b: null };
     return;
   }
@@ -1308,7 +1347,7 @@ function setupPlay(lesson) {
   }
   if (lesson.mechanic === "drag") {
     route.mode = "drag";
-    route.choices = choicesFor(item.answer, lesson.subject);
+    route.choices = choicesFor(item.answer, lesson.subject, item);
     return;
   }
   if (lesson.mechanic === "draw") { route.mode = "draw"; return; }
@@ -1320,18 +1359,18 @@ function setupPlay(lesson) {
       return;
     }
     route.mode = "choice";
-    route.choices = choicesFor(item.answer, lesson.subject);
+    route.choices = choicesFor(item.answer, lesson.subject, item);
     return;
   }
   if (lesson.mechanic === "speak") {
     route.mode = "speak";
     route.heard = "";
-    route.choices = choicesFor(item.answer, lesson.subject);
+    route.choices = choicesFor(item.answer, lesson.subject, item);
     route.say = lessonCue(lesson.id);
     return;
   }
   route.mode = "choice";
-  route.choices = choicesFor(item.answer, lesson.subject);
+  route.choices = choicesFor(item.answer, lesson.subject, item);
 }
 
 function captureReturnTo() {
