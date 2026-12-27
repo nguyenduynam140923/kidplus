@@ -2225,6 +2225,9 @@
         const now = Date.now();
         combo = (now - lastMatchAt < 3500) ? (combo + 1) : 1;
         lastMatchAt = now;
+        if (window.KIDPLUS_ARCADE_AUDIO && window.KIDPLUS_ARCADE_AUDIO.sfxJewelMatch && helpers.soundOn()) {
+          window.KIDPLUS_ARCADE_AUDIO.sfxJewelMatch(true, Math.min(6, combo));
+        }
         helpers.playUrl(S.SFX(combo >= 3 ? "star2" : "star1"), true);
         S.speakItem(helpers, matchedObj);
         draw();
@@ -2242,6 +2245,9 @@
             clearInterval(secIv);
             S.markLevelDone(helpers.activeId, "kids34_onet_connect", cfg().level);
             helpers.onPackProgress("kids34_onet_connect", S.doneLevelCount(helpers.activeId, "kids34_onet_connect"), ONET_LEVELS.length);
+            if (window.KIDPLUS_ARCADE_AUDIO && window.KIDPLUS_ARCADE_AUDIO.sfxFanfare && helpers.soundOn()) {
+              window.KIDPLUS_ARCADE_AUDIO.sfxFanfare(true);
+            }
             helpers.playUrl(S.SFX("hooray"), true);
             S.speakGuideNow(helpers, helpers.t(`Tuyệt vời! Bé và cả nhà nối sạch hết bàn cấp ${cfg().level} trong ${elapsedSec} giây!`, `Awesome! Cleared in ${elapsedSec} seconds!`), "");
           } else if (!findAnyValidPair()) {
@@ -2487,6 +2493,10 @@
         cheer = lines >= 2
           ? helpers.t(`💥 NỔ ${lines} HÀNG CÙNG LÚC! +${bonus}`, `💥 ${lines} LINES BLAST! +${bonus}`)
           : helpers.t(`✨ TUYỆT VỜI! +${bonus}`, `✨ LINE CLEAR! +${bonus}`);
+        if (window.KIDPLUS_ARCADE_AUDIO && helpers.soundOn()) {
+          if (lines >= 2 && window.KIDPLUS_ARCADE_AUDIO.sfxJewelBomb) window.KIDPLUS_ARCADE_AUDIO.sfxJewelBomb(true);
+          else if (window.KIDPLUS_ARCADE_AUDIO.sfxJewelMatch) window.KIDPLUS_ARCADE_AUDIO.sfxJewelMatch(true, Math.min(6, combo));
+        }
         helpers.playUrl(S.SFX(lines >= 2 ? "boom" : "star2"), true);
         draw();
         setTimeout(() => {

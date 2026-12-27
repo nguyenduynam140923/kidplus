@@ -32,7 +32,7 @@
   function playSynth(on, freq, dur, wave, vol, endFreq) {
     if (!on) return;
     const ctx = getCtx();
-    if (!ctx) return;
+    if (!ctx || ctx.state !== "running") return;
     const t = ctx.currentTime;
     const osc = ctx.createOscillator();
     const g = ctx.createGain();
@@ -48,7 +48,7 @@
   function playNoiseDrum(on, dur, highpass) {
     if (!on) return;
     const ctx = getCtx();
-    if (!ctx) return;
+    if (!ctx || ctx.state !== "running") return;
     const len = Math.floor(ctx.sampleRate * dur);
     const buf = ctx.createBuffer(1, len, ctx.sampleRate);
     const data = buf.getChannelData(0);
@@ -66,18 +66,23 @@
 
   function burst(container, x, y, n) {
     const cols = ["#EF4444", "#F59E0B", "#22C55E", "#38BDF8", "#A855F7", "#EC4899"];
-    for (let i = 0; i < (n || 14); i++) {
+    const ring = document.createElement("span");
+    ring.className = "kw-burst-ring";
+    ring.style.left = x + "px"; ring.style.top = y + "px";
+    container.appendChild(ring);
+    setTimeout(() => ring.remove(), 580);
+    for (let i = 0; i < (n || 16); i++) {
       const el = document.createElement("span");
       el.className = "kw-burst-star";
-      el.textContent = i % 2 === 0 ? "★" : "♪";
-      const ang = (Math.PI * 2 * i) / (n || 14) + Math.random() * 0.35;
-      const d = 34 + Math.random() * 70;
+      el.textContent = i % 3 === 0 ? "★" : (i % 3 === 1 ? "♪" : "✨");
+      const ang = (Math.PI * 2 * i) / (n || 16) + Math.random() * 0.35;
+      const d = 40 + Math.random() * 78;
       el.style.left = x + "px"; el.style.top = y + "px";
       el.style.color = cols[i % cols.length];
       el.style.setProperty("--bx", (Math.cos(ang) * d).toFixed(1) + "px");
-      el.style.setProperty("--by", (Math.sin(ang) * d - 16).toFixed(1) + "px");
+      el.style.setProperty("--by", (Math.sin(ang) * d - 18).toFixed(1) + "px");
       container.appendChild(el);
-      setTimeout(() => el.remove(), 750);
+      setTimeout(() => el.remove(), 780);
     }
   }
 
@@ -107,7 +112,7 @@
   ];
   const BAND_INSTS = [
     { id: "kick",   ico: "🥁", vi: "Trống cái",  col: "#EF4444" },
-    { id: "snare",  ico: "🪘", vi: "Trống lắc",  col: "#F59E0B" },
+    { id: "snare",  ico: "🎵", vi: "Trống lắc",  col: "#F59E0B" },
     { id: "horn",   ico: "🎺", vi: "Kèn đồng",   col: "#EAB308" },
     { id: "guitar", ico: "🎸", vi: "Đàn ghi-ta", col: "#22C55E" },
     { id: "bell",   ico: "🔔", vi: "Chuông vàng",col: "#38BDF8" }

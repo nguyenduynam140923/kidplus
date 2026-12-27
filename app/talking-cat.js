@@ -18,10 +18,12 @@
   const FRIMG = (f) => `/content/flashcards/tu-lieu/images/topics/Fruits/${f}.svg`;
 
   const COATS = [
-    { id: "orange", vi: "🧡 Mướp Cam",   fur: "#FB923C", light: "#FED7AA", belly: "#FFF7ED", ear: "#FDA4AF", stroke: "#9A3412", stripe: "#EA580C" },
-    { id: "white",  vi: "🤍 Tuyết Trắng",fur: "#F8FAFC", light: "#FFFFFF", belly: "#F1F5F9", ear: "#FBCFE8", stroke: "#475569", stripe: "#CBD5E1" },
-    { id: "gray",   vi: "🩶 Xám Tom",    fur: "#94A3B8", light: "#CBD5E1", belly: "#F1F5F9", ear: "#FDA4AF", stroke: "#334155", stripe: "#64748B" },
-    { id: "pink",   vi: "🎀 Dâu Hồng",   fur: "#F472B6", light: "#FBCFE8", belly: "#FFF1F2", ear: "#FEF08A", stroke: "#9D174D", stripe: "#DB2777" }
+    { id: "orange", vi: "🧡 Mướp Cam",    fur: "#FB923C", light: "#FED7AA", belly: "#FFF7ED", ear: "#FDA4AF", stroke: "#9A3412", stripe: "#EA580C" },
+    { id: "white",  vi: "🤍 Tuyết Trắng", fur: "#F8FAFC", light: "#FFFFFF", belly: "#F1F5F9", ear: "#FBCFE8", stroke: "#475569", stripe: "#CBD5E1" },
+    { id: "gray",   vi: "🐱 Xám Tom",     fur: "#94A3B8", light: "#CBD5E1", belly: "#F1F5F9", ear: "#FDA4AF", stroke: "#334155", stripe: "#64748B" },
+    { id: "pink",   vi: "🎀 Dâu Hồng",    fur: "#F472B6", light: "#FBCFE8", belly: "#FFF1F2", ear: "#FEF08A", stroke: "#9D174D", stripe: "#DB2777" },
+    { id: "tuxedo", vi: "🐼 Mèo Tam Thể", fur: "#334155", light: "#64748B", belly: "#FFFFFF", ear: "#FBCFE8", stroke: "#0F172A", stripe: "#1E293B" },
+    { id: "gold",   vi: "👑 Vàng Hoàng Gia", fur: "#FACC15", light: "#FEF08A", belly: "#FFFBEB", ear: "#FB7185", stroke: "#A16207", stripe: "#D97706" }
   ];
 
   const OUTFITS = [
@@ -29,7 +31,7 @@
     { id: "hero",     vi: "🦸 Áo Siêu Nhân",  icon: "🦸" },
     { id: "princess", vi: "👗 Váy Công Chúa", icon: "👗" },
     { id: "chef",     vi: "👨‍🍳 Áo Đầu Bếp",    icon: "👨‍🍳" },
-    { id: "rainbow",  vi: "🧥 Áo Len Cầu Vồng", icon: "🌈" }
+    { id: "rainbow",  vi: "🌈 Áo Cầu Vồng",   icon: "🌈" }
   ];
 
   const HATS = [
@@ -37,17 +39,21 @@
     { id: "crown",   vi: "👑 Vương miện", icon: "👑" },
     { id: "glasses", vi: "🕶️ Kính râm",   icon: "🕶️" },
     { id: "bow",     vi: "🎀 Nơ đỏ xinh", icon: "🎀" },
-    { id: "chefhat", vi: "👨‍🍳 Mũ đầu bếp", icon: "🎩" }
+    { id: "chefhat", vi: "🎩 Mũ đầu bếp", icon: "🎩" }
   ];
 
   const CAT_FOODS = [
     { id: "salmon",     vi: "Cá hồi",   img: FIMG("salmon"),        sound: "/content/flashcards/tu-lieu/sounds/vi/topics/Foods/salmon.mp3", boost: 26 },
     { id: "milk",       vi: "Sữa tươi", img: FIMG("milk"),          sound: "/content/flashcards/tu-lieu/sounds/vi/topics/Foods/milk.mp3",   boost: 22 },
-    { id: "pizza",      vi: "Pizza",    img: FIMG("pizza"),         sound: "/content/flashcards/tu-lieu/sounds/vi/topics/Foods/pizza.mp3",  boost: 24 },
-    { id: "sushi",      vi: "Sushi",    img: FIMG("sushi"),         sound: "/content/flashcards/tu-lieu/sounds/vi/topics/Foods/sushi.mp3",  boost: 24 },
+    { id: "steak",      vi: "Bít tết",  img: "/app/ui/kitchen/steak_real.png?v=22.0",   sound: "/content/flashcards/tu-lieu/sounds/vi/topics/Foods/steak.mp3", boost: 30 },
+    { id: "dimsum",     vi: "Dim Sum",  img: "/app/ui/kitchen/dimsum_real.png?v=22.0",  sound: "/content/flashcards/tu-lieu/sounds/vi/topics/Foods/dim sum.mp3", boost: 28 },
+    { id: "boba",       vi: "Trà sữa",  img: "/app/ui/kitchen/boba_real.png?v=22.0",    sound: "/content/flashcards/tu-lieu/sounds/vi/topics/Foods/milk.mp3", boost: 24 },
+    { id: "flan",       vi: "Bánh Flan",img: "/app/ui/kitchen/flan_real.png?v=22.0",    sound: "/content/flashcards/tu-lieu/sounds/vi/topics/Foods/caramel flan.mp3", boost: 24 },
+    { id: "pizza",      vi: "Pizza",    img: "/app/ui/kitchen/pizza_real.png?v=15.2",   sound: "/content/flashcards/tu-lieu/sounds/vi/topics/Foods/pizza.mp3",  boost: 24 },
+    { id: "sushi",      vi: "Sushi 3D", img: "/app/ui/kitchen/sushi_real.png?v=22.0",   sound: "/content/flashcards/tu-lieu/sounds/vi/topics/Foods/sushi.mp3",  boost: 24 },
     { id: "strawberry", vi: "Dâu tây",  img: FRIMG("strawberry"),   sound: "/content/flashcards/tu-lieu/sounds/vi/topics/Fruits/strawberry.mp3", boost: 18 },
-    { id: "cake",       vi: "Bánh kem", img: FIMG("birthday cake"), sound: "/content/flashcards/tu-lieu/sounds/vi/topics/Foods/birthday cake.mp3", boost: 20 },
-    { id: "icecream",   vi: "Kem tươi", img: FIMG("ice cream"),     sound: "/content/flashcards/tu-lieu/sounds/vi/topics/Foods/ice cream.mp3", boost: 18 },
+    { id: "cake",       vi: "Bánh kem", img: "/app/ui/kitchen/cake_real.png?v=15.2",    sound: "/content/flashcards/tu-lieu/sounds/vi/topics/Foods/birthday cake.mp3", boost: 22 },
+    { id: "icecream",   vi: "Kem tươi", img: "/app/ui/kitchen/icecream_real.png?v=15.2",sound: "/content/flashcards/tu-lieu/sounds/vi/topics/Foods/ice cream.mp3", boost: 20 },
     { id: "watermelon", vi: "Dưa hấu",  img: FRIMG("watermelon"),   sound: "/content/flashcards/tu-lieu/sounds/vi/topics/Fruits/watermelon.mp3", boost: 18 }
   ];
 
@@ -284,7 +290,10 @@
       pet.hunger = clampStat(pet.hunger + (foodObj.boost || 20));
       pet.fun = clampStat(pet.fun + 6);
       updateBarsUI();
-      helpers.playUrl(S.SFX("eating"), true);
+      helpers.playUrl(S.SFX("Chewing"), true);
+      if (window.KIDPLUS_ARCADE_AUDIO && window.KIDPLUS_ARCADE_AUDIO.sfxJewelMatch && helpers.soundOn()) {
+        window.KIDPLUS_ARCADE_AUDIO.sfxJewelMatch(true, 3);
+      }
       if (foodObj.sound && helpers.lang !== "en") {
         helpers.playUrl(foodObj.sound, false);
         setTimeout(() => { if (alive) sayCat("cat_eat", `😋 Nhăm nhăm! ${foodObj.vi} ngon tuyệt!`); }, 850);
@@ -323,7 +332,7 @@
       }
       if (soapBubbles.length > 36) soapBubbles.splice(0, soapBubbles.length - 36);
       helpers.playUrl(S.SFX("bubble_pop"), true);
-      speechBubble = "🫧 Nhiều bọt xà phòng thơm quá! Bấm 🚿 Xả nước nhé!";
+      speechBubble = "✨ Nhiều bọt xà phòng thơm quá! Bấm 🚿 Xả nước nhé!";
       speechUntil = performance.now() + 3000;
       pet.clean = clampStat(pet.clean + 12);
       updateBarsUI();
@@ -337,7 +346,7 @@
       pet.clean = 100;
       pet.fun = clampStat(pet.fun + 10);
       updateBarsUI();
-      helpers.playUrl(S.SFX("rotnuoc"), true);
+      helpers.playUrl(S.SFX("xanuoc"), true);
       sayCat("cat_bath", "✨ Sạch bong sáng bóng thơm phức rồi! 🛁");
       burst(W / 2, H * 0.45, ["✨", "💧", "🌈", "⭐"], 18);
     }
@@ -351,7 +360,7 @@
       updateBarsUI();
       helpers.playUrl(S.SFX("star1"), true);
       sayCat("cat_brush", "🦷 Chải răng trắng bóng, không bị sâu răng nha! ✨");
-      burst(W / 2, H * 0.45, ["🦷", "✨", "🫧"], 14);
+      burst(W / 2, H * 0.45, ["🦷", "✨", "⭐"], 14);
     }
     function doWashHands() {
       stopSinging(); lightOff = false; room = "bath";
@@ -442,8 +451,9 @@
         setMood("happy", 2200);
         pet.fun = clampStat(pet.fun + 10);
         updateBarsUI();
+        helpers.playUrl("/content/amnhac/tu-lieu/sounds/effect/music/animals/cat.mp3", true);
         helpers.playUrl(S.SFX("star1"), true);
-        sayCat("cat_pet", "🥰 Gừ gừ… Bé vuốt đầu mèo thích quá đi! 💖");
+        sayCat("cat_pet", "🥰 Meo meo… Bé vuốt đầu mèo thích quá đi! 💖");
         burst(px, py, ["💖", "💕", "✨"], 10);
       } else if (Math.hypot(dx, dyBelly) < 76) {
         // Cù lét bụng -> cười khúc khích lăn lộn!
@@ -880,7 +890,7 @@
           <button class="k34-btn is-primary tc-big-btn" data-tc-act="potty">🚽 ${esc(t("Đi vệ sinh", "Potty"))}</button>
           <button class="k34-btn tc-big-btn" style="background:#fef9c3;border-color:#eab308;color:#854d0e" data-tc-act="brush">🦷 ${esc(t("Đánh răng", "Brush Teeth"))}</button>
           <button class="k34-btn tc-big-btn" style="background:#ede9fe;border-color:#8b5cf6;color:#5b21b6" data-tc-act="wash">🧼 ${esc(t("Rửa tay", "Wash Paws"))}</button>
-          <button class="k34-btn tc-big-btn" style="background:#e0f2fe;border-color:#38bdf8;color:#0369a1" data-tc-act="soap">🫧 ${esc(t("Tắm bọt", "Bubbles"))}</button>
+          <button class="k34-btn tc-big-btn" style="background:#e0f2fe;border-color:#38bdf8;color:#0369a1" data-tc-act="soap">✨ ${esc(t("Tắm bọt", "Bubbles"))}</button>
           <button class="k34-btn tc-big-btn" style="background:#dcfce7;border-color:#22c55e;color:#166534" data-tc-act="rinse">🚿 ${esc(t("Xả nước", "Rinse"))}</button>
         </div>`;
       }

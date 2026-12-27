@@ -30,7 +30,7 @@
   function playToneSeq(soundOn, notes) {
     if (!soundOn) return;
     const ctx = getCtx();
-    if (!ctx) return;
+    if (!ctx || ctx.state !== "running") return;
     let t = ctx.currentTime + 0.01;
     notes.forEach(([freq, dur, wave, vol]) => {
       const osc = ctx.createOscillator();
@@ -45,11 +45,70 @@
       t += dur * 0.85;
     });
   }
-  function playSnapSfx(on) { playToneSeq(on, [[523, 0.09, "sine", 0.16], [784, 0.14, "triangle", 0.16]]); }
-  function playWinFanfare(on) { playToneSeq(on, [[523, 0.1, "triangle", 0.15], [659, 0.1, "triangle", 0.15], [784, 0.12, "triangle", 0.16], [1046, 0.28, "sine", 0.18]]); }
-  function playOopsSfx(on) { playToneSeq(on, [[280, 0.12, "sine", 0.12], [220, 0.16, "sine", 0.12]]); }
+  function playSnapSfx(on) {
+    if (on && window.KIDPLUS_ARCADE_AUDIO && window.KIDPLUS_ARCADE_AUDIO.sfxJewelSelect) {
+      window.KIDPLUS_ARCADE_AUDIO.sfxJewelSelect(true);
+      return;
+    }
+    playToneSeq(on, [[523, 0.09, "sine", 0.16], [784, 0.14, "triangle", 0.16]]);
+  }
+  function playWinFanfare(on) {
+    if (on && window.KIDPLUS_ARCADE_AUDIO && window.KIDPLUS_ARCADE_AUDIO.sfxFanfare) {
+      window.KIDPLUS_ARCADE_AUDIO.sfxFanfare(true);
+      return;
+    }
+    playToneSeq(on, [[523, 0.1, "triangle", 0.15], [659, 0.1, "triangle", 0.15], [784, 0.12, "triangle", 0.16], [1046, 0.28, "sine", 0.18]]);
+  }
+  function playOopsSfx(on) {
+    if (on && window.KIDPLUS_ARCADE_AUDIO && window.KIDPLUS_ARCADE_AUDIO.sfxJewelBad) {
+      window.KIDPLUS_ARCADE_AUDIO.sfxJewelBad(true);
+      return;
+    }
+    playToneSeq(on, [[280, 0.12, "sine", 0.12], [220, 0.16, "sine", 0.12]]);
+  }
   function playHeartbeatSfx(on) { playToneSeq(on, [[110, 0.11, "sine", 0.24], [85, 0.13, "sine", 0.2], [110, 0.11, "sine", 0.24], [85, 0.13, "sine", 0.2]]); }
-  function playZapSfx(on) { playToneSeq(on, [[880, 0.06, "sine", 0.14], [1240, 0.08, "triangle", 0.14]]); }
+  function playZapSfx(on) {
+    if (on && window.KIDPLUS_ARCADE_AUDIO && window.KIDPLUS_ARCADE_AUDIO.sfxJewelBolt) {
+      window.KIDPLUS_ARCADE_AUDIO.sfxJewelBolt(true);
+      return;
+    }
+    playToneSeq(on, [[880, 0.06, "sine", 0.14], [1240, 0.08, "triangle", 0.14]]);
+  }
+
+  // Bản đồ âm thanh THẬT 100% phòng thu cho Thế Giới Âm Thanh & Truyện Cổ Tích!
+  const SOUND_WORLD_REAL_MP3 = {
+    cow:       "/content/amnhac/tu-lieu/sounds/effect/music/animals/cow.mp3",
+    cat:       "/content/amnhac/tu-lieu/sounds/effect/music/animals/cat.mp3",
+    dog:       "/content/amnhac/tu-lieu/sounds/effect/music/animals/dog.mp3",
+    duck:      "/content/amnhac/tu-lieu/sounds/effect/music/animals/duck.mp3",
+    rooster:   "/content/amnhac/tu-lieu/sounds/effect/music/animals/rooster.mp3",
+    pig:       "/content/amnhac/tu-lieu/sounds/effect/music/animals/pig.mp3",
+    lion:      "/content/amnhac/tu-lieu/sounds/effect/music/animals/lion.mp3",
+    elephant:  "/content/amnhac/tu-lieu/sounds/effect/music/animals/elephant.mp3",
+    monkey:    "/content/amnhac/tu-lieu/sounds/effect/music/animals/monkey.mp3",
+    frog:      "/content/amnhac/tu-lieu/sounds/effect/music/animals/frog.mp3",
+    bird:      "/content/amnhac/tu-lieu/sounds/effect/music/animals/bird.mp3",
+    panda:     "/content/amnhac/tu-lieu/sounds/effect/music/animals/bear.mp3",
+    whale:     "/content/amnhac/tu-lieu/sounds/effect/music/animals/whale.mp3",
+    dolphin:   "/content/amnhac/tu-lieu/sounds/effect/music/animals/dolphin.mp3",
+    crab:      "/content/chung/tu-lieu/sounds/effect/crab_bg.mp3",
+    octopus:   "/content/chung/tu-lieu/sounds/effect/bubble_pop.mp3",
+    turtle:    "/content/amnhac/tu-lieu/sounds/effect/music/nature/Ocean waves.mp3",
+    goldfish:  "/content/chung/tu-lieu/sounds/effect/bubble.mp3",
+    firetruck: "/content/amnhac/tu-lieu/sounds/effect/music/manmade/Fire truck siren.mp3",
+    police:    "/content/amnhac/tu-lieu/sounds/effect/music/manmade/Police car.mp3",
+    bus:       "/content/amnhac/tu-lieu/sounds/effect/music/manmade/Car horn.mp3",
+    train:     "/content/amnhac/tu-lieu/sounds/effect/music/manmade/Train horn.mp3",
+    airplane:  "/content/amnhac/tu-lieu/sounds/effect/music/manmade/Helicopter.mp3",
+    car:       "/content/amnhac/tu-lieu/sounds/effect/music/manmade/Car horn.mp3"
+  };
+
+  function playRealWorldSound(helpers, key) {
+    if (!helpers.soundOn || !helpers.soundOn()) return;
+    const mp3 = SOUND_WORLD_REAL_MP3[key];
+    if (mp3) { helpers.playUrl(mp3, true); return; }
+    playAnimalSynth(true, key);
+  }
 
   // Tiếng kêu đặc trưng cho từng con vật / xe cộ trong Thế Giới Âm Thanh
   function playAnimalSynth(on, key) {
@@ -94,22 +153,27 @@
     }
   }
 
-  // Tạo hiệu ứng pháo hoa sao đẹp mắt trên bất kỳ container nào
+  // Tạo hiệu ứng pháo hoa sao + vòng sóng sáng rực rỡ trên bất kỳ container nào (V23.0)
   function burstStars(container, x, y, count) {
     const colors = ["#F43F5E", "#F59E0B", "#22C55E", "#38BDF8", "#A855F7", "#EC4899"];
-    for (let i = 0; i < (count || 16); i++) {
+    const ring = document.createElement("span");
+    ring.className = "kw-burst-ring";
+    ring.style.left = x + "px"; ring.style.top = y + "px";
+    container.appendChild(ring);
+    setTimeout(() => ring.remove(), 580);
+    for (let i = 0; i < (count || 18); i++) {
       const sp = document.createElement("span");
       sp.className = "kw-burst-star";
-      sp.textContent = i % 2 === 0 ? "★" : "✦";
-      const ang = (Math.PI * 2 * i) / (count || 16) + Math.random() * 0.4;
-      const dist = 36 + Math.random() * 76;
+      sp.textContent = i % 3 === 0 ? "★" : (i % 3 === 1 ? "✦" : "✨");
+      const ang = (Math.PI * 2 * i) / (count || 18) + Math.random() * 0.4;
+      const dist = 42 + Math.random() * 88;
       sp.style.left = x + "px";
       sp.style.top = y + "px";
       sp.style.color = colors[i % colors.length];
       sp.style.setProperty("--bx", (Math.cos(ang) * dist).toFixed(1) + "px");
-      sp.style.setProperty("--by", (Math.sin(ang) * dist - 14).toFixed(1) + "px");
+      sp.style.setProperty("--by", (Math.sin(ang) * dist - 18).toFixed(1) + "px");
       container.appendChild(sp);
-      setTimeout(() => sp.remove(), 760);
+      setTimeout(() => sp.remove(), 780);
     }
   }
 
@@ -2546,9 +2610,9 @@
       setTimeout(() => {
         if (!alive || !quizMode) return;
         const target = SOUND_WORLDS[worldIdx].items[quizTarget];
-        playAnimalSynth(helpers.soundOn(), target.k);
-        setTimeout(() => { if (alive && quizMode) playViVoice(helpers, "sw_" + target.k, true); }, 650);
-      }, 2400);
+        playRealWorldSound(helpers, target.k);
+        setTimeout(() => { if (alive && quizMode) playViVoice(helpers, "sw_" + target.k, true); }, 950);
+      }, 2200);
     }
 
     function draw() {
@@ -2598,8 +2662,8 @@
       else if (act === "toggle-quiz") { quizMode = !quizMode; if (quizMode) startQuizRound(); else draw(); }
       else if (act === "replay-quiz" && quizMode) {
         const target = w.items[quizTarget];
-        playAnimalSynth(helpers.soundOn(), target.k);
-        setTimeout(() => { if (alive) playViVoice(helpers, "sw_" + target.k, false); }, 650);
+        playRealWorldSound(helpers, target.k);
+        setTimeout(() => { if (alive) playViVoice(helpers, "sw_" + target.k, false); }, 900);
       } else if (act === "tap-sw") {
         const idx = Number(btn.dataset.i);
         const it = w.items[idx];
@@ -2610,10 +2674,11 @@
         if (quizMode) {
           if (idx === quizTarget) {
             playWinFanfare(helpers.soundOn());
-            burstStars(container, rect.left - cRect.left + rect.width / 2, rect.top - cRect.top + rect.height / 2, 18);
+            if (helpers.soundOn()) helpers.playUrl(REAL_MANMADE_MP3("Fireworks"), true);
+            burstStars(container, rect.left - cRect.left + rect.width / 2, rect.top - cRect.top + rect.height / 2, 22);
             SH.markLevelDone(helpers.activeId, "kids34_sound_world", `${w.id}_${it.k}`);
             helpers.playUrl(VI("praise_great"), false);
-            setTimeout(() => { if (alive && quizMode) startQuizRound(); }, 1400);
+            setTimeout(() => { if (alive && quizMode) startQuizRound(); }, 1450);
           } else {
             quizWrong++;
             playOopsSfx(helpers.soundOn());
@@ -2622,12 +2687,12 @@
             if (quizWrong >= 2) { quizHint = true; draw(); }
           }
         } else {
-          playAnimalSynth(helpers.soundOn(), it.k);
-          burstStars(container, rect.left - cRect.left + rect.width / 2, rect.top - cRect.top + rect.height / 2, 10);
+          playRealWorldSound(helpers, it.k);
+          burstStars(container, rect.left - cRect.left + rect.width / 2, rect.top - cRect.top + rect.height / 2, 16);
           SH.markLevelDone(helpers.activeId, "kids34_sound_world", `${w.id}_${it.k}`);
-          setTimeout(() => { if (alive) playViVoice(helpers, "sw_" + it.k, false); }, 580);
+          setTimeout(() => { if (alive) playViVoice(helpers, "sw_" + it.k, false); }, 850);
           draw();
-          setTimeout(() => { if (alive && activeKey === it.k) { activeKey = ""; draw(); } }, 950);
+          setTimeout(() => { if (alive && activeKey === it.k) { activeKey = ""; draw(); } }, 1050);
         }
       }
     };
@@ -2780,10 +2845,14 @@
       else if (act === "toggle-auto") { autoPlay = !autoPlay; draw(); }
       else if (act === "read-again") { narrateCurrent(); }
       else if (act === "bounce-char") {
-        playSnapSfx(helpers.soundOn());
+        const imgEl = btn.querySelector("img");
+        const src = (imgEl && imgEl.getAttribute("src") || "").toLowerCase();
+        const animalMatch = Object.keys(SOUND_WORLD_REAL_MP3).find((k) => src.includes(k));
+        if (animalMatch) playRealWorldSound(helpers, animalMatch);
+        else playSnapSfx(helpers.soundOn());
         const rect = btn.getBoundingClientRect();
         const cRect = container.getBoundingClientRect();
-        burstStars(container, rect.left - cRect.left + rect.width / 2, rect.top - cRect.top + rect.height / 2, 10);
+        burstStars(container, rect.left - cRect.left + rect.width / 2, rect.top - cRect.top + rect.height / 2, 14);
       } else if (act === "prev" && pageIdx > 0) {
         pageIdx--; draw(); narrateCurrent();
       } else if (act === "next") {

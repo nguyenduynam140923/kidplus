@@ -1589,3 +1589,34 @@
   .kw-album-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .kw-story-char img { width: 120px; height: 120px; }
 }
+
+/* =====================================================================
+   KIDPlus V23.0 — HIỆU ỨNG VÒNG SÓNG ÁNH SÁNG & NÂNG CẤP 3D TOÀN BỘ KHO GAME
+   ===================================================================== */
+.kw-burst-ring {
+  position: absolute;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  border: 4px solid #facc15;
+  box-shadow: 0 0 18px rgba(250, 204, 21, 0.85), inset 0 0 10px rgba(255, 255, 255, 0.7);
+  transform: translate(-50%, -50%) scale(0.4);
+  pointer-events: none;
+  z-index: 95;
+  animation: kw-ring-expand 0.56s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+@keyframes kw-ring-expand {
+  0%   { opacity: 1; transform: translate(-50%, -50%) scale(0.4); }
+  100% { opacity: 0; transform: translate(-50%, -50%) scale(4.8); }
+}
+.kw-sw-card.is-pop {
+  transform: scale(1.1) rotate(-3deg);
+  border-color: #f59e0b;
+  background: linear-gradient(160deg, #fffbeb, #fef3c7);
+  box-shadow: 0 0 0 5px rgba(250, 204, 21, 0.45), 0 14px 28px rgba(245, 158, 11, 0.32);
+}
+.kw-story-char:active img,
+.kw-story-char:hover img {
+  transform: scale(1.08) rotate(-3deg);
+  transition: transform 0.16s ease;
+}

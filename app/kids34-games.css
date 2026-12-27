@@ -7346,6 +7346,11 @@ button, a, select, label, [role="button"], .k34-btn, .sg-key, .pr-key, .tm-tile,
     padding: 8px 12px !important;
     gap: 6px !important;
   }
+  .tc-canvas-wrap {
+    width: fit-content !important;
+    max-width: 100% !important;
+    margin: 0 auto !important;
+  }
   .tc-canvas {
     max-height: calc(100vh - 285px) !important;
     width: auto !important;

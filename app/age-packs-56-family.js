@@ -31,7 +31,7 @@
   function beep(on, freq, dur, wave, endF) {
     if (!on) return;
     const ctx = getCtx();
-    if (!ctx) return;
+    if (!ctx || ctx.state !== "running") return;
     const t = ctx.currentTime;
     const osc = ctx.createOscillator(), g = ctx.createGain();
     osc.type = wave || "triangle";
@@ -44,18 +44,23 @@
   }
   function burst(container, x, y, n) {
     const cols = ["#EF4444", "#F59E0B", "#22C55E", "#38BDF8", "#A855F7", "#EC4899"];
-    for (let i = 0; i < (n || 16); i++) {
+    const ring = document.createElement("span");
+    ring.className = "kw-burst-ring";
+    ring.style.left = x + "px"; ring.style.top = y + "px";
+    container.appendChild(ring);
+    setTimeout(() => ring.remove(), 580);
+    for (let i = 0; i < (n || 18); i++) {
       const el = document.createElement("span");
       el.className = "kw-burst-star";
-      el.textContent = i % 2 === 0 ? "★" : "✦";
-      const ang = (Math.PI * 2 * i) / (n || 16) + Math.random() * 0.3;
-      const d = 36 + Math.random() * 74;
+      el.textContent = i % 3 === 0 ? "★" : (i % 3 === 1 ? "✦" : "✨");
+      const ang = (Math.PI * 2 * i) / (n || 18) + Math.random() * 0.3;
+      const d = 40 + Math.random() * 82;
       el.style.left = x + "px"; el.style.top = y + "px";
       el.style.color = cols[i % cols.length];
       el.style.setProperty("--bx", (Math.cos(ang) * d).toFixed(1) + "px");
-      el.style.setProperty("--by", (Math.sin(ang) * d - 16).toFixed(1) + "px");
+      el.style.setProperty("--by", (Math.sin(ang) * d - 18).toFixed(1) + "px");
       container.appendChild(el);
-      setTimeout(() => el.remove(), 750);
+      setTimeout(() => el.remove(), 780);
     }
   }
 

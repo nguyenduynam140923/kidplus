@@ -110,7 +110,9 @@
     { key: "meadow", label: "🌤️ Đồng cỏ xanh",   bg: "meadow" },
     { key: "ocean",  label: "🌊 Đại dương",      bg: "ocean" },
     { key: "space",  label: "🌌 Vũ trụ sao",     bg: "space" },
-    { key: "sunset", label: "🌅 Hoàng hôn hồng", bg: "sunset" }
+    { key: "sunset", label: "🌅 Hoàng hôn hồng", bg: "sunset" },
+    { key: "rainbow",label: "🌈 Cầu vồng mây",   bg: "rainbow" },
+    { key: "castle", label: "🏰 Lâu đài phép",   bg: "castle" }
   ];
   const DRAW_COLORS = [
     "#EF4444", "#F97316", "#FACC15", "#22C55E", "#0EA5E9",
@@ -176,6 +178,27 @@
         const g = ctx.createLinearGradient(0, 0, 0, H);
         g.addColorStop(0, "#F472B6"); g.addColorStop(0.45, "#FDBA74"); g.addColorStop(1, "#FEF08A");
         ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+      } else if (key === "rainbow") {
+        const g = ctx.createLinearGradient(0, 0, W, H);
+        g.addColorStop(0, "#FEF3C7"); g.addColorStop(0.3, "#FCE7F3"); g.addColorStop(0.65, "#E0F2FE"); g.addColorStop(1, "#DCFCE7");
+        ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+        ["#EF4444","#F97316","#FACC15","#22C55E","#38BDF8","#A855F7"].forEach((c, idx) => {
+          ctx.strokeStyle = c; ctx.lineWidth = 14; ctx.globalAlpha = 0.35;
+          ctx.beginPath(); ctx.arc(W / 2, H + 40, 340 - idx * 16, Math.PI, 0); ctx.stroke();
+        });
+        ctx.globalAlpha = 1;
+      } else if (key === "castle") {
+        const g = ctx.createLinearGradient(0, 0, 0, H);
+        g.addColorStop(0, "#C4B5FD"); g.addColorStop(0.55, "#FBCFE8"); g.addColorStop(1, "#A7F3D0");
+        ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+        ctx.fillStyle = "rgba(255,255,255,0.5)";
+        ctx.fillRect(W / 2 - 120, H - 220, 240, 220);
+        ctx.fillRect(W / 2 - 170, H - 270, 62, 270);
+        ctx.fillRect(W / 2 + 108, H - 270, 62, 270);
+        ctx.fillStyle = "#EC4899";
+        [[W/2-139,H-325,38],[W/2+139,H-325,38],[W/2,H-295,46]].forEach(([tx,ty,tw])=>{
+          ctx.beginPath(); ctx.moveTo(tx,ty); ctx.lineTo(tx-tw,ty+58); ctx.lineTo(tx+tw,ty+58); ctx.closePath(); ctx.fill();
+        });
       } else {
         ctx.fillStyle = "#FFFFFF"; ctx.fillRect(0, 0, W, H);
       }
@@ -241,7 +264,10 @@
           sCtx.textBaseline = "middle";
           sCtx.fillText(curSticker, x, y);
           sCtx.restore();
-          helpers.playUrl(SFX("star1"), true);
+          helpers.playUrl(SFX("bubble_pop"), true);
+          if (window.KIDPLUS_ARCADE_AUDIO && window.KIDPLUS_ARCADE_AUDIO.sfxJewelSelect && helpers.soundOn()) {
+            window.KIDPLUS_ARCADE_AUDIO.sfxJewelSelect(true);
+          }
           SH.markLevelDone(helpers.activeId, "kids34_sticker_draw", "art");
           compositeMain();
           return;
@@ -281,6 +307,7 @@
           </div>
           <div class="kw-bar-group">
             <button class="kw-chip" data-act="size">⚪ Cỡ: ${brushSize <= 12 ? "Nhỏ" : brushSize <= 20 ? "Vừa" : "To"}</button>
+            <button class="kw-chip" data-act="bgm">🎵 ${SH.isGameBgmOn() ? "Nhạc" : "Tắt"}</button>
             <button class="kw-chip" data-act="undo">↩️ Quay lại</button>
             <button class="kw-chip" data-act="clear">🔄 Xóa sạch</button>
             <button class="kw-chip is-accent" data-act="save">💾 Lưu tranh</button>
@@ -312,6 +339,7 @@
       else if (act === "col") { curColor = btn.dataset.c; if (tool === "sticker" || tool === "eraser" || tool === "rainbow") tool = "glitter"; helpers.playUrl(SFX("tap"), true); draw(); }
       else if (act === "stk") { curSticker = btn.dataset.s; tool = "sticker"; helpers.playUrl(SFX("tap"), true); draw(); }
       else if (act === "size") { brushSize = brushSize <= 12 ? 18 : (brushSize <= 20 ? 30 : 10); draw(); }
+      else if (act === "bgm") { SH.toggleGameBgm(helpers); draw(); }
       else if (act === "undo") {
         if (undoStack.length) {
           const prev = undoStack.pop();
@@ -347,7 +375,7 @@
   // =====================================================================
   const DAILY_HABITS = [
     { id: "brush_am", icon: "🌅🦷", vi: "Đánh răng buổi sáng" },
-    { id: "wash",     icon: "🧼🫧", vi: "Rửa tay sạch trước khi ăn" },
+    { id: "wash",     icon: "🧼✨", vi: "Rửa tay sạch trước khi ăn" },
     { id: "eat",      icon: "🍚🥦", vi: "Ăn ngoan, không kén ăn" },
     { id: "tidy",     icon: "🧸📦", vi: "Tự dọn gọn đồ chơi" },
     { id: "learn",    icon: "📖🌟", vi: "Nghe truyện & Chơi học vui" },

@@ -118,6 +118,9 @@
         wrongId = "";
         wrongStreak = 0;
         cheer = helpers.t(`✨ Đúng rồi! ${sh.item.vi}!`, `✨ Yay! ${sh.item.en}!`);
+        if (window.KIDPLUS_ARCADE_AUDIO && window.KIDPLUS_ARCADE_AUDIO.sfxJewelMatch && helpers.soundOn()) {
+          window.KIDPLUS_ARCADE_AUDIO.sfxJewelMatch(true, items.filter((x) => x.matched).length);
+        }
         helpers.playUrl(S.SFX("star2"), true);
         S.speakItem(helpers, sh.item);
         const nextChoice = choices.find((c) => !items.find((x) => x.id === c.id).matched);
@@ -127,6 +130,9 @@
           won = true;
           S.markLevelDone(helpers.activeId, "kids34_shadow_match", DIFFS[diffIdx].id + "_" + round);
           helpers.onPackProgress("kids34_shadow_match", S.doneLevelCount(helpers.activeId, "kids34_shadow_match"), 6);
+          if (window.KIDPLUS_ARCADE_AUDIO && window.KIDPLUS_ARCADE_AUDIO.sfxFanfare && helpers.soundOn()) {
+            window.KIDPLUS_ARCADE_AUDIO.sfxFanfare(true);
+          }
           setTimeout(() => helpers.playUrl(S.SFX("hooray"), true), 380);
         }
         draw();
@@ -312,6 +318,9 @@
         wrongStreak = 0;
         score += 1;
         streak += 1;
+        if (window.KIDPLUS_ARCADE_AUDIO && window.KIDPLUS_ARCADE_AUDIO.sfxJewelMatch && helpers.soundOn()) {
+          window.KIDPLUS_ARCADE_AUDIO.sfxJewelMatch(true, Math.min(6, streak));
+        }
         helpers.playUrl(S.SFX(streak % 3 === 0 ? "hooray" : "star2"), true);
         S.speakItem(helpers, cards[oddIdx]);
         S.markLevelDone(helpers.activeId, "kids34_odd_one_out", Math.min(6, score));

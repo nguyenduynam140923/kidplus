@@ -702,9 +702,19 @@
     } catch (err) {}
   }
 
+  const STUDIO_BGM_THEMES = {
+    kids:   ["royal_jewel", "garden_pvz", "ocean_tropical"],
+    chill:  ["royal_jewel", "ocean_tropical"],
+    arcade: ["mario_kingdom", "ocean_tropical", "royal_jewel"],
+    adult:  ["royal_jewel", "mario_kingdom"]
+  };
+
   function stopGameBgm() {
     bgmRunning = false;
     if (bgmTimerId) { clearTimeout(bgmTimerId); bgmTimerId = 0; }
+    if (window.KIDPLUS_ARCADE_AUDIO && window.KIDPLUS_ARCADE_AUDIO.stop) {
+      window.KIDPLUS_ARCADE_AUDIO.stop();
+    }
   }
 
   function startGameBgm(helpers, mode) {
@@ -717,6 +727,15 @@
       bgmMode = "kids";
     }
     if (!gameBgmEnabled || !helpers.soundOn()) return;
+
+    // Ưu tiên phát nhạc nền Studio 4 kênh nén âm mượt (KIDPLUS_ARCADE_AUDIO) cho toàn bộ 40+ trò chơi!
+    if (window.KIDPLUS_ARCADE_AUDIO && window.KIDPLUS_ARCADE_AUDIO.start) {
+      const list = STUDIO_BGM_THEMES[bgmMode] || STUDIO_BGM_THEMES.kids;
+      const trackName = list[(bgmMode === "kids" ? bgmTrackIdx : bgmAdultTrackIdx) % list.length];
+      bgmRunning = true;
+      window.KIDPLUS_ARCADE_AUDIO.start(trackName, helpers, () => !!(bgmRunning && gameBgmEnabled && helpers.soundOn()));
+      return;
+    }
 
     if (bgmMode === "chill" || bgmMode === "arcade" || bgmMode === "adult") {
       bgmRunning = true;
